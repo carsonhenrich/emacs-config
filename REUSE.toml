@@ -1,0 +1,14 @@
+version = 1
+
+[[annotations]]
+SPDX-FileCopyrightText = "2024-2025 Carson Henrich <carson03henrich@gmail.com>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+path = ["REUSE.toml"]
+precedence = "aggregate"
+
+
+[[annotations]]
+SPDX-FileCopyrightText = "2024-2025 Carson Henrich <carson03henrich@gmail.com>"
+SPDX-License-Identifier = "Unlicense"
+path = ["flake.lock", "src/.lock/*", "src/recipes/*"]
+precedence = "aggregate"

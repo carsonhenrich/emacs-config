@@ -1,0 +1,35 @@
+policies:
+  - type: commit
+    spec:
+      header:
+        length: 89
+        imperative: true
+        case: lower
+        invalidLastCharacters: .
+      body:
+        required: false
+      gpg:
+        required: false
+      spellcheck:
+        locale: US
+      maximumOfOneCommit: false
+      conventional:
+        types:
+          - "feat"
+          - "fix"
+          - "chore"
+          - "perf"
+          - "docs"
+          - "build"
+          - "revert"
+          - "style"
+          - "refactor"
+          - "ci"
+          - "test"
+        scopes:
+          - "devshell"
+          - "notes"
+          - "apps"
+          - "code"
+          - "ui"
+        descriptionLength: 72

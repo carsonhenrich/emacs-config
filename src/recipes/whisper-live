@@ -1,0 +1,3 @@
+;; SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
+;; SPDX-License-Identifier: AGPL-3.0-or-later
+(whisper-live :fetcher github :repo "ywatanabe1989/whisper-live.el" :commit "aca5eacb221b63f42e44b92d68ae84bd7bb9e4fc" :files (:defaults "src/*.el"))

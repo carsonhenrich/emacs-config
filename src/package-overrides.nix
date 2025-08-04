@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+{ pkgs, ... }:
+final: prev: {
+  inherit (pkgs.emacsPackages) pdf-tools emms;
+
+  forge = prev.forge.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with pkgs; [ git ]);
+  });
+
+  mathjax = prev.mathjax.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with pkgs; [ nodejs_23 ]);
+  });
+
+  whisper-live = prev.whisper-live.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with final; [ request ]);
+  });
+
+  treemacs = prev.treemacs.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with pkgs; [
+      git
+      python3
+    ]);
+  });
+
+  consult-gh = prev.consult-gh.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with final; [
+      llama
+      embark-consult
+      forge
+      magit
+      magit-section
+      with-editor
+      closql
+      emacsql
+      yaml
+      ghub
+      treepy
+      embark
+      transient
+    ]);
+    nativeBuildInputs = with pkgs; [
+      git
+    ];
+  });
+
+
+  vterm = prev.vterm.overrideAttrs (o: {
+    nativeBuildInputs = with pkgs; [
+      cmake
+      gcc
+    ];
+    buildInputs = o.buildInputs ++ (with pkgs;
+      [ libvterm-neovim ]);
+    cmakeFlags = [ "-DEMACS_SOURCE=${pkgs.emacs.src}" ];
+    preBuild = ''
+      mkdir -p build
+      cd build
+      cmake ..
+      make
+      install -m444 -t . ../*.so
+      install -m600 -t . ../*.el
+      cp -r -t . ../etc
+      rm -rf {CMake*,build,*.c,*.h,Makefile,*.cmake}
+    '';
+  });
+
+  # === === === Requires Mu4e === === === 
+  mu4e-query-fragments = prev.mu4e-query-fragments.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with final; [ mu4e ]);
+  });
+
+  mu4e-jump-to-list = prev.mu4e-jump-to-list.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with final; [ mu4e ]);
+  });
+
+  mu4e-overview = prev.mu4e-overview.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with final; [ mu4e ]);
+  });
+
+  consult-mu = prev.consult-mu.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with final; [
+      mu4e
+      embark
+    ]);
+  });
+
+  consult-omni = prev.consult-omni.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with final; [
+      embark-consult
+      consult-mu
+      browser-hist
+      elfeed
+      consult-gh
+      mu4e
+      gptel
+      markdown-mode
+      ox-gfm
+      embark
+    ]);
+  });
+
+}
