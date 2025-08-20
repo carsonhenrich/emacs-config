@@ -82,6 +82,10 @@
         lockDirName = "src/.lock";
       };
 
+      outputs = {
+        inherit (nix) lib;
+      };
+
 
       devShell = pkgs: devenv.lib.mkShell {
         inherit inputs pkgs;
@@ -156,7 +160,7 @@
                     diff = true;
                     format = "brief";
                     locale = "en-us";
-                    ignored-words = [];
+                    ignored-words = [ ];
                     configuration = ''
                     '';
                     exclude = ''
