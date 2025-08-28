@@ -53,31 +53,29 @@
     };
   };
 
-  outputs = { flake-parts, ... }@inputs:
-    flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = with inputs; [
-        flake-parts.flakeModules.partitions
-        ./flake-module.nix
-        home-manager.flakeModules.home-manager
-      ];
+  outputs = { flake-parts, ... }@inputs: flake-parts.lib.mkFlake { inherit inputs; } {
+    imports = with inputs; [
+      flake-parts.flakeModules.partitions
+      ./flake-module.nix
+      home-manager.flakeModules.home-manager
+    ];
 
-      systems = import inputs.systems;
+    systems = import inputs.systems;
 
-      partitions = {
-        devenv = {
-          extraInputsFlake = ./partitions/devenv;
-          module = {
-            imports = [ ./partitions/devenv/flake-module.nix ];
-          };
+
+    partitions = {
+      devenv = {
+        extraInputsFlake = ./partitions/devenv;
+        module = {
+          imports = [ ./partitions/devenv/flake-module.nix ];
         };
       };
-
-      partitionedAttrs = {
-        devShells = "devenv";
-      };
-
-      perSystem = { config, system, lib, ... }: { };
     };
+
+    partitionedAttrs = {
+      devShells = "devenv";
+    };
+  };
 }
 
 

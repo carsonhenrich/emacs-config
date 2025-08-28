@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 { inputs, ... }:
 {
   imports = [
@@ -48,10 +52,7 @@
           conform = {
             enable = true;
             fail_fast = true;
-            # Run before all other hooks
-            before = lib.mapAttrsToList
-              (_: v: v.id)
-              (lib.filterAttrs (n: _: n == "conform") config.git-hooks.hooks);
+            stages = [ "pre-push" ];
           };
 
           typos = {

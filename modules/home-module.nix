@@ -18,6 +18,13 @@ let
 
   pkgs' = pkgs.extend (lib.composeManyExtensions overlays);
 
+  mkScriptDesktopItem = script:
+    pkgs.makeDesktopItem {
+      inherit (script) name;
+      desktopName = script.name;
+      exec = "${script}/bin/${script.name}";
+    };
+
   java-debug-plugin =
     pkgs.runCommand "java-debug-plugin.jar"
       {
@@ -30,17 +37,60 @@ let
 
         ln -s "$jar" $out
       '';
+
+  scripts = lib.map pkgs.writeShellApplication [
+    {
+      name = "org-agenda";
+      text = ''
+        emacsclient -e '(yequake-toggle "yequake-org-agenda")'
+      '';
+      runtimeInputs = [
+        config.programs.emacs-twist.wrapper
+      ];
+    }
+    {
+      name = "emacs-launcher";
+      text = ''
+        emacsclient -e '(yequake-toggle "yequake-omni-launcher")'
+      '';
+      runtimeInputs = [
+        config.programs.emacs-twist.wrapper
+      ];
+    }
+    {
+      name = "emacs-omni";
+      text = ''
+        emacsclient -e '(yequake-toggle "yequake-omni-preview")'
+      '';
+      runtimeInputs = [
+        config.programs.emacs-twist.wrapper
+      ];
+    }
+    {
+      name = "org-capture";
+      text = ''
+        emacsclient -e '(yequake-toggle "yequake-org-capture")'
+      '';
+      runtimeInputs = [
+        config.programs.emacs-twist.wrapper
+      ];
+    }
+  ];
+
+  desktopItems = lib.map mkScriptDesktopItem scripts;
 in
 {
   options = {
     programs.emacs-twist.settings = {
-      extraFeatures = lib.mkOption {
+      features = lib.mkOption {
         type = types.listOf types.str;
         description = "List of options";
         default = [ ];
       };
-
+      enableOrgProtocol = lib.mkEnableOption "Enable emacsclient as an org-protocol link-handler";
       enableJava = lib.mkEnableOption "Enable Java debugging support";
+      enableYequakeScripts = lib.mkEnableOption "Enable generation of scripts for Yequake";
+      enableDefaultEditor = lib.mkEnableOption "Enable setting of emacs(client) as default editor";
     };
   };
 
@@ -55,27 +105,57 @@ in
       ]);
       createInitFile = true;
       config = makeConfig {
+        inherit (cfg.settings) features;
         pkgs = pkgs';
-        features = cfg.settings.extraFeatures;
       };
       serviceIntegration.enable = lib.mkDefault true;
       createManifestFile = true;
     };
 
-    home.file.${cfg.directory + "/java-debug-plugin.jar"} = lib.mkIf cfg.settings.enableJava {
-      source = java-debug-plugin;
+    xdg.desktopEntries."org-protocol" = lib.mkIf cfg.settings.enableOrgProtocol {
+      name = "org-protocol";
+      comment = "Intercept calls from emacsclient to trigger custom actions";
+      type = "Application";
+      exec = "emacsclient -- %u";
+      terminal = false;
+      icon = "emacs";
+      mimeType = [ "x-scheme-handler/org-protocol" ];
     };
 
-    # Font families used in my Emacs config
-    fonts.packages = with pkgs.nerd-fonts; [
-      iosevka
-      iosevka-term
-      iosevka-term-slab
+    home.file.${cfg.directory + "/java-debug-plugin.jar"} =
+      lib.mkIf cfg.settings.enableJava {
+        source = java-debug-plugin;
+      };
+
+    home.packages = with pkgs; [
+      # Font families used in my Emacs config
+      nerd-fonts.iosevka
+      nerd-fonts.iosevka-term
+      nerd-fonts.iosevka-term-slab
       noto-fonts-emoji
       symbola
-    ];
+    ] ++ (lib.optionals cfg.settings.enableYequakeScripts
+      (desktopItems ++ scripts));
+
+    home.sessionVariables.LAUNCHER = lib.mkIf cfg.settings.enableYequakeScripts
+      (lib.mkDefault "emacs-launcher");
+
+    home.sessionVariables.EDITOR = lib.mkIf cfg.settings.enableDefaultEditor
+      (lib.mkDefault "emacsclient -t -a emacs");
+    home.sessionVariables.VISUAL = lib.mkIf cfg.settings.enableDefaultEditor
+      (lib.mkDefault "emacsclient -c -a emacs");
 
     # Generate a desktop file for emacsclient
-    services.emacs.client.enable = cfg.serviceIntegration.enable;
+    services.emacs = lib.mkIf cfg.serviceIntegration.enable {
+      enable = true;
+      client = {
+        enable = true;
+        arguments = [
+          "-r"
+        ];
+      };
+      startWithUserSession = lib.mkDefault "graphical";
+    };
+
   };
 }

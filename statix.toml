@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
+#
+# SPDX-License-Identifier: Unlicense
+
 disabled = [
   "repeated_keys" # XXX See https://github.com/oppiliappan/statix/issues/99 
 ]

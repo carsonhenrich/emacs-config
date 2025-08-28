@@ -1,8 +1,13 @@
-{ lib, inputs, config, ... }:
+# SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2024-2025 Akira Komamura
+# SPDX-License-Identifier: MIT
+
+{ lib, inputs, ... }:
 let
   lib-makeConfig = import ./nix/lib/makeConfig.nix { inherit inputs lib getEmacsFromPkgs; Readme = ./README.org; };
   inherit (lib-makeConfig) makeConfig filterReadme archiveFilter earlyFilter earlySelector featureFilter;
-  makeTempEmacs = import ./nix/lib/tmpInitDirWrapper.nix { };
   getEmacsFromPkgs = pkgs: pkgs.emacs-pgtk;
   overlays = with inputs; [
     emacs-overlay.overlays.default
@@ -11,14 +16,16 @@ let
 in
 {
   flake = {
-    homeModules. twist = {
-      imports = [
-        inputs.twist.homeModules.emacs-twist
-        (import ./modules/home-module.nix {
-          inherit lib-makeConfig;
-          inherit overlays;
-        })
-      ];
+    homeModules = {
+      twist = {
+        imports = [
+          inputs.twist.homeModules.emacs-twist
+          (import ./modules/home-module.nix {
+            inherit lib-makeConfig;
+            inherit overlays;
+          })
+        ];
+      };
     };
   };
 
