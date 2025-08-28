@@ -51,6 +51,7 @@
 
           conform = {
             enable = true;
+            fail_fast = true;
             stages = [ "pre-push" ];
           };
 

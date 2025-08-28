@@ -133,6 +133,7 @@ in
       nerd-fonts.iosevka-term
       nerd-fonts.iosevka-term-slab
       noto-fonts-emoji
+      symbola
     ] ++ (lib.optionals cfg.settings.enableYequakeScripts
       (desktopItems ++ scripts));
 
