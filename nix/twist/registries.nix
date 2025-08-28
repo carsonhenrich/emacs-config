@@ -1,7 +1,7 @@
 #
 # SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
 # SPDX-License-Identifier: AGPL-3.0-or-later
-{ inputs, root, ... }:
+{ inputs, emacsPackage, ... }:
 [
   {
     name = "local";
@@ -21,7 +21,7 @@
     name = "gnu";
     type = "elpa";
     path = inputs.gnu-elpa.outPath + "/elpa-packages";
-    core-src = root.packages.emacs.src;
+    core-src = emacsPackage.src;
     auto-sync-only = true;
     exclude = [
       "org-transclusion"

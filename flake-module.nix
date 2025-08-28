@@ -1,0 +1,97 @@
+{ lib, inputs, config, ... }:
+let
+  lib-makeConfig = import ./nix/lib/makeConfig.nix { inherit inputs lib getEmacsFromPkgs; Readme = ./README.org; };
+  inherit (lib-makeConfig) makeConfig filterReadme archiveFilter earlyFilter earlySelector featureFilter;
+  makeTempEmacs = import ./nix/lib/tmpInitDirWrapper.nix { };
+  getEmacsFromPkgs = pkgs: pkgs.emacs-pgtk;
+  overlays = with inputs; [
+    emacs-overlay.overlays.default
+    org-babel.overlays.default
+  ];
+in
+{
+  flake = {
+    homeModules. twist = {
+      imports = [
+        inputs.twist.homeModules.emacs-twist
+        (import ./modules/home-module.nix {
+          inherit lib-makeConfig;
+          inherit overlays;
+        })
+      ];
+    };
+  };
+
+  perSystem = { lib, system, emacs-config, ... }:
+    let
+      pkgs = import inputs.nixpkgs {
+        inherit system overlays;
+        config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+          "copilot-language-server"
+        ];
+      };
+    in
+    {
+      _module.args = {
+        inherit makeConfig;
+        inherit pkgs;
+      };
+
+      packages = rec {
+        inherit emacs-config;
+        emacs = getEmacsFromPkgs pkgs;
+
+        initEl-base = pkgs.writeText "init.el" (filterReadme [
+          archiveFilter
+          earlyFilter
+          (featureFilter [ ])
+        ]);
+        initEl-all-features = pkgs.writeText "init.el" (filterReadme [
+          archiveFilter
+          earlyFilter
+        ]);
+
+        earlyInitEl-base = pkgs.writeText "early-init.el" (filterReadme [
+          archiveFilter
+          earlySelector
+          (featureFilter [ ])
+        ]);
+        earlyInitEl-all-features = pkgs.writeText "early-init.el" (filterReadme [
+          earlySelector
+          archiveFilter
+        ]);
+
+        emacs-env-base = makeConfig {
+          inherit pkgs;
+        };
+        emacs-env-all-features = makeConfig {
+          inherit pkgs;
+          initFile = pkgs.writeText "init.el" (filterReadme [
+            archiveFilter
+            earlyFilter
+          ]);
+        };
+
+
+        emacs-temp-base = pkgs.callPackage ./nix/lib/tmpInitDirWrapper.nix { } {
+          emacs-env = emacs-env-base;
+          earlyInitEl = earlyInitEl-base;
+        };
+        emacs-temp-all-features = pkgs.callPackage ./nix/lib/tmpInitDirWrapper.nix { } {
+          emacs-env = emacs-env-all-features;
+          earlyInitEl = earlyInitEl-all-features;
+        };
+
+        apps = emacs-env-all-features.makeApps { lockDirName = "./nix/twist/.lock"; };
+        checks = {
+          inherit (emacs-env-all-features) depsCheck;
+          # Check if the elisp packages are successfully built.
+          elisp-packages = emacs-env-all-features.overrideScope (
+            _tself: _tsuper: {
+              executablePackages = [ ];
+            }
+          );
+        };
+      };
+    };
+}

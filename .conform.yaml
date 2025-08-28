@@ -8,6 +8,7 @@ policies:
         invalidLastCharacters: .
       body:
         required: false
+      dco: false
       gpg:
         required: false
       spellcheck:
@@ -17,19 +18,19 @@ policies:
         types:
           - "feat"
           - "fix"
-          - "chore"
-          - "perf"
           - "docs"
-          - "build"
-          - "revert"
           - "style"
           - "refactor"
-          - "ci"
+          - "perf"
           - "test"
+          - "build"
+          - "ci"
+          - "chore"
+          - "revert"
         scopes:
+          - "home"
+          - "nixos"
+          - "pkgs"
           - "devshell"
-          - "notes"
-          - "apps"
-          - "code"
-          - "ui"
+          - "secrets"
         descriptionLength: 72

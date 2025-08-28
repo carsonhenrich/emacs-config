@@ -4627,8 +4627,10 @@ Very useful code blocks for when all you need is a simple diagram in some notes.
            org-catch-invisible-edits 'show-and-error
            org-read-date-prefer-future nil
            org-src-preserve-indentation t
+		   org-enforce-todo-checkbox-dependencies t
+		   org-enforce-todo-dependencies t
+		   ;; Appearance things
            org-hide-leading-stars t
-  		   ;; Appearance things
            org-auto-align-tags t
            org-tags-column 0
            org-ellipsis "…"
@@ -6014,3 +6016,128 @@ Allow exporting org-mode documents via ~pandoc~
                                 (mathjax . t)
                                 (variable . "revealjs-url=https://revealjs.com"))))
 #+end_src
+
+* Open Investigations
+
+** [[https://github.com/mickeynp/combobulate][mickeynp/combobulate: Structured Editing and Navigation in Emacs with Tree-Sitter]]
+Structured editing based on treesitter
+
+** [[https://github.com/nobiot/org-remark][nobiot/org-remark: Highlight & annotate text, EWW, Info, and EPUB]]
+Annotate the world
+
+** [[https://github.com/minad/affe][minad/affe: :monkey: affe.el - Asynchronous Fuzzy Finder for Emacs]]
+
+** Akirak
+*** [[file:~/Src/akirak-emacs-config/emacs-config.org::*User package (akirak-*.el)][User package (akirak-*.el)]]
+*** [[file:~/Src/akirak-emacs-config/emacs-config.org::*Org][Org]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*doct][doct]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*oahu][oahu]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*orgabilize][orgabilize]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-autolist][org-autolist]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-bookmark-heading][org-bookmark-heading]]
+If a bookmarked heading is refiled we are screwed with the current system
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-crypt][org-crypt]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-dog][org-dog]]
+Investigate Akira's Workflow
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-epubinfo][org-epubinfo]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-hyprctl][org-hyprctl]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*orglink][orglink]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-make-toc][org-make-toc]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-ml][org-ml]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-nlink][org-nlink]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-pivot-search][org-pivot-search]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-ql][org-ql]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-recur][org-recur]]
+Easier recurring tasks, non-standard syntax makes it less portable
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-reverse-datetree][org-reverse-datetree]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-rooted][org-rooted]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-super-agenda][org-super-agenda]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-super-links][org-super-links]]
+Backlinks without need for external databases and things, could be an
+alternative to org-roam, closer to basic org so more portable.
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-transclusion][org-transclusion]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*org-volume][org-volume]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*ox-gfm][ox-gfm]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*ox-hugo][ox-hugo]]
+*** Packages
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*apheleia][apheleia]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*auto-minor-mode][auto-minor-mode]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*auto-yasnippet][auto-yasnippet]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*bookmark-frecency][bookmark-frecency]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*browse-at-remote][browse-at-remote]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*cape][cape]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*casual][casual]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*copilot][copilot]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*daemons][daemons]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*dape][dape]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*devdocs][devdocs]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*dired-open-with][dired-open-with]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*dumb-jump][dumb-jump]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*eat][eat]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*eglot-booster][eglot-booster]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*eglot][eglot]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*eldoc-eval][eldoc-eval]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*elysium][elysium]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*embark-org][embark-org]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*git-auto-commit-mode][git-auto-commit-mode]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*git-commit][git-commit]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*git-modes][git-modes]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*gptel][gptel]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*iedit][iedit]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*link-hint][link-hint]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*lispy][lispy]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*magit-delta][magit-delta]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*mcp][mcp]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*mini-modeline][mini-modeline]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*minuet][minuet]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*mpv][mpv]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*neotree][neotree]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*nix3][nix3]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*nov][nov]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*ob-async][ob-async]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*olivetti][olivetti]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*orderless][orderless]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*orgit][orgit]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*pdf-tools][pdf-tools]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*popper][popper]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*posframe][posframe]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*prodigy][prodigy]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*puni][puni]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*rainbow-csv][rainbow-csv]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*rainbow-mode][rainbow-mode]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*reformatter][reformatter]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*repl-toggle][repl-toggle]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*restclient][restclient]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*separedit][separedit]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*shfmt][shfmt]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*show-font][show-font]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*shr-tag-pre-highlight][shr-tag-pre-highlight]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*sops][sops]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*sqlformat][sqlformat]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*string-inflection][string-inflection]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*suggest][suggest]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*super-save][super-save]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*svg-lib][svg-lib]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*systemd][systemd]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*tab-bookmark][tab-bookmark]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*tagedit][tagedit]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*taxy-magit-section][taxy-magit-section]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*taxy][taxy]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*trashed][trashed]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*treesit-fold][treesit-fold]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*twind][twind]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*twist][twist]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*unfill][unfill]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*use-package][use-package]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*valign][valign]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*vertico][vertico]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*visual-fill-column][visual-fill-column]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*vterm][vterm]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*web-mode][web-mode]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*whole-line-or-region][whole-line-or-region]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*windswap][windswap]]
+**** [[file:~/Src/akirak-emacs-config/emacs-config.org::*xterm-color][xterm-color]]
+*** [[file:~/Src/akirak-emacs-config/emacs-config.org::*Software package management][Software package management]]
+*** [[file:~/Src/akirak-emacs-config/emacs-config.org::*Org mode][Org mode Workarounds]]
+*** [[file:~/Src/akirak-emacs-config/emacs-config.org::*Post init][Post init]]
+*** [[file:~/Src/akirak-emacs-config/emacs-config.org::*Notes][Notes]]
