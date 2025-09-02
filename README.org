@@ -4396,43 +4396,36 @@ Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs Wit
 **** PDFs
 ***** pdf-tools
 #+begin_src emacs-lisp
-(setup (:package pdf-tools)
-  ;; HACK This package kinda sucks at installing correctly so I need to grab the
-  ;; server from the nix packaged version.  Also the package isn't what
-  ;; `:nixpkgs' expects (a simple binary) so we need to transform the path
-  (:nixpkgs "emacsPackages.pdf-tools" "poppler-utils")
-  (let* ((path (-first (apply-partially 's-match (rx (* anychar) "pdf-tools" (* anychar))) exec-path))
-         (newpath (s-replace-regexp (rx (group "pdf-tools-" (= 8 digit) "." (= 3 digit)) "/bin/" eos)
-                                    "\\1/share/emacs/site-lisp/elpa/\\1/"
-                                    path)))
-    (:option (remove exec-path) path
-             (append exec-path) newpath))
-
-  (pdf-tools-install)
-  (:with-mode pdf-view-mode
-    (:file-match "\\.pdf\\'")
-	(:hook pdf-view-themed-minor-mode))
-  (let* ((matches (-flatten
-                   (-map (lambda (s) (s-match
-                                      (rx "/nix/store/"
-                                          (* anychar) 
-                                          (group  "pdf-tools-" (* (not "/")))
-                                          "/share/emacs/site-lisp/") s))
-                         load-path)))
-         
-         (path (car matches))
-         (binpath (s-replace-regexp (rx "/share/emacs/site-lisp/" eos) "/bin/" path))
-         (slug (cadr matches))
-         (newpath (concat path "elpa/" slug)))
+  (setup (:package pdf-tools)
+    ;; HACK This package kinda sucks at installing correctly so I need to grab the
+    ;; server from the nix packaged version.  Also the package isn't what
+    ;; `:nixpkgs' expects (a simple binary) so we need to transform the path
+    (:nixpkgs "emacsPackages.pdf-tools" "poppler-utils")
+    (let* ((matches (-flatten
+                     (-map (lambda (s) (s-match
+                                        (rx "/nix/store/"
+                                            (* anychar) 
+                                            (group  "pdf-tools-" (* (not "/")))
+                                            "/share/emacs/site-lisp/") s))
+                           load-path)))
+           (path (car matches))
+           (binpath (s-replace-regexp (rx "/share/emacs/site-lisp/" eos) "/bin/" path))
+           (slug (cadr matches))
+           (newpath (concat path "elpa/" slug)))
+      
+      (:option (remove load-path) path
+               ;; NOTE Also need the exec path for epdfinfo
+               (remove exec-path) binpath
+               (append exec-path) newpath
+               (append load-path) newpath))
+    (require 'pdf-tools)
+    (require 'pdf-occur)
+    (pdf-tools-install)
     
-    (:option (remove load-path) path
-             ;; NOTE Also need the exec path for epdfinfo
-             (remove exec-path) binpath
-             (append exec-path) newpath
-             (append load-path) newpath))
-  
-  (pdf-tools-install)
-  )
+    (:with-mode pdf-view-mode
+      (:file-match "\\.pdf\\'")
+  	(:hook pdf-view-themed-minor-mode))
+    )
 #+end_src
 **** Plantuml
 ***** plantuml-mode

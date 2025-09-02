@@ -49,11 +49,7 @@
             stages = [ "pre-push" ];
           };
 
-          conform = {
-            enable = true;
-            fail_fast = true;
-            stages = [ "pre-push" ];
-          };
+          conform.enable = true;
 
           typos = {
             enable = true;
