@@ -29,7 +29,7 @@ in
     };
   };
 
-  perSystem = { lib, system, emacs-config, ... }:
+  perSystem = { lib, system, emacs-config, config, ... }:
     let
       pkgs = import inputs.nixpkgs {
         inherit system overlays;
@@ -88,17 +88,17 @@ in
           emacs-env = emacs-env-all-features;
           earlyInitEl = earlyInitEl-all-features;
         };
+      };
 
-        apps = emacs-env-all-features.makeApps { lockDirName = "./nix/twist/.lock"; };
-        checks = {
-          inherit (emacs-env-all-features) depsCheck;
-          # Check if the elisp packages are successfully built.
-          elisp-packages = emacs-env-all-features.overrideScope (
-            _tself: _tsuper: {
-              executablePackages = [ ];
-            }
-          );
-        };
+      apps = config.packages.emacs-env-all-features.makeApps { lockDirName = "./nix/twist/.lock"; };
+      checks = {
+        inherit (config.packages.emacs-env-all-features) depsCheck;
+        # Check if the elisp packages are successfully built.
+        elisp-packages = config.packages.emacs-env-all-features.overrideScope (
+          _tself: _tsuper: {
+            executablePackages = [ ];
+          }
+        );
       };
     };
 }
