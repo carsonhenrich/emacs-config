@@ -774,7 +774,7 @@ distribution.
 **** faces
 Use Iosevka for EVERYTHING
 #+begin_src emacs-lisp
-(with-eval-after-load 'system-font-setting
+(with-eval-after-load 'fullframe
   (let ((faces '(
 				 (default . "IosevkaTermSlab Nerd Font Mono")
 				 (fixed-pitch    . "IosevkaTermSlab Nerd Font Mono")
