@@ -141,10 +141,17 @@ in
     home.sessionVariables.LAUNCHER = lib.mkIf cfg.settings.enableYequakeScripts
       (lib.mkDefault "emacs-launcher");
 
-    home.sessionVariables.EDITOR = lib.mkIf cfg.settings.enableDefaultEditor
-      (lib.mkDefault "emacsclient -t -a emacs");
-    home.sessionVariables.VISUAL = lib.mkIf cfg.settings.enableDefaultEditor
-      (lib.mkDefault "emacsclient -c -a emacs");
-
+    # Generate a desktop file for emacsclient
+    services.emacs = lib.mkIf cfg.serviceIntegration.enable {
+      enable = true;
+      defaultEditor = cfg.settings.enableDefaultEditor;
+      socketActivation.enable = true;
+      client = {
+        enable = true;
+        arguments = [
+          "-r"
+        ];
+      };
+    };
   };
 }
