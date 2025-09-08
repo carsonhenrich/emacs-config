@@ -146,17 +146,5 @@ in
     home.sessionVariables.VISUAL = lib.mkIf cfg.settings.enableDefaultEditor
       (lib.mkDefault "emacsclient -c -a emacs");
 
-    # Generate a desktop file for emacsclient
-    services.emacs = lib.mkIf cfg.serviceIntegration.enable {
-      enable = true;
-      client = {
-        enable = true;
-        arguments = [
-          "-r"
-        ];
-      };
-      startWithUserSession = lib.mkDefault "graphical";
-    };
-
   };
 }

@@ -775,8 +775,6 @@ distribution.
 Use Iosevka for EVERYTHING
 #+begin_src emacs-lisp
 (setup faces
-  (:load-defer 10)
-  (:when-loaded
 	(let ((faces '(
 				   (default . "IosevkaTermSlab Nerd Font Mono")
 				   (fixed-pitch    . "IosevkaTermSlab Nerd Font Mono")
@@ -785,7 +783,7 @@ Use Iosevka for EVERYTHING
 				   (italic         . "IosevkaTermSlab Nerd Font Mono"))))
 	  (dolist (face faces)
   		(when (find-font (font-spec :name (cdr face)))
-  		  (set-face-attribute (car face) nil :font (cdr face)))))))
+  		  (set-face-attribute (car face) nil :font (cdr face))))))
 #+end_src
 
 **** hl-line
