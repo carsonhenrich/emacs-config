@@ -6,7 +6,7 @@
 
 { lib, inputs, ... }:
 let
-  lib-makeConfig = import ./nix/lib/makeConfig.nix { inherit inputs lib getEmacsFromPkgs; Readme = ./README.org; };
+  lib-makeConfig = import ./nix/lib/makeConfig.nix { inherit inputs lib getEmacsFromPkgs; Readme = ./emacs-config.org; };
   inherit (lib-makeConfig) makeConfig filterReadme archiveFilter earlyFilter earlySelector featureFilter;
   getEmacsFromPkgs = pkgs: pkgs.emacs-pgtk;
   overlays = with inputs; [

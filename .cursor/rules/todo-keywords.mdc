@@ -1,0 +1,16 @@
+---
+description: Pay special attention to TODO keywords when they appear
+globs:
+alwaysApply: false
+---
+Search for and obey the following keywords when they appear: 
+NEXT
+HOLD
+REVIEW
+DONE
+FAIL
+PASS
+NOTE
+HACK
+WARN
+XXXX*
