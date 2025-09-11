@@ -3183,34 +3183,74 @@ Act on targets, sort of like a right-click menu
   (setup (:package embark-consult))  ;; Provided by embark
 #+end_src
 
-**** [[https://github.com/ichernyshovvv/enlight][enlight]]
+**** [[https://github.com/emacs-dashboard/emacs-dashboard][dashboard]]
 #+begin_src emacs-lisp
-  (setup (:package enlight)
-    (:require enlight)
-    (:with-map ch/apps-prefix-map
-  	(:bind "o" enlight-open))
-    (:option tab-bar-new-tab-choice #'enlight
-    		   initial-buffer-choice #'enlight
-             enlight-content
-             (concat
-              (propertize "MENU" 'face 'highlight)
-              "\n"
-              (enlight-menu
-               '(("Org Mode"
-                  ("Org Directory" (dired org-directory) "o")
-                  ("Org-Agenda (current day)" (org-agenda nil "a") "a"))
-                 ("Files"
-                  ("Config" (find-file "~/.config/hive/nix/emacs/README.org") ",")
-                  ("Home" (dired "~") "h")
-                  ("Downloads" (dired "~/Downloads") "d")
-                  ("Projects" tabspaces-open-or-create-project-and-workspace "p"))
-  			   ("Applications"
-  				("Mail" mu4e "m")
-  				("Library" calibredb "l")
-  				("Vterm" vterm "v")
-  				("IRC" erc "i")
-  				("Matrix" ement-connect "M")
-  				))))))
+  (setup (:package dashboard)
+    (:load-after emacs)
+    (:option dashboard-startup-banner 'logo
+             dashboard-banner-logo-title "Welcome to Emacs!"
+             dashboard-center-content t
+             dashboard-show-shortcuts nil
+             dashboard-set-heading-icons t
+             dashboard-set-file-icons t
+             dashboard-set-navigator t
+             dashboard-set-init-info t
+             dashboard-init-info (format "Loaded in %.2f seconds with %d packages"
+                                         (float-time (time-subtract after-init-time before-init-time))
+                                         (length package-activated-list))
+             dashboard-items '((recents  . 8)
+                              (bookmarks . 5)
+                              (projects . 5)
+                              (agenda . 5))
+             dashboard-projects-backend 'project-el
+             dashboard-recentf-show-path 'relative
+             dashboard-display-icons-p t
+             dashboard-icon-type 'nerd-icons
+             dashboard-agenda-sort-strategy '(time-up)
+             dashboard-filter-agenda-entry 'dashboard-no-filter-agenda
+             dashboard-match-agenda-entry nil
+             dashboard-agenda-prefix-format "%i %-12:c%?-12t% s"
+             initial-buffer-choice (lambda () (get-buffer-create "*dashboard*"))
+             tab-bar-new-tab-choice (lambda () (get-buffer-create "*dashboard*")))
+    
+    ;; Navigator configuration
+    (:option dashboard-navigator-buttons
+             `(((,(when (display-graphic-p) "📁") "Open File" "Open a file" (lambda (&rest _) (call-interactively 'find-file)))
+                (,(when (display-graphic-p) "🏠") "Home" "Go to home directory" (lambda (&rest _) (dired "~")))
+                (,(when (display-graphic-p) "⚙️") "Config" "Open configuration" (lambda (&rest _) (find-file "~/.config/hive/nix/emacs/README.org")))
+                (,(when (display-graphic-p) "📧") "Mail" "Open mail client" (lambda (&rest _) (mu4e)))
+                (,(when (display-graphic-p) "🤖") "AI Chat" "Start AI conversation" (lambda (&rest _) (gptel))))))
+    
+    ;; Custom dashboard functions
+    (:when-loaded
+      (defun ch/dashboard-refresh ()
+        "Refresh the dashboard."
+        (interactive)
+        (when (get-buffer "*dashboard*")
+          (kill-buffer "*dashboard*"))
+        (dashboard-open)
+        (switch-to-buffer "*dashboard*"))
+      
+      ;; Dashboard keybindings
+      (:with-map dashboard-mode-map
+        (:bind "r" ch/dashboard-refresh
+               "g" dashboard-refresh-buffer
+               "q" quit-window))
+      
+      ;; Global keybinding to open dashboard
+      (:with-map ch/apps-prefix-map
+        (:bind "d" dashboard-open))
+      
+      ;; Initialize dashboard
+      (dashboard-setup-startup-hook)))
+
+;; Nerd Icons support for dashboard
+(setup (:package nerd-icons)
+  (:when-loaded
+    ;; Auto-install fonts if not present
+    (unless (find-font (font-spec :name "Symbols Nerd Font Mono"))
+      (when (display-graphic-p)
+        (nerd-icons-install-fonts t)))))
 #+end_src
 
 **** [[https://github.com/roman/golden-ratio.el][golden-ratio]] :ARCHIVE:
@@ -3777,7 +3817,7 @@ Practical completion
 **** [[https://github.com/mclear-tools/tabspaces][tabspaces]]
 #+begin_src emacs-lisp
   (setup (:package tabspaces)
-    (:hook-into enlight-mode-hook)
+    (:hook-into dashboard-mode-hook)
     (:require tab-bar)
     
     (defun tabspaces-switch-to-prev-buffer-skip (window buffer bury-or-kill)
@@ -3805,7 +3845,7 @@ Practical completion
              tabspaces-default-tab "Default"
              tabspaces-remove-to-default t
              switch-to-prev-buffer-skip #'tabspaces-switch-to-prev-buffer-skip
-             tabspaces-include-buffers '("*scratch*" "*enlight*")
+             tabspaces-include-buffers '("*scratch*" "*dashboard*")
              tabspaces-initialize-project-with-todo nil
              ;; sessions
              tabspaces-session t
