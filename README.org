@@ -3215,11 +3215,11 @@ Act on targets, sort of like a right-click menu
     
     ;; Navigator configuration
     (:option dashboard-navigator-buttons
-             `(((,(when (display-graphic-p) "📁") "Open File" "Open a file" (lambda (&rest _) (call-interactively 'find-file)))
-                (,(when (display-graphic-p) "🏠") "Home" "Go to home directory" (lambda (&rest _) (dired "~")))
-                (,(when (display-graphic-p) "⚙️") "Config" "Open configuration" (lambda (&rest _) (find-file "~/.config/hive/nix/emacs/README.org")))
-                (,(when (display-graphic-p) "📧") "Mail" "Open mail client" (lambda (&rest _) (mu4e)))
-                (,(when (display-graphic-p) "🤖") "AI Chat" "Start AI conversation" (lambda (&rest _) (gptel))))))
+             `(((,(nerd-icons-faicon "nf-fa-file_o") "Open File" "Open a file" (lambda (&rest _) (call-interactively 'find-file)))
+                (,(nerd-icons-faicon "nf-fa-home") "Home" "Go to home directory" (lambda (&rest _) (dired "~")))
+                (,(nerd-icons-faicon "nf-fa-cog") "Config" "Open configuration" (lambda (&rest _) (find-file "~/.config/hive/nix/emacs/README.org")))
+                (,(nerd-icons-faicon "nf-fa-envelope") "Mail" "Open mail client" (lambda (&rest _) (mu4e)))
+                (,(nerd-icons-mdicon "nf-md-robot") "AI Chat" "Start AI conversation" (lambda (&rest _) (gptel))))))
     
     ;; Custom dashboard functions
     (:when-loaded
