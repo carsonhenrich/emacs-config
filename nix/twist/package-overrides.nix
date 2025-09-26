@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 { pkgs, ... }:
 final: prev: {
-  inherit (pkgs.emacsPackages) pdf-tools emms;
+  inherit (pkgs.emacsPackages) emms;
 
   forge = prev.forge.overrideAttrs (o: {
     buildInputs = o.buildInputs ++ (with pkgs; [ git ]);
@@ -23,6 +23,33 @@ final: prev: {
       python3
     ]);
   });
+
+  jinx = prev.jinx.overrideAttrs (o:
+    let
+      libExt = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
+    in
+    {
+      nativeBuildInputs = (o.nativeBuildInputs or [ ]) ++ [
+        pkgs.pkg-config
+      ];
+
+      buildInputs = (o.buildInputs or [ ]) ++ [ pkgs.enchant2 ];
+
+      postBuild = ''
+        NIX_CFLAGS_COMPILE="$($PKG_CONFIG --cflags enchant-2) $NIX_CFLAGS_COMPILE"
+        $CC -shared -o jinx-mod${libExt} jinx-mod.c -lenchant-2
+      '';
+
+      postInstall =
+        (o.postInstall or "")
+        + "\n"
+        + ''
+          outd=$(echo $out/share/emacs/site-lisp/)
+          install -m444 --target-directory=$outd jinx-mod${libExt}
+          rm $outd/jinx-mod.c $outd/emacs-module.h
+        '';
+    }
+  );
 
   consult-gh = prev.consult-gh.overrideAttrs (o: {
     buildInputs = o.buildInputs ++ (with final; [

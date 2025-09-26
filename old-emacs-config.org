@@ -770,8 +770,8 @@ This block is tangled and propagated to =init.el= using twist's [[https://github
 distribution.
 
 ** Builtins
-*** Appearance
-**** faces
+*** DONE Appearance
+**** DONE face
 Use Iosevka for EVERYTHING
 #+begin_src emacs-lisp
 (setup faces
@@ -786,7 +786,7 @@ Use Iosevka for EVERYTHING
   		(set-face-attribute (car face) nil :font (cdr face))))))
 #+end_src
 
-**** hl-line
+**** DONE hl-line
 #+begin_quote
 highlight the current line
 #+end_quote
@@ -796,8 +796,8 @@ highlight the current line
     (:hook-into after-init-hook)))
 #+end_src
 
-*** Buffers and Files
-**** autorevert
+*** DONE Buffers and Files
+**** DONE autorevert
 All buffers should watch their underlying resource for changes and revert them
 if there is a change that happens outside of Emacs.
 #+begin_src emacs-lisp
@@ -808,7 +808,7 @@ if there is a change that happens outside of Emacs.
            auto-revert-avoid-polling t))
 #+end_src
 
-**** buffer
+**** DONE buffer
 #+begin_src emacs-lisp
 (setup buffer.c
   (:option tab-width 4
@@ -816,7 +816,7 @@ if there is a change that happens outside of Emacs.
            ))
 #+end_src
 
-**** display-line-numbers
+**** DONE display-line-numbers
 Turn on the display of line and column numbers in the mode-line also when
 displaying line numbers.
 
@@ -854,7 +854,7 @@ cycle through")
              ch/display-line-numbers-types (list 'absolute 'relative 'none)))
 #+end_src
 
-**** filelock.c
+**** DONE filelock.c
 #+begin_quote
 Lock files for editing
 #+end_quote
@@ -864,13 +864,13 @@ Lock files for editing
            ))
 #+end_src
 
-**** fileio
+**** DONE fileio
 #+begin_src emacs-lisp
 (setup fileio.c
   (:option delete-by-moving-to-trash t))
 #+end_src
 
-**** files
+**** DONE files
 #+begin_quote
 Defines Emacs's basic file- and directory-handling functions, including file
 visiting, backup file generation and versioning, link handling, load- and
@@ -883,13 +883,13 @@ write-hook handling, and the like.
            safe-local-variable-values '((buffer-read-only . 1))))
 #+end_src
 
-**** ibuffer
+**** DONE ibuffer
 #+begin_src emacs-lisp
 (setup ibuffer
   (:global "<remap> <list-buffers>" ibuffer-other-window))
 #+end_src
 
-**** recentf-mode
+**** DONE recentf-mode
 Keep a history of recently used files, and don't include files from some
 directories mostly the ones that have files generated into them. Keep in mind
 that for me ~user-emacs-directory~ isn't a place I frequently visit since this
@@ -904,7 +904,7 @@ file is the only place I really edit my config.
                                                          :group)))))
 #+end_src
 
-**** save-place-mode
+**** DONE save-place-mode
 When opening a file return to where you left off last time you edited the file.
 #+begin_src emacs-lisp
 (setup saveplace
@@ -912,145 +912,7 @@ When opening a file return to where you left off last time you edited the file.
     (:hook-into after-init-hook)))
 #+end_src
 
-*** Editing Tools
-**** eglot
-Although I have used ~lsp-mode~ in the past and found a decent amount of success
-with it I kept finding that I didn't use most of what it provided. So I switched
-to the built-in ~eglot~ which I've enjoyed using a lot and haven't yet regretted
-the decision.
-***** Defs
-#+begin_src emacs-lisp
-(defun ch/eglot-toggle ()
-  "Toggle eglot for the current buffer"
-  (interactive)
-  (if (eglot-managed-p) (call-interactively #'eglot-shutdown)
-	(eglot-ensure)))
-#+end_src
-***** Setup
-#+begin_src emacs-lisp
-(setup eglot
-  (:also-load jsonrpc)
-  (:with-hook prog-mode-hook
-    (:hook eglot-ensure))
-  (:with-hook eglot-managed-mode-hook
-	(:hook (lambda ()
-			 ;; Show flymake diagnostics first.
-			 (setq eldoc-documentation-functions
-				   (cons #'flymake-eldoc-function (remove #'flymake-eldoc-function eldoc-documentation-functions)))
-			 ;; Show all eldoc feedback.
-			 (setq eldoc-documentation-strategy #'eldoc-documentation-compose))))
-  (:with-map ch/code-prefix-map
-	(:bind-auto "l" ch/eglot-toggle
-				"a" eglot-code-actions
-				"f" eglot-format-buffer
-				"r" eglot-rename
-				"C-d" eglot-find-declaration
-				"d" eglot-find-implementation))
-
-  (:with-mode eglot--managed-mode
-    (:when-loaded
-      (:local-set completion-at-point-functions (list (cape-capf-super
-                                                       #'tempel-complete
-													   #'cape-file
-													   #'eglot-completion-at-point)))
-                                                       
-      (:local-hook before-save-hook eglot-format)))
-
-  (:option (append* completion-category-overrides) '((eglot (styles orderless))
-                                                     (eglot-capf (styles orderless))))
-  
-  ;; Enable cache busting, depending on if your server returns
-  ;; sufficiently many candidates in the first place.
-  (advice-add 'eglot-completion-at-point :around #'cape-wrap-buster)
-
-  (:option eglot-report-progress nil  ; Prevent minibuffer spam
-           eglot-autoshutdown t
-           eglot-confirm-server-edits nil
-           eglot-sync-connect nil))
-#+end_src
-
-***** jsonrpc
-#+begin_src emacs-lisp
-(setup jsonrpc
-  ;; (:option jsonrpc-event-hook nil)
-  (:when-loaded
-    ;; Optimizations for eglot
-    (:advice jsonrpc--log-event :override ignore)))
-#+end_src
-
-**** flyspell
-#+begin_src emacs-lisp
-(setup flyspell
-  (:hook-into text-mode-hook)
-  (:unbind "C-,"
-           "C-;"))
-#+end_src
-
-**** flymake
-#+begin_src emacs-lisp
-(setup flymake
-  (:hook-into after-init-hook)
-  (:with-map ch/code-prefix-map
-	(:bind-auto "e" flymake-show-project-diagnostics
-				"M-n" flymake-goto-next-error
-				"M-p" flymake-goto-prev-error)))
-#+end_src
-
-**** ispell :@hunspell:
-#+begin_src emacs-lisp
-;; WARN Hunspell will need to be installed globally in nix configuration
-(setup ispell
-  (:nixpkgs "ispell")
-  (:option ispell-program-name "hunspell"
-		   ispell-personal-dictionary "~/.hunspell_en_US"
-           ispell-local-dictionary "en_US"
-           ispell-local-dictionary-alist '(("en_US" "[[:alpha:]]" "[^[:alpha:]]" "[']" nil ("-d" "en_US") nil utf-8))
-           ispell-program-name "hunspell"
-           ispell-silently-savep t
-           ispell-really-hunspell t))
-#+end_src
-
-**** epg-config
-EasyPG, GPG Support made easy
-#+begin_src emacs-lisp
-(setup epg-config
-  (:option epg-pinentry-mode 'loopback))
-#+end_src
-
-**** mm-decode
-#+begin_src emacs-lisp
-(setup mm-decode
-  (:when-loaded
-    (:option (append* mm-discouraged-alternatives) '("text/richtext" "text/html"))))
-#+end_src
-
-**** secrets
-***** Defs
-****** ch/get-secret
-#+begin_src emacs-lisp
-(defun ch/get-secret (secret &optional source timeout)
-  "Retrieve SECRET from SOURCE (defaults to \"default\") cancels if not retrieved in TIMEOUT (defaults to 10) seconds"
-  (let ((timeout (or timeout 10))
-        (source (or source "default")))
-    (or (f-read-bytes (expand-file-name (concat "sops-nix/secrets/" secret) (getenv "XDG_CONFIG_HOME")))
-		(when secrets-enabled (with-timeout (timeout) (secrets-get-secret source secret))))))
-#+end_src
-
-***** Setup
-#+begin_src emacs-lisp
-(setup (:require secrets auth-source)
-  (:only-if secrets-enabled)
-  (secrets-set-alias "Passwords" "default")
-  (:option (prepend auth-sources) 'default))
-#+end_src
-*** User Information
-**** editfns.c
-#+begin_src emacs-lisp
-(setup editfns.c
-  (:option user-full-name "Carson Henrich"
-           user-mail-address "carson03henrich@gmail.com"))
-#+end_src
-
+*** TODO Editing Tools
 *** User Interface
 Things relating to Frames, Windows, Projects, and overall the ways you interact
 with emacs itself.
@@ -1275,8 +1137,8 @@ See [[file:recipes/][recipes]] and [[file:_registries.nix][registries]] for the 
 from.
 #+begin_src emacs-lisp
 (setup package
-(:with-map help-map
-  (:bind  "p" list-packages))
+  (:with-map help-map
+	(:bind  "p" list-packages))
   (:option package-archives '(("gnu"    . "https://elpa.gnu.org/packages/")
                               ("nongnu" . "https://elpa.nongnu.org/nongnu/")
                               ("melpa"  . "https://melpa.org/packages/")))
@@ -1294,117 +1156,7 @@ from.
            which-key-popup-type 'minibuffer))
 #+end_src
 
-**** windmove
-#+begin_src emacs-lisp
-(setup windmove
-  (:hydra hydra-window (ch/window-prefix-map "" :color red)
-          "Windows"
-          ("<left>"    windmove-left                    "Focus Left" :column "Focus")
-          ("<down>"    windmove-down                    "Focus Down")
-          ("<up>"      windmove-up                      "Focus Up")
-          ("<right>"   windmove-right                   "Focus Right")
-          ("h"    windmove-left                    "Focus Left" :column "Focus")
-          ("j"    windmove-down                    "Focus Down")
-          ("k"      windmove-up                      "Focus Up")
-          ("l"   windmove-right                   "Focus Right")
-          ("S-<left>"  windmove-swap-states-left        "Swap Left" :column "Swap")
-          ("S-<right>" windmove-swap-states-right       "Swap Right")
-          ("S-<up>"    windmove-swap-states-up          "Swap Up")
-          ("S-<down>"  windmove-swap-states-down        "Swap Down")
-          ("S-h"  windmove-swap-states-left        "Swap Left" :column "Swap")
-          ("S-l" windmove-swap-states-right       "Swap Right")
-          ("S-k"    windmove-swap-states-up          "Swap Up")
-          ("S-j"  windmove-swap-states-down        "Swap Down")
-          ("q"         nil                              "quit" :color blue :column nil)
-          )
-  )
-#+end_src
-
-**** window
-***** Defs
-****** display-buffer-same-window-unless-one-window
-#+begin_src emacs-lisp
-(defun display-buffer-same-window-unless-one-window (buffer alist)
-  "Display BUFFER in the selected window, if other windows exist.
-
-ALIST is an association list of action symbols and values.  See
-Info node (elisp) Buffer Display Action Alists for details of
-such alists.
-
-If `one-window-p' returns non-nil for BUFFER's name, call
-display-buffer-same-window and return its value.  Otherwise,
-return nil."
-  (unless (one-window-p 't)
-    (display-buffer-same-window buffer alist)))
-#+end_src
-
-***** Setup
-#+begin_src emacs-lisp
-(setup window
-  (:option split-window-preferred-direction 'longest)
-  (:with-map ch/window-prefix-map
-	(:bind-auto "o" other-window
-				"0" delete-window
-				"1" delete-other-windows
-				"2" split-window-below
-				"3" split-window-right))
-  (:hydra hydra-window (ch/window-prefix-map "" :color red)
-          "Windows"
-		  ("^" enlarge-window              "Enlarge Vertically" :column "Resize")
-		  ("-" shrink-window               "Shrink Vertically")
-		  ("}" enlarge-window-horizontally "Enlarge Horizontally")
-		  ("{" shrink-window-horizontally  "Shrink Horizontally")
-          ("q" nil                         "quit" :color blue :column nil))
-  )
-#+end_src
-
-**** window-x
-#+begin_src emacs-lisp
-(setup window-x
-  (:hydra hydra-window (ch/window-prefix-map "" :color red)
-          "Windows"
-          ("t"         window-layout-transpose          "Transpose" :column "Layout")
-          ("v"         flip-window-layout-vertically    "Flip Vertically")
-          ("h"         flip-window-layout-horizontally  "Flip Horizontally")
-          ("r"         rotate-windows                   "Rotate Windows")
-          ("R"         rotate-windows-back              "Reverse Rotate Windows")
-          ("ESC"         nil                              "quit" :color blue :column nil)
-          ("q"         nil                              "quit" :color blue :column nil)
-          )
-  )
-#+end_src
-
-**** winner
-#+begin_src emacs-lisp
-(setup winner
-  (:hook-into after-init-hook)
-  (:when-loaded
-    (:hydra hydra-window (ch/window-prefix-map "" :color red)
-            "Windows"
-            ("C-<left>"  winner-undo "Undo" :column nil)
-            ("C-<right>" winner-redo "Redo")
-            ("q"       nil         "quit" :color blue)
-            )
-    (:hydra ch/winner-hydra (winner-mode-map "C-c" :color red)
-            "Winner Mode"
-            ("<left>"  winner-undo "Undo")
-            ("<right>" winner-redo "Redo")
-            ("q" nil "Quit" :color blue)
-            )
-    ))
-#+end_src
-
-**** xdisp.c
-#+begin_quote
-Display generation from window structure and buffer text.
-#+end_quote
-#+begin_src emacs-lisp
-(setup xdisp.c
-  (:set frame-title-format 'none   ;; Disable Frame title
-        ))
-#+end_src
-
-**** repeat
+**** DONE repeat
 #+begin_src emacs-lisp
 (setup repeat
   (:hook-into after-init-hook))
@@ -1481,8 +1233,8 @@ Display generation from window structure and buffer text.
 #+end_src
 **** erc
 #+begin_src emacs-lisp
-  (setup erc
-    (:with-map ch/apps-prefix-map
+(setup erc
+  (:with-map ch/apps-prefix-map
   	(:bind-auto "i" erc)
   	(:when-loaded
   	  (:option (append erc-modules) 'services))))
@@ -1550,6 +1302,11 @@ NOTE/TODO/FIXME highlighting in comments
              ("WARN" . ,(catppuccin-color 'peach))
              ("XXXX*" . ,(catppuccin-color 'red))
              ))
+  (with-eval-after-load 'magit
+	(add-hook 'magit-log-wash-summary-hook
+              #'hl-todo-search-and-highlight t)
+	(add-hook 'magit-revision-wash-message-hook
+              #'hl-todo-search-and-highlight t))
   
   )
 #+end_src
@@ -1667,38 +1424,6 @@ I use [[https://www.passwordstore.org/][pass]] as my password manager, which com
                 "u" password-store-url))
 
   (:option auth-sources '(password-store)))
-#+end_src
-
-**** [[https://github.com/magit/magit][magit]]
-The one true Git porcelain!
-Truly a joy to use - I wouldn't be the Git wizard I can be without it.
-
-#+begin_src emacs-lisp
-(setup (:package magit transient) ;; NOTE Requires newer version of transient
-  (:nixpkgs git)
-  (:with-map ch/apps-prefix-map
-     (:bind-auto "v" magit-status))
-  (:with-map  ch/code-prefix-map
-    (:bind-auto "C-v"    magit-file-dispatch
-                "M-v"    magit-dispatch
-                "v"      magit-status))
-  (:with-map magit-mode-map
-	(:bind "x" magit-delete-thing
-		   "," magit-status-quick))
-  (:with-map magit-status-mode-map
-	(:bind "/" magit-status-jump))
-  (:popup-setup '((rx bos "magit: " (* anychar) eos) :position right)))
-#+end_src
-
-**** [[https://github.com/magit/forge][forge]]
-Allows you to pull and push issues and PRs from remotes all within magit.
-#+begin_src emacs-lisp
-(setup (:package forge)
-  (:load-after magit)
-  (:with-map  ch/code-prefix-map
-    (:bind-auto "/" forge-dispatch))
-  (:option forge-topic-list-limit '(30 . -1))
-  )
 #+end_src
 
 **** TODO [[https://codeberg.org/emacs-weirdware/hyperspace][hyperspace]]                                                :ARCHIVE:
@@ -2510,22 +2235,6 @@ Otherwise, do nothing."
 	(:bind-auto "M" ement-connect)))
 #+end_src
 
-**** [[https://github.com/chenyanming/calibredb.el][calibredb.el]]
-#+begin_src emacs-lisp
-(setup (:package calibredb)
-  (:load-after org)
-  (:with-map ch/apps-prefix-map
-	(:bind-auto "l" calibredb))
-  (:option calibredb-root-dir "~/Documents/Calibre Library"
-		   calibredb-db-dir (expand-file-name "metadata.db" calibredb-root-dir) ;; for folder driver metadata: it should be .metadata.calibre
-		   calibredb-search-page-max-rows 100
-		   calibredb-library-alist
-		   `((,calibredb-root-dir (name . "Calibre")) ;; with name
-			 ("http://arxiv.maplepop.com/catalog/" (name . "arxiv"))
-			 ("https://m.gutenberg.org/ebooks.opds/" (name . "Gutenberg")))
-		   )
-  )
-#+end_src
 **** GenAI and LLMs
 ***** API Keys
 #+begin_src emacs-lisp
@@ -2735,84 +2444,6 @@ Otherwise, do nothing."
     (:bind-auto "p" #'emms)))
 #+end_src
 *** Editing Tools
-**** [[https://github.com/minad/cape][cape]]
-Backends for completion at point are provided by cape in the form of completion
-at point functions.
-***** Defs
-****** cape-default-capf
-#+begin_src emacs-lisp
-(defalias 'cape-default-capf
-  (cape-capf-super #'tempel-complete
-                   #'cape-history
-                   #'cape-file
-                   #'cape-elisp-block
-                   #'cape-dabbrev
-                   #'cape-keyword
-                   #'cape-dict
-                   ))
-#+end_src
-***** Setup
-#+begin_src emacs-lisp
-(setup (:package cape)
-  (:with-map ch/code-prefix-map
-    (:bind-auto "<tab>" cape-prefix-map))
-  (:require tempel)
-  (:load-after corfu)
-  (:with-feature tabspaces
-    (:when-loaded
-      (:option cape-dabbrev-check-other-buffers #'tabspaces--buffer-list)))
-  (:with-hook completion-at-point-functions
-	(:hook cape-default-capf))
-  )
-#+end_src
-
-**** [[https://github.com/minad/corfu][corfu]]
-In-buffer completion with pop-ups
-***** Defs
-****** corfu-separate-or-insert
-#+begin_src emacs-lisp
-  (defun corfu-separate-or-insert ()
-    "Command which acts first as a separator and but if inserted twice will insert"
-    (interactive)
-    (if current-prefix-arg
-        ;;we suppose that we want leave the word like that, so do a space
-        (progn (corfu-quit) (insert " "))
-      (if (and (= (char-before) corfu-separator)
-               (or
-                ;; check if space, return or nothing after
-                (not (char-after))
-                (= (char-after) ?\s)
-                (= (char-after) ?\n)))
-          (progn
-            (corfu-insert)
-            (insert " "))
-        (corfu-insert-separator))))
-#+end_src
-
-***** Setup
-#+begin_src emacs-lisp
-  (setup (:package corfu)
-    ;; (:hook-into prog-mode shell-mode eshell-mode)
-    (:with-mode global-corfu-mode
-      (:hook-into after-init-hook))
-    (:with-map  corfu-map
-      (:bind "ESC" corfu-quit
-             "SPC" corfu-separate-or-insert))
-    (:option corfu-cycle t
-             corfu-separator 32 ;; SPC as separator
-             ;; Disable Ispell completion function. As an alternative try `cape-dict'.
-             text-mode-ispell-word-completion nil
-             tab-always-indent 'complete
-             ))
-#+end_src
-
-**** [[https://codeberg.org/akib/emacs-corfu-terminal][corfu-terminal]]
-Completion in non-GUI Emacs, since corfu uses childframes typically.
-#+begin_src emacs-lisp
-  (setup (:package corfu-terminal)
-    :only-if (not (display-graphic-p))
-    (:hook-into corfu-mode-hook))
-#+end_src
 
 **** [[https://github.com/svaante/dape][dape]]
 Debug Adapter Protocol (DAP) for Emacs
@@ -2838,15 +2469,6 @@ Debug Adapter Protocol (DAP) for Emacs
 	(dape-breakpoint-global-mode)))
 #+end_src
 
-**** [[https://github.com/purcell/envrc][envrc]]
-Support for ~direnv~, which operates buffer-locally, should be installed alongside
-inheritenv.
-#+begin_src emacs-lisp
-  (setup (:package envrc)
-    (:nixpkgs direnv)
-    (:with-mode envrc-global-mode
-      (:hook-into after-init-hook)))
-#+end_src
 **** TODO [[https://github.com/flycheck/flycheck][flycheck]] :ARCHIVE:
 :LOGBOOK:
 - Note taken on [2025-04-22 Tue 02:35] \\
@@ -2871,18 +2493,6 @@ Have Flycheck turned on for everything - checking stuff is always good!
   (setup (:package flycheck-eglot)
     (:require flycheck-eglot)
     (global-flycheck-eglot-mode t))
-#+end_src
-
-**** [[https://github.com/emacsorphanage/git-gutter][git-gutter]]
-Highlight git status of portions of buffers on the side of the buffer.
-#+begin_src emacs-lisp
-  (setup (:package git-gutter)
-    (:hook-into prog-mode-hook text-mode-hook)
-    (:hydra hydra-git-gutter (ch/code-prefix-map "")
-            "Git gutter"
-            ("n" git-gutter:next-hunk     "Next Hunk")
-            ("p" git-gutter:previous-hunk "Previous Hunk")
-            ("q"   nil                      "Quit" :color blue)))
 #+end_src
 
 **** [[https://github.com/purcell/inheritenv][inheritenv]]
@@ -3109,62 +2719,75 @@ Packages needed in =early-init.el= must be requested in =init.el= for now.
     (bind-keys :repeat-map ch/darkroom-margins-repeat-map
   			 ("+" .  darkroom-increase-margins)
   			 ("-" .  darkroom-decrease-margins))
+	(:options darkroom-margins 0.15 ;; Use 15% of window for margins
+			  )
     )
 #+end_src
 
 **** [[https://github.com/alexluigit/dirvish][dirvish]]
 #+begin_src emacs-lisp
-  (setup (:package dirvish)
-    (:nixpkgs "vips" "mediainfo")
-    (dirvish-override-dired-mode)
-    (dirvish-peek-mode)
-    (dirvish-side-follow-mode)
+(setup (:package dirvish)
+  ;; Dependencies https://github.com/alexluigit/dirvish/blob/main/docs/CUSTOMIZING.org#install-dependencies-for-an-enhanced-preview-experience
+  (:nixpkgs "vips" "epub-thumbnailer" "ffmpegthumbnailer" "mediainfo" "imagemagick" "p7zip" "poppler")
+  (dirvish-override-dired-mode)
+  (dirvish-peek-mode)
+  (dirvish-side-follow-mode)
 
-    (:with-map global-map
-      (:bind-auto "C-c f" dirvish-side))
+  (:with-map global-map
+    (:bind-auto "C-c f" dirvish-side))
 
-    (:with-map ch/apps-prefix-map
-      (:bind-auto "f" dirvish))
+  (:with-map ch/apps-prefix-map
+    (:bind-auto "f" dirvish))
 
-    (:option dirvish-side-auto-close t
-             dirvish-subtree-state-style 'nerd
-             dirvish-mode-line-format '(:left (sort symlink) :right (omit yank index))
-             dirvish-attributes '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg)
-             dirvish-path-separators (list
-                                      (format "  %s " (nerd-icons-codicon "nf-cod-home"))
-                                      (format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
-                                      (format " %s " (nerd-icons-faicon "nf-fa-angle_right")))
-             dirvish-quick-access-entries
-             (mapcar (lambda (item) (list (nth 0 item) (expand-file-name (nth 1 item)) (nth 2 item)))
-                     '(("h" "~/"                "Home")
-                       ("H" "~/.config/hive"    "Hive")
-                       ("o" "~/org"             "Org")
-                       ("d" "~/Downloads/"      "Downloads")
-                       ("D" "~/Desktop/"        "Desktop"))))
+  (:option dirvish-side-auto-close t
+           dirvish-subtree-state-style 'nerd
+           dirvish-mode-line-format '(:left (sort symlink) :right (omit yank index))
+           dirvish-attributes '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg)
+           dirvish-path-separators (list
+                                    (format "  %s " (nerd-icons-codicon "nf-cod-home"))
+                                    (format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
+                                    (format " %s " (nerd-icons-faicon "nf-fa-angle_right")))
+           dirvish-quick-access-entries
+           (mapcar (lambda (item) (list (nth 0 item) (expand-file-name (nth 1 item)) (nth 2 item)))
+                   '(("h" "~/"                "Home")
+                     ("H" "~/.config/hive"    "Hive")
+                     ("o" "~/org"             "Org")
+                     ("d" "~/Downloads/"      "Downloads")
+                     ("D" "~/Desktop/"        "Desktop"))))
 
-    (:with-map  dirvish-mode-map ;; Dirvish inherits `dired-mode-map'
-      (:bind "TAB"     #'dirvish-subtree-toggle
-             "M-n"     #'dired-next-dirline
-             "I"       #'dired-insert-subdir
-             "K"       #'dired-kill-subdir
-             "M-p"     #'dired-prev-dirline
-             "b"       #'dired-up-directory
-             "M-f"     #'dirvish-history-go-forward
-             "M-b"     #'dirvish-history-go-backward
-             "C-c ^"   #'dirvish-quicksort
-             "C-c C-w" #'wdired-change-to-wdired-mode
-             "C-c C-b" #'dirvish-quick-access
-             "C-c C-r" #'dirvish-mark-menu
-             "C-c C-f" #'dirvish-file-info-menu
-             "C-c C-t" #'dirvish-layout-switch
-             "C-c C-y" #'dirvish-yank-menu
-             "C-c C-n" #'dirvish-narrow
-             "C-c C-v" #'dirvish-vc-menu
-             "C-c C-l" #'dirvish-ls-switches-menu
-             "C-c C-s" #'dirvish-setup-menu
-             "C-c C-e" #'dirvish-emerge-menu
-             "C-c C-j" #'dirvish-fd-jump))
-    )
+  (:with-map  dirvish-mode-map ;; Dirvish inherits `dired-mode-map'
+    (:bind "TAB"     #'dirvish-subtree-toggle
+           "M-n"     #'dired-next-dirline
+           "I"       #'dired-insert-subdir
+           "K"       #'dired-kill-subdir
+           "M-p"     #'dired-prev-dirline
+           "b"       #'dired-up-directory
+           "M-f"     #'dirvish-history-go-forward
+           "M-b"     #'dirvish-history-go-backward
+           "C-c ^"   #'dirvish-quicksort
+           "C-c C-w" #'wdired-change-to-wdired-mode
+           "C-c C-b" #'dirvish-quick-access
+           "C-c C-r" #'dirvish-mark-menu
+           "C-c C-f" #'dirvish-file-info-menu
+           "C-c C-t" #'dirvish-layout-switch
+           "C-c C-y" #'dirvish-yank-menu
+           "C-c C-n" #'dirvish-narrow
+           "C-c C-v" #'dirvish-vc-menu
+           "C-c C-l" #'dirvish-ls-switches-menu
+           "C-c C-s" #'dirvish-setup-menu
+           "C-c C-e" #'dirvish-emerge-menu
+           "C-c C-j" #'dirvish-fd-jump))
+
+  (:when-loaded
+	(dirvish-define-preview eza (file)
+	  "Use `eza' to generate directory preview."
+	  :require ("eza") ; tell Dirvish to check if we have the executable
+	  (when (file-directory-p file) ; we only interest in directories here
+		`(shell . ("eza" "-al" "--color=always" "--icons=always"
+				   "--group-directories-first" ,file))))
+
+	(push 'eza dirvish-preview-dispatchers))
+  )
 #+end_src
 
 **** [[https://github.com/oantolin/embark][embark]]
@@ -4389,6 +4012,7 @@ Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs Wit
 ***** [[https://depp.brause.cc/nov.el/][nov.el]]
 #+begin_src emacs-lisp
   (setup (:package nov)
+	(:nixpkgs "e")
     (:file-match "\\.epub\\'")
     (:option nov-text-width 80
              )
@@ -4487,167 +4111,44 @@ Very useful code blocks for when all you need is a simple diagram in some notes.
     (:option archive-zip-extract '("unzip" "-q" "-p")))
 #+end_src
 ** Org-Mode
-*** org
+*** DONE org
+CLOSED: [2025-09-23 Tue 12:59]
+:LOGBOOK:
+- State "DONE"       from              [2025-09-23 Tue 12:59]
+:END:
 #+begin_src emacs-lisp
 (setup (:package org)
   (:require org-protocol)
   ;; Autosave org files as often as possible
   (:with-hook auto-save-hook (:hook org-save-all-org-buffers))
-
   (:with-hook org-after-refile-insert (:hook save-buffer))
-
   (:with-function org-save-all-org-buffers
     (:hook-into org-clock-in-hook org-clock-out-hook)
     )
 
-  (:when-loaded
-    (:hydra org-mode-block-hydra (nil "")
-            "Block Navigation"
-            ("k" org-previous-block)
-            ("j" org-next-block)
-            ("C-k" org-previous-block)
-            ("C-j" org-next-block)
-            ("q"   nil "Quit" :bind nil :exit t :color red)
-            )
-
-    (:hydra org-mode-link-hydra (nil "")
-            "Link Navigation"
-            ("k" org-previous-link)
-            ("j" org-next-link)
-            ("C-k" org-previous-link)
-            ("C-j" org-next-link)
-            ("q"   nil "Quit" :bind nil :exit t :color red)
-            )
-
-
-    (:hydra org-mode-element-hydra (nil "")
-            "Element Navigation"
-            ("k" org-up-element)
-            ("j" org-down-element)
-            ("C-k" org-up-element)
-            ("C-j" org-down-element)
-            ("q" nil "Quit" :bind nil :exit t :color red)
-            )
-    
-    (:hydra org-mode-heading-hydra (nil "")
-            "Header Navigation"
-            ("j"   org-next-visible-heading)
-            ("k"   org-previous-visible-heading)
-            ("M-h" outline-up-heading)
-            ("M-j" org-next-visible-heading)
-            ("M-k" org-previous-visible-heading)
-            ("q" nil "Quit" :bind nil :exit t :color red)
-            )
-    )
-
-
-  (:prefix-map ch/org-insert-prefix-map "C-c C-r" org-mode-map
+    (:prefix-map ch/org-insert-prefix-map "C-c C-r" org-mode-map
                ch/org-babel-prefix-map  "C-c C-v" org-mode-map)
 
-  (:with-map  ch/org-insert-prefix-map
-    (:bind-auto "x"     org-dynamic-block-insert-dblock
-				"d"     org-insert-drawer
-				"@"     org-cite-insert
-				"<"     org-insert-structure-template
-				"|"     org-table-create-or-convert-from-region
-				"l"     org-insert-link
-				"M-l"   org-insert-last-stored-link
-				"C-M-l" org-insert-all-links
-				))
-  (:with-map ch/notes-prefix-map
+    (:with-map ch/notes-prefix-map
     (:bind-auto "C-l" org-store-link))
   
-  (:with-map  ch/notes-clock-prefix-map
-    (:bind-auto "e"   org-clock-modify-effort-estimate ;; Timeclock
-                "d"   org-clock-display
-                "j"   org-clock-goto
-                "k"   org-clock-cancel
-                "l"   org-clock-in-last
-                "i"   org-clock-in
-                "o"   org-clock-out
-                "r"   org-resolve-clocks
-                "-"   org-timer-item ;; Timer
-                ","   org-timer
-                "M-," org-timer-pause-or-continue
-                ";"   org-timer-set-timer
-                "C-s" org-timer-start
-                "s"   org-timer-stop
-                ))
-  
-  (:with-map  org-mode-map
-    (:unbind "C-,"
-             "C-'"
-             )
-    (:bind
-     "M-j"           org-mode-heading-hydra/org-next-visible-heading     
-     "M-k"           org-mode-heading-hydra/org-previous-visible-headings
-     "C-c M-h"       org-mode-heading-hydra/outline-up-heading
-     "C-c M-j"       org-mode-heading-hydra/org-next-visible-heading
-     "C-c M-k"       org-mode-heading-hydra/org-previous-visible-headings
-     "C-c C-a"       org-attach
-     "C-c C-q"       org-set-tags-command
-     "C-c C-z"       org-add-note
-     "C-c C-s"       org-schedule
-     "C-c C-d"       org-deadline
-     "C-c C-t"       org-todo
-     "C-c C-;"       org-id-get-create
-
-     "C-c C-x p"     org-set-property
-     "C-c C-x k"     org-mode-block-hydra/org-previous-block
-     "C-c C-x j"     org-mode-block-hydra/org-next-block
-     "C-c C-x C-k"   org-mode-element-hydra/org-up-element
-     "C-c C-x C-j"   org-mode-element-hydra/org-down-element
-     "C-c C-x M-k"   org-mode-link-hydra/org-previous-link
-     "C-c C-x M-j"   org-mode-link-hydra/org-next-link
-     "C-c C-x C-d"   org-decrypt-entry
-     "C-c C-x C-f"   org-emphasize
-     "C-c C-x M-d"   org-encrypt-entry
-
-     "C-c C-e"       org-export-dispatch
-
-     "C-c ^"         org-sort
-     "C-c ,"         org-priority
-     "C-c <"         org-set-effort
-     "C-c ."         org-time-stamp
-     "C-c C-."       org-time-stamp-inactive
-     "C-c C-w"       org-refile
-     "C-c C-M-w"     org-refile-reverse
-     )
-    )
-
-  (:option org-archive-location "./archive/%s_archive::"
-           org-return-follows-link t
-           org-insert-heading-respect-content nil
-           org-catch-invisible-edits 'show-and-error
-           org-read-date-prefer-future nil
-           org-src-preserve-indentation t
-		   org-enforce-todo-checkbox-dependencies t
-		   org-enforce-todo-dependencies t
-		   ;; Appearance things
-           org-hide-leading-stars t
-           org-auto-align-tags t
-           org-tags-column 0
-           org-ellipsis "…"
-           org-cycle-inline-images-display t
-           org-startup-with-latex-preview t
-           org-startup-with-inline-images t
-           org-startup-indented t
-           org-startup-folded 'show2levels
-           org-hide-emphasis-markers t
-           org-pretty-entities t
-           org-pretty-entities-include-sub-superscripts nil
-           org-id-method 'ts
+    
+    (:option 
            )
 
-  (:when-loaded
-    ;; Setting up blocks to match the background
-    (set-face-background 'org-block (face-background 'default))
-    (set-face-background 'org-block-begin-line (face-background 'default))
-    (set-face-background 'org-block-end-line (face-background 'default))))
+  
 #+end_src
 *** TODO [[https://github.com/nobiot/org-transclusion][org-transclusion]]
-*** Appearance
-**** org-appear
+*** DONE Appearance
+CLOSED: [2025-09-23 Tue 13:07]
+:LOGBOOK:
+- State "DONE"       from              [2025-09-23 Tue 13:07]
+:END:
+**** DONE org-appear
+CLOSED: [2025-09-23 Tue 13:01]
+:LOGBOOK:
+- State "DONE"       from              [2025-09-23 Tue 13:01]
+:END:
 org-appear toggles visibility of hidden elements when entering/leaving said element.
 #+begin_src emacs-lisp
   (setup (:package org-appear)
@@ -4655,7 +4156,11 @@ org-appear toggles visibility of hidden elements when entering/leaving said elem
     (:option org-appear-autolinks t))
 #+end_src
 
-**** org-modern
+**** DONE org-modern
+CLOSED: [2025-09-23 Tue 13:01]
+:LOGBOOK:
+- State "DONE"       from              [2025-09-23 Tue 13:01]
+:END:
 #+begin_src emacs-lisp
   (setup (:package org-modern)
     (:hook-into org-mode)
@@ -4685,7 +4190,11 @@ org-appear toggles visibility of hidden elements when entering/leaving said elem
                      ("" :background "black" :foreground "green")))))
 #+end_src
 
-**** org-modern-indent
+**** DONE org-modern-indent
+CLOSED: [2025-09-23 Tue 13:04]
+:LOGBOOK:
+- State "DONE"       from              [2025-09-23 Tue 13:04]
+:END:
 Allow for pretty code blocks even in ~org-indent-mode~.
 #+begin_src emacs-lisp
   (setup (:package org-modern-indent)
@@ -4956,62 +4465,6 @@ Taken from doom emacs, resizes habit graph to the window size
 		   org-pomodoro-manual-break t)
   )
 #+end_src
-**** org-super-agenda
-#+begin_src emacs-lisp
-(setup (:package org-super-agenda)
-  (:hook-into org-agenda-mode-hook)
-  (:when-loaded
-	(setq org-super-agenda-header-map nil)) ; note interferes with meow
-  (:option org-agenda-category-icon-alist
-           `(("daily" ,(list (nerd-icons-faicon "nf-fa-list" :height 1.0)) nil nil :ascent center)
-             ("finances" ,(list (nerd-icons-faicon "nf-fa-usd" :height 1.0)) nil nil :ascent center)
-             ("calendar" ,(list (nerd-icons-faicon "nf-fa-calendar" :height 1.0)) nil nil :ascent center)
-             ("school" ,(list (nerd-icons-faicon "nf-fa-graduation_cap" :height 1.0)) nil nil :ascent center)
-             ("personal" ,(list (nerd-icons-faicon "nf-fa-user" :height 1.0)) nil nil :ascent center)
-             ("trans" ,(list (nerd-icons-faicon "nf-fa-transgender_alt" :height 1.0)) nil nil :ascent center)
-             ("hive" ,(list (nerd-icons-faicon "nf-fa-server" :height 1.0)) nil nil :ascent center)
-             ("emacs" ,(list (nerd-icons-faicon "nf-fa-file_code_o" :height 1.0)) nil nil :ascent center)
-             ("work" ,(list (nerd-icons-faicon "nf-fa-briefcase" :height 1.0)) nil nil :ascent center)
-             ("career" ,(list (nerd-icons-faicon "nf-fa-building_o" :height 1.0)) nil nil :ascent center))
-
-           org-agenda-prefix-format
-           '((agenda . "%-1i %?-12t%-12s%-6e") (todo . "  %-5e %-1i") (tags . "%-1i") (search . "%-1i"))
-
-           org-agenda-custom-commands
-           '(("a" "Agenda"
-              ((agenda "" ((org-agenda-overriding-header "")
-                           (org-agenda-include-diary t)
-                           (org-deadline-warning-days 7)
-                           (org-agenda-span 'day)
-                           (org-super-agenda-groups
-                            '((:name "Today"
-                                     :time-grid t)
-                              (:name "Habits"
-                                     :habit t)
-                              (:name "Important"
-                                     :priority "A"
-                                     :priority "B"))
-                            (:auto-category t
-                                            :order 4))))))
-             ("t" "Tasks"
-              ((alltodo "" ((org-super-agenda-groups
-                             '(
-                               (:name "Today"
-									  :category "daily"
-                                      :scheduled today
-                                      :deadline today)
-                               (:discard (:habit t :todo "DONE" :todo "KILL" :not (:property ("STYLE" "task"))))
-                               (:name "Important"
-                                      :priority "A"
-                                      :priority "B")
-							   (:ancestor-with-todo ("TODO" :nearestp t) :order 10)
-                               (:auto-category t  :order 5)
-                               (:name "HOLD"
-                                      :todo "HOLD"
-                                      :order 100)
-                               )))))))))
-#+end_src
-
 **** org-capture
 ***** Defs
 ****** ch/org-capture-template-props-builder
@@ -5223,138 +4676,6 @@ Taken from doom emacs, resizes habit graph to the window size
      :preview-key "m-.")))
 #+end_src
 
-**** ob
-***** defs
-****** org-redisplay-inline-images-in-babel-result-h
- taken from the org-mode module from =doom-emacs= will redisplay images after
- running a code block, especially useful for =mermaid= blocks.
-#+begin_src emacs-lisp
-(defun org-redisplay-inline-images-in-babel-result-h ()
-  (unless (or
-           ;; ...but not while emacs is exporting an org buffer (where
-           ;; `org-display-inline-images' can be awfully slow).
-           (bound-and-true-p org-export-current-backend)
-           ;; ...and not while tangling org buffers (which happens in a temp
-           ;; buffer where `buffer-file-name' is nil).
-           (string-match-p "^ \\*temp" (buffer-name)))
-    (save-excursion
-      (when-let ((beg (org-babel-where-is-src-block-result))
-                 (end (progn (goto-char beg) (forward-line) (org-babel-result-end))))
-        (org-display-inline-images nil nil (min beg end) (max beg end))))))
-#+end_src
-
-***** Setup
-#+begin_src emacs-lisp
-(setup ob
-  (:load-after org)
-  (:with-map  org-src-mode-map
-    (:bind "C-c C-c" org-edit-src-exit
-           ))
-  (:with-hook org-babel-after-execute-hook
-	(:hook org-redisplay-inline-images-in-babel-result-h))
-
-  (:with-map  ch/org-babel-prefix-map
-    (:bind-auto "C-M-h" org-babel-mark-block
-				"C-a"   org-babel-sha1-hash
-				"C-b"   org-babel-execute-buffer
-				"C-c"   org-babel-check-src-block
-				"C-d"   org-babel-demarcate-block
-				"C-e"   org-babel-execute-maybe
-				"C-f"   org-babel-tangle-file
-				"C-j"   org-babel-insert-header-arg
-				"C-l"   org-babel-load-in-session
-				"C-n"   org-babel-next-src-block
-				"C-o"   org-babel-open-src-block-result
-				"C-p"   org-babel-previous-src-block
-				"C-r"   org-babel-goto-named-result
-				"C-s"   org-babel-execute-subtree
-				"C-t"   org-babel-tangle
-				"C-u"   org-babel-goto-src-block-head
-				"C-v"   org-babel-expand-src-block
-				"C-x"   org-babel-do-key-sequence-in-edit-buffer
-				"C-z"   org-babel-switch-to-session
-				"I"     org-babel-view-src-block-info
-				"TAB"   org-babel-view-src-block-info
-				"a"     org-babel-sha1-hash
-				"b"     org-babel-execute-buffer
-				"c"     org-babel-check-src-block
-				"d"     org-babel-demarcate-block
-				"e"     org-babel-execute-maybe
-				"f"     org-babel-tangle-file
-				"g"     org-babel-goto-named-src-block
-				"h"     org-babel-describe-bindings
-				"i"     org-babel-lob-ingest
-				"j"     org-babel-insert-header-arg
-				"k"     org-babel-remove-result-one-or-many
-				"l"     org-babel-load-in-session
-				"n"     org-babel-next-src-block
-				"p"     org-babel-previous-src-block
-				"o"     org-babel-open-src-block-result
-				"r"     org-babel-goto-named-result
-				"s"     org-babel-execute-subtree
-				"t"     org-babel-tangle
-				"u"     org-babel-goto-src-block-head
-				"v"     org-babel-expand-src-block
-				"x"     org-babel-do-key-sequence-in-edit-buffer
-				"z"     org-babel-switch-to-session-with-code
-				))
-
-  (:hydra ch/org-babel-block-hydra (ch/org-babel-prefix-map "")
-          "Source Block Navigation"
-          ("n" org-babel-next-src-block)
-          ("p" org-babel-previous-src-block)
-          ("q" nil "quit" :color blue :column nil)
-          )
-
-  (:option org-confirm-babel-evaluate nil ;; Don't ask when executing a code block
-           org-babel-default-header-args '((:session . "none")
-                                           (:results . "replace output")
-                                           (:exports . "code")
-                                           (:cache . "no")
-                                           (:noweb . "yes")
-                                           (:hlines . "no")
-                                           (:tangle . "no"))
-		   )
-  )
-#+end_src
-
-**** [[https://github.com/org-noter/org-noter][org-noter]]
-#+begin_src emacs-lisp
-(setup (:package org-noter)
-  (:load-after nov pdf-tools)
-  (:with-map  ch/notes-prefix-map
-    (:bind-auto "s" org-noter))
-  (:with-map pdf-view-mode-map
-
-    (:bind "C-c C-n" #'org-noter
-		   "C-c C-t" #'org-noter-create-skeleton
-		   "C-c C-i" #'org-noter-insert-note
-		   "C-c M-i" #'org-noter-insert-precise-note
-		   "C-c C-;" #'org-noter-sync-current-page-or-chapter
-		   "C-c C-j" #'org-noter-sync-next-page-or-chapter
-		   "C-c C-k" #'org-noter-sync-prev-page-or-chapter
-		   "C-c C-q" #'org-noter-kill-session))
-  (:with-map nov-mode-map
-    (:bind "C-c C-n" #'org-noter
-		   "C-c C-t" #'org-noter-create-skeleton
-		   "C-c C-i" #'org-noter-insert-note
-		   "C-c M-i" #'org-noter-insert-precise-note
-		   "C-c C-;" #'org-noter-sync-current-page-or-chapter
-		   "C-c C-j" #'org-noter-sync-next-page-or-chapter
-		   "C-c C-k" #'org-noter-sync-prev-page-or-chapter
-		   "C-c C-q" #'org-noter-kill-session))
-  
-  (:when-loaded
-    (setq org-noter-notes-search-path
-          (mapcar (lambda (x) (expand-file-name x org-directory)) '("agenda" "" "graph")))
-
-    (unless org-noter-notes-search-path
-      (setq org-noter-notes-search-path (list org-directory)))
-
-    (org-noter-enable-org-roam-integration)
-    (org-noter-enable-update-renames))
-  )
-#+end_src
 
 **** [[https://github.com/alphapapa/org-ql][org-ql]]
 #+begin_src emacs-lisp
@@ -5365,9 +4686,9 @@ Taken from doom emacs, resizes habit graph to the window size
 		   "f" org-ql-find
 		   "q" org-ql-search)))
 #+end_src
-**** [[https://github.com/org-roam/org-roam][org-roam]]
-***** Defs
-****** org-roam-node-style
+**** [[https://github.com/org-roam/org-roam][org-roam]] :ARCHIVE:
+***** Defs :ARCHIVE:
+****** org-roam-node-style :ARCHIVE:
 #+begin_src emacs-lisp
 (defun org-roam-node-style (node)
   "Return the style of NODE."
@@ -5376,7 +4697,7 @@ Taken from doom emacs, resizes habit graph to the window size
     ))
 #+end_src
 
-****** org-roam-node-created
+****** org-roam-node-created :ARCHIVE:
 #+begin_src emacs-lisp
 (defun org-roam-node-created (node)
   "Return the created of NODE."
@@ -5384,7 +4705,7 @@ Taken from doom emacs, resizes habit graph to the window size
     (format-time-string "%FT%T" (org-time-string-to-time created))
     ))
 #+end_src
-****** org-roam-node-closed
+****** org-roam-node-closed :ARCHIVE:
 #+begin_src emacs-lisp
 (defun org-roam-node-closed (node)
   "Return the closed of NODE."
@@ -5393,7 +4714,7 @@ Taken from doom emacs, resizes habit graph to the window size
     ))
 #+end_src
 
-****** org-roam--get-article-titles
+****** org-roam--get-article-titles :ARCHIVE:
 #+begin_src emacs-lisp
 ;; Ensure that org-roam's everywhere completion only actually suggests completion for articles
 (defun org-roam--get-article-titles ()
@@ -5406,7 +4727,7 @@ Taken from doom emacs, resizes habit graph to the window size
 														 '"%STYLE%article%" )])))
 #+end_src
   
-****** ch/org-roam-refresh-agenda-list
+****** ch/org-roam-refresh-agenda-list :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-refresh-agenda-list ()
   (interactive)
@@ -5416,7 +4737,7 @@ Taken from doom emacs, resizes habit graph to the window size
                  (ch/org-roam-list-files-by-style "calendar"))))
 #+end_src
 
-****** ch/org-roam-node-read--annotation
+****** ch/org-roam-node-read--annotation :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-node-read--annotation (node)
   "Annotate node with style, category, and tags"
@@ -5429,7 +4750,7 @@ Taken from doom emacs, resizes habit graph to the window size
      node
      (window-width))))
 #+end_src
-****** ch/org-roam-filter-by-style
+****** ch/org-roam-filter-by-style :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-filter-by-style (style-rx)
   "Returns a function which takes a NODE and returns non-nil for NODEs which style `string-match'es with STYLE-RX."
@@ -5437,7 +4758,7 @@ Taken from doom emacs, resizes habit graph to the window size
     (string-match style-rx (org-roam-node-style node))))
 #+end_src
 
-****** ch/org-roam-filter-by-style-file-nodes
+****** ch/org-roam-filter-by-style-file-nodes :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-filter-by-style-file-nodes (style-rx)
   "Returns a function which takes a NODE and returns non-nil for top-level NODEs which style `string-match'es with STYLE-RX."
@@ -5447,7 +4768,7 @@ Taken from doom emacs, resizes habit graph to the window size
      (string-match style-rx (org-roam-node-style node)))))
 #+end_src
 
-****** ch/org-roam-list-files-by-style
+****** ch/org-roam-list-files-by-style :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-list-files-by-style (style-rx)
   "Returns a list of org-roam files which contain nodes whose style matches STYLE-RX"
@@ -5457,7 +4778,7 @@ Taken from doom emacs, resizes habit graph to the window size
            (org-roam-node-list))))
 #+end_src
 
-****** ch/org-roam-file-node-header
+****** ch/org-roam-file-node-header :ARCHIVE:
 #+begin_src emacs-lisp
   (cl-defun ch/org-roam-file-node-header (title &key filetags props body)
       (concat
@@ -5468,14 +4789,14 @@ Taken from doom emacs, resizes habit graph to the window size
        body))
 #+end_src
 
-****** org-graph-directory
+****** org-graph-directory :ARCHIVE:
 #+begin_src emacs-lisp
 (defcustom org-graph-directory (expand-file-name "graph/" org-directory)
   "Body for a newly captured org-roam journal node"
   :type 'directory)
 #+end_src
 
-****** ch/org-roam-journal-header
+****** ch/org-roam-journal-header :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-journal-header ()
   (ch/org-roam-file-node-header "${title}" :props  (ht-merge
@@ -5485,7 +4806,7 @@ Taken from doom emacs, resizes habit graph to the window size
                                                     (ht ("STYLE" "journal")))))
 #+end_src
 
-****** ch/org-roam-article-header
+****** ch/org-roam-article-header :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-article-header ()
   (ch/org-roam-file-node-header "${title}" :props (ht-merge
@@ -5495,7 +4816,7 @@ Taken from doom emacs, resizes habit graph to the window size
                                                    (ht ("STATUS" "DRAFT") ("STYLE" "article")))))
 #+end_src
 
-****** ch/org-roam-source-header
+****** ch/org-roam-source-header :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-source-header ()
   (ch/org-roam-file-node-header
@@ -5508,7 +4829,7 @@ Taken from doom emacs, resizes habit graph to the window size
            (ht ("STATUS" "DRAFT")))))
 #+end_src
 
-****** ch/org-roam-capture-agenda
+****** ch/org-roam-capture-agenda :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-capture-agenda (&optional goto keys)
   (interactive "P")
@@ -5535,7 +4856,7 @@ Taken from doom emacs, resizes habit graph to the window size
 				)))
 #+end_src
 
-****** ch/org-roam-capture-graph
+****** ch/org-roam-capture-graph :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-capture-graph (&optional goto keys)
   (interactive "P")
@@ -5551,7 +4872,7 @@ Taken from doom emacs, resizes habit graph to the window size
 								   :if-new (file+head "graph/${slug}.org"
 													  ,(ch/org-roam-article-header))))))
 #+end_src
-****** ch/org-roam-create-node
+****** ch/org-roam-create-node :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-create-node ()
     (interactive "*")
@@ -5562,7 +4883,7 @@ Taken from doom emacs, resizes habit graph to the window size
     (org-set-property "STYLE" (org-read-property-value "STYLE")))
 #+end_src
 
-****** org-roam-node-insert-immediate
+****** org-roam-node-insert-immediate :ARCHIVE:
 #+begin_src emacs-lisp
 (defun org-roam-node-insert-immediate (arg &rest args)
   (interactive "P")
@@ -5571,7 +4892,7 @@ Taken from doom emacs, resizes habit graph to the window size
                                                   '(:immediate-finish t)))))
     (apply #'org-roam-node-insert args)))
 #+end_src
-***** Setup
+***** Setup :ARCHIVE:
 #+begin_src emacs-lisp
 (setup (:package org-roam)
   (:also-load org-roam-protocol)
@@ -5629,9 +4950,9 @@ Taken from doom emacs, resizes habit graph to the window size
     (ch/org-roam-refresh-agenda-list)
     ))
 #+end_src
-***** org-roam-dailies
-****** Defs
-******* ch/org-roam-dailies-body
+***** org-roam-dailies :ARCHIVE:
+****** Defs :ARCHIVE:
+******* ch/org-roam-dailies-body :ARCHIVE:
 #+begin_src emacs-lisp
 (defcustom ch/org-roam-dailies-body
   (concat
@@ -5657,7 +4978,7 @@ Taken from doom emacs, resizes habit graph to the window size
   :type 'string)
 #+end_src
 
-******* ch/org-roam-dailies-header
+******* ch/org-roam-dailies-header :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-dailies-header ()
   (ch/org-roam-file-node-header  "%<%Y-%m-%d>" :body ch/org-roam-dailies-body
@@ -5668,13 +4989,13 @@ Taken from doom emacs, resizes habit graph to the window size
                                          (ht ("CATEGORY" "daily") ("STYLE" "daily")))))
 #+end_src
 
-******* ch/org-roam-dailies-filename
+******* ch/org-roam-dailies-filename :ARCHIVE:
 #+begin_src emacs-lisp
 (defcustom ch/org-roam-dailies-filename "%<%Y-%m-%d>.org"
   "Template for daily filenames, relative to `org-roam-dailies-directory'"
   :type 'string)
 #+end_src
-******* ch/org-roam-dailies-goto-*
+******* ch/org-roam-dailies-goto-* :ARCHIVE:
 #+begin_src emacs-lisp
 (defun ch/org-roam-dailies-goto-today () (interactive) (org-roam-dailies-goto-today "l")) 
 (defun ch/org-roam-dailies-goto-date () (interactive) (org-roam-dailies-goto-date nil "l")) 
@@ -5682,7 +5003,7 @@ Taken from doom emacs, resizes habit graph to the window size
 (defun ch/org-roam-dailies-goto-tomorrow () (interactive) (org-roam-dailies-goto-tomorrow "l")) 
 #+end_src
 
-****** Setup
+****** Setup :ARCHIVE:
 #+begin_src emacs-lisp
 (setup org-roam-dailies
   (:with-map ch/notes-prefix-map
@@ -5717,7 +5038,7 @@ Taken from doom emacs, resizes habit graph to the window size
 									 ("Notes")))))
   )
 #+end_src
-***** org-roam-protocol
+***** org-roam-protocol :ARCHIVE:
 #+begin_src emacs-lisp
 (setup (:require org-roam-protocol)
   (:option org-roam-protocol-store-links t
@@ -5730,7 +5051,7 @@ Taken from doom emacs, resizes habit graph to the window size
 			  :target (file+header "graph/{slug}.org" ch/org-roam-source-header)
 			  ))))
 #+end_src
-**** [[https://github.com/ahmed-shariff/org-roam-ql][org-roam-ql]]
+**** [[https://github.com/ahmed-shariff/org-roam-ql][org-roam-ql]] :ARCHIVE:
 ***** Defs
 ****** org-roam-ql-default-properties
 #+begin_src emacs-lisp
@@ -5802,11 +5123,11 @@ Taken from doom emacs, resizes habit graph to the window size
   )
 #+end_src
 
-**** [[https://github.com/ahmed-shariff/org-roam-ql][org-roam-ql-ql]] 
+**** [[https://github.com/ahmed-shariff/org-roam-ql][org-roam-ql-ql]] :ARCHIVE:
 #+begin_src emacs-lisp
 (setup (:package org-roam-ql-ql))
 #+end_src
-**** org-roam-ui
+**** org-roam-ui :ARCHIVE:
 #+begin_src emacs-lisp
 (setup (:package org-roam-ui)
   (:nixpkgs "graphviz")

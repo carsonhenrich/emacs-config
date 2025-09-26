@@ -1,6 +1,5 @@
 # SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
 # SPDX-License-Identifier: AGPL-3.0-or-later
-
 #+title: Emacs Configuration
 #+property: header-args:emacs-lisp :tangle ~/.config/emacs-temp/init.el :results silent
 #+author: Carson Henrich (carsonhenrich)
@@ -8,52 +7,56 @@
 
 * Migration Roadmap
 
-This is a fresh start for my Emacs configuration, inspired by akirak/emacs-config's approach to literate programming and maintainable configuration. The goal is to create a clean, well-documented, and modular Emacs setup.
+This is a fresh start for my Emacs configuration, inspired by
+akirak/emacs-config's approach to literate programming and maintainable
+configuration. The goal is to create a clean, well-documented, and modular Emacs
+setup.
 
 ** Migration Strategy
 
 The migration from old-emacs-config.org will be done systematically:
 
-1. [X] **Phase 1: Foundation** (Week 1)
+1. [X] *Phase 1: Foundation* 
    - [X] Set up basic literate programming structure
    - [X] Implement core setup.el configuration
    - [X] Create minimal base configuration
    - [X] Test basic functionality
 
-2. [X] **Phase 2: Core Features** (Week 2)
+2. [X] *Phase 2: Core Features* 
    - [X] Migrate essential editing features
    - [X] Set up keybinding system (Meow)
    - [X] Configure basic UI and theming
    - [X] Implement file management
 
-3. [X] **Phase 3: Productivity Tools** (Week 3)
+3. [X] *Phase 3: Productivity Tools* 
    - [X] Migrate Embark, Avy, and Hydra
    - [X] Set up completion and search
    - [X] Configure project management
    - [X] Implement buffer management
 
-4. [X] **Phase 4: Specialized Features** (Week 4)
+4. [X] *Phase 4: Specialized Features* 
    - [X] GUI-specific configuration :@gui:
    - [X] Workstation features :@workstation:
-     - [X] Email client (mu4e) :@mu4e:
+     - [X] Email client (mu4e) :@mail:
      - [X] LaTeX support :@latex:
-     - [X] Financial tracking (hledger) :@hledger:
-     - [X] Calendar integration (khal) :@khal:
-   - [X] Spell checking :@hunspell:
+     - [X] Document Viewing and Calibre :@docs:
+     - [X] Financial tracking (hledger) :@finances:
+     - [X] Calendar integration (khal) :@calendar:
+   - [X] Spell checking :@spelling:
 
-5. [X] **Phase 5: Polish and Documentation** (Week 5)
+5. [X] *Phase 5: Polish and Documentation*
    - [X] Add comprehensive documentation
    - [X] Create feature validation
    - [X] Implement error handling
    - [X] Performance optimization
-
+     
 ** Key Principles
 
-1. **Minimal Base**: Keep core configuration lean and fast
-2. **Feature-Based**: Use @feature tags for optional functionality
-3. **Well-Documented**: Explain the "why" behind each decision
-4. **Reproducible**: Maintain Nix-based package management
-5. **Maintainable**: Clear structure and separation of concerns
+1. *Minimal Base*: Keep core configuration lean and fast
+2. *Feature-Based*: Use @feature tags for optional functionality
+3. *Well-Documented*: Explain the "why" behind each decision
+4. *Reproducible*: Maintain Nix-based package management
+5. *Maintainable*: Clear structure and separation of concerns
 
 ** What We're Keeping from Old Config
 
@@ -71,15 +74,15 @@ The migration from old-emacs-config.org will be done systematically:
 - Better error handling
 - Simplified configuration structure
 - Tutorial-style documentation
-
+  
 * About This Configuration
 
 This Emacs configuration is built using:
-- **emacs-twist/twist.nix** for package management
-- **Org mode literate programming** for documentation
-- **Nix flakes** for reproducibility
-- **setup.el** as an alternative to use-package
-- **Feature-based loading** for modularity
+- *emacs-twist/twist.nix* for package management
+- *Org mode literate programming* for documentation
+- *Nix flakes* for reproducibility
+- *setup.el* as an alternative to use-package
+- *Feature-based loading* for modularity
 
 ** Trying This Configuration
 
@@ -95,23 +98,23 @@ nix run github:carsonhenrich/emacs-config#emacs-temp-all-features
 
 ** File Layout
 
-- **emacs-config.org**: This file - the main configuration
-- **old-emacs-config.org**: Previous configuration (for reference)
-- **nix/**: Nix configuration and custom recipes
-- **modules/**: (Home-manager) modules
+- *emacs-config.org*: This file - the main configuration
+- *old-emacs-config.org*: Previous configuration (for reference)
+- *nix/**: Nix configuration and custom recipes
+- *modules/**: (Home-manager) modules
 
 ** Feature System
 
 Features are configuration modules marked with @feature tags and can be enabled/disabled:
 - @gui: GUI-specific configuration (nerd fonts, enhanced visual features)
 - @workstation: Primary workstation features (email, calendar, financial tracking)
-  - @mu4e: Email client (part of workstation)
+  - @mail: Email client (part of workstation)
   - @latex: LaTeX editing and compilation (part of workstation)
   - @hledger: Financial tracking (part of workstation)
   - @khal: Calendar integration (part of workstation)
 - @hunspell: Spell checking (standalone feature)
 
-** Appearance Configuration:
+** Appearance Configuration
 - Basic fonts, themes, and modeline are always loaded
 - GUI-specific enhancements (nerd fonts) are in @gui feature
 
@@ -119,13 +122,16 @@ Features are configuration modules marked with @feature tags and can be enabled/
 
 This section contains configuration that needs to be loaded early in the Emacs startup process.
 
+** Early-Init.el Header
+#+begin_src emacs-lisp
+;;; early-init.el -*- lexical-binding: t; -*-
+#+end_src
+
 ** Setup.el Configuration
 
 Setup.el provides a cleaner alternative to use-package with better modularity.
 
 #+begin_src emacs-lisp
-;;; early-init.el -*- lexical-binding: t; -*-
-
 ;; Load setup.el early
 (eval-when-compile
   (require 'setup)
@@ -249,94 +255,88 @@ These macros will be used throughout the configuration for common patterns.
 		(if (stringp ,head)
 			(push (cons ',(setup-get 'mode) ',assoc) eglot-server-programs)
           (push (cons ,head  ',tail) eglot-server-programs))))))
+(eval-when-compile
+  (defsetup :org-src-lang (lang)
+            "Associate the current mode with LANG src blocks in org-mode"
+            :repeatable t
+            :indent 1
+            `(with-eval-after-load 'org
+               (:option (append org-src-lang-modes) (cons ,lang '(intern (s-replace-regex (rx "-mode" eos) "" (symbol-name ,(setup-get 'mode)))))))))
+(eval-when-compile
+  (defsetup :mode-repl (repl-fn)
+                        "Add an entry to `rtog/mode-repl-alist'."
+                        `(progn
+                           (with-eval-after-load 'repl-toggle
+                                 (push (cons ',(setup-get 'mode) ',repl-fn)
+                                           rtog/mode-repl-alist))
+                           (add-hook ',(setup-get 'hook)
+                                                 #'repl-toggle-mode))))
+(eval-when-compile
+  (defsetup :mode-remap (mode)
+            "Associate the current mode as a replacement for major mode MODE in `major-mode-remap-alist'"
+            :repeatable t
+            :indent 1
+            `(with-eval-after-load 'org
+               (:option (append major-mode-remap-alist) (cons 'mode ',(setup-get 'mode))))))
+#+end_src
+
+** Startup Configuration
+
+Essential Emacs settings for better behavior and performance.
+
+#+begin_src emacs-lisp
+;; Garbage collection optimization
+(setup (:package gcmh)
+  (:hook-into after-init-hook)
+  (:option gcmh-verbose init-file-debug
+           gcmh-high-cons-threshold (* 128 1024 1024)))
+
+;; Startup configuration
+(setup startup
+  ;; Ignore X resources
+  (advice-add 'x-apply-session-resources :override 'ignore)
+  
+  ;; Startup options
+  (setq inhibit-startup-echo-area-message t)
+  (setq inhibit-startup-screen t)
+  (setq initial-scratch-message nil)
+  (setq inhibit-startup-message t)
+  (setq use-dialog-box nil)
+  
+  ;; Frame configuration
+  (setq frame-inhibit-implied-resize t)
+  (add-to-list 'default-frame-alist '(undecorated . t))
+  (setq ns-use-proxy-icon nil))
 #+end_src
 
 * Base Configuration
 
 This section contains the minimal configuration needed for a functional Emacs setup.
 
-** Package Management
-
-Package management is handled by emacs-twist, but we still need basic setup.
-
+** Init.el Header
 #+begin_src emacs-lisp
   ;;; init.el -*- lexical-binding: t; -*-
-  ;; Basic package management setup
-  (setup package
-    (:option
-     package-archives nil ; Disable built-in package archives
-     package-enable-at-startup nil ; Let emacs-twist handle packages
-     )) 
+(setup (:package gcmh)) ;; WARN Needed by early-init.el
 #+end_src
 
-** Keymaps
-
-Organized keybinding structure using prefix maps under C-c.
+** User Information
 
 #+begin_src emacs-lisp
-  (setup keymap
-    (:prefix-map ch/ai-prefix-map       "C-c a" global-map
-                 ch/search-prefix-map   "C-c s" global-map
-                 ch/window-prefix-map   "C-c w" global-map
-                 ch/tab-prefix-map      "C-c t" global-map
-                 ch/project-prefix-map  "C-c p" global-map
-                 ch/vc-prefix-map       "C-c v" global-map
-                 ch/settings-prefix-map "C-c ," global-map
-                 ch/apps-prefix-map     "C-c o" global-map
-                 ch/code-prefix-map     "C-c z" global-map
-                 ch/notes-prefix-map    "C-c n" global-map
-                 ch/notes-clock-prefix-map "," ch/notes-prefix-map
-                 ch/notes-daily-prefix-map "d" ch/notes-prefix-map
-                 ch/notes-query-prefix-map "q" ch/notes-prefix-map))
-#+end_src
-
-** Secrets Management
-
-Secure credential management using freedesktop secret service.
-
-#+begin_src emacs-lisp
-  ;; Allow Authsource to use FreeDesktop's Secrets Service
-  (setup secrets
-    (:load-after auth-source)
-    (:when-loaded
-  	(:only-if secrets-enabled)
-  	(:option (prepend auth-sources) "secrets:Passwords")))
-
-  ;; Authsource configuration for secure credential management
-  (setup auth-source
-    (:option auth-sources '("~/.authinfo" "~/.authinfo.gpg" "~/.netrc")
-             auth-source-cache-expiry nil
-             auth-source-debug t
-             auth-source-secrets-save-function 'auth-source-secrets-save)
-
-  ;; Keybinding for secrets UI
-  (:with-map ch/settings-prefix-map
-    (:bind "s" secrets-show-secrets)))
-
-    ;; Helper function to get secrets from environment or authsource
-  (defun get-secret (title &optional &key env-var fallback)
-    "Get secret from environment variable or authsource for the given title.
-If ENV-VAR is provided, check that environment variable first, then auth-source.
-If FALLBACK is provided, use it when secret is not found."
-    (let ((secret (or (when env-var (getenv env-var))
-                      (let ((auth-info (auth-source-search :Title title :max 1)))
-                        (if auth-info
-                            (auth-info-password (car auth-info))
-                          (message "No secret found for %s in authsource" title)
-                          nil)))))
-      (when secret
-        (when env-var
-          (setenv env-var secret)))
-      (or secret fallback)))
+(setup user-information
+  (:option user-full-name "Carson Henrich"
+           user-mail-address "carson03henrich@gmail.com"))
 #+end_src
 
 ** Utility Functions
 
 Useful functions that don't justify an entire package.
 
+*** Sensible Beginning of Line
+
+Taken from [[https://emacsredux.com/blog/2013/05/22/smarter-navigation-to-the-beginning-of-a-line/][Smarter navigation to the beginning of a line | Emacs Redux]].
+
 #+begin_src emacs-lisp
-  ;; Sensible beginning of line - taken from emacsredux.com
-  (defun ch/sensible-move-beginning-of-line (arg)
+  (defun sensible-move-beginning-of-line (arg)
     "Move point back to indentation of beginning of line.
     Move point to the first non-whitespace character on this line.
     If point is already there, move to the beginning of the line.
@@ -355,28 +355,15 @@ Useful functions that don't justify an entire package.
       (when (= orig-point (point))
         (move-beginning-of-line 1))))
 
-  ;; Read local environment
-  (defun ch/read-local-environment ()
-    "Read shell environment into the running emacs process."
-    (with-temp-buffer
-      (shell-command "export" (current-buffer))
-      (dolist (line (split-string
-                     (substitute-env-vars (buffer-string))
-                     "\n"))
-        (cond
-         ((not (string-match "\\(?:#.*\\|[ \t]*\\|\\)\\([^ =]+\\)=\\(.*\\)"
-                             line))
-          (message "Can't parse line: %S" line))
-         ((not (match-beginning 1)) nil) ;; Comment or empty line.
-         (t
-          (setenv (match-string 1 line) (match-string 2 line)))))))
 
-  ;; Add list to list
-  (defun ch/add-list-to-list (original list)
-    "Add the items in list to original using add-to-list"
-    (mapcar (lambda (item) (add-to-list original item)) list))
+  (global-set-key (kbd "C-a") 'sensible-move-beginning-of-line)
+#+end_src
 
-  ;; CSV utilities
+*** TODO CSV utilities
+
+Just a few functions for working with CSVs mostly used in org-mode src blocks.
+
+#+begin_src emacs-lisp
   (defun ch/csv-to-list (path &optional col row)
     "Read the contents of a csv file located at PATH and transform it into a list
     of lists using COL, which defaults to ',', as the column separator and ROW,
@@ -398,8 +385,6 @@ Useful functions that don't justify an entire package.
       (s-join row
               (mapcar #'(lambda (tbl-row) (s-join col tbl-row)) tbl))))
 
-  ;; Bind sensible beginning of line
-  (global-set-key (kbd "C-a") 'ch/sensible-move-beginning-of-line)
 #+end_src
 
 ** Directory Configuration
@@ -458,12 +443,210 @@ Standard directory setup using XDG environment variables.
     :type 'directory)
 #+end_src
 
-** Basic Settings
+** Keymaps and Keybinding Interface
 
-Essential Emacs settings for a good editing experience.
+Packages and configuration which allows for better ergonomics of using and
+binding keymaps.
 
 #+begin_src emacs-lisp
-  ;; Basic Emacs settings
+;; Organized keybinding structure maps under C-c.
+(setup keymaps
+    (:global "C-x M-k" kmacro-keymap
+			 "C-x C-n" scratch-buffer
+			 "C-x C-k" (lambda () (interactive) (kill-buffer nil)))
+    (:prefix-map ch/search-prefix-map   "C-c s" global-map
+                 ch/window-prefix-map   "C-c w" global-map
+                 ch/tab-prefix-map      "C-c t" global-map
+                 ch/project-prefix-map  "C-c p" global-map
+                 ch/vc-prefix-map       "C-c v" global-map
+                 ch/settings-prefix-map "C-c m" global-map
+                 ch/apps-prefix-map     "C-c o" global-map
+                 ch/code-prefix-map     "C-c z" global-map
+                 ch/notes-prefix-map    "C-c n" global-map
+                 ch/notes-clock-prefix-map "," ch/notes-prefix-map
+                 ch/notes-daily-prefix-map "d" ch/notes-prefix-map
+                 ch/notes-query-prefix-map "q" ch/notes-prefix-map))
+
+
+
+;; Allow the repeating of keybinds without retyping the full sequence
+(setup repeat
+  (:hook-into after-init-hook))
+
+;; Which-key for keybinding hints
+(setup which-key
+  (:hook-into after-init-hook)
+  (:global "C-h C-b" describe-bindings
+           "C-h b"   which-key-show-top-level)
+  (:option which-key-idle-delay 0.3
+           which-key-min-display-lines 3
+           which-key-idle-secondary-delay 0.05
+           which-key-show-early-on-C-h t
+           which-key-pojpup-type 'minibuffer
+           which-key-add-column-padding 1)
+  )
+#+end_src
+
+*** Modal Editing with Meow :ARCHIVE:
+
+Meow provides a modal editing experience similar to Vim but designed for Emacs.
+
+#+begin_src emacs-lisp
+;; Meow modal editing
+(setup (:package meow)
+  (:load-after emacs)
+  (:option
+   meow-use-clipboard t
+   meow-mode-state-list
+   '((conf-mode . normal)
+     (fundamental-mode . normal)
+     (help-mode . motion)
+     (prog-mode . normal)
+     (text-mode . normal)))
+  
+  (:when-loaded
+	(meow-global-mode 1)
+	(setq meow-cheatsheet-layout meow-cheatsheet-layout-qwerty
+		  meow-grab-fill-commands
+		  '(isearch
+			isearch-forward
+			isearch-backward
+			consult-line consult-omni)
+		  meow-selection-command-fallback
+		  '((meow-change . meow-change-char)
+			(meow-kill . meow-C-k)
+			(meow-cancel-selection . keyboard-quit)
+			(meow-pop-selection . meow-pop-grab)
+			(meow-beacon-change . meow-beacon-change-char)
+			(meow-expand . meow-digit-argument))
+		  )
+
+  	(meow-motion-overwrite-define-key
+  	 '("j" . meow-next)
+  	 '("k" . meow-prev)
+  	 '("C-<escape>" . meow-normal-mode)
+  	 )
+  	
+  	(meow-leader-define-key
+  	 ;; <SPC> j/k to run original command while staying in motion state
+  	 '("j" . self-insert-command)
+  	 '("k" . self-insert-command)
+  	 ;; Use SPC (0-9) for digit arguments.
+  	 '("u" . meow-universal-argument)
+  	 '("1" . meow-digit-argument)
+  	 '("2" . meow-digit-argument)
+  	 '("3" . meow-digit-argument)
+  	 '("4" . meow-digit-argument)
+  	 '("5" . meow-digit-argument)
+  	 '("6" . meow-digit-argument)
+  	 '("7" . meow-digit-argument)
+  	 '("8" . meow-digit-argument)
+  	 '("9" . meow-digit-argument)
+  	 '("0" . meow-digit-argument)
+  	 '("/" . meow-keypad-describe-key)
+  	 '("?" . meow-cheatsheet))
+  	
+  	(meow-normal-define-key
+  	 '("9" . meow-expand-9)
+  	 '("8" . meow-expand-8)
+  	 '("7" . meow-expand-7)
+  	 '("6" . meow-expand-6)
+  	 '("5" . meow-expand-5)
+  	 '("4" . meow-expand-4)
+  	 '("3" . meow-expand-3)
+  	 '("2" . meow-expand-2)
+  	 '("1" . meow-expand-1)
+  	 '("-" . negative-argument)
+  	 '("C-o" . meow-pop-to-mark)
+  	 '("C-S-o" . meow-unpop-to-mark)
+  	 '("C-<escape>" . meow-motion-mode)
+  	 '(";" . meow-reverse)
+  	 '("," . meow-inner-of-thing)
+  	 '("." . meow-bounds-of-thing)
+  	 '("[" . meow-beginning-of-thing)
+  	 '("]" . meow-end-of-thing)
+  	 '("a" . meow-append)
+  	 '("A" . meow-open-below)
+  	 '("b" . meow-back-word)
+  	 '("B" . meow-back-symbol)
+  	 '("c" . meow-change)
+  	 '("d" . meow-delete)
+  	 '("D" . meow-backward-delete)
+  	 '("e" . meow-next-word)
+  	 '("E" . meow-next-symbol)
+  	 '("f" . meow-find)
+  	 '("F" . isearch-forward)
+  	 '("g" . meow-cancel-selection)
+  	 '("G" . meow-grab)
+  	 '("h" . meow-left)
+  	 '("H" . meow-left-expand)
+  	 '("i" . meow-insert)
+  	 '("I" . meow-open-above)
+  	 '("j" . meow-next)
+  	 '("J" . meow-next-expand)
+  	 '("k" . meow-prev)
+  	 '("K" . meow-prev-expand)
+  	 '("l" . meow-right)
+  	 '("L" . meow-right-expand)
+  	 '("m" . meow-join)
+  	 '("n" . meow-search)
+  	 '("o" . meow-block)
+  	 '("O" . meow-to-block)
+  	 '("p" . meow-yank)
+  	 '("P" . consult-yank-pop)
+  	 '("q" . meow-quit)
+  	 '("Q" . meow-goto-line)
+  	 '("r" . meow-replace)
+  	 '("R" . meow-swap-grab)
+  	 '("s" . meow-kill)
+  	 '("t" . meow-till)
+  	 '("u" . meow-undo)
+  	 '("U" . meow-undo-in-selection)
+  	 '("v" . meow-visit)
+  	 '("w" . meow-mark-word)
+  	 '("W" . meow-mark-symbol)
+  	 '("x" . meow-line)
+  	 '("X" . meow-goto-line)
+  	 '("y" . meow-save)
+  	 '("Y" . meow-sync-grab)
+  	 '("z" . meow-pop-selection)
+  	 '("/" . consult-line)
+  	 '("%" . meow-query-replace)
+  	 '("'" . repeat)
+  	 '("<escape>" . ignore))
+    
+    (message "Meow modal editing enabled with custom keybindings")))
+#+end_src
+
+** DONE Package Management
+CLOSED: [2025-09-22 Mon 01:00]
+:LOGBOOK:
+- State "DONE"       from              [2025-09-22 Mon 01:00]
+:END:
+
+Package management is handled by emacs-twist, but we still need basic setup.
+Although not used in the slightest for installing packages it is still useful to
+have sources setup correctly for searching through packages.
+
+See [[file:nix/twist/recipes/][recipes]] and [[file:nix/twist/registries.nix][registries]] for the actual sources that I am pulling packages
+from.
+#+begin_src emacs-lisp
+(setup package
+  ;; In my opinion this is far more useful way to find a package
+  (:with-map help-map
+	(:bind  "p" list-packages))
+  (:option package-archives '(("gnu"    . "https://elpa.gnu.org/packages/")
+                              ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+                              ("melpa"  . "https://melpa.org/packages/")))
+ )
+#+end_src
+** User Interface
+
+Configuration of options that directly affect large elements of the user's
+interaction with emacs.
+
+#+begin_src emacs-lisp
+  ;; Basic Emacs Interface Things
   (setup emacs
     ;; Disable some UI elements
     (tool-bar-mode -1)
@@ -471,6 +654,8 @@ Essential Emacs settings for a good editing experience.
     (scroll-bar-mode -1)
     
     (:option
+	 ;; y-or-n-p instead of yes-or-no-p?
+	 use-short-answers t
      ;; Disable startup screen
      inhibit-startup-screen t
      initial-scratch-message nil
@@ -479,6 +664,9 @@ Essential Emacs settings for a good editing experience.
      scroll-margin 3
      scroll-conservatively 101
      scroll-preserve-screen-position t
+
+	 ;; If I'm running a function, please let me, thx
+	 disabled-command-function nil
      
      ;; Better window management
      split-width-threshold 160
@@ -487,37 +675,6 @@ Essential Emacs settings for a good editing experience.
      frame-resize-pixelwise t
      frame-inhibit-implied-resize t
      ))
-#+end_src
-
-** Standard Emacs Options
-
-Essential Emacs settings for better behavior and performance.
-
-#+begin_src emacs-lisp
-;; Garbage collection optimization
-(setup (:package gcmh)
-  (:hook-into after-init-hook)
-  (:option gcmh-verbose init-file-debug
-           gcmh-high-cons-threshold (* 128 1024 1024)))
-
-;; Startup configuration
-(setup startup
-  (:when-loaded
-    ;; Ignore X resources
-    (advice-add 'x-apply-session-resources :override 'ignore)
-    
-    ;; Startup options
-    (setq inhibit-startup-echo-area-message t)
-    (setq inhibit-startup-screen t)
-    (setq initial-scratch-message nil)
-    (setq inhibit-startup-message t)
-    (setq use-dialog-box nil)
-    
-    ;; Frame configuration
-    (setq frame-inhibit-implied-resize t)
-    (add-to-list 'default-frame-alist '(undecorated . t))
-    (setq ns-use-proxy-icon nil)
-    (setq frame-title-format nil)))
 
 ;; Customize system
 (setup customize
@@ -526,13 +683,148 @@ Essential Emacs settings for better behavior and performance.
     (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
     (load custom-file t)))
 #+end_src
+*** [[https://github.com/Wilfred/helpful][Helpful]]
+#+begin_src emacs-lisp
+(setup (:package helpful)
+  (:require embark)
+  (:with-map embark-symbol-map
+    (:bind-auto "h" helpful-symbol))
+  (:with-map embark-function-map
+    (:bind-auto "h" helpful-callable))
+  (:with-map embark-variable-map
+    (:bind-auto "h" helpful-variable))
+  (:with-map embark-command-map
+    (:bind-auto "h" helpful-command))
+  (:global "<remap> <describe-function>" helpful-callable ;; I usually mean callable rather than function, why even exclude macros
+           "<remap> <describe-symbol>"   helpful-symbol
+           "<remap> <describe-variable>" helpful-variable
+           "<remap> <describe-command>"  helpful-command
+           "<remap> <describe-key>"      helpful-key)
+  (:option counsel-describe-function-function #'helpful-callable
+           counsel-describe-variable-function #'helpful-variable)
+  )
+#+end_src
 
-** Minibuffer and Completion
+*** DONE Embark
+CLOSED: [2025-09-22 Mon 00:59]
+:LOGBOOK:
+- State "DONE"       from "TODO"       [2025-09-22 Mon 00:59]
+:END:
+
+Act on targets like files, regions, links, words, and more. Think of it like a
+keyboard driven right-click menu.
+
+#+begin_src emacs-lisp
+(setup (:package embark)
+  (:load-after emacs)
+  (:global-unbind "C-,")
+  (:global "C-," embark-act
+           "<remap> <describe-bindings>" embark-bindings)
+  (:when-loaded
+    (setq prefix-help-command #'embark-prefix-help-command)))
+
+;; Embark-consult integration
+(setup (:package embark-consult)
+  (:load-after embark consult))
+#+end_src
+
+*** DONE Avy
+CLOSED: [2025-09-22 Mon 00:59]
+:LOGBOOK:
+- State "DONE"       from              [2025-09-22 Mon 00:59]
+:END:
+
+Jump to any text visible on the screen, and optionally perform some action.
+
+#+begin_src emacs-lisp
+(setup (:package avy)
+  (:load-after emacs)
+  (:option avy-timeout-seconds 0.2
+           avy-all-windows t
+           avy-single-candidate-jump nil)
+  (:global "C-;" avy-goto-char-timer)
+  (:with-map isearch-mode-map
+    (:bind-auto "M-;" avy-isearch))
+  (:when-loaded
+    (setf (alist-get ?t avy-dispatch-alist) 'avy-action-teleport
+          (alist-get ?w avy-dispatch-alist) 'avy-action-copy
+          (alist-get ?y avy-dispatch-alist) 'avy-action-yank
+          (alist-get ?k avy-dispatch-alist) 'avy-action-kill-stay
+          (alist-get ?  avy-dispatch-alist) (defun avy-action-mark-to-char (pt)
+                                              (activate-mark)
+                                              (goto-char pt))
+          (alist-get ?K avy-dispatch-alist) (defun avy-action-kill-whole-line (pt)
+                                              (save-excursion
+                                                (goto-char pt)
+                                                (kill-whole-line))
+                                              (select-window
+                                               (cdr (ring-ref avy-ring 0)))
+                                              t)
+          (alist-get ?T avy-dispatch-alist) (defun avy-action-teleport-whole-line (pt)
+                                              (avy-action-kill-whole-line pt)
+                                              (save-excursion (yank)) t)
+          (alist-get ?W avy-dispatch-alist) (defun avy-action-copy-whole-line (pt)
+                                              (save-excursion
+                                                (goto-char pt)
+                                                (cl-destructuring-bind (start . end)
+                                                    (bounds-of-thing-at-point 'line)
+                                                  (copy-region-as-kill start end)))
+                                              (select-window
+                                               (cdr (ring-ref avy-ring 0)))
+                                              t)
+          (alist-get ?Y avy-dispatch-alist) (defun avy-action-yank-whole-line (pt)
+                                              (avy-action-copy-whole-line pt)
+                                              (save-excursion (yank))
+                                              t)
+          (alist-get ?, avy-dispatch-alist) (defun avy-action-embark (pt)
+                                              (unwind-protect
+                                                  (save-excursion
+                                                    (goto-char pt)
+                                                    (embark-act))
+                                                (select-window
+                                                 (cdr (ring-ref avy-ring 0))))
+                                              t))))
+#+end_src
+
+*** DONE Minibuffer and Minibuffer Completion
+CLOSED: [2025-09-22 Mon 01:00]
+:LOGBOOK:
+- State "DONE"       from              [2025-09-22 Mon 01:00]
+:END:
 
 Modern completion stack with vertico, orderless, marginalia, and consult.
 
 #+begin_src emacs-lisp
-;; Vertico - modern minibuffer completion
+;; Builtin Minibuffer Configuration
+(defun ch/switch-to-minibuffer ()
+  "switch to minibuffer window."
+  (interactive)
+  (if (and (active-minibuffer-window) (not (minibufferp (current-buffer))))
+	  (select-window (active-minibuffer-window))
+      (select-window (previous-window))))
+
+(setup minibuf.c
+  ;; Simple function to focus the minibuffer, from [[https://www.emacswiki.org/emacs/MiniBuffer#minibuffer][Emacs Wiki]].
+  (:global "M-o" ch/switch-to-minibuffer)
+  (:option enable-recursive-minibuffers t
+           history-length t
+           history-delete-duplicates t
+           minibuffer-prompt-properties '( ;; Make minibuffer prompt intangible
+                                          read-only t
+                                          intangible t
+                                          cursor-intangible t
+                                          face minibuffer-prompt))
+
+  (:with-hook minibuffer-setup-hook
+    (:hook cursor-intangible-mode)))
+
+;; Basic completion settings
+(setup completion
+  (:option completion-in-region-function 'completion--in-region
+           read-buffer-completion-ignore-case t
+           read-file-name-completion-ignore-case t))
+
+;; Vertico - VERTical Interactive COmpletion in the minibuffer
 (setup (:package vertico)
   (:hook-into after-init-hook)
   (:option vertico-scroll-margin 2
@@ -547,21 +839,20 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
   (:option completion-styles '(orderless)
            completion-category-defaults nil
            completion-category-overrides '((file (styles partial-completion)))))
+           #+end_src
 
-;; Basic completion settings
-(setup completion
-  (:option completion-in-region-function 'completion--in-region
-           read-buffer-completion-ignore-case t
-           read-file-name-completion-ignore-case t))
+**** Marginalia
 
-;; Marginalia - annotations for minibuffer candidates
+A Package allowing Annotations for Minibuffer Candidates "in the margin"
+
+#+begin_src emacs-lisp
 (setup (:package marginalia)
   (:hook-into after-init-hook)
   (:option marginalia-field-width 120)
   (:with-map minibuffer-local-map
-    (:bind "M-A" marginalia-cycle))
+    (:bind-auto "M-a" marginalia-cycle))
   (:with-map completion-list-mode-map
-    (:bind "M-A" marginalia-cycle))
+    (:bind-auto "M-a" marginalia-cycle))
   (:when-loaded
     (marginalia-mode 1)
     ;; Custom marginalia annotators
@@ -590,8 +881,14 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
     (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'command marginalia-annotator-registry))
     (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'function marginalia-annotator-registry))
     (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'symbol marginalia-annotator-registry))))
+#+end_src
+**** Consult
 
-;; Consult - practical completion
+A package providing an extensive library of searching functions built around
+completing read, allowing for interactive and performant, narrowing and
+selecting of choices.
+
+#+begin_src emacs-lisp
 (setup (:package consult)
   (:global-unbind "C-o")
   (:global "M-C-s" consult-line-multi
@@ -611,7 +908,7 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
            xref-show-xrefs-function #'consult-xref
            xref-show-definitions-function #'consult-xref)
   (:with-map ch/search-prefix-map
-    (:bind "x" consult-mode-command
+    (:bind-auto "x" consult-mode-command
            "k" consult-kmacro
            "e" consult-compile-error
            "v" consult-git-grep
@@ -621,20 +918,20 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
            "n" consult-goto-line
            "C-m" consult-mark
            "m" consult-global-mark
-           "C-i" consult-imenu
-           "i" consult-imenu-multi
-           "C-u" consult-focus-lines
-           "u" consult-keep-lines
-           "C-l" consult-line
-           "l" consult-line-multi
-           "C-g" consult-ripgrep
-           "g" consult-grep
-           "C-f" consult-fd
-           "f" consult-find
-           "C-b" consult-buffer
-           "b" consult-bookmark))
+           "i" consult-imenu
+           "C-i" consult-imenu-multi
+           "u" consult-focus-lines
+           "C-u" consult-keep-lines
+           "l" consult-line
+           "C-l" consult-line-multi
+           "g" consult-ripgrep
+           "C-g" consult-grep
+           "f" consult-fd
+           "C-f" consult-find
+           "b" consult-buffer
+           "B" consult-bookmark))
   (:with-map isearch-mode-map
-    (:bind "M-e" consult-isearch-history))
+    (:bind-auto "M-e" consult-isearch-history))
   (:with-mode consult-preview-at-point-mode
     (:hook-into completion-list-mode-hook))
   (:advice register-preview :override consult-register-window)
@@ -649,63 +946,10 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
     (consult-customize consult--source-recent-file :hidden t)
     (:option consult-narrow-key "<")))
 #+end_src
+** TODO Files and Buffers
 
-** Essential Utilities
-
-Basic utilities that enhance the Emacs experience.
 
 #+begin_src emacs-lisp
-;; Save history and recent files
-(setup savehist
-  (:option savehist-additional-variables '(search-ring regexp-search-ring))
-  (:when-loaded
-    (savehist-mode 1)))
-
-(setup recentf
-  (:option recentf-max-menu-items 25
-           recentf-max-saved-items 25)
-  (:when-loaded
-    (recentf-mode 1)))
-
-;; Highlight current line
-(setup hl-line
-  (:with-mode global-hl-line-mode
-    (:hook-into after-init-hook)))
-
-;; Rainbow delimiters for better code readability
-(setup (:package rainbow-delimiters)
-  (:hook-into prog-mode-hook))
-
-;; Highlight TODO/FIXME/NOTE keywords
-(setup (:package hl-todo)
-  (:require catppuccin-theme)
-  (:with-mode global-hl-todo-mode
-    (:hook-into after-init-hook))
-  (:with-map ch/code-prefix-map
-    (:bind-auto ";" hl-todo-insert))
-  (:with-function hl-todo-flymake
-    (:hook-into flymake-diagnostic-functions))
-  (:option hl-todo-color-background nil
-           hl-todo-highlight-punctuation ":"
-           hl-todo-wrap-movement t
-           hl-todo-keyword-faces
-           `(("TODO" . ,(catppuccin-color 'blue))
-             ("NEXT" . ,(catppuccin-color 'teal))
-             ("HOLD" . ,(catppuccin-color 'lavender))
-             ("REVIEW" . ,(catppuccin-color 'sapphire))
-             ("DONE" . ,(catppuccin-color 'green))
-             ("FAIL" . ,(catppuccin-color 'red))
-             ("PASS" . ,(catppuccin-color 'green))
-             ("NOTE" . ,(catppuccin-color 'mauve))
-             ("HACK" . ,(catppuccin-color 'maroon))
-             ("WARN" . ,(catppuccin-color 'peach))
-             ("XXXX*" . ,(catppuccin-color 'red)))))
-
-;; Mixed pitch for better text editing
-(setup (:package mixed-pitch)
-  (:hook-into text-mode-hook)
-  (:option mixed-pitch-variable-pitch-cursor nil))
-
 ;; Auto-revert for file watching
 (setup autorevert
   (:with-mode global-auto-revert-mode
@@ -714,299 +958,200 @@ Basic utilities that enhance the Emacs experience.
            auto-revert-avoid-polling t))
 
 ;; Buffer configuration
-(setup buffer
+(setup buffer.c
   (:option tab-width 4
            fill-column 80))
+
+;; Interactive Buffer list
+(setup ibuffer
+  (:global "<remap> <list-buffers>" ibuffer-other-window))
+
+;; Lock Files to prevent outside editing
+(setup filelock.c
+  (:option create-lockfiles nil ;; No lockfiles
+           ))
+
+;; Low-level setup of filesystem access
+(setup fileio.c
+  (:option delete-by-moving-to-trash t))
+
+;; Defines Emacs filesystem functions
+(setup files
+  (:option make-backup-files  nil ;; No backups, that's what version control is for
+           confirm-kill-emacs #'yes-or-no-p ;; Confirm on kill emacs
+           safe-local-variable-values '((buffer-read-only . 1))))
+
+;; Save history, last location in a file, and recent files
+(setup savehist
+  (:option savehist-additional-variables '(search-ring regexp-search-ring))
+  (:when-loaded
+    (savehist-mode 1)))
+
+(setup saveplace
+  (:with-mode save-place-mode
+    (:hook-into after-init-hook)))
+
+(setup recentf
+  (:hook-into after-init-hook)
+  (:option recentf-max-saved-items 500
+           recentf-auto-cleanup 'never
+		   ;; Exclude the matching directories from recentf
+           recentf-exclude
+		   (list
+			(concat "^" (regexp-opt (list "/nix/store"
+                                          (substring (abbreviate-file-name user-emacs-directory) 0 -1))
+                                    :group)))))
 #+end_src
-
-** Core Navigation and Editing
-
-Essential packages for navigation and editing.
-
+** DONE Windows and Frames
+CLOSED: [2025-09-27 Sat 23:41]
+:LOGBOOK:
+- State "DONE"       from "TODO"       [2025-09-27 Sat 23:41]
+:END:
 #+begin_src emacs-lisp
-  ;; Avy - jump to any visible text
-  (setup (:package avy)
-    (:load-after emacs)
-    (:option avy-timeout-seconds 0.2
-             avy-all-windows t
-             avy-single-candidate-jump nil)
-    (:global "C-;" avy-goto-char-timer)
-    (:with-map isearch-mode-map
-      (:bind "M-;" avy-isearch))
-    (:when-loaded
-      (setf (alist-get ?t avy-dispatch-alist) 'avy-action-teleport
-            (alist-get ?w avy-dispatch-alist) 'avy-action-copy
-            (alist-get ?y avy-dispatch-alist) 'avy-action-yank
-            (alist-get ?k avy-dispatch-alist) 'avy-action-kill-stay
-            (alist-get ?  avy-dispatch-alist) (defun avy-action-mark-to-char (pt)
-                                                (activate-mark)
-                                                (goto-char pt))
-            (alist-get ?K avy-dispatch-alist) (defun avy-action-kill-whole-line (pt)
-                                                (save-excursion
-                                                  (goto-char pt)
-                                                  (kill-whole-line))
-                                                (select-window
-                                                 (cdr (ring-ref avy-ring 0)))
-                                                t)
-            (alist-get ?T avy-dispatch-alist) (defun avy-action-teleport-whole-line (pt)
-                                                (avy-action-kill-whole-line pt)
-                                                (save-excursion (yank)) t)
-            (alist-get ?W avy-dispatch-alist) (defun avy-action-copy-whole-line (pt)
-                                                (save-excursion
-                                                  (goto-char pt)
-                                                  (cl-destructuring-bind (start . end)
-                                                      (bounds-of-thing-at-point 'line)
-                                                    (copy-region-as-kill start end)))
-                                                (select-window
-                                                 (cdr (ring-ref avy-ring 0)))
-                                                t)
-            (alist-get ?Y avy-dispatch-alist) (defun avy-action-yank-whole-line (pt)
-                                                (avy-action-copy-whole-line pt)
-                                                (save-excursion (yank))
-                                                t)
-            (alist-get ?, avy-dispatch-alist) (defun avy-action-embark (pt)
-                                                (unwind-protect
-                                                    (save-excursion
-                                                      (goto-char pt)
-                                                      (embark-act))
-                                                  (select-window
-                                                   (cdr (ring-ref avy-ring 0))))
-                                                t))))
+(setup xdisp.c (setq frame-title-format "Emacs: %b"))
 
-  ;; Embark - act on targets
-  (setup (:package embark)
-    (:load-after emacs)
-    (:global-unbind "C-,")
-    (:global "C-," embark-act
-             "<remap> <describe-bindings>" embark-bindings)
-    (:when-loaded
-      (setq prefix-help-command #'embark-prefix-help-command)))
+(setup windmove
+  (:with-map ch/window-prefix-map
+	(:bind-auto "<left>"    #'windmove-left
+				"<down>"    #'windmove-down
+				"<up>"      #'windmove-up
+				"<right>"   #'windmove-right
+				"S-<left>"  #'windmove-swap-states-left
+				"S-<right>" #'windmove-swap-states-right
+				"S-<up>"    #'windmove-swap-states-up
+				"S-<down>"  #'windmove-swap-states-down
+				))
+  (defvar-keymap windmove-repeat-map
+    :doc "Move Windows and Move between them"
+    :repeat t
+    "<left>"    #'windmove-left
+    "<down>"    #'windmove-down
+    "<up>"      #'windmove-up
+    "<right>"   #'windmove-right
+    "S-<left>"  #'windmove-swap-states-left
+    "S-<right>" #'windmove-swap-states-right
+    "S-<up>"    #'windmove-swap-states-up
+    "S-<down>"  #'windmove-swap-states-down
+    )
+  )
 
-  ;; Embark-consult integration
-  (setup (:package embark-consult)
-    (:load-after embark consult))
 
-  ;; Hydra - create transient keymaps
-  (setup (:package hydra))
+(defun display-buffer-same-window-unless-one-window (buffer alist)
+  "Display BUFFER in the selected window, if other windows exist.
+
+ALIST is an association list of action symbols and values.  See
+Info node (elisp) Buffer Display Action Alists for details of
+such alists.
+
+If `one-window-p' returns non-nil for BUFFER's name, call
+display-buffer-same-window and return its value.  Otherwise,
+return nil."
+  (unless (one-window-p 't)
+    (display-buffer-same-window buffer alist)))
+
+
+(setup window
+  (:option split-window-preferred-direction 'longest)
+  (:with-map ch/window-prefix-map
+    (:bind-auto "o" other-window
+                "0" delete-window
+                "1" delete-other-windows
+                "2" split-window-below
+                "3" split-window-right
+    "^" #'enlarge-window
+    "-" #'shrink-window
+    "}" #'enlarge-window-horizontally
+    "{" #'shrink-window-horizontally
+))
+  (defvar-keymap window-repeat-map
+    :prefix 'ch/window-prefix-map
+    :doc "Shrink and Grow Windows"
+    :repeat t
+    "^" #'enlarge-window
+    "-" #'shrink-window
+    "}" #'enlarge-window-horizontally
+    "{" #'shrink-window-horizontally
+    )
+  )
+
+(setup window-x
+  (:with-map ch/window-prefix-map
+	(:bind-auto "t"         #'window-layout-transpose
+				"v"         #'flip-window-layout-vertically
+				"h"         #'flip-window-layout-horizontally
+				"r"         #'rotate-windows
+				"R"         #'rotate-windows-back))
+
+  (defvar-keymap window-layout-repeat-map
+    :parent ch/window-prefix-map
+    :doc "Mirror, Rotate, and Transpose Windows"
+    :repeat t
+    "t"         #'window-layout-transpose
+    "v"         #'flip-window-layout-vertically
+    "h"         #'flip-window-layout-horizontally
+    "r"         #'rotate-windows
+    "R"         #'rotate-windows-back
+    )
+  )
+
+(setup winner
+  (:hook-into after-init-hook)
+  (defvar-keymap winner-repeat-map
+	:parent ch/window-prefix-map
+	:doc "Undo and Redo Changes in Window Layout"
+	:repeat t
+    "C-<left>"  #'winner-undo
+    "C-<right>" #'winner-redo
+    "<left>"  #'winner-undo
+    "<right>" #'winner-redo
+    )
+  )
 #+end_src
 
-** Modal Editing with Meow
-
-Meow provides a modal editing experience similar to Vim but designed for Emacs.
-
-#+begin_src emacs-lisp
-  ;; Meow setup function with custom keybindings
-  (defun meow-setup ()
-    (setq meow-cheatsheet-layout meow-cheatsheet-layout-qwerty)
-    (meow-motion-overwrite-define-key
-     '("j" . meow-next)
-     '("k" . meow-prev)
-     '("C-<escape>" . meow-normal-mode)
-     )
-    (setq meow-selection-command-fallback
-          '((meow-change . meow-change-char)
-            (meow-kill . meow-C-k)
-            (meow-cancel-selection . keyboard-quit)
-            (meow-pop-selection . meow-pop-grab)
-            (meow-beacon-change . meow-beacon-change-char)
-            (meow-expand . meow-digit-argument)
-            ))
-    (meow-leader-define-key
-     ;; <SPC> j/k to run original command while staying in motion state
-     '("j" . self-insert-command)
-     '("k" . self-insert-command)
-     ;; Use SPC (0-9) for digit arguments.
-     '("u" . meow-universal-argument)
-     '("1" . meow-digit-argument)
-     '("2" . meow-digit-argument)
-     '("3" . meow-digit-argument)
-     '("4" . meow-digit-argument)
-     '("5" . meow-digit-argument)
-     '("6" . meow-digit-argument)
-     '("7" . meow-digit-argument)
-     '("8" . meow-digit-argument)
-     '("9" . meow-digit-argument)
-     '("0" . meow-digit-argument)
-     '("/" . meow-keypad-describe-key)
-     '("?" . meow-cheatsheet))
-    (meow-normal-define-key
-     '("9" . meow-expand-9)
-     '("8" . meow-expand-8)
-     '("7" . meow-expand-7)
-     '("6" . meow-expand-6)
-     '("5" . meow-expand-5)
-     '("4" . meow-expand-4)
-     '("3" . meow-expand-3)
-     '("2" . meow-expand-2)
-     '("1" . meow-expand-1)
-     '("-" . negative-argument)
-     '("C-o" . meow-pop-to-mark)
-     '("C-S-o" . meow-unpop-to-mark)
-     '("C-<escape>" . meow-motion-mode)
-     '(";" . meow-reverse)
-     '("," . meow-inner-of-thing)
-     '("." . meow-bounds-of-thing)
-     '("[" . meow-beginning-of-thing)
-     '("]" . meow-end-of-thing)
-     '("a" . meow-append)
-     '("A" . meow-open-below)
-     '("b" . meow-back-word)
-     '("B" . meow-back-symbol)
-     '("c" . meow-change)
-     '("d" . meow-delete)
-     '("D" . meow-backward-delete)
-     '("e" . meow-next-word)
-     '("E" . meow-next-symbol)
-     '("f" . meow-find)
-     '("F" . isearch-forward)
-     '("g" . meow-cancel-selection)
-     '("G" . meow-grab)
-     '("h" . meow-left)
-     '("H" . meow-left-expand)
-     '("i" . meow-insert)
-     '("I" . meow-open-above)
-     '("j" . meow-next)
-     '("J" . meow-next-expand)
-     '("k" . meow-prev)
-     '("K" . meow-prev-expand)
-     '("l" . meow-right)
-     '("L" . meow-right-expand)
-     '("m" . meow-join)
-     '("n" . meow-search)
-     '("o" . meow-block)
-     '("O" . meow-to-block)
-     '("p" . meow-yank)
-     '("P" . consult-yank-pop)
-     '("q" . meow-quit)
-     '("Q" . meow-goto-line)
-     '("r" . meow-replace)
-     '("R" . meow-swap-grab)
-     '("s" . meow-kill)
-     '("t" . meow-till)
-     '("u" . meow-undo)
-     '("U" . meow-undo-in-selection)
-     '("v" . meow-visit)
-     '("w" . meow-mark-word)
-     '("W" . meow-mark-symbol)
-     '("x" . meow-line)
-     '("X" . meow-goto-line)
-     '("y" . meow-save)
-     '("Y" . meow-sync-grab)
-     '("z" . meow-pop-selection)
-     '("/" . consult-line)
-     '("%" . meow-query-replace)
-     '("'" . repeat)
-     '("<escape>" . ignore)))
-
-  ;; Two-character escape sequence (jk to exit insert mode)
-  (setq meow-two-char-escape-sequence "jk")
-  (setq meow-two-char-escape-delay 0.5)
-
-  (defun meow--two-char-exit-insert-state (s)
-    (when (meow-insert-mode-p)
-      (let ((modified (buffer-modified-p)))
-        (insert (elt s 0))
-        (let* ((second-char (elt s 1))
-               (event
-                (if defining-kbd-macro
-                    (read-event nil nil)
-                    (read-event nil nil meow-two-char-escape-delay))))
-          (when event
-            (if (and (characterp event) (= event second-char))
-                (progn
-                  (backward-delete-char 1)
-                  (set-buffer-modified-p modified)
-                  (meow--execute-kbd-macro "<escape>"))
-              (push event unread-command-events)))))))
-
-  (defun meow-two-char-exit-insert-state ()
-    (interactive)
-    (meow--two-char-exit-insert-state meow-two-char-escape-sequence))
-
-  ;; Meow modal editing
-  (setup (:package meow)
-    (:load-after emacs)
-    (:require meow)
-    (:option meow-use-clipboard t
-             (append* meow-grab-fill-commands) '(isearch isearch-forward isearch-backward consult-line consult-omni)
-             meow-mode-state-list '((conf-mode . normal)
-                                    (fundamental-mode . normal)
-                                    (help-mode . motion)
-                                    (prog-mode . normal)
-                                    (text-mode . normal)))
-    (:when-loaded
-      (meow-setup)
-      (meow-global-mode 1)
-      (:with-map meow-insert-state-keymap
-        (:bind (substring meow-two-char-escape-sequence 0 1) #'meow-two-char-exit-insert-state))
-      (message "Meow modal editing enabled with custom keybindings")))
-#+end_src
-
-* Appearance and Style
+** Look and Feel
 
 Configuration for fonts, themes, and visual appearance.
 
-** Basic Font Configuration
+*** DONE Enhanced Fonts with Nerd Fonts
 
-Default font setup using standard Iosevka.
+Override default fonts with preferred fonts with icon support.
+
+*These fonts will need to be installed and available, needs GUI or Terminal
+with icon support (tty will not work).*
 
 #+begin_src emacs-lisp
-;; Basic font configuration
-(setup font
+;; Enhanced font configuration for GUI
+(setup font-gui
   (:when-loaded
-    ;; Set default font family (works in both GUI and terminal)
-    (set-face-attribute 'default nil
-                          :family "Liberation Mono"
-                        :height 120
-                        :weight 'normal
-                        :width 'normal)
-    
-    ;; Set fixed-pitch font
-    (set-face-attribute 'fixed-pitch nil
-                          :family "Liberation Mono"
-                        :height 120)
-    
-    ;; Set variable-pitch font
-    (set-face-attribute 'variable-pitch nil
-                          :family "Liberation Serif"
-                        :height 120)))
+    ;; Override default fonts with Nerd Font variants
+    (let ((faces '((default      . "IosevkaTermSlab Nerd Font Mono")
+                 (fixed-pitch    . "IosevkaTermSlab Nerd Font Mono")
+                 (variable-pitch . "IosevkaTermSlab Nerd Font Propo")
+                 )))
+    (dolist (face faces)
+      (when (find-font (font-spec :name (cdr face)))
+        (set-face-attribute (car face) nil :font (cdr face)))))))
+
+;; Additional utilities for dashboard
+(setup (:package nerd-icons)
+  (:load-after catppuccin-theme))
 #+end_src
 
-** Mini Modeline
+*** Doom Modeline
 
 Clean, minimal modeline that displays in the minibuffer, inspired by akirak's approach.
 
 #+begin_src emacs-lisp
-  (defun mini-modeline-set-face ()
-    (setq mini-modeline-face-attr
-          '(:background (catppuccin-color 'base)
-  					  :foreground (catppuccin-color 'surface0)
-  					  :box nil
-  					  :underline nil)))
-
-;; Mini modeline configuration
-(setup (:package mini-modeline)
-    (:load-after catppuccin)
-  (:option mini-modeline-l-format
-           '((:eval (propertize " %b " 'face 'mode-line-buffer-id))
-             (:eval (if (buffer-modified-p) " ● " " ○ "))
-             " %l:%c ")
-           mini-modeline-r-format
-           '((:eval (if (and (boundp 'vc-mode) vc-mode)
-                        (concat " " (substring vc-mode 5) " ")
-                      ""))
-             " %p ")
-           mini-modeline-enhance-visual t
-           mini-modeline-display-gui-line t
-           mini-modeline-echo-duration 2)
-  (:when-loaded
-    ;; Hide the default mode line
-    (setq-default mode-line-format nil)
-    ;; Enable mini-modeline
-    (mini-modeline-mode 1)))
+(setup (:package doom-modeline)
+  (:hook-into after-init-hook)
+  (:option display-time-format "%Y-%m-%d %H:%M"
+           display-time-mode 1
+           doom-modeline-height 15
+           doom-modeline-enable-word-count t
+           doom-modeline-mode 1))
 #+end_src
 
-** Theme
+*** Theme
 
 Simple theme configuration that works in both GUI and terminal, listen
 I'm a catppuccin girly til the day I die.
@@ -1016,7 +1161,6 @@ I'm a catppuccin girly til the day I die.
   (defun ch/catppuccin-flavor-cycle ()
     "Cycle through the flavors of catppuccin"
     (interactive)
-    (mini-modeline-set-face)
     (setopt catppuccin-flavor
             (car (nth (mod ( + 1 (-find-index #'(lambda (x) (equal (car x) catppuccin-flavor)) catppuccin-flavor-alist))
   			 (length catppuccin-flavor-alist))
@@ -1032,36 +1176,1563 @@ I'm a catppuccin girly til the day I die.
       (:bind-auto "c" ch/catppuccin-flavor-cycle)))
 #+end_src
 
-* Feature: GUI-Specific Configuration :@gui:
+*** In-Buffer Interface
 
-Configuration that requires a GUI frame (not suitable for terminal/daemon mode).
-** Enhanced Fonts with Nerd Fonts
-
-Override default fonts with Nerd Font variants for better icon support.
+Packages and settings that improve my experience viewing and editing buffers.
 
 #+begin_src emacs-lisp
-;; Enhanced font configuration for GUI
-(setup font-gui
-  (:when-loaded
-    ;; Override default fonts with Nerd Font variants
-    (set-face-attribute 'default nil
-                          :family "IosevkaTermSlab Nerd Font Mono"
-                        :height 120)
-    
-    (set-face-attribute 'fixed-pitch nil
-                          :family "IosevkaTermSlab Nerd Font Mono"
-                        :height 120)
-    
-    (set-face-attribute 'variable-pitch nil
-                          :family "IosevkaTermSlab Nerd Font Propo"
-                        :height 120)))
+;; Mixed pitch for better text editing
+(setup (:package mixed-pitch)
+  (:hook-into text-mode-hook)
+  (:option mixed-pitch-variable-pitch-cursor nil))
+
+;; Highlight current line
+(setup hl-line
+  (:with-mode global-hl-line-mode
+    (:hook-into after-init-hook)))
+
+;; Rainbow delimiters for better code readability
+(setup (:package rainbow-delimiters)
+  (:hook-into prog-mode-hook))
 #+end_src
 
-* Feature: Workstation Configuration :@workstation:
+**** Line Numbers
+
+Display of line numbers in the window fringe, allows cycling through the types
+listed in =ch/display-line-numbers-types=.
+
+#+begin_src emacs-lisp
+(defcustom ch/display-line-numbers-types
+  (list 'relative 'absolute 'visual 'none)
+  "The line number display types that `ch/display-line-numbers-cycle' will
+cycle through")
+
+(defun ch/display-line-numbers-cycle (&optional mode)
+  "Cycle through `ch/display-line-numbers-types' assign to `display-line-numbers-type' and return the value assigned"
+  (interactive "*")
+  (if (eq 'none
+          (setq display-line-numbers-type
+                (if mode mode
+                  (let* ((pos (+ 1 (seq-position ch/display-line-numbers-types display-line-numbers-type)))
+                         (new (nth pos (-cycle ch/display-line-numbers-types))))
+                    new))))
+      (display-line-numbers-mode -1)
+    (display-line-numbers-mode 1))
+  display-line-numbers-type)
+
+(setup display-line-numbers
+  (:hook-into prog-mode-hook) 
+  (:with-map ch/settings-prefix-map
+    (:bind-auto "l" ch/display-line-numbers-cycle))
+  (:option display-line-numbers-type 'absolute
+           ch/display-line-numbers-types (list 'absolute 'relative 'none)))
+#+end_src
+
+** Encryption and Secrets 
+
+Let's teach emacs how to keep a secret (or really rather how to access one).
+
+*** File and Text Encryption
+Encrypt/decrypt files and text using gpg.
+
+**** epg-config
+EasyPG, GPG Support made easy
+#+begin_src emacs-lisp
+(setup epg-config
+  (:option epg-pinentry-mode 'loopback))
+#+end_src
+
+*** Authsource and Secrets Service :@secrets:
+
+Secure credential management using freedesktop secret service.
+
+#+begin_src emacs-lisp
+;; Allow Authsource to use FreeDesktop's Secrets Service
+(defun setup-secrets ()
+  "Setup the secret-service auth-source ensuring there is a service providing it.
+
+ Returns nil and warns on unsucessful setup, returns `auth-sources' on sucess
+ "
+  (interactive)
+  (if (memq "secrets:Passwords" auth-sources) auth-sources
+	(if (not secrets-enabled) (progn
+								(warn "There is no service providing secrets, some services will not be available until such a service is started, restart emacs once such a service is started")
+								nil)
+	  (setq auth-sources (cons "secrets:Passwords" auth-sources))
+	  (message "Secrets have been configured")
+	  auth-sources)
+	)
+  )
+
+;; Helper function to get secrets from environment or authsource
+(defun get-secret (title &optional &key env-var fallback)
+  "Get secret from environment variable or authsource for the given title (if secrets are set up),
+If ENV-VAR is provided, check that environment variable first, then auth-source.
+If FALLBACK is provided, use it when secret is not found."
+  (when (setup-secrets) 
+	(let ((secret (or (when env-var (getenv env-var))
+                      (let ((auth-info (auth-source-search :Title title :max 1)))
+						(if auth-info
+							(auth-info-password (car auth-info))
+                          (message "No secret found for %s in authsource" title)
+                          nil)))))
+      (when secret
+		(when env-var
+          (setenv env-var secret)))
+      (or secret fallback))))
+
+(setup secrets
+  (:load-after auth-source)
+  (:when-loaded (setup-secrets))
+  ;; Keybinding for secrets UI
+  (:with-map ch/apps-prefix-map
+    (:bind "s" secrets-show-secrets)))
+
+;; Authsource configuration for secure credential management
+(setup auth-source
+  (:option auth-sources '("~/.authinfo" "~/.authinfo.gpg" "~/.netrc")
+		   auth-source-cache-expiry nil
+		   auth-source-debug t
+		   auth-source-secrets-save-function 'auth-source-secrets-save))
+#+end_src
+** TODO Applications
+
+Basic utilities that enhance the Emacs experience.
+
+#+begin_src emacs-lisp
+(setup (:package vterm)
+  (:with-map ch/apps-prefix-map
+    (:bind-auto "t" vterm)))
+
+(setup project
+  (:with-map ch/apps-prefix-map
+    (:bind-auto "p" project-switch-project)))
+
+(setup (:package dashboard)
+  (dashboard-setup-startup-hook)
+  (:option initial-buffer-choice
+		   (lambda () (get-buffer-create dashboard-buffer-name))))
+#+end_src
+*** [[https://github.com/magit/magit][magit]]
+
+The one true Git porcelain!
+Truly a joy to use - I wouldn't be the Git wizard I can be without it.
+
+#+begin_src emacs-lisp
+(setup (:package magit transient) ;; NOTE Requires newer version of transient
+  (:nixpkgs git)
+  (:with-map ch/apps-prefix-map
+    (:bind-auto "v" magit-status))
+  (:with-map  ch/code-prefix-map
+    (:bind-auto "v"    magit-file-dispatch
+                "C-v"  magit-dispatch
+                "M-v"  magit-status)))
+#+end_src
+
+*** [[https://github.com/magit/forge][forge]]
+
+Allows you to pull and push issues and PRs from remotes all within magit.
+
+#+begin_src emacs-lisp
+(setup (:package forge)
+  (:load-after magit)
+  (:with-map  ch/code-prefix-map
+    (:bind-auto "/" forge-dispatch))
+  (:option forge-topic-list-limit '(30 . -1))
+  )
+#+end_src
+
+*** [[https://github.com/alexluigit/dirvish][Dirvish]]
+
+Improved dired, this one is definitely a quality of life package but having used
+this package the ability to preview many different filetypes and fully replace
+my file explorer is too good to give up.
+
+#+begin_src emacs-lisp
+(setup (:package dirvish)
+  ;; Dependencies https://github.com/alexluigit/dirvish/blob/main/docs/CUSTOMIZING.org#install-dependencies-for-an-enhanced-preview-experience
+  (:nixpkgs "vips" "epub-thumbnailer" "ffmpegthumbnailer" "mediainfo" "imagemagick" "p7zip" "poppler")
+  (dirvish-override-dired-mode)
+  (dirvish-peek-mode)
+  (dirvish-side-follow-mode)
+
+  (:with-map global-map
+    (:bind-auto "C-c f" dirvish-side))
+
+  (:with-map ch/apps-prefix-map
+    (:bind-auto "f" dirvish))
+
+  (:option dirvish-side-auto-close t
+           dirvish-subtree-state-style 'nerd
+           dirvish-mode-line-format '(:left (sort symlink) :right (omit yank index))
+           dirvish-attributes '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg)
+           dirvish-path-separators (list
+                                    (format "  %s " (nerd-icons-codicon "nf-cod-home"))
+                                    (format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
+                                    (format " %s " (nerd-icons-faicon "nf-fa-angle_right")))
+           dirvish-quick-access-entries
+           (mapcar (lambda (item) (list (nth 0 item) (expand-file-name (nth 1 item)) (nth 2 item)))
+                   '(("h" "~/"                "Home")
+                     ("H" "~/.config/hive"    "Hive")
+                     ("o" "~/org"             "Org")
+                     ("d" "~/Downloads/"      "Downloads")
+                     ("D" "~/Desktop/"        "Desktop"))))
+
+  (:with-map  dirvish-mode-map ;; Dirvish inherits `dired-mode-map'
+    (:bind "TAB"     #'dirvish-subtree-toggle
+           "M-n"     #'dired-next-dirline
+           "I"       #'dired-insert-subdir
+           "K"       #'dired-kill-subdir
+           "M-p"     #'dired-prev-dirline
+           "b"       #'dired-up-directory
+           "M-f"     #'dirvish-history-go-forward
+           "M-b"     #'dirvish-history-go-backward
+           "C-c ^"   #'dirvish-quicksort
+           "C-c C-w" #'wdired-change-to-wdired-mode
+           "C-c C-b" #'dirvish-quick-access
+           "C-c C-r" #'dirvish-mark-menu
+           "C-c C-f" #'dirvish-file-info-menu
+           "C-c C-t" #'dirvish-layout-switch
+           "C-c C-y" #'dirvish-yank-menu
+           "C-c C-n" #'dirvish-narrow
+           "C-c C-v" #'dirvish-vc-menu
+           "C-c C-l" #'dirvish-ls-switches-menu
+           "C-c C-s" #'dirvish-setup-menu
+           "C-c C-e" #'dirvish-emerge-menu
+           "C-c C-j" #'dirvish-fd-jump))
+
+  (:when-loaded
+	(dirvish-define-preview eza (file)
+	  "Use `eza' to generate directory preview."
+	  :require ("eza") ; tell Dirvish to check if we have the executable
+	  (when (file-directory-p file) ; we only interest in directories here
+		`(shell . ("eza" "-al" "--color=always" "--icons=always"
+				   "--group-directories-first" ,file))))
+
+	(push 'eza dirvish-preview-dispatchers))
+  )
+#+end_src
+
+*** [[https://github.com/chenyanming/calibredb.el][calibredb.el]] :@docs:
+#+begin_src emacs-lisp
+(setup (:package calibredb)
+  (:load-after org)
+  (:with-map ch/apps-prefix-map
+	(:bind-auto "l" calibredb))
+  (:option calibredb-root-dir "~/Documents/Calibre Library"
+		   calibredb-db-dir (expand-file-name "metadata.db" calibredb-root-dir) ;; for folder driver metadata: it should be .metadata.calibre
+		   calibredb-search-page-max-rows 100
+		   calibredb-library-alist
+		   `((,calibredb-root-dir (name . "Calibre")) ;; with name
+			 ("http://arxiv.maplepop.com/catalog/" (name . "arxiv"))
+			 ("https://m.gutenberg.org/ebooks.opds/" (name . "Gutenberg")))
+		   )
+  )
+#+end_src
+
+* TODO Editing Tools
+** TODO Keeping Track of Comment TODOs
+
+#+begin_src emacs-lisp
+;; Highlight TODO/WARN/NOTE keywords in comments
+(setup (:package hl-todo)
+  (:require catppuccin-theme)
+  (:with-mode global-hl-todo-mode
+    (:hook-into after-init-hook))
+  (:with-map ch/code-prefix-map
+    (:bind-auto ";" hl-todo-insert
+				"n" hl-todo-next
+				"p" hl-todo-prev))
+
+  ;; TODO Should just be using flymake here but can't get it working at the
+  ;; moment 
+  (defvar-keymap hl-todo-repeat-map
+	:repeat (:entern (hl-todo-insert) :exit (hl-todo-occur))
+	"n" #'hl-todo-next
+	"p" #'hl-todo-previous
+	"o" #'hl-todo-occur)
+
+  ;; TODO This doesn't actually seem to add diagnostics
+  (add-hook 'flymake-diagnostic-functions #'hl-todo-flymake)
+  
+  (:option hl-todo-color-background nil
+           hl-todo-highlight-punctuation ":"
+           hl-todo-wrap-movement t
+           hl-todo-keyword-faces
+           `(("TODO" . ,(catppuccin-color 'blue))
+			 ("NEXT" . ,(catppuccin-color 'teal))
+			 ("HOLD" . ,(catppuccin-color 'lavender))
+			 ("REVIEW" . ,(catppuccin-color 'sapphire))
+			 ("DONE" . ,(catppuccin-color 'green))
+			 ("FAIL" . ,(catppuccin-color 'red))
+			 ("PASS" . ,(catppuccin-color 'green))
+			 ("NOTE" . ,(catppuccin-color 'mauve))
+			 ("HACK" . ,(catppuccin-color 'maroon))
+			 ("WARN" . ,(catppuccin-color 'peach))
+			 ("XXXX*" . ,(catppuccin-color 'red))))
+  
+  (with-eval-after-load 'magit
+	(add-hook 'magit-log-wash-summary-hook
+			  #'hl-todo-search-and-highlight t)
+	(add-hook 'magit-revision-wash-message-hook
+			  #'hl-todo-search-and-highlight t)))
+#+end_src
+
+** TODO Syntax Checking and Diagnostics
+
+Flymake provides a framework for a variety of checks to run and expose errors.
+
+#+begin_src emacs-lisp
+(setup flymake
+  (:hook-into after-init-hook)
+  (:with-map ch/code-prefix-map
+	(:bind-auto "e" flymake-show-project-diagnostics
+				"M-n" flymake-goto-next-error
+				"M-p" flymake-goto-prev-error)))
+#+end_src
+
+** TODO Feature: Spell Checking :@spelling:
+
+Spell checking configuration with [[https://github.com/minad/jinx?tab=readme-ov-file][minad/jinx: 🪄 Enchanted Spell Checker]] using Hunspell as the
+back-end.
+
+*Requires configuration of Hunspell on the system.*
+
+#+begin_src emacs-lisp
+;; TODO Do we need jinx to support LocalWords? https://github.com/minad/jinx/wiki#make-jinx-read-from-localwords
+(setup (:package jinx)
+  (:nixpkgs "enchant")
+  (:hook-into text-mode-hook)
+  (:global "M-$" jinx-correct
+           "C-M-$" jinx-languages))
+#+end_src
+** [[https://github.com/minad/tempel?tab=readme-ov-file][tempel]]
+#+begin_src emacs-lisp
+  ;; Configure Tempel
+  (setup (:package tempel)
+    ;; Require trigger prefix before template name when completing.
+    (:option tempel-trigger-prefix "<")
+    (:global "M-+" tempel-complete
+             "M-*" tempel-insert)
+    
+    ;; Optionally make the Tempel templates available to Abbrev,
+    ;; either locally or globally. `expand-abbrev' is bound to C-x '.
+    ;; (global-tempel-abbrev-mode)
+    )
+#+end_src
+
+#+begin_src emacs-lisp
+  (setup (:package tempel-collection))
+#+end_src
+** [[https://github.com/mkleehammer/surround][Surround]]
+
+#+begin_src emacs-lisp
+(setup (:package surround)
+  (:require surround)
+  (define-key global-map (kbd "M-'") surround-keymap))
+#+end_src
+
+** Code Tools
+
+*** TODO [[https://github.com/emacsorphanage/git-gutter][git-gutter]]
+#+begin_src emacs-lisp
+(setup (:package git-gutter)
+  (global-git-gutter-mode 1)
+  (git-gutter:linenum-setup)
+  (:with-map ch/code-prefix-map
+	(:bind-auto "n" git-gutter:next-hunk
+				"p" git-gutter:previous-hunk
+				"=" git-gutter:popup-hunk
+				"SPC" git-gutter:mark-hunk
+				))
+  (defvar-keymap git-gutter-repeat-map
+    :repeat ((:exit git-gutter:mark-hunk))
+	"n" git-gutter:next-hunk
+	"p" git-gutter:previous-hunk
+	"=" git-gutter:popup-hunk
+	"s" git-gutter:stage-hunk
+	"v" git-gutter:revert-hunk
+	"SPC" git-gutter:mark-hunk)
+  )
+#+end_src
+
+*** [[https://github.com/purcell/envrc][envrc]]
+Support for ~direnv~, which operates buffer-locally, should be installed alongside
+inheritenv.
+#+begin_src emacs-lisp
+  (setup (:package envrc)
+    (:nixpkgs direnv)
+    (:with-mode envrc-global-mode
+      (:hook-into after-init-hook)))
+#+end_src
+
+*** [[https://github.com/emacsmirror/repl-toggle][repl-toggle]]
+#+begin_src emacs-lisp
+  (setup (:package repl-toggle)
+    (:option rtog/fullscreen nil)
+
+    ;; Unbind the default key
+    (:unbind "C-c C-z")
+    (:with-map ch/code-prefix-map
+      (:bind-auto "." rtog/toggle-repl)))  
+#+end_src
+*** [[https://github.com/zenozeng/yafolding.el][yafolding]]
+#+begin_src emacs-lisp
+  (setup (:package yafolding)
+    (:hook-into after-init-hook) ;; Active in all modes
+    ;; known to cause data loss without advice see:https://github.com/emacsorphanage/yafolding?tab=readme-ov-file#data-loss-on-delete-trailing-whitespace
+    (:advice delete-trailing-whitespace :override (lambda () (yafolding-show-all)
+                                                    (delete-trailing-whitespace)))
+    (:with-map ch/code-prefix-map
+      (:bind "t"   yafolding-toggle-element
+             "C-t" yafolding-toggle-all
+             "M-t" yafolding-hide-parent-element)))
+#+end_src
+*** [[https://github.com/minad/cape][cape]]
+
+Backends for completion at point are provided by cape in the form of completion
+at point functions.
+
+#+begin_src emacs-lisp
+(defalias 'cape-default-capf
+  (cape-capf-super #'tempel-complete
+                   #'cape-history
+                   #'cape-file
+                   #'cape-elisp-block
+                   #'cape-dabbrev
+                   #'cape-keyword
+                   #'cape-dict
+                   ))
+
+(setup (:package cape)
+  (:with-map ch/code-prefix-map
+    (:bind-auto "<tab>" cape-prefix-map))
+  (:require tempel)
+  (:load-after corfu)
+  (:with-feature tabspaces
+    (:when-loaded
+      (:option cape-dabbrev-check-other-buffers #'tabspaces--buffer-list)))
+  (:with-hook completion-at-point-functions
+	(:hook cape-default-capf))
+  )
+#+end_src
+
+*** [[https://github.com/minad/corfu][corfu]]
+
+In-buffer completion with pop-ups
+
+#+begin_src emacs-lisp
+  (defun corfu-separate-or-insert ()
+    "Command which acts first as a separator and but if inserted twice will insert"
+    (interactive)
+    (if current-prefix-arg
+        ;;we suppose that we want leave the word like that, so do a space
+        (progn (corfu-quit) (insert " "))
+      (if (and (= (char-before) corfu-separator)
+               (or
+                ;; check if space, return or nothing after
+                (not (char-after))
+                (= (char-after) ?\s)
+                (= (char-after) ?\n)))
+          (progn
+            (corfu-insert)
+            (insert " "))
+        (corfu-insert-separator))))
+
+  (setup (:package corfu)
+    ;; (:hook-into prog-mode shell-mode eshell-mode)
+    (:with-mode global-corfu-mode
+      (:hook-into after-init-hook))
+    (:with-map  corfu-map
+      (:bind "ESC" corfu-quit
+             "SPC" corfu-separate-or-insert))
+    (:option corfu-cycle t
+             corfu-separator 32 ;; SPC as separator
+             ;; Disable Ispell completion function. As an alternative try `cape-dict'.
+             text-mode-ispell-word-completion nil
+             tab-always-indent 'complete
+             ))
+#+end_src
+
+*** [[https://codeberg.org/akib/emacs-corfu-terminal][corfu-terminal]]
+
+Completion in non-GUI Emacs, since corfu uses childframes typically.
+
+#+begin_src emacs-lisp
+  (setup (:package corfu-terminal)
+    :only-if (not (display-graphic-p))
+    (:hook-into corfu-mode-hook))
+#+end_src
+
+*** TODO eglot
+
+Although I have used ~lsp-mode~ in the past and found a decent amount of success
+with it I kept finding that I didn't use most of what it provided. So I switched
+to the built-in ~eglot~ which I've enjoyed using a lot and haven't yet regretted
+the
+
+#+begin_src emacs-lisp
+(defun ch/eglot-toggle ()
+  "Toggle eglot for the current buffer"
+  (interactive)
+  (if (eglot-managed-p) (call-interactively #'eglot-shutdown)
+	(eglot-ensure)))
+
+(setup eglot
+  (:also-load jsonrpc)
+  (:with-hook prog-mode-hook
+    (:hook eglot-ensure))
+  (:with-hook eglot-managed-mode-hook
+	(:hook (lambda ()
+			 ;; Show flymake diagnostics first.
+			 (setq eldoc-documentation-functions
+				   (cons #'flymake-eldoc-function (remove #'flymake-eldoc-function eldoc-documentation-functions)))
+			 ;; Show all eldoc feedback.
+			 (setq eldoc-documentation-strategy #'eldoc-documentation-compose))))
+  (:with-map ch/code-prefix-map
+	(:bind-auto "l" ch/eglot-toggle
+				"a" eglot-code-actions
+				"f" eglot-format-buffer
+				"r" eglot-rename
+				"d" eglot-find-declaration
+				"C-d" eglot-find-implementation))
+
+  (:with-mode eglot--managed-mode
+    (:when-loaded
+      (:local-set completion-at-point-functions (list (cape-capf-super
+                                                       #'tempel-complete
+													   #'cape-file
+													   #'eglot-completion-at-point)))
+                                                       
+      (:local-hook before-save-hook eglot-format)))
+
+  (:option (append* completion-category-overrides) '((eglot (styles orderless))
+                                                     (eglot-capf (styles orderless))))
+  
+  ;; Enable cache busting, depending on if your server returns
+  ;; sufficiently many candidates in the first place.
+  (advice-add 'eglot-completion-at-point :around #'cape-wrap-buster)
+
+  (:option eglot-report-progress nil  ; Prevent minibuffer spam
+           eglot-autoshutdown t
+           eglot-confirm-server-edits nil
+           eglot-sync-connect nil))
+
+(setup jsonrpc
+  ;; (:option jsonrpc-event-hook nil)
+  (:when-loaded
+    ;; Optimizations for eglot
+    (:advice jsonrpc--log-event :override ignore)))
+#+end_src
+
+* TODO Org Mode Configuration
+
+Comprehensive Org mode setup for note-taking, task management, and literate programming.
+*** TODO Core Org Mode Setup
+#+begin_src emacs-lisp
+;; Org mode configuration
+(setup (:package org)
+  (:require org-protocol)
+  (:with-map global-map
+    (:bind-auto "C-c l" org-store-link
+				"C-c a" org-agenda
+				"C-c ." org-capture))
+  (:when-loaded
+	(:prefix-map ch/org-insert-prefix-map "C-c C-r" org-mode-map
+				 ch/org-babel-prefix-map  "C-c C-v" org-mode-map))
+  (:with-map ch/org-insert-prefix-map
+    (:bind "x" org-dynamic-block-insert-dblock
+           "d" org-insert-drawer
+           "@" org-cite-insert
+           "<" org-insert-structure-template
+           "|" org-table-create-or-convert-from-region
+           "l" org-insert-link
+           "M-l" org-insert-last-stored-link
+           "C-M-l" org-insert-all-links))
+  
+  (:with-map ch/notes-clock-prefix-map
+    (:bind-auto "e" org-clock-modify-effort-estimate
+                "d" org-clock-display
+                "j" org-clock-goto
+                "k" org-clock-cancel
+                "l" org-clock-in-last
+                "i" org-clock-in
+                "o" org-clock-out
+                "r" org-resolve-clocks
+                "-" org-timer-item
+                "," org-timer
+                "M-," org-timer-pause-or-continue
+                ";" org-timer-set-timer
+                "C-s" org-timer-start
+                "s" org-timer-stop))
+  
+  (:with-map org-mode-map
+    (:unbind "C-," "C-'")
+    (:bind "M-j" org-next-visible-heading
+           "M-k" org-previous-visible-heading
+           "C-c M-h" outline-up-heading
+           "C-c M-j" org-next-visible-heading
+           "C-c M-k" org-previous-visible-heading
+           "C-c C-a" org-attach
+           "C-c C-q" org-set-tags-command
+           "C-c C-z" org-add-note
+           "C-c C-s" org-schedule
+           "C-c C-d" org-deadline
+           "C-c C-t" org-todo
+           "C-c C-;" org-id-get-create
+           "C-c C-x p" org-set-property
+           "C-c C-x C-d" org-decrypt-entry
+           "C-c C-x C-f" org-emphasize
+           "C-c C-x M-d" org-encrypt-entry
+           "C-c C-e" org-export-dispatch
+           "C-c ^" org-sort
+           "C-c ," org-priority
+           "C-c <" org-set-effort
+           "C-c ." org-time-stamp
+           "C-c C-." org-time-stamp-inactive
+           "C-c C-w" org-refile
+           "C-c C-M-w" org-refile-reverse))
+  
+  (defvar-keymap hl-todo-repeat-map
+    :repeat t
+    "n" #'hl-todo-next
+    "p" #'hl-todo-previous
+    "o" #'hl-todo-occur)
+
+  (defvar-keymap org-mode-block-repeat-map 
+    :doc "Block Navigation"
+    :repeat t
+    "b"   #'org-previous-block
+    "f"   #'org-next-block
+    "M-f" #'org-previous-block
+    "M-b" #'org-next-block)
+
+  (defvar-keymap org-mode-link-repeat-map
+    :doc "link navigation"
+    :repeat t
+    "p" #'org-previous-link
+    "n" #'org-next-link
+    "C-p" #'org-previous-link
+    "C-n" #'org-next-link)
+
+  (defvar-keymap org-mode-element-repeat-map
+    :doc "Element Navigation"
+    :repeat t
+    "^"   #'org-up-element
+    "_"   #'org-down-element
+    "C-^" #'org-up-element
+    "C-_" #'org-down-element)
+
+  (defvar-keymap org-mode-heading-repeat-map
+    :doc "Header Navigation"
+    :repeat t
+    "u" #'outline-up-heading
+    "n" #'org-next-visible-heading
+    "p" #'org-previous-visible-heading
+    "C-u" #'outline-up-heading
+    "C-n" #'org-next-visible-heading
+    "C-p" #'org-previous-visible-heading)
+
+  (:when-loaded
+    ;; Setting up blocks to match the background
+    (set-face-background 'org-block (face-background 'default))
+    (set-face-background 'org-block-begin-line (face-background 'default))
+    (set-face-background 'org-block-end-line (face-background 'default)))
+
+  ;; Autosave org files as often as possible
+  (:with-hook auto-save-hook (:hook org-save-all-org-buffers))
+  (:with-hook org-after-refile-insert (:hook save-buffer))
+  (:with-function org-save-all-org-buffers
+    (:hook-into org-clock-in-hook org-clock-out-hook))
+  
+  (:option org-archive-location "./archive/%s_archive::"
+           org-return-follows-link t
+           org-insert-heading-respect-content nil
+           org-catch-invisible-edits 'show-and-error
+           org-read-date-prefer-future nil
+           org-src-preserve-indentation t
+           org-enforce-todo-checkbox-dependencies t
+           org-enforce-todo-dependencies t
+           org-hide-leading-stars t
+           org-auto-align-tags t
+           org-tags-column 0
+           org-ellipsis "…"
+           org-cycle-inline-images-display t
+           org-startup-with-latex-preview t
+           org-startup-with-inline-images t
+           org-startup-indented t
+           org-startup-folded 'show2levels
+           org-hide-emphasis-markers t
+           org-pretty-entities t
+           org-pretty-entities-include-sub-superscripts nil
+           org-id-method 'ts))
+#+end_src
+
+*** TODO Org Mode Appearance
+
+#+begin_src emacs-lisp
+;; Org appear - toggle visibility of hidden elements
+(setup (:package org-appear)
+  (:hook-into org-mode)
+  (:option org-appear-autolinks      t
+		   org-appear-autoemphasis   t
+		   org-appear-autoentities   t
+		   org-appear-autokeywords   t
+		   org-appear-autosubmarkers t
+		   )
+  )
+
+;; Org modern - modern org mode appearance
+(setup (:package org-modern)
+  (:hook-into org-mode)
+  (:option org-modern-hide-stars nil
+           org-modern-star 'fold
+           org-modern-table nil
+           org-modern-block-name '(" " . " ") ; or other chars; so top bracket is drawn promptly
+           org-modern-list
+           '((?- . "-")
+             (?* . "•")
+             (?+ . "‣"))
+           org-modern-priority
+           (quote ((?A . " ")
+                   (?B . " ")
+                   (?C . " ")
+                   (?D . " ")
+                   (?E . " ")))
+           org-modern-todo-faces
+           (quote (("TODO" :background "tangerine" :foreground "white")
+                   ("NEXT" :background "maroon" :foreground "white")
+                   ("HOLD" :background "white" :foreground "orange")
+                   ("DONE" :background "black" :foreground "green")
+                   ("KILL" :background "black" :foreground "red")
+                   ("DRAFT" :background "tangerine" :foreground "white")
+                   ("REVIEW" :background "white" :foreground "orange")
+                   ("" :background "black" :foreground "green")))))
+
+;; Org modern indent - pretty code blocks in org-indent-mode
+(setup (:package org-modern-indent)
+  (:load-after org-modern)
+  (:when-loaded ; add late to hook
+      (add-hook 'org-mode-hook #'org-modern-indent-mode 90)))
+#+end_src
+
+*** Org Agenda
+#+begin_src emacs-lisp
+(defmacro ch/def-org-agenda-bulk-function (command &optional arglist docstring)
+  "define a proxy for COMMAND that operates on org headlines for use in
+  `org-agenda-bulk-custom-functions'"
+  (let* ;; unquote
+      ((cmd (if (memq (car-safe command) '(quote function))
+                (cadr command)
+              command))
+       (args (if (equal (car-safe arglist) 'quote)
+                 (cadr arglist)
+               arglist))
+       (name (intern (concat (symbol-name cmd) "-bulk"))))
+    `(defun ,name ,args ,docstring
+            (interactive)
+            (org-agenda-check-no-diary)
+            (org-agenda-maybe-loop
+             (function ,cmd) nil nil nil
+             (let* ((hdmarker (or (org-get-at-bol 'org-hd-marker)
+                                  (org-agenda-error)))
+                    (buffer (marker-buffer hdmarker))
+                    (pos (marker-position hdmarker))
+                    (inhibit-read-only t)
+                    ) ;; newhead
+               (org-with-remote-undo buffer
+                 (with-current-buffer buffer
+                   (widen)
+                   (goto-char pos)
+                   (org-fold-show-context 'agenda)
+                   (if (and ',args ,@args)
+                       (,cmd ,@arglist)
+                     (call-interactively ',cmd)))))))))
+(defun ch/org-agenda-mark-as-reviewed ()
+  "Mark current selected items as 'reviewed' now."
+  (interactive)
+  (org-set-property "STATUS"  "reviewed")
+  (org-set-property "REVIEWED" (format-time-string (org-time-stamp-format t t))))
+
+(defvar +org-habit-graph-padding 10)
+(defvar +org-habit-min-width 30)
+(defvar +org-habit-graph-window-ratio 0.1)
+(defun +org-habit-resize-graph-h ()
+  "Right align and resize the consistency graphs based on `+org-habit-graph-window-ratio'"
+  (when (featurep 'org-habit)
+    (let* ((total-days (float (+ org-habit-preceding-days org-habit-following-days)))
+           (preceding-days-ratio (/ org-habit-preceding-days total-days))
+           (graph-width (floor (* (window-width) +org-habit-graph-window-ratio)))
+           (preceding-days (floor (* graph-width preceding-days-ratio)))
+           (following-days (- graph-width preceding-days))
+           (graph-column (- (window-width) (+ preceding-days following-days)))
+           (graph-column-adjusted (if (> graph-column +org-habit-min-width)
+                                      (- graph-column +org-habit-graph-padding)
+                                    nil)))
+      (setq-local org-habit-preceding-days preceding-days)
+      (setq-local org-habit-following-days following-days)
+      (setq-local org-habit-graph-column graph-column-adjusted))))
+
+(setup org-agenda
+  (:load-after org)
+  (:require denote)
+  (:global "C-c a" org-agenda)
+  (:hook +org-habit-resize-graph-h)
+  (:option
+   (append* org-agenda-bulk-custom-functions)
+   '((?Q org-agenda-set-property)
+     (?R (ch/def-org-agenda-bulk-function ch/org-agenda-mark-as-reviewed ()))
+     (?P (ch/def-org-agenda-bulk-function org-set-property (property value))))
+   org-habit-show-habits-only-for-today t
+   org-refile-use-outline-path 'file
+   org-outline-path-complete-in-steps nil
+   org-agenda-start-day nil
+   org-priority-highest ?A
+   org-priority-default ?C
+   org-priority-lowest  ?E
+   ; Log for everything and log it into a drawer
+   org-log-refile 'time
+   org-log-done 'time
+   org-log-reschedule 'time
+   org-log-redeadline 'time
+   org-log-done-with-time t
+   org-log-note-clock-out nil
+   org-log-into-drawer t
+   org-agenda-tags-column 0
+   org-agenda-files (list org-directory)
+   org-agenda-window-setup 'other-window
+   org-agenda-skip-unavailable-files t
+   org-agenda-inhibit-startup t
+   ;; TODO This feels to organized for my note taking
+   ;; org-global-properties
+   ;; '(("STATUS_ALL"        . "DRAFT REVIEW FINAL")
+   ;; 	 ("STYLE_ALL"         . "article source calendar journal note task habit event")
+   ;; 	 ("SOURCE_TYPE_ALL"   . "in-person video audio paper book article document"))
+
+
+   org-priority-faces '((?A . error)
+                        (?B . warning)
+                        (?C . success)
+                        (?D . (:foreground "white" :weight "bold"))
+                        (?E . shadow))
+
+   org-refile-targets `((nil . (:maxlevel . 3))
+                        (org-agenda-files . (:maxlevel . 3))
+                        (,(defun ch/org-real-buffers () (org-buffer-list 'files t)) . (:maxlevel . 3))
+                        )
+
+   org-todo-keywords '((sequence "TODO(t)"
+                                 "NEXT(n!/!)"
+                                 "HOLD(h!/!)"
+                                 "|"
+                                 "DONE(d!)"
+                                 "KILL(k!)")
+                       )
+   org-todo-keyword-faces '(("[ ]" . org-todo)
+							("[-]" . org-warning)
+                            ("[?]" . org-schedulued)
+                            ("[X]" . org-done)
+							("TODO" . org-todo)
+							("HOLD" . org-scheduled)
+                            ("NEXT" . org-warning)
+							("DONE" . org-done)
+							("KILL" . org-archived)
+                            ("DRAFT" . org-todo)
+                            ("REVIEW" . org-scheduled)
+							("FINAL" . org-done)
+                            ))
+  (:when-loaded (:option (append org-modules) 'org-habit)))
+#+end_src
+
+**** org-super-agenda :ARCHIVE:
+#+begin_src emacs-lisp
+(setup (:package org-super-agenda)
+  (:hook-into org-agenda-mode-hook)
+  (:option org-agenda-category-icon-alist
+           `(("daily" ,(list (nerd-icons-faicon "nf-fa-list" :height 1.0)) nil nil :ascent center)
+             ("finances" ,(list (nerd-icons-faicon "nf-fa-usd" :height 1.0)) nil nil :ascent center)
+             ("calendar" ,(list (nerd-icons-faicon "nf-fa-calendar" :height 1.0)) nil nil :ascent center)
+             ("school" ,(list (nerd-icons-faicon "nf-fa-graduation_cap" :height 1.0)) nil nil :ascent center)
+             ("personal" ,(list (nerd-icons-faicon "nf-fa-user" :height 1.0)) nil nil :ascent center)
+             ("trans" ,(list (nerd-icons-faicon "nf-fa-transgender_alt" :height 1.0)) nil nil :ascent center)
+             ("hive" ,(list (nerd-icons-faicon "nf-fa-server" :height 1.0)) nil nil :ascent center)
+             ("emacs" ,(list (nerd-icons-faicon "nf-fa-file_code_o" :height 1.0)) nil nil :ascent center)
+             ("work" ,(list (nerd-icons-faicon "nf-fa-briefcase" :height 1.0)) nil nil :ascent center)
+             ("career" ,(list (nerd-icons-faicon "nf-fa-building_o" :height 1.0)) nil nil :ascent center))
+
+           org-agenda-prefix-format
+           '((agenda . "%-1i %?-12t%-12s%-6e") (todo . "  %-5e %-1i") (tags . "%-1i") (search . "%-1i"))
+
+           org-agenda-custom-commands
+           '(("a" "Agenda"
+              ((agenda "" ((org-agenda-overriding-header "")
+                           (org-agenda-include-diary t)
+                           (org-deadline-warning-days 7)
+                           (org-agenda-span 'day)
+                           (org-super-agenda-groups
+                            '((:name "Today"
+                                     :time-grid t)
+                              (:name "Habits"
+                                     :habit t)
+                              (:name "Important"
+                                     :priority "A"
+                                     :priority "B"))
+                            (:auto-category t
+                                            :order 4))))))
+             ("t" "Tasks"
+              ((alltodo "" ((org-super-agenda-groups
+                             '(
+                               (:name "Today"
+									  :category "daily"
+                                      :scheduled today
+                                      :deadline today)
+                               (:discard (:habit t :todo "DONE" :todo "KILL" :not (:property ("STYLE" "task"))))
+                               (:name "Important"
+                                      :priority "A"
+                                      :priority "B")
+							   (:ancestor-with-todo ("TODO" :nearestp t) :order 10)
+                               (:auto-category t  :order 5)
+                               (:name "HOLD"
+                                      :todo "HOLD"
+                                      :order 100)
+                               )))))))))
+#+end_src
+*** Org Babel
+
+#+begin_src emacs-lisp
+;; taken from the org-mode module from =doom-emacs= will redisplay images after
+;; running a code block, especially useful for =mermaid= blocks.
+(defun org-redisplay-inline-images-in-babel-result-h ()
+  (unless (or
+           ;; ...but not while emacs is exporting an org buffer (where
+           ;; `org-display-inline-images' can be awfully slow).
+           (bound-and-true-p org-export-current-backend)
+           ;; ...and not while tangling org buffers (which happens in a temp
+           ;; buffer where `buffer-file-name' is nil).
+           (string-match-p "^ \\*temp" (buffer-name)))
+    (save-excursion
+      (when-let ((beg (org-babel-where-is-src-block-result))
+                 (end (progn (goto-char beg) (forward-line) (org-babel-result-end))))
+        (org-display-inline-images nil nil (min beg end) (max beg end))))))
+
+(setup ob
+  (:load-after org)
+  (:with-map  org-src-mode-map
+    (:bind "C-c C-c" org-edit-src-exit
+           ))
+  (:with-hook org-babel-after-execute-hook
+	(:hook org-redisplay-inline-images-in-babel-result-h))
+
+  (:with-map  ch/org-babel-prefix-map
+    (:bind-auto "C-M-h" org-babel-mark-block
+				"C-a"   org-babel-sha1-hash
+				"C-b"   org-babel-execute-buffer
+				"C-c"   org-babel-check-src-block
+				"C-d"   org-babel-demarcate-block
+				"C-e"   org-babel-execute-maybe
+				"C-f"   org-babel-tangle-file
+				"C-j"   org-babel-insert-header-arg
+				"C-l"   org-babel-load-in-session
+				"C-n"   org-babel-next-src-block
+				"C-o"   org-babel-open-src-block-result
+				"C-p"   org-babel-previous-src-block
+				"C-r"   org-babel-goto-named-result
+				"C-s"   org-babel-execute-subtree
+				"C-t"   org-babel-tangle
+				"C-u"   org-babel-goto-src-block-head
+				"C-v"   org-babel-expand-src-block
+				"C-x"   org-babel-do-key-sequence-in-edit-buffer
+				"C-z"   org-babel-switch-to-session
+				"I"     org-babel-view-src-block-info
+				"TAB"   org-babel-view-src-block-info
+				"a"     org-babel-sha1-hash
+				"b"     org-babel-execute-buffer
+				"c"     org-babel-check-src-block
+				"d"     org-babel-demarcate-block
+				"e"     org-babel-execute-maybe
+				"f"     org-babel-tangle-file
+				"g"     org-babel-goto-named-src-block
+				"h"     org-babel-describe-bindings
+				"i"     org-babel-lob-ingest
+				"j"     org-babel-insert-header-arg
+				"k"     org-babel-remove-result-one-or-many
+				"l"     org-babel-load-in-session
+				"n"     org-babel-next-src-block
+				"p"     org-babel-previous-src-block
+				"o"     org-babel-open-src-block-result
+				"r"     org-babel-goto-named-result
+				"s"     org-babel-execute-subtree
+				"t"     org-babel-tangle
+				"u"     org-babel-goto-src-block-head
+				"v"     org-babel-expand-src-block
+				"x"     org-babel-do-key-sequence-in-edit-buffer
+				"z"     org-babel-switch-to-session-with-code
+				))
+  
+  (defvar-keymap org-babel-block-repeat-map
+	:doc "Source Block Navigation"
+	"n" #'org-babel-next-src-block
+	"p" #'org-babel-previous-src-block)
+
+  (:option org-confirm-babel-evaluate nil ;; Don't ask when executing a code block
+           org-babel-default-header-args '((:session . "none")
+                                           (:results . "replace output")
+                                           (:exports . "code")
+                                           (:cache . "no")
+                                           (:noweb . "yes")
+                                           (:hlines . "no")
+                                           (:tangle . "no")))
+  )
+#+end_src
+  
+*** Org Workflow
+As workflows goes mine has definitely taken some time to get together and it has
+been made with the intention of being specialized to my needs. Those needs are
+as follows:
+
+- My primary uses for org-mode are Storing Information and Tracking Work
+- I would like to be able to link directly to sources when gathering information
+- Tasks and work in need of completion comes primarily from sources which cannot
+  easily be streamed into Org-Mode automatically
+- I must have constant access to add new notes/tasks and reference old ones
+
+#+begin_src emacs-lisp
+;; denote for note-taking
+(setup (:package denote)
+  ;; Remember that the website version of this manual shows the latest
+  ;; developments, which may not be available in the package you are
+  ;; using.  Instead of copying from the web site, refer to the version
+  ;; of the documentation that comes with your package.  Evaluate:
+  ;;
+  ;;     (info "(denote) Sample configuration")
+  (:with-mode denote-fontify-links-mode-maybe
+	(:hook-into text-mode-hook))
+  ;; Fontify in `denote-dired-directories'
+  (:with-mode denote-dired-mode-in-directories
+	(:hook-into dired-mode-hook))
+
+  (:with-map ch/notes-prefix-map
+	(:bind-auto "n" denote
+				"r" denote-rename-file
+				"R" denote-rename-file-using-front-matter
+				"l" denote-link
+				"L" denote-add-links
+				"q" denote-query-filenames-link
+				"Q" denote-query-contents-link
+				"b" denote-backlinks
+				"d" denote-dired
+				"g" denote-grep))
+  
+  (:with-map dired-mode-map
+	(:bind-auto "C-c C-d C-i" denote-dired-link-marked-notes
+				"C-c C-d C-r" denote-dired-rename-files
+				"C-c C-d C-k" denote-dired-rename-marked-files-with-keywords
+				"C-c C-d C-R" denote-dired-rename-marked-files-using-front-matter))
+  (:when-loaded (denote-rename-buffer-mode 1))
+  
+  (:option denote-directory (expand-file-name "~/Documents/notes/")
+		   ;; Pick dates, where relevant, with Org's advanced interface:
+		   denote-date-prompt-use-org-read-date t
+		   denote-known-keywords
+		   '("meta" ;; Notes about notes
+			 "source" ;; Notes relating to a specific source, the source should be somehow linked
+			 "journal" ;; Daily journal entry
+			 "ephemeral" 
+			 )
+		   denote-infer-keywords t
+		   denote-sort-keywords t
+		   denote-prompts '(title keywords)
+		   denote-excluded-directories-regexp nil
+		   denote-excluded-keywords-regexp nil
+		   denote-rename-confirmations '(rewrite-front-matter modify-file-name)
+		   denote-save-buffers nil))
+#+end_src
+
+**** [[https://github.com/org-noter/org-noter][org-noter]]
+#+begin_src emacs-lisp
+(setup (:package org-noter)
+  (:load-after nov pdf-tools)
+  (:with-map  ch/notes-prefix-map
+    (:bind-auto "s" org-noter))
+  (:with-map pdf-view-mode-map
+
+    (:bind "C-c C-n" #'org-noter
+		   "C-c C-t" #'org-noter-create-skeleton
+		   "C-c C-i" #'org-noter-insert-note
+		   "C-c M-i" #'org-noter-insert-precise-note
+		   "C-c C-;" #'org-noter-sync-current-page-or-chapter
+		   "C-c C-j" #'org-noter-sync-next-page-or-chapter
+		   "C-c C-k" #'org-noter-sync-prev-page-or-chapter
+		   "C-c C-q" #'org-noter-kill-session))
+  (:with-map nov-mode-map
+    (:bind "C-c C-n" #'org-noter
+		   "C-c C-t" #'org-noter-create-skeleton
+		   "C-c C-i" #'org-noter-insert-note
+		   "C-c M-i" #'org-noter-insert-precise-note
+		   "C-c C-;" #'org-noter-sync-current-page-or-chapter
+		   "C-c C-j" #'org-noter-sync-next-page-or-chapter
+		   "C-c C-k" #'org-noter-sync-prev-page-or-chapter
+		   "C-c C-q" #'org-noter-kill-session))
+  
+  (:when-loaded
+    (setq org-noter-notes-search-path
+          (mapcar (lambda (x) (expand-file-name x org-directory)) '("agenda" "" "graph")))
+
+    (unless org-noter-notes-search-path
+      (setq org-noter-notes-search-path (list org-directory)))
+
+    (org-noter-enable-update-renames))
+  )
+#+end_src
+
+* TODO Major Modes
+
+Configuration that applies exclusively to some type(s) of buffers.
+
+** Text Modes
+*** text-mode
+:LOGBOOK:
+- Refiled on [2025-06-22 Sun 13:59]
+:END:
+#+begin_src emacs-lisp
+(setup text-mode
+  (:require ispell)
+  (:nixpkgs harper)
+  (:eglot-server
+   '(text-mode :language-id "plaintext") "harper-ls" "--stdio"
+   :initializationOptions
+   (:codeActions (:ForceStable t)
+  				 :diagnosticSeverity "hint"
+  				 :isolate-english t
+  				 :dialect "American"
+  				 :linters (
+  						   :SpellCheck :json-false ;; I just use ispell for this
+  						   :SpelledNumbers t
+  						   :UseGenitive t
+  						   :BoringWords t)
+  				 ))
+  (toggle-text-mode-auto-fill)
+  (:with-map ch/settings-prefix-map
+  	(:bind-auto "w" toggle-text-mode-auto-fill)))
+#+end_src
+*** HTML
+**** html-mode
+#+begin_src emacs-lisp
+  (setup html-mode
+    (:nixpkgs "vscode-langservers-extracted"))
+#+end_src
+ 
+*** Latex :@latex:
+**** latex-mode
+#+begin_src emacs-lisp
+  (setup latex-mode
+    (:nixpkgs "texlab"))
+#+end_src
+**** ox-latex
+Configure for exporting to LaTeX including the themeing of fonts and src blocks
+#+begin_src emacs-lisp
+  (setup ox-latex
+    (:option org-latex-prefer-user-labels t
+             org-latex-src-block-backend 'engraved
+             org-latex-compiler "lualatex"
+             org-preview-latex-default-process 'dvisvgm
+             org-latex-engraved-theme    t
+  		   org-format-latex-options '(:foreground default :background default :scale 0.5 :html-foreground "Black"
+  												  :html-background "Transparent" :html-scale 0.5 :matchers
+  												  ("begin" "$1" "$" "$$" "\\(" "\\["))
+             org-preview-latex-process-alist
+             '((dvipng :programs ("dvilualatex" "dvipng") :description "dvi > png" :message
+                       "you need to install the programs: luatex and dvipng." :image-input-type
+                       "dvi" :image-output-type "png" :image-size-adjust (1.0 . 1.0)
+                       :latex-compiler
+                       ("dvilualatex -interaction nonstopmode -output-directory %o %f")
+                       :image-converter ("dvipng -D %D -T tight -o %O %f")
+                       :transparent-image-converter
+                       ("dvipng -D %D -T tight -bg Transparent -o %O %f"))
+               (dvisvgm :programs ("dvilualatex" "dvisvgm") :description "dvi > svg" :message
+                        "you need to install the programs: luatex and dvisvgm."
+                        :image-input-type "dvi" :image-output-type "svg" :image-size-adjust
+                        (1.7 . 1.5) :latex-compiler
+                        ("dvilualatex -interaction nonstopmode -output-directory %o %f")
+                        :image-converter
+                        ("dvisvgm %f --no-fonts --exact-bbox --scale=%S --output=%O"))
+               (imagemagick :programs ("lualatex" "convert") :description "pdf > png" :message
+                            "you need to install the programs: luatex and imagemagick."
+                            :image-input-type "pdf" :image-output-type "png"
+                            :image-size-adjust (1.0 . 1.0) :latex-compiler
+                            ("lualatex -interaction nonstopmode -output-directory %o %f")
+                            :image-converter
+                            ("convert -density %D -trim -antialias %f -quality 100 %O")))
+             )
+    )
+#+end_src
+**** engrave-faces
+#+begin_src emacs-lisp
+  (setup (:package engrave-faces))
+#+end_src
+**** TODO auctex
+:LOGBOOK:
+- Note taken on [2025-10-01 Wed 11:12] \\
+  Do some more investigating of what auctex actually does, and org-cdlatex
+:END:
+#+begin_src emacs-lisp
+(setup (:package auctex)
+  (:nixpkgs auctex))
+#+end_src
+*** Markdown
+**** markdown-mode
+#+begin_src emacs-lisp
+  (setup markdown-mode
+    (:nixpkgs "vscode-langservers-extracted")
+    (:file-match "\\.md\\'")
+    (:hook flyspell-mode)
+    (:option markdown-command "multimarkdown"
+             markdown-hide-urls t
+             markdown-hide-markup t
+  		   markdown-fontify-code-blocks-natively t
+             markdown-url-compose-char (nerd-icons-octicon "nf-oct-link"))
+    (:with-map  markdown-mode-map
+      (:bind "C-c C-e" markdown-do)))
+#+end_src
+
+** Prog Modes 
+*** DuckDB
+**** ob-duckdb
+#+begin_src emacs-lisp
+  (setup (:package ob-duckdb)
+    (:nixpkgs "duckdb")
+    (:with-mode sql-mode
+  	(:org-src-lang "duckdb"))
+    (:option (append org-babel-load-languages) '(duckdb . t)))
+#+end_src
+
+*** Bash
+**** bash-ts-mode
+#+begin_src emacs-lisp
+  (setup bash-ts-mode
+    (:nixpkgs "bash-language-server"))
+#+end_src
+*** Emacs-Lisp
+**** ob-emacs
+#+begin_src emacs-lisp
+  (setup ob-emacs
+    (:option (append org-babel-load-languages) '(emacs-lisp . t)))
+#+end_src
+**** emacs-lisp-mode
+#+begin_src emacs-lisp
+  (setup emacs-lisp-mode
+    (:mode-repl ielm))
+#+end_src
+**** pp
+#+begin_src emacs-lisp
+  (setup pp
+    (:with-map ctl-x-map
+      (:bind "C-e" pp-eval-last-sexp
+             "C-M-e" pp-macroexpand-last-sexp))
+    )
+#+end_src
+*** C/C++
+**** ob-C
+#+begin_src emacs-lisp
+  (setup ob-C
+    (:option (append org-babel-load-languages) '(C . t)))
+#+end_src
+
+**** c-ts-mode
+#+begin_src emacs-lisp
+  (setup c-ts-mode
+    (:nixpkgs "clang-tools" "gdb")
+    (:file-match "\\.c\\'")
+    (:org-src-lang "C")
+    (:mode-remap c-mode))
+#+end_src
+
+*** Python
+**** python-ts-mode
+#+begin_src emacs-lisp
+  (setup python-ts-mode
+    (:nixpkgs "python312Packages.python-lsp-server" "python312Packages.debugpy")
+    (:file-match "\\.py\\'")
+    (:mode-repl run-python)
+    (:org-src-lang "py" "python")
+    (:mode-remap python-mode))
+#+end_src
+
+**** ob-python
+#+begin_src emacs-lisp
+  (setup ob-python
+    (:option (append org-babel-load-languages) '(python . t)))
+#+end_src
+
+*** Rust
+**** rust-ts-mode
+#+begin_src emacs-lisp
+  (setup rust-ts-mode
+    (:nixpkgs "rust-analyzer")
+    (:file-match "\\.rs\\'")
+    (:org-src-lang "rs" "rust"))
+#+end_src
+
+*** JavaScript
+**** js-ts-mode
+#+begin_src emacs-lisp
+  (setup js-ts-mode
+    (:nixpkgs "vscode-langservers-extracted"))
+#+end_src
+*** Go
+**** go-ts-mode
+#+begin_src emacs-lisp
+  (setup go-ts-mode
+    (:nixpkgs "gopls")
+    (:file-match "\\.go\\'")
+    (:org-src-lang "go")
+    (:mode-remap go-mode)
+    (:with-mode go-mod-ts-mode
+      (:file-match "go\\.mod\\'")))
+#+end_src
+
+*** Java
+**** java-mode
+#+begin_src emacs-lisp
+  (setup java-mode
+    (:nixpkgs "jdk23" "jdt-language-server")
+	(:eglot-server "jdtls" :initializationOptions
+                (:bundles ["/PATH/TO/java-debug/com.microsoft.java.debug.plugin/target/com.microsoft.java.debug.plugin-VERSION.jar"])))
+#+end_src
+*** Kotlin
+
+**** kotlin-mode
+#+begin_src emacs-lisp
+  (setup (:package kotlin-mode)
+    (:nixpkgs "kotlin"
+              "kotlin-language-server"
+              "ktlint"
+              "ktfmt")
+    (:org-src-lang "kt" "kotlin"))
+#+end_src
+*** SQL
+**** Defs
+***** sql-specify-connections
+Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs With PostgreSQL]]
+#+begin_src emacs-lisp
+  (defmacro sql-specify-connections (&rest connections)
+    "Set the sql-connection-alist from CONNECTIONS.
+  Generates respective interactive functions to establish each
+  connection."
+    `(progn
+       ,@(mapcar (lambda (conn)
+  				 `(add-to-list 'sql-connection-alist ',conn))
+  			   connections)
+       ,@(mapcar (lambda (conn)
+  				 (let* ((varname (car conn))
+  						(fn-name (intern (format "sql-connect-to-%s" varname)))
+  						(buf-name (format "*%s*" varname)))
+  				   `(defun ,fn-name ,'()
+  					  (interactive)
+  					  (sql-connect ',varname ,buf-name))))
+  			   connections)))
+#+end_src
+*** Nix
+**** nix-mode
+#+begin_src emacs-lisp
+  (setup (:package nix-mode)
+    (:nixpkgs "nil" "nixpkgs-fmt")
+    (:file-match "\\.nix\\'")
+    (:eglot-server "nil" :initializationOptions (:formatting (:command ["nixpkgs-fmt"])))
+    (:mode-repl nix-repl)
+    (:org-src-lang "nix"))
+#+end_src
+
+
+***** nix-drv-mode
+#+begin_src emacs-lisp
+  (setup nix-drv-mode
+    (:file-match "\\.drv\\'")
+    (:org-src-lang "drv"))
+#+end_src
+
+*** Haskell
+**** [[https://github.com/haskell/haskell-mode][haskell-mode]]
+#+begin_src emacs-lisp
+(setup (:package haskell-mode)
+  (:nixpkgs "ghc" "cabal-install" "haskell-language-server")
+  ;; TODO (:mode-repl )
+  (:eglot-server "haskell-language-server-wrapper" "--lsp" )
+  (:file-match "\\.hs\\'"))
+#+end_src
+**** [[https://github.com/purcell/flymake-haskell-multi][flymake-haskell-multi]]
+#+begin_src emacs-lisp
+(setup (:package flymake-haskell-multi)
+  (:nixpkgs "hlint")
+  (:with-hook haskell-mode-hook
+	(:hook flymake-haskell-multi-load))
+  )
+#+end_src
+**** [[https://github.com/matthewbauer/nix-haskell-mode][nix-haskell-mode]]
+#+begin_src emacs-lisp
+(setup (:package nix-haskell-mode)
+  (:load-after haskell-mode)
+  (:hook-into haskell-mode-hook))
+#+end_src
+
+** Config Modes
+*** dockerfile-mode
+#+begin_src emacs-lisp
+  (setup (:package dockerfile-mode)
+    (:nixpkgs "docker" "dockerfile-language-server"))
+#+end_src
+
+*** css-mode
+#+begin_src emacs-lisp
+  (setup css-mode
+    (:nixpkgs "vscode-langservers-extracted"))
+#+end_src
+
+*** just-mode
+#+begin_src emacs-lisp
+  (setup (:package just-mode)
+    (:nixpkgs "just" "just-lsp")
+    (:eglot-server "just-lsp"))
+#+end_src
+*** json-ts-mode
+#+begin_src emacs-lisp
+  (setup json-ts-mode
+    (:nixpkgs "vscode-langservers-extracted")
+    (:org-src-lang "json" "lock")
+    (:file-match
+     "\\(?:\\(?:\\.json\\|\\.jsonld\\|\\.babelrc\\|\\.bowerrc\\|compser\\.lock\\)\\'\\)"))
+#+end_src
+
+*** toml-ts-mode
+#+begin_src emacs-lisp
+  (setup toml-ts-mode
+    (:file-match "\\.toml\\'"))
+#+end_src
+
+*** yaml-ts-mode
+#+begin_src emacs-lisp
+  (setup yaml-ts-mode
+    (:nixpkgs "yaml-language-server")
+    (:org-src-lang "yaml" "yml" "eyaml" "eyml" "raml")
+    (:file-match (rx (or ".eyaml"
+                         ".yaml"
+                         ".eyml"
+                         ".yml"
+                         ".raml")
+                     eos)))
+#+end_src
+** Media Modes 
+*** EPUBs :@docs:
+**** [[https://depp.brause.cc/nov.el/][nov.el]]
+#+begin_src emacs-lisp
+  (setup (:package nov)
+    (:file-match "\\.epub\\'")
+    (:option nov-text-width 80
+             )
+    )
+#+end_src
+*** PDFs :@docs:
+**** TODO pdf-tools
+(defun convert-slides2pdf (path)
+"")
+#+begin_src emacs-lisp
+(setup (:package pdf-tools)
+  ;; listen epdfinfo is a messy package but I was frustrated with pdf-tools and haven't fixed it yet
+  (:nixpkgs "poppler-utils" "epdfinfo")
+  (pdf-tools-install)
+  (:with-mode pdf-view-mode
+    (:file-match "\\.pdf\\'"))
+  )
+#+end_src
+*** DocView Mode :@docs:
+#+begin_src emacs-lisp
+(setup doc-view
+  (:nixpkgs "ghostscript" "texlab" ))
+#+end_src
+
+*** Plantuml
+**** plantuml-mode
+#+begin_src emacs-lisp
+  (setup plantuml-mode
+    (:nixpkgs "plantuml")
+    (:file-match "\\.plantuml\\'")
+    )
+#+end_src
+
+**** ob-plantuml
+#+begin_src emacs-lisp
+  (setup ob-plantuml
+    (:option (append org-babel-load-languages) '(plantuml . t)
+             org-plantuml-exec-mode 'plantuml))
+#+end_src
+
+*** Dot
+**** graphviz-dot-mode
+#+begin_src emacs-lisp
+  (setup (:package graphviz-dot-mode)
+    (:nixpkgs "graphviz" "dot-language-server")
+    (:file-match (rx (or ".dot" ".gv")))
+    )
+#+end_src
+
+**** ob-dot
+#+begin_src emacs-lisp
+  (setup ob-dot
+    (:option (append org-babel-load-languages) '(dot . t)))
+#+end_src
+*** TODO Mermaid
+:LOGBOOK:
+- Note taken on [2025-04-30 Wed 20:14] \\
+  We'll try it out.... Later
+:END:
+**** mermaid-mode
+:LOGBOOK:
+- Note taken on [2025-05-01 Thu 09:23] \\
+  Looked into both this and [[https://github.com/JonathanHope/mermaid-ts-mode][JonathanHope/mermaid-ts-mode]] decided support is better
+  with this package
+:END:
+#+begin_src emacs-lisp
+  (setup (:package mermaid-mode)
+    (:nixpkgs "mermaid-cli")
+    (:file-match (rx ".mermaid" eos)))
+#+end_src
+**** ob-mermaid
+Very useful code blocks for when all you need is a simple diagram in some notes.
+#+begin_src emacs-lisp
+  (setup (:package ob-mermaid)
+    (:option (append org-babel-load-languages) '(mermaid . t)))
+#+end_src
+*** Archives
+**** arc-mode
+#+begin_src emacs-lisp
+  (setup arc-mode
+    (:option archive-zip-extract '("unzip" "-q" "-p")))
+#+end_src
+
+* TODO Feature: Workstation Configuration :@workstation:
 
 Configuration for my primary workstation including email, calendar, and financial tracking.
 
-** Email Client :@mu4e:
+** TODO Communications
+
+Various clients for different communications protocols, I have plans to bridge
+several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/news.r.html][bitlbee]].
+
+*** TODO IRC Client :@irc:
+#+begin_src emacs-lisp
+(setup erc
+  (:with-map ch/apps-prefix-map
+    (:bind-auto "i" erc)))
+#+end_src
+
+*** TODO Matrix Client :@matrix:
+#+begin_src emacs-lisp
+ (setup (:package ement)
+  (:with-map ch/apps-prefix-map
+    (:bind-auto "M" ement-connect)))
+#+end_src
+
+*** TODO Email Client :@mail:
 
 #+begin_src emacs-lisp
   ;; mu4e email client configuration
@@ -1102,46 +2773,99 @@ Configuration for my primary workstation including email, calendar, and financia
              mu4e-index-lazy-check nil
              mu4e-change-filenames-when-moving t))
 #+end_src
-
-** Financial Tracking :@hledger:
-
+**** mm-decode
 #+begin_src emacs-lisp
-  ;; hledger configuration
+(setup mm-decode
+  (:when-loaded
+    (:option (append* mm-discouraged-alternatives) '("text/richtext" "text/html"))))
+#+end_src
+
+** TODO Financial Tracking :@finances:
+*** Hledger :@finances:
+**** [[https://github.com/narendraj9/hledger-mode][hledger-mode]]
+***** Defs
+****** hledger-warning-face
+#+begin_src emacs-lisp
+  (defface hledger-warning-face
+    '((((background dark))
+       :background "Red" :foreground "White")
+      (((background light))
+       :background "Red" :foreground "White")
+      (t :inverse-video t))
+    "Face for warning"
+    :group 'hledger)
+#+end_src
+****** hledger-{next,prev}-entry
+#+begin_src emacs-lisp
+  (defun hledger-next-entry ()
+    "Move to next entry and pulse."
+    (interactive)
+    (hledger-next-or-new-entry)
+    (hledger-pulse-momentary-current-entry))
+
+  (defun hledger-prev-entry ()
+    "Move to last entry and pulse."
+    (interactive)
+    (hledger-backward-entry)
+    (hledger-pulse-momentary-current-entry))
+#+end_src
+
+***** Setup
+#+begin_src emacs-lisp
   (setup (:package hledger-mode)
     (:nixpkgs hledger)
+    ;; (:nixpkgs "hledger-language-server")
+    ;; (:eglot-server "hledger-language-server")
     (:file-match "\\.journal\\'" "\\.h?ledger\\'")
     (:with-map ch/apps-prefix-map
       (:bind-auto "h" hledger-run-command))
+
     (:with-map hledger-mode-map
       (:bind "C-c e" hledger-jentry
              "M-p" hledger-prev-entry
              "M-n" hledger-next-entry))
-    (:option hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/journals/default.journal"))
-             hledger-show-expanded-report nil)
     (:when-loaded
-      (defun hledger-next-entry ()
-        "Move to next entry and pulse."
-        (interactive)
-        (hledger-next-or-new-entry)
-        (hledger-pulse-momentary-current-entry))
-      
-      (defun hledger-prev-entry ()
-        "Move to last entry and pulse."
-        (interactive)
-        (hledger-backward-entry)
-        (hledger-pulse-momentary-current-entry))
-      
-      (defface hledger-warning-face
-        '((((background dark))
-           :background "Red" :foreground "White")
-          (((background light))
-           :background "Red" :foreground "White")
-          (t :inverse-video t))
-        "Face for warning"
-        :group 'hledger)))
+      (:option hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/journals/default.journal"))
+               ;; TODO hledger-email-secrets-file (expand-file-name "secrets.el" emacs-assets-directory)
+               hledger-show-expanded-report nil
+               ))
+    (:hook (lambda ()
+             (make-local-variable 'completion-at-point-functions)
+             (add-to-list 'completion-at-point-functions 'hledger-completion-at-point)))
+
+    (:with-mode hledger-view-mode
+      (:hook
+       (lambda ()
+         (run-with-timer 1 nil
+                         (lambda ()
+                           (when (equal hledger-last-run-command
+                                        "balancesheet")
+                             ;; TODO highlight frequently changing accounts
+                             (highlight-regexp "^.*\\(savings\\|cash\\).*$")
+                             (highlight-regexp "^.*credit-card.*$"
+                                               'hledger-warning-face))))))))
 #+end_src
 
-** Calendar Integration :@khal:
+**** [[https://github.com/DamienCassou/flycheck-hledger][flycheck-hledger]] :ARCHIVE:
+#+begin_src emacs-lisp
+  (setup (:package flycheck-hledger)
+    (:load-after hledger-mode)
+    (:with-mode hledger-mode
+      (:hook flycheck-mode))
+    )
+#+end_src
+
+**** flymake-hledger
+#+begin_src emacs-lisp
+  (setup (:package flymake-hledger)
+    (:with-function flymake-hledger-enable
+  	(:hook-into hledger-mode-hook))
+    (:when-loaded
+  	(dolist (check '("ordereddates" "payees" "recentassertions" "tags"))
+  	  (add-to-list 'flymake-hledger-checks check))))
+#+end_src
+
+** TODO Calendar Integration :@calendar:ARCHIVE:
 
 #+begin_src emacs-lisp
   ;; khal calendar integration
@@ -1185,22 +2909,11 @@ Configuration for my primary workstation including email, calendar, and financia
                   "[[elisp:(khalel-run-vdirsyncer)][Sync Khal with Remote Calendars]]\n"))))))
 #+end_src
 
-* Feature: Spell Checking :@hunspell:
-
-Spell checking with hunspell.
-
-#+begin_src emacs-lisp
-;; Spell checking configuration
-(setup ispell
-  (:option ispell-program-name "hunspell"
-           ispell-dictionary "en_US"))
-#+end_src
-
-* Feature: AI Integration
+* TODO Feature: AI Integration :@AI:
 
 Modern AI integration with gptel and MCP for enhanced development workflow.
 
-** GPTel Backend Setup
+** TODO GPTel Backend Setup :@secrets:
 
 Configuration for LLM backends (OpenRouter and Ollama).
 
@@ -1251,13 +2964,14 @@ Configuration for LLM backends (OpenRouter and Ollama).
       :models (get-ollama-models)))
 #+end_src
 
-** GPTel - LLM Client
+** TODO GPTel - LLM Client :@secrets:
 
 Simple yet powerful LLM client for Emacs, allowing interaction with LLMs anywhere in Emacs.
 
 #+begin_src emacs-lisp
   ;; GPTel configuration
   (setup (:package gptel)
+	(:load-after secrets ai-api-access)
     (:require gptel-integrations gptel-org)
     (:option gptel-default-mode 'org-mode
   	   gptel-crowdsourced-prompts-file (expand-file-name "gptel-crowdsourced-prompts.csv" user-emacs-directory)
@@ -1269,21 +2983,21 @@ Simple yet powerful LLM client for Emacs, allowing interaction with LLMs anywher
     (:when-loaded
       ;; Helper function to explore available models
       ;; Keybindings for AI integration
-      (:with-map ch/ai-prefix-map
-        (:bind "g" gptel
-               "G" gptel-menu
-               "q" gptel-quick))
+      (:with-map ch/apps-prefix-map
+        (:bind-auto "c" gptel))
+      (:with-map ch/code-prefix-map
+        (:bind-auto "c" gptel-send))
       (message "GPTel loaded - configure your API keys to start using LLMs")))
 #+end_src
 
-** MCP.el - Model Context Protocol Client
+** TODO MCP.el - Model Context Protocol Client :@secrets:
 
 MCP client for Emacs that enables LLM integration with external tools and services.
 
 #+begin_src emacs-lisp
   ;; MCP.el configuration for tool integration
   (setup (:package mcp)
-    (:load-after gptel mcp-server-lib)
+    (:load-after gptel mcp-server-lib secrets)
     (:nixpkgs nodejs_24 uv)
     (:option
      mcp-hub-start-all-server t
@@ -1303,12 +3017,12 @@ MCP client for Emacs that enables LLM integration with external tools and servic
     
     (:when-loaded
       (:require mcp-hub)
-      (:with-map ch/ai-prefix-map
-        (:bind "m" mcp-hub))
+      (:with-map ch/apps-prefix-map
+        (:bind-auto "C-c" mcp-hub))
       (message "MCP.el loaded - external tools available for LLM integration")))
 #+end_src
 
-** MCP-Server-Lib - Emacs Model Context Protocol Server Library
+** TODO MCP-Server-Lib - Emacs Model Context Protocol Server Library
 
 MCP Server framework allowing the creation of limitless MCP servers, see [[https://github.com/utsahi/mcp-server.el/blob/main/README.org][the
 repository]] for more information.
@@ -1323,13 +3037,13 @@ repository]] for more information.
   )
 #+end_src
 
-** Usage Instructions
+** TODO Usage Instructions
 # TODO Convert these notes from markdown and also ensure accuracy
 Here's how to use the AI integration:
 
-1. **Set up your API keys and Ollama:**
+1. *Set up your API keys and Ollama:*
    
-   **Option A: Using Secret Service (Recommended)**
+   *Option A: Using Secret Service (Recommended)*
    - Install secret service: `sudo apt install libsecret-tools` (Ubuntu/Debian)
    - Store secrets using your system's secret manager:
      ```bash
@@ -1341,7 +3055,7 @@ Here's how to use the AI integration:
    - Keys are stored in your system keyring and retrieved automatically
    - Use `C-c , s` to browse and manage secrets with `secrets-show-secrets`
    
-   **Option B: Environment Variables**
+   *Option B: Environment Variables*
    ```bash
    # For OpenRouter access
    export OPENROUTER_API_KEY="your-openrouter-api-key"
@@ -1349,14 +3063,14 @@ Here's how to use the AI integration:
    export OPENAI_API_KEY="your-openai-api-key"
    ```
    
-   **For local Ollama models:**
+   *For local Ollama models:*
    ```bash
    # Install Ollama: https://ollama.ai
    # Pull models
    ollama pull llama3.2, ollama pull codellama, etc.
    ```
 
-2. **Basic usage:**
+2. *Basic usage:*
    - `C-c a g` - Start a new chat session
    - `C-c a G` - Open the gptel menu to switch models/backends
    - `C-c a q` - Quick query about text at cursor position
@@ -1364,307 +3078,30 @@ Here's how to use the AI integration:
    - `C-c a r` - Explore OpenRouter models only
    - `C-c a o` - Explore Ollama models only
 
-3. **Available backends:**
-   - **OpenRouter**: Dynamic access to all available models from multiple providers
+3. *Available backends:*
+   - *OpenRouter*: Dynamic access to all available models from multiple providers
      - Models are fetched automatically from OpenRouter's API
      - Always up-to-date with the latest models from all providers
-   - **Ollama**: Local models running on your machine
+   - *Ollama*: Local models running on your machine
      - Models are detected automatically from `ollama list`
      - No API keys required, completely private
      - Popular models: llama3.2, codellama, mistral, gemma, etc.
 
-4. **MCP Tools available:**
+4. *MCP Tools available:*
    - Filesystem access for reading/writing files
    - Sequential thinking for complex reasoning
    - Web fetch for getting information from URLs
    - Memory for persistent context across sessions
 
-5. **Example workflows:**
+5. *Example workflows:*
    - Use `gptel-quick` (`C-c a q`) to explain code at cursor
    - Start a chat session to discuss complex problems
    - Use MCP tools to analyze files or fetch web content
    - Switch between backends using `C-c a G` menu
 
-* Org Mode Configuration
-
-Comprehensive Org mode setup for note-taking, task management, and literate programming.
-
-** Core Org Mode Setup
-
-#+begin_src emacs-lisp
-  ;; Org mode configuration
-  (setup (:package org)
-    (:prefix-map ch/org-insert-prefix-map "C-c C-r" org-mode-map
-                 ch/org-babel-prefix-map  "C-c C-v" org-mode-map)
-    (:with-map ch/org-insert-prefix-map
-      (:bind-auto "x" org-dynamic-block-insert-dblock
-                  "d" org-insert-drawer
-                  "@" org-cite-insert
-                  "<" org-insert-structure-template
-                  "|" org-table-create-or-convert-from-region
-                  "l" org-insert-link
-                  "M-l" org-insert-last-stored-link
-                  "C-M-l" org-insert-all-links))
-    (:with-map ch/notes-prefix-map
-      (:bind-auto "C-l" org-store-link))
-    (:with-map ch/notes-clock-prefix-map
-      (:bind-auto "e" org-clock-modify-effort-estimate
-                  "d" org-clock-display
-                  "j" org-clock-goto
-                  "k" org-clock-cancel
-                  "l" org-clock-in-last
-                  "i" org-clock-in
-                  "o" org-clock-out
-                  "r" org-resolve-clocks
-                  "-" org-timer-item
-                  "," org-timer
-                  "M-," org-timer-pause-or-continue
-                  ";" org-timer-set-timer
-                  "C-s" org-timer-start
-                  "s" org-timer-stop))
-    (:with-map org-mode-map
-      (:unbind "C-," "C-'")
-      (:bind "M-j" org-next-visible-heading
-             "M-k" org-previous-visible-heading
-             "C-c M-h" outline-up-heading
-             "C-c M-j" org-next-visible-heading
-             "C-c M-k" org-previous-visible-heading
-             "C-c C-a" org-attach
-             "C-c C-q" org-set-tags-command
-             "C-c C-z" org-add-note
-             "C-c C-s" org-schedule
-             "C-c C-d" org-deadline
-             "C-c C-t" org-todo
-             "C-c C-;" org-id-get-create
-             "C-c C-x p" org-set-property
-             "C-c C-x C-d" org-decrypt-entry
-             "C-c C-x C-f" org-emphasize
-             "C-c C-x M-d" org-encrypt-entry
-             "C-c C-e" org-export-dispatch
-             "C-c ^" org-sort
-             "C-c ," org-priority
-             "C-c <" org-set-effort
-             "C-c ." org-time-stamp
-             "C-c C-." org-time-stamp-inactive
-             "C-c C-w" org-refile
-             "C-c C-M-w" org-refile-reverse))
-    (:option org-archive-location "./archive/%s_archive::"
-             org-return-follows-link t
-             org-insert-heading-respect-content nil
-             org-catch-invisible-edits 'show-and-error
-             org-read-date-prefer-future nil
-             org-src-preserve-indentation t
-             org-enforce-todo-checkbox-dependencies t
-             org-enforce-todo-dependencies t
-             org-hide-leading-stars t
-             org-auto-align-tags t
-             org-tags-column 0
-             org-ellipsis "…"
-             org-cycle-inline-images-display t
-             org-startup-with-latex-preview t
-             org-startup-with-inline-images t
-             org-startup-indented t
-             org-startup-folded 'show2levels
-             org-hide-emphasis-markers t
-             org-pretty-entities t
-             org-pretty-entities-include-sub-superscripts nil
-             org-id-method 'ts)
-    (:when-loaded
-      ;; Setting up blocks to match the background
-      (set-face-background 'org-block (face-background 'default))
-      (set-face-background 'org-block-begin-line (face-background 'default))
-      (set-face-background 'org-block-end-line (face-background 'default))))
-
-  ;; Org mode hydras for navigation
-  (setup (:package hydra)
-    (:when-loaded
-      (defhydra org-mode-block-hydra (nil "")
-        "Block Navigation"
-        ("k" org-previous-block)
-        ("j" org-next-block)
-        ("C-k" org-previous-block)
-        ("C-j" org-next-block)
-        ("q" nil "Quit" :bind nil :exit t :color red))
-      
-      (defhydra org-mode-link-hydra (nil "")
-        "Link Navigation"
-        ("k" org-previous-link)
-        ("j" org-next-link)
-        ("C-k" org-previous-link)
-        ("C-j" org-next-link)
-        ("q" nil "Quit" :bind nil :exit t :color red))
-      
-      (defhydra org-mode-element-hydra (nil "")
-        "Element Navigation"
-        ("k" org-up-element)
-        ("j" org-down-element)
-        ("C-k" org-up-element)
-        ("C-j" org-down-element)
-        ("q" nil "Quit" :bind nil :exit t :color red))
-      
-      (defhydra org-mode-heading-hydra (nil "")
-        "Header Navigation"
-        ("j" org-next-visible-heading)
-        ("k" org-previous-visible-heading)
-        ("M-h" outline-up-heading)
-        ("M-j" org-next-visible-heading)
-        ("M-k" org-previous-visible-heading)
-        ("q" nil "Quit" :bind nil :exit t :color red))
-      
-      ;; Bind hydras to org-mode-map
-      (define-key org-mode-map (kbd "C-c C-x k") 'org-mode-block-hydra/org-previous-block)
-      (define-key org-mode-map (kbd "C-c C-x j") 'org-mode-block-hydra/org-next-block)
-      (define-key org-mode-map (kbd "C-c C-x C-k") 'org-mode-element-hydra/org-up-element)
-      (define-key org-mode-map (kbd "C-c C-x C-j") 'org-mode-element-hydra/org-down-element)
-      (define-key org-mode-map (kbd "C-c C-x M-k") 'org-mode-link-hydra/org-previous-link)
-      (define-key org-mode-map (kbd "C-c C-x M-j") 'org-mode-link-hydra/org-next-link)))
-#+end_src
-
-** Org Mode Appearance
-
-#+begin_src emacs-lisp
-  ;; Org appear - toggle visibility of hidden elements
-  (setup (:package org-appear)
-    (:hook-into org-mode)
-    (:option org-appear-autolinks t))
-
-  ;; Org modern - modern org mode appearance
-  (setup (:package org-modern)
-    (:hook-into org-mode)
-    (:option org-modern-hide-stars nil
-             org-modern-star 'fold
-             org-modern-table nil
-             org-modern-block-name '(" " . " ")
-             org-modern-list
-             '((?- . "-")
-               (?* . "•")
-               (?+ . "‣"))
-             org-modern-priority
-             (quote ((?A . " ")
-                     (?B . " ")
-                     (?C . " ")
-                     (?D . " ")
-                     (?E . " ")))
-             org-modern-todo-faces
-             (quote (("TODO" :background "tangerine" :foreground "white")
-                     ("NEXT" :background "maroon" :foreground "white")
-                     ("HOLD" :background "white" :foreground "orange")
-                     ("DONE" :background "black" :foreground "green")
-                     ("KILL" :background "black" :foreground "red")
-                     ("DRAFT" :background "tangerine" :foreground "white")
-                     ("REVIEW" :background "white" :foreground "orange")
-                     ("" :background "black" :foreground "green")))))
-
-  ;; Org modern indent - pretty code blocks in org-indent-mode
-  (setup (:package org-modern-indent)
-    (:load-after org-modern)
-    (:when-loaded
-      (add-hook 'org-mode-hook #'org-modern-indent-mode 90)))
-#+end_src
-
-* Development Tools
-
-Language server protocol and development environment setup.
-
-** Language Server Protocol (LSP)
-
-#+begin_src emacs-lisp
-  ;; Eglot - built-in LSP client
-  (setup eglot
-    (:also-load jsonrpc)
-    (:with-hook prog-mode-hook
-      (:hook eglot-ensure))
-    (:with-hook eglot-managed-mode-hook
-      (:hook (lambda ()
-               ;; Show flymake diagnostics first.
-               (setq eldoc-documentation-functions
-                     (cons #'flymake-eldoc-function (remove #'flymake-eldoc-function eldoc-documentation-functions)))
-               ;; Show all eldoc feedback.
-               (setq eldoc-documentation-strategy #'eldoc-documentation-compose))))
-    (:with-map ch/code-prefix-map
-      (:bind-auto "l" ch/eglot-toggle
-                  "a" eglot-code-actions
-                  "f" eglot-format-buffer
-                  "r" eglot-rename
-                  "C-d" eglot-find-declaration
-                  "d" eglot-find-implementation))
-    (:with-mode eglot--managed-mode
-      (:when-loaded
-        (:local-hook before-save-hook eglot-format)))
-    (:option (append* completion-category-overrides) '((eglot (styles orderless))
-                                                       (eglot-capf (styles orderless)))
-             eglot-report-progress nil
-             eglot-autoshutdown t
-             eglot-confirm-server-edits nil
-             eglot-sync-connect nil)
-    (:when-loaded
-      (defun ch/eglot-toggle ()
-        "Toggle eglot for the current buffer"
-        (interactive)
-        (if (eglot-managed-p) (call-interactively #'eglot-shutdown)
-          (eglot-ensure)))))
-
-  ;; JSONRPC optimizations
-  (setup jsonrpc
-    (:when-loaded
-      ;; Optimizations for eglot
-      (:advice jsonrpc--log-event :override ignore)))
-#+end_src
-
-** Code Quality and Diagnostics
-
-#+begin_src emacs-lisp
-  ;; Flymake - built-in diagnostics
-  (setup flymake
-    (:hook-into after-init-hook)
-    (:with-map ch/code-prefix-map
-      (:bind-auto "e" flymake-show-project-diagnostics
-                  "M-n" flymake-goto-next-error
-                  "M-p" flymake-goto-prev-error)))
-
-  ;; Flyspell - spell checking
-  (setup flyspell
-    (:hook-into text-mode-hook)
-    (:unbind "C-," "C-;"))
-
-  ;; GPG support
-  (setup epg-config
-    (:option epg-pinentry-mode 'loopback))
-
-  ;; Email decoding
-  (setup mm-decode
-    (:when-loaded
-      (:option (append* mm-discouraged-alternatives) '("text/richtext" "text/html"))))
-#+end_src
-
-#+begin_src emacs-lisp
-;; Configuration validation
-(defun validate-emacs-config ()
-  "Validate that the Emacs configuration is working correctly."
-  (interactive)
-  (message "Validating Emacs configuration...")
-  
-  ;; Test basic functionality
-  (when (featurep 'setup)
-    (message "✓ setup.el loaded successfully"))
-  
-  ;; Test feature loading
-  (let ((features '(:email :latex :hledger :khal :hunspell :pass)))
-    (dolist (feature features)
-      (when (featurep (intern (substring (symbol-name feature) 1)))
-        (message "✓ Feature %s loaded" feature))))
-  
-  (message "Configuration validation complete"))
-
-;; Performance monitoring
-(defun emacs-startup-time ()
-  "Display Emacs startup time."
-  (interactive)
-  (message "Emacs started in %.2f seconds"
-           (float-time (time-subtract after-init-time before-init-time))))
-#+end_src
-
-* References and Inspiration
+* TODO References and Inspiration
+- Note taken on [2025-09-21 Sun 19:49] \\
+  Expand on inspirations (ie. mention doom emacs, neovim, terlar, akirak, Sacha Chu, System Crafters, etc.)
 This configuration draws inspiration from:
 
 # TODO Link each of these
@@ -1672,3 +3109,5 @@ This configuration draws inspiration from:
 - *Tecosaur's Emacs Config*: Well-organized Doom Emacs configuration  
 - *cmacrae/configs*: Another emacs-twist based configuration
 - *SystemCrafters*: Excellent Emacs tutorials and videos
+
+#  LocalWords:  minibuffer keybinds

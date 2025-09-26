@@ -5,10 +5,7 @@
   description = "My Nightmare of an Emacs Configuration, powered by emacs-twist/twist.nix";
 
   inputs = {
-    # Nixpkgs
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.05";
-    nixpkgs.follows = "nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     systems.url = "github:nix-systems/default";
 
     # Configuration Framework
@@ -17,14 +14,9 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
+    # This flake exports a homeManager Module
     home-manager = {
       url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Secrets Managagement
-    sops-nix = {
-      url = "github:mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

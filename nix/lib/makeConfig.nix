@@ -67,10 +67,10 @@ in
       extraSiteStartElisp = ''
         (add-to-list 'treesit-extra-load-path "${treeSitterLoadPath}/")
       '';
-    }).overrideScope
-      (_final: prev: {
-        elispPackages = prev.elispPackages.overrideScope (import ../twist/package-overrides.nix {
-          inherit inputs pkgs;
-        });
+    }).overrideScope (final: prev: {
+      elispPackages = prev.elispPackages.overrideScope (import ../twist/package-overrides.nix {
+        inherit inputs pkgs;
       });
+    });
 }
+

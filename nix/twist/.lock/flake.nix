@@ -1,10 +1,28 @@
 {
   description = "THIS IS AN AUTO-GENERATED FILE. PLEASE DON'T EDIT IT MANUALLY.";
   inputs = {
+    auctex = {
+      flake = false;
+      ref = "main";
+      type = "git";
+      url = "https://git.savannah.gnu.org/git/auctex.git";
+    };
     avy = {
       flake = false;
       owner = "abo-abo";
       repo = "avy";
+      type = "github";
+    };
+    calibredb = {
+      flake = false;
+      owner = "chenyanming";
+      repo = "calibredb.el";
+      type = "github";
+    };
+    cape = {
+      flake = false;
+      owner = "minad";
+      repo = "cape";
       type = "github";
     };
     catppuccin-theme = {
@@ -13,10 +31,22 @@
       repo = "emacs";
       type = "github";
     };
+    closql = {
+      flake = false;
+      owner = "magit";
+      repo = "closql";
+      type = "github";
+    };
     compat = {
       flake = false;
       owner = "emacs-compat";
       repo = "compat";
+      type = "github";
+    };
+    cond-let = {
+      flake = false;
+      owner = "tarsius";
+      repo = "cond-let";
       type = "github";
     };
     consult = {
@@ -25,16 +55,69 @@
       repo = "consult";
       type = "github";
     };
+    corfu = {
+      flake = false;
+      owner = "minad";
+      repo = "corfu";
+      type = "github";
+    };
+    corfu-terminal = {
+      flake = false;
+      type = "git";
+      url = "https://codeberg.org/akib/emacs-corfu-terminal";
+    };
     dash = {
       flake = false;
       owner = "magnars";
       repo = "dash.el";
       type = "github";
     };
+    dashboard = {
+      flake = false;
+      owner = "emacs-dashboard";
+      repo = "emacs-dashboard";
+      type = "github";
+    };
+    denote = {
+      flake = false;
+      owner = "protesilaos";
+      repo = "denote";
+      type = "github";
+    };
+    dirvish = {
+      flake = false;
+      owner = "alexluigit";
+      repo = "dirvish";
+      type = "github";
+    };
+    dockerfile-mode = {
+      flake = false;
+      owner = "spotify";
+      repo = "dockerfile-mode";
+      type = "github";
+    };
+    doom-modeline = {
+      flake = false;
+      owner = "seagle0128";
+      repo = "doom-modeline";
+      type = "github";
+    };
     elisp-dev-mcp = {
       flake = false;
       owner = "laurynas-biveinis";
       repo = "elisp-dev-mcp";
+      type = "github";
+    };
+    elisp-refs = {
+      flake = false;
+      owner = "Wilfred";
+      repo = "elisp-refs";
+      type = "github";
+    };
+    emacsql = {
+      flake = false;
+      owner = "magit";
+      repo = "emacsql";
       type = "github";
     };
     embark = {
@@ -49,16 +132,100 @@
       repo = "embark";
       type = "github";
     };
+    ement = {
+      flake = false;
+      owner = "alphapapa";
+      repo = "ement.el";
+      type = "github";
+    };
+    engrave-faces = {
+      flake = false;
+      owner = "tecosaur";
+      repo = "engrave-faces";
+      type = "github";
+    };
+    envrc = {
+      flake = false;
+      owner = "purcell";
+      repo = "envrc";
+      type = "github";
+    };
+    esxml = {
+      flake = false;
+      owner = "tali713";
+      repo = "esxml";
+      type = "github";
+    };
+    "f" = {
+      flake = false;
+      owner = "rejeep";
+      repo = "f.el";
+      type = "github";
+    };
+    flymake-easy = {
+      flake = false;
+      owner = "purcell";
+      repo = "flymake-easy";
+      type = "github";
+    };
+    flymake-haskell-multi = {
+      flake = false;
+      owner = "purcell";
+      repo = "flymake-haskell-multi";
+      type = "github";
+    };
+    flymake-hledger = {
+      flake = false;
+      owner = "DamienCassou";
+      repo = "flymake-hledger";
+      type = "github";
+    };
+    forge = {
+      flake = false;
+      owner = "magit";
+      repo = "forge";
+      type = "github";
+    };
+    fullframe = {
+      flake = false;
+      owner = "~tomterl";
+      repo = "fullframe";
+      type = "sourcehut";
+    };
     gcmh = {
       flake = false;
       owner = "koral";
       repo = "gcmh";
       type = "gitlab";
     };
+    ghub = {
+      flake = false;
+      owner = "magit";
+      repo = "ghub";
+      type = "github";
+    };
     gptel = {
       flake = false;
       owner = "karthink";
       repo = "gptel";
+      type = "github";
+    };
+    graphviz-dot-mode = {
+      flake = false;
+      owner = "ppareit";
+      repo = "graphviz-dot-mode";
+      type = "github";
+    };
+    haskell-mode = {
+      flake = false;
+      owner = "haskell";
+      repo = "haskell-mode";
+      type = "github";
+    };
+    helpful = {
+      flake = false;
+      owner = "Wilfred";
+      repo = "helpful";
       type = "github";
     };
     hl-todo = {
@@ -79,28 +246,58 @@
       repo = "htmlize";
       type = "github";
     };
-    hydra = {
+    inheritenv = {
       flake = false;
-      owner = "abo-abo";
-      repo = "hydra";
+      owner = "purcell";
+      repo = "inheritenv";
       type = "github";
     };
-    khalel = {
+    jinx = {
       flake = false;
-      owner = "hperrey";
-      repo = "khalel";
-      type = "gitlab";
+      owner = "minad";
+      repo = "jinx";
+      type = "github";
     };
-    lv = {
+    just-mode = {
       flake = false;
-      owner = "abo-abo";
-      repo = "hydra";
+      owner = "leon-barrett";
+      repo = "just-mode.el";
+      type = "github";
+    };
+    kotlin-mode = {
+      flake = false;
+      owner = "Emacs-Kotlin-Mode-Maintainers";
+      repo = "kotlin-mode";
+      type = "github";
+    };
+    llama = {
+      flake = false;
+      owner = "tarsius";
+      repo = "llama";
+      type = "github";
+    };
+    magit = {
+      flake = false;
+      owner = "magit";
+      repo = "magit";
+      type = "github";
+    };
+    magit-section = {
+      flake = false;
+      owner = "magit";
+      repo = "magit";
       type = "github";
     };
     marginalia = {
       flake = false;
       owner = "minad";
       repo = "marginalia";
+      type = "github";
+    };
+    markdown-mode = {
+      flake = false;
+      owner = "jrblevin";
+      repo = "markdown-mode";
       type = "github";
     };
     mcp = {
@@ -115,16 +312,10 @@
       repo = "mcp-server-lib.el";
       type = "github";
     };
-    meow = {
+    mermaid-mode = {
       flake = false;
-      owner = "meow-edit";
-      repo = "meow";
-      type = "github";
-    };
-    mini-modeline = {
-      flake = false;
-      owner = "kiennq";
-      repo = "emacs-mini-modeline";
+      owner = "abrochard";
+      repo = "mermaid-mode";
       type = "github";
     };
     mixed-pitch = {
@@ -137,6 +328,41 @@
       flake = false;
       owner = "djcb";
       repo = "mu";
+      type = "github";
+    };
+    nerd-icons = {
+      flake = false;
+      owner = "rainstormstudio";
+      repo = "nerd-icons.el";
+      type = "github";
+    };
+    nix-haskell-mode = {
+      flake = false;
+      owner = "matthewbauer";
+      repo = "nix-haskell-mode";
+      type = "github";
+    };
+    nix-mode = {
+      flake = false;
+      owner = "NixOS";
+      repo = "nix-mode";
+      type = "github";
+    };
+    nov = {
+      flake = false;
+      type = "git";
+      url = "https://depp.brause.cc/nov.el.git";
+    };
+    ob-duckdb = {
+      flake = false;
+      owner = "smurp";
+      repo = "ob-duckdb";
+      type = "github";
+    };
+    ob-mermaid = {
+      flake = false;
+      owner = "arnm";
+      repo = "ob-mermaid";
       type = "github";
     };
     orderless = {
@@ -170,6 +396,30 @@
       repo = "org-modern-indent";
       type = "github";
     };
+    org-noter = {
+      flake = false;
+      owner = "org-noter";
+      repo = "org-noter";
+      type = "github";
+    };
+    pdf-tools = {
+      flake = false;
+      owner = "vedang";
+      repo = "pdf-tools";
+      type = "github";
+    };
+    plz = {
+      flake = false;
+      owner = "alphapapa";
+      ref = "stable";
+      repo = "plz.el";
+      type = "github";
+    };
+    popon = {
+      flake = false;
+      type = "git";
+      url = "https://codeberg.org/akib/emacs-popon";
+    };
     popup = {
       flake = false;
       owner = "auto-complete";
@@ -182,15 +432,125 @@
       repo = "rainbow-delimiters";
       type = "github";
     };
+    repl-toggle = {
+      flake = false;
+      owner = "~tomterl";
+      repo = "repl-toggle";
+      type = "sourcehut";
+    };
+    request = {
+      flake = false;
+      owner = "tkf";
+      repo = "emacs-request";
+      type = "github";
+    };
+    "s" = {
+      flake = false;
+      owner = "magnars";
+      repo = "s.el";
+      type = "github";
+    };
     setup = {
       flake = false;
       type = "git";
       url = "https://codeberg.org/pkal/setup.el";
     };
+    shrink-path = {
+      flake = false;
+      owner = "bennya";
+      repo = "shrink-path.el";
+      type = "gitlab";
+    };
+    surround = {
+      flake = false;
+      owner = "mkleehammer";
+      repo = "surround";
+      type = "github";
+    };
+    svg-lib = {
+      flake = false;
+      owner = "rougier";
+      repo = "svg-lib";
+      type = "github";
+    };
+    tablist = {
+      flake = false;
+      owner = "emacsorphanage";
+      repo = "tablist";
+      type = "github";
+    };
+    taxy = {
+      flake = false;
+      owner = "alphapapa";
+      ref = "stable";
+      repo = "taxy.el";
+      type = "github";
+    };
+    taxy-magit-section = {
+      flake = false;
+      owner = "alphapapa";
+      ref = "package/taxy-magit-section";
+      repo = "taxy.el";
+      type = "github";
+    };
+    tempel = {
+      flake = false;
+      owner = "minad";
+      repo = "tempel";
+      type = "github";
+    };
+    tempel-collection = {
+      flake = false;
+      owner = "Crandel";
+      repo = "tempel-collection";
+      type = "github";
+    };
+    transient = {
+      flake = false;
+      owner = "magit";
+      repo = "transient";
+      type = "github";
+    };
+    treepy = {
+      flake = false;
+      owner = "volrath";
+      repo = "treepy.el";
+      type = "github";
+    };
     vertico = {
       flake = false;
       owner = "minad";
       repo = "vertico";
+      type = "github";
+    };
+    vterm = {
+      flake = false;
+      owner = "akermu";
+      repo = "emacs-libvterm";
+      type = "github";
+    };
+    websocket = {
+      flake = false;
+      owner = "ahyatt";
+      repo = "emacs-websocket";
+      type = "github";
+    };
+    with-editor = {
+      flake = false;
+      owner = "magit";
+      repo = "with-editor";
+      type = "github";
+    };
+    yafolding = {
+      flake = false;
+      owner = "emacsorphanage";
+      repo = "yafolding";
+      type = "github";
+    };
+    yaml = {
+      flake = false;
+      owner = "zkry";
+      repo = "yaml.el";
       type = "github";
     };
   };
