@@ -2,8 +2,22 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 { pkgs, ... }:
-final: prev: {
-  inherit (pkgs.emacsPackages) emms;
+final: prev:
+let
+  # HACK Listen I don't love this way of doing it either but it works
+  overlayedFromNixpkgs =
+    pkgName:
+    extraOverrides:
+    pkgs.emacsPackages.${pkgName}.overrideAttrs (o: extraOverrides // {
+      postInstall = (o.postInstall or "") + "\n" + ''
+        mv $out/share/emacs/site-lisp/elpa/${o.pname}-${o.version}/* "$out/share/emacs/site-lisp/"
+        rmdir -p --ignore-fail-on-non-empty "$out/share/emacs/site-lisp/elpa/${o.pname}-${o.version}/"
+      '';
+    });
+in
+{
+  emms = overlayedFromNixpkgs "emms" { };
+  auctex = overlayedFromNixpkgs "auctex" { };
 
   forge = prev.forge.overrideAttrs (o: {
     buildInputs = o.buildInputs ++ (with pkgs; [ git ]);
@@ -24,6 +38,7 @@ final: prev: {
     ]);
   });
 
+
   jinx = prev.jinx.overrideAttrs (o:
     let
       libExt = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
@@ -40,14 +55,11 @@ final: prev: {
         $CC -shared -o jinx-mod${libExt} jinx-mod.c -lenchant-2
       '';
 
-      postInstall =
-        (o.postInstall or "")
-        + "\n"
-        + ''
-          outd=$(echo $out/share/emacs/site-lisp/)
-          install -m444 --target-directory=$outd jinx-mod${libExt}
-          rm $outd/jinx-mod.c $outd/emacs-module.h
-        '';
+      postInstall = (o.postInstall or "") + "\n" + ''
+        outd=$(echo $out/share/emacs/site-lisp/)
+        install -m444 --target-directory=$outd jinx-mod${libExt}
+        rm $outd/jinx-mod.c $outd/emacs-module.h
+      '';
     }
   );
 
@@ -129,3 +141,4 @@ final: prev: {
   });
 
 }
+

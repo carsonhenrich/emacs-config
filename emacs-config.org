@@ -261,7 +261,7 @@ These macros will be used throughout the configuration for common patterns.
             :repeatable t
             :indent 1
             `(with-eval-after-load 'org
-               (:option (append org-src-lang-modes) (cons ,lang '(intern (s-replace-regex (rx "-mode" eos) "" (symbol-name ,(setup-get 'mode)))))))))
+               (:option (append org-src-lang-modes) (cons ,lang (intern (replace-regexp-in-string (rx "-mode" eos) "" (symbol-name ',(setup-get 'mode)))))))))
 (eval-when-compile
   (defsetup :mode-repl (repl-fn)
                         "Add an entry to `rtog/mode-repl-alist'."
@@ -393,55 +393,68 @@ Standard directory setup using XDG environment variables.
 
 #+begin_src emacs-lisp
   ;; Data and cache directories
-  (eval-and-compile
-    (defvar data-dir
-      (if (getenv "XDG_DATA_HOME")
-          (concat (getenv "XDG_DATA_HOME") "/emacs/")
-        (expand-file-name "~/.local/share/emacs/"))
-      "Directory for data.")
+(defcustom data-dir
+  (if (getenv "XDG_DATA_HOME")
+      (concat (getenv "XDG_DATA_HOME") "/emacs/")
+    (expand-file-name "~/.local/share/emacs/"))
+  "Directory for data."
+  :type 'directory)
 
-    (defvar cache-dir
-      (if (getenv "XDG_CACHE_HOME")
-          (concat (getenv "XDG_CACHE_HOME") "/emacs/")
-        (expand-file-name "~/.cache/emacs/"))
-      "Directory for cache.")
+(defcustom cache-dir
+  (if (getenv "XDG_CACHE_HOME")
+      (concat (getenv "XDG_CACHE_HOME") "/emacs/")
+    (expand-file-name "~/.cache/emacs/"))
+  "Directory for cache."
+  :type 'directory)
 
-    (defvar pictures-dir
-      (or (getenv "XDG_PICTURES_DIR")
-          (expand-file-name "~/Pictures/"))
-      "Directory for pictures."))
+(defcustom pictures-dir
+  (or (getenv "XDG_PICTURES_DIR")
+      (expand-file-name "~/Pictures/"))
+  "Directory for pictures."
+  :type 'directory)
 
-  ;; Org and project directories
-  (setopt org-directory (or (getenv "XDG_ORG_DIR") (file-truename "~/Org")))
-
-  (defcustom ch/org-capture-email-tag "EMAIL"
-    "Tag to be added to captures created from emails"
-    :type 'string)
-
-  (defcustom project-directory (or (getenv "XDG_SRC_DIR") (file-truename "~/Src"))
+(defcustom project-directory
+  (or (getenv "XDG_SRC_DIR")
+	  (file-truename "~/Src"))
     "The default directory in which to place new projects"
     :type 'directory)
 
-  (defcustom calendar-directory (or (getenv "XDG_CAL_DIR") (file-truename "~/.caldir"))
+(defcustom calendar-directory
+  (or (getenv "XDG_CAL_DIR")
+	  (file-truename "~/.caldir"))
     "The default directory in which calendars are synced"
     :type 'directory)
 
-  (defcustom mail-directory (or (getenv "XDG_MAIL_DIR") (file-truename "~/.maildir"))
+(defcustom mail-directory
+  (or (getenv "XDG_MAIL_DIR")
+	  (file-truename "~/.maildir"))
     "The default directory in which emails are synced"
     :type 'directory)
 
-  (defcustom mount-directory (or (getenv "XDG_MOUNT_DIR") (file-truename "~/Mount"))
+(defcustom mount-directory
+  (or (getenv "XDG_MOUNT_DIR")
+	  (file-truename "~/Mount"))
     "The default directory in which drives are typically mounted"
     :type 'directory)
 
-  (defcustom org-agenda-directory (expand-file-name "agenda/" org-directory)
-    "The Directory in which to place agenda files"
-    :type 'directory)
+ ;; Org directories
 
-  (defcustom org-calendar-directory (expand-file-name "calendars" org-agenda-directory)
-    "The Directory in which Calendars will be synced"
-    :type 'directory)
-#+end_src
+(setopt org-directory
+		(or (getenv "XDG_ORG_DIR")
+			(file-truename "~/Documents/notes")))
+
+;; TODO Do I even want this? I think I'd rather just put TODOs in any note file,
+;; but that might take a while to load the agenda or mobile app, idk
+;; (defcustom org-agenda-directory
+;;   (expand-file-name "agenda/" org-directory)
+;;   "The Directory in which to place agenda files"
+;;   :type 'directory)
+
+(defcustom org-calendar-directory
+  (expand-file-name "org-calendars" calendar-directory)
+  "The Directory in which Calendars will be synced"
+  :type 'directory)
+ #+end_src
 
 ** Keymaps and Keybinding Interface
 
@@ -667,7 +680,9 @@ interaction with emacs.
 
 	 ;; If I'm running a function, please let me, thx
 	 disabled-command-function nil
-     
+
+	 ;; Memory is free, if I asked you to do something dumb, let me be stupid
+	 async-shell-command-buffer 'new-buffer
      ;; Better window management
      split-width-threshold 160
      split-height-threshold 60
@@ -786,7 +801,7 @@ Jump to any text visible on the screen, and optionally perform some action.
                                               t))))
 #+end_src
 
-*** DONE Minibuffer and Minibuffer Completion
+*** Minibuffer and Minibuffer Completion
 CLOSED: [2025-09-22 Mon 01:00]
 :LOGBOOK:
 - State "DONE"       from              [2025-09-22 Mon 01:00]
@@ -1310,7 +1325,13 @@ Basic utilities that enhance the Emacs experience.
 
 (setup (:package dashboard)
   (dashboard-setup-startup-hook)
-  (:option initial-buffer-choice
+  (:with-map ch/apps-prefix-map
+	(:bind-auto "d" dashboard-open))
+  (:option dashboard-items '((agenda . 15)(bookmarks . 5)(recents . 5)(projects . 5))
+		   dashboard-icon-type 'nerd-icons
+		   dashboard-navigation-cycle t
+		   dashboard-week-agenda nil
+		   initial-buffer-choice
 		   (lambda () (get-buffer-create dashboard-buffer-name))))
 #+end_src
 *** [[https://github.com/magit/magit][magit]]
@@ -1363,6 +1384,9 @@ my file explorer is too good to give up.
     (:bind-auto "f" dirvish))
 
   (:option dirvish-side-auto-close t
+           dirvish-reuse-session t
+		   dirvish-peek-key 'any
+		   dirvish-large-directory-threshold 20000
            dirvish-subtree-state-style 'nerd
            dirvish-mode-line-format '(:left (sort symlink) :right (omit yank index))
            dirvish-attributes '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg)
@@ -1398,7 +1422,6 @@ my file explorer is too good to give up.
            "C-c C-v" #'dirvish-vc-menu
            "C-c C-l" #'dirvish-ls-switches-menu
            "C-c C-s" #'dirvish-setup-menu
-           "C-c C-e" #'dirvish-emerge-menu
            "C-c C-j" #'dirvish-fd-jump))
 
   (:when-loaded
@@ -1411,25 +1434,70 @@ my file explorer is too good to give up.
 
 	(push 'eza dirvish-preview-dispatchers))
   )
+
+(setup dirvish-emerge
+  (:hook-into dirvish-setup-hook)
+  (:with-map dirvish-mode-map
+	(:bind-auto "C-c C-e" dirvish-emerge-menu))
+  (:option dirvish-emerge-groups '(("Recent files"  (predicate . recent-files-2h))
+								   ("Plaintext"     (extenstions "md" "txt" "org"))
+								   ("Documents"     (extensions "pdf" "tex" "bib" "epub"))
+								   ("Video"         (extensions "mp4" "mkv" "webm"))
+								   ("Pictures"      (extensions "jpg" "png" "svg" "gif"))
+								   ("Audio"         (extensions "mp3" "flac" "wav" "ape" "aac"))
+								   ("Archives"      (extensions "gz" "rar" "zip")))
+			 )
+	)
 #+end_src
 
 *** [[https://github.com/chenyanming/calibredb.el][calibredb.el]] :@docs:
+
+Truly an amazing package for connecting to Calibre and other OPDS Servers. See
+[[Media Modes]] for supporting different document types.
+
 #+begin_src emacs-lisp
 (setup (:package calibredb)
   (:load-after org)
+  (:with-map calibredb-search-mode-map
+	(:bind "f" calibredb-add-format))
   (:with-map ch/apps-prefix-map
 	(:bind-auto "l" calibredb))
-  (:option calibredb-root-dir "~/Documents/Calibre Library"
+  (:option calibredb-size-show t
+		   calibredb-format-nerd-icons t
+           calibredb-root-dir "~/Documents/Calibre Library"
 		   calibredb-db-dir (expand-file-name "metadata.db" calibredb-root-dir) ;; for folder driver metadata: it should be .metadata.calibre
 		   calibredb-search-page-max-rows 100
+		   calibredb-id-width 4
+		   calibredb-format-width 0
+		   calibredb-tag-width  30
+		   calibredb-title-width  50
+		   calibredb-author-width 20
+		   calibredb-comment-width 0
+		   calibredb-date-width 10
+		   calibredb-virtual-library-alist
+		   `(("School" ."Classes"))
 		   calibredb-library-alist
 		   `((,calibredb-root-dir (name . "Calibre")) ;; with name
 			 ("http://arxiv.maplepop.com/catalog/" (name . "arxiv"))
-			 ("https://m.gutenberg.org/ebooks.opds/" (name . "Gutenberg")))
+			 ("http://bookserver.archive.org/catalog/" (name . "Internet Archive"))
+			 ("https://m.gutenberg.org/ebooks.opds/" (name . "Gutenberg"))
+			 ("http://www.baenebooks.com/stanza.aspx" (name . "Baen Ebooks"))
+			 ("http://opds.oreilly.com/opds/" (name . "O'Reilly"))
+			 ("https://zlibrary-asia.se/" (name . "Zlibrary"))
+			 ("https://theanarchistlibrary.org/opds" (name . "Anarchist's Library"))
+			 ("https://ws-export.wmcloud.org/opds/en/Ready_for_export.xml" (name . "WikiSource"))
+			 ("http://srv.manybooks.net/opds/index.php" (name . "ManyBooks"))
+			 )
 		   )
+	;; TODO Investigate org-ref https://github.com/jkitchin/org-ref
+	;; Output BibTex file to be used with org-ref
+  ;; (:when-loaded
+	;; (require 'org-ref)
+	;; (setq calibredb-ref-default-bibliography (concat (file-name-as-directory calibredb-root-dir) "catalog.bib"))
+	;; (add-to-list 'org-ref-default-bibliography calibredb-ref-default-bibliography)
+	;; (setq org-ref-get-pdf-filename-function 'org-ref-get-mendeley-filename))
   )
 #+end_src
-
 * TODO Editing Tools
 ** TODO Keeping Track of Comment TODOs
 
@@ -1454,7 +1522,6 @@ my file explorer is too good to give up.
 
   ;; TODO This doesn't actually seem to add diagnostics
   (add-hook 'flymake-diagnostic-functions #'hl-todo-flymake)
-  
   (:option hl-todo-color-background nil
            hl-todo-highlight-punctuation ":"
            hl-todo-wrap-movement t
@@ -1538,7 +1605,6 @@ back-end.
 #+begin_src emacs-lisp
 (setup (:package git-gutter)
   (global-git-gutter-mode 1)
-  (git-gutter:linenum-setup)
   (:with-map ch/code-prefix-map
 	(:bind-auto "n" git-gutter:next-hunk
 				"p" git-gutter:previous-hunk
@@ -1547,12 +1613,12 @@ back-end.
 				))
   (defvar-keymap git-gutter-repeat-map
     :repeat ((:exit git-gutter:mark-hunk))
-	"n" git-gutter:next-hunk
-	"p" git-gutter:previous-hunk
-	"=" git-gutter:popup-hunk
-	"s" git-gutter:stage-hunk
-	"v" git-gutter:revert-hunk
-	"SPC" git-gutter:mark-hunk)
+	"n"   #'git-gutter:next-hunk
+	"p"   #'git-gutter:previous-hunk
+	"="   #'git-gutter:popup-hunk
+	"s"   #'git-gutter:stage-hunk
+	"v"   #'git-gutter:revert-hunk
+	"SPC" #'git-gutter:mark-hunk)
   )
 #+end_src
 
@@ -1728,7 +1794,7 @@ the
 * TODO Org Mode Configuration
 
 Comprehensive Org mode setup for note-taking, task management, and literate programming.
-*** TODO Core Org Mode Setup
+*** Core Org Mode Setup
 #+begin_src emacs-lisp
 ;; Org mode configuration
 (setup (:package org)
@@ -1736,7 +1802,7 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
   (:with-map global-map
     (:bind-auto "C-c l" org-store-link
 				"C-c a" org-agenda
-				"C-c ." org-capture))
+				"C-c c" org-capture))
   (:when-loaded
 	(:prefix-map ch/org-insert-prefix-map "C-c C-r" org-mode-map
 				 ch/org-babel-prefix-map  "C-c C-v" org-mode-map))
@@ -1868,7 +1934,7 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
            org-id-method 'ts))
 #+end_src
 
-*** TODO Org Mode Appearance
+*** Org Mode Appearance
 
 #+begin_src emacs-lisp
 ;; Org appear - toggle visibility of hidden elements
@@ -1975,7 +2041,7 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
 
 (setup org-agenda
   (:load-after org)
-  (:require denote)
+  (:also-load denote)
   (:global "C-c a" org-agenda)
   (:hook +org-habit-resize-graph-h)
   (:option
@@ -2044,21 +2110,22 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
   (:when-loaded (:option (append org-modules) 'org-habit)))
 #+end_src
 
-**** org-super-agenda :ARCHIVE:
+**** org-super-agenda
 #+begin_src emacs-lisp
 (setup (:package org-super-agenda)
   (:hook-into org-agenda-mode-hook)
-  (:option org-agenda-category-icon-alist
-           `(("daily" ,(list (nerd-icons-faicon "nf-fa-list" :height 1.0)) nil nil :ascent center)
-             ("finances" ,(list (nerd-icons-faicon "nf-fa-usd" :height 1.0)) nil nil :ascent center)
-             ("calendar" ,(list (nerd-icons-faicon "nf-fa-calendar" :height 1.0)) nil nil :ascent center)
-             ("school" ,(list (nerd-icons-faicon "nf-fa-graduation_cap" :height 1.0)) nil nil :ascent center)
-             ("personal" ,(list (nerd-icons-faicon "nf-fa-user" :height 1.0)) nil nil :ascent center)
-             ("trans" ,(list (nerd-icons-faicon "nf-fa-transgender_alt" :height 1.0)) nil nil :ascent center)
-             ("hive" ,(list (nerd-icons-faicon "nf-fa-server" :height 1.0)) nil nil :ascent center)
-             ("emacs" ,(list (nerd-icons-faicon "nf-fa-file_code_o" :height 1.0)) nil nil :ascent center)
-             ("work" ,(list (nerd-icons-faicon "nf-fa-briefcase" :height 1.0)) nil nil :ascent center)
-             ("career" ,(list (nerd-icons-faicon "nf-fa-building_o" :height 1.0)) nil nil :ascent center))
+  (:option
+   ;; org-agenda-category-icon-alist
+   ;;         `(("daily" ,(list (nerd-icons-faicon "nf-fa-list" :height 1.0)) nil nil :ascent center)
+   ;;           ("finances" ,(list (nerd-icons-faicon "nf-fa-usd" :height 1.0)) nil nil :ascent center)
+   ;;           ("calendar" ,(list (nerd-icons-faicon "nf-fa-calendar" :height 1.0)) nil nil :ascent center)
+   ;;           ("school" ,(list (nerd-icons-faicon "nf-fa-graduation_cap" :height 1.0)) nil nil :ascent center)
+   ;;           ("personal" ,(list (nerd-icons-faicon "nf-fa-user" :height 1.0)) nil nil :ascent center)
+   ;;           ("trans" ,(list (nerd-icons-faicon "nf-fa-transgender_alt" :height 1.0)) nil nil :ascent center)
+   ;;           ("hive" ,(list (nerd-icons-faicon "nf-fa-server" :height 1.0)) nil nil :ascent center)
+   ;;           ("emacs" ,(list (nerd-icons-faicon "nf-fa-file_code_o" :height 1.0)) nil nil :ascent center)
+   ;;           ("work" ,(list (nerd-icons-faicon "nf-fa-briefcase" :height 1.0)) nil nil :ascent center)
+   ;;           ("career" ,(list (nerd-icons-faicon "nf-fa-building_o" :height 1.0)) nil nil :ascent center))
 
            org-agenda-prefix-format
            '((agenda . "%-1i %?-12t%-12s%-6e") (todo . "  %-5e %-1i") (tags . "%-1i") (search . "%-1i"))
@@ -2184,7 +2251,6 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
                                            (:tangle . "no")))
   )
 #+end_src
-  
 *** Org Workflow
 As workflows goes mine has definitely taken some time to get together and it has
 been made with the intention of being specialized to my needs. Those needs are
@@ -2205,6 +2271,7 @@ as follows:
   ;; of the documentation that comes with your package.  Evaluate:
   ;;
   ;;     (info "(denote) Sample configuration")
+  (:also-load denote-journal denote-org org-agenda)
   (:with-mode denote-fontify-links-mode-maybe
 	(:hook-into text-mode-hook))
   ;; Fontify in `denote-dired-directories'
@@ -2215,11 +2282,12 @@ as follows:
 	(:bind-auto "n" denote
 				"r" denote-rename-file
 				"R" denote-rename-file-using-front-matter
-				"l" denote-link
-				"L" denote-add-links
+				"i" denote-link-or-create
+				"I" denote-add-links
 				"q" denote-query-filenames-link
 				"Q" denote-query-contents-link
-				"b" denote-backlinks
+				"l" denote-find-link
+				"b" denote-find-backlink
 				"d" denote-dired
 				"g" denote-grep))
   
@@ -2231,8 +2299,10 @@ as follows:
   (:when-loaded (denote-rename-buffer-mode 1))
   
   (:option denote-directory (expand-file-name "~/Documents/notes/")
+		   (append org-agenda-files) denote-directory
 		   ;; Pick dates, where relevant, with Org's advanced interface:
 		   denote-date-prompt-use-org-read-date t
+		   denote-org-store-link-to-heading t
 		   denote-known-keywords
 		   '("meta" ;; Notes about notes
 			 "source" ;; Notes relating to a specific source, the source should be somehow linked
@@ -2246,7 +2316,67 @@ as follows:
 		   denote-excluded-keywords-regexp nil
 		   denote-rename-confirmations '(rewrite-front-matter modify-file-name)
 		   denote-save-buffers nil))
+
+
+(setup (:package consult-denote)
+  (:load-after consult denote)
+  (:with-map ch/notes-prefix-map
+	(:bind-auto "g" consult-denote-grep
+				"f" consult-denote-find))
+  (:when-loaded (consult-denote-mode 1))
+  (:option consult-denote-grep-command #'consult-ripgrep
+		   consult-denote-find-command #'consult-fd))
+
+;; TODO Investigate denote-explore https://lucidmanager.org/productivity/denote-explore/
+;; Provides facilities for accessing random notes, visualizing notes, cleaning things up, and looking at stats
+(setup (:package denote-journal)
+  (:with-map ch/notes-prefix-map
+	(:bind-auto "j" denote-journal-new-or-existing-entry
+		    "M-j" denote-journal-link-or-create-entry)
+	(:bind "C-j" calendar))
+  (:with-hook calendar-mode-hook (:hook denote-journal-calendar-mode))
+  (:option denote-journal-directory (expand-file-name "journal" denote-directory)
+		   (append org-agenda-files) denote-journal-directory
+		   denote-journal-keyword "journal"
+		   denote-journal-interval 'daily
+		   denote-journal-title-format 'day-date-month-year)
+  (:require org-capture)
+  (:option (append* org-capture-templates) '(("j" "Journal" entry
+											  (file denote-journal-path-to-new-or-existing-entry)
+											  "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
+											  :kill-buffer t
+											  :empty-lines 1)
+											 ("w" "Web" entry
+											  (file denote-journal-path-to-new-or-existing-entry)
+											  "* %:annotation%?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
+											 )
+		   )))
+
+(setup (:package denote-org)
+  (:with-map org-mode-map
+	(:bind-auto "C-c C-x n" denote-org-extract-org-subtree)))
 #+end_src
+
+**** [[https://github.com/abo-abo/org-download][org-download]]
+#+begin_src emacs-lisp
+(setup (:package org-download)
+  (:load-after org)
+  (:nixpkgs "grim" "slurp")
+  (:option org-download-method 'attach
+           org-download-heading-lvl nil
+           org-download-timestamp "%Y%m%d-%H%M%S_"
+           org-image-actual-width 300
+           org-download-screenshot-method "grim + slurp")
+
+  (:with-map  ch/org-insert-prefix-map
+    (:bind-auto "s" org-download-screenshot
+				"y" org-download-clipboard))
+
+  (:with-hook  dired-mode-hook
+    (:hook org-download-enable)))
+#+end_src
+
+
 
 **** [[https://github.com/org-noter/org-noter][org-noter]]
 #+begin_src emacs-lisp
@@ -2315,6 +2445,20 @@ Configuration that applies exclusively to some type(s) of buffers.
   (:with-map ch/settings-prefix-map
   	(:bind-auto "w" toggle-text-mode-auto-fill)))
 #+end_src
+**** TODO org-cdlatex
+:LOGBOOK:
+- Note taken on [2025-10-01 Wed 11:12] \\
+  Do some more investigating of what auctex actually does, and org-cdlatex
+:END:
+#+begin_src emacs-lisp
+(setup org-cdlatex
+  (:package cdlatex auctex)
+  (:nixpkgs auctex)
+  (:with-map org-mode-map 
+	(:bind-auto "C-c C-x l" org-cdlatex-mode))
+  )
+#+end_src
+
 *** HTML
 **** html-mode
 #+begin_src emacs-lisp
@@ -2326,7 +2470,7 @@ Configuration that applies exclusively to some type(s) of buffers.
 **** latex-mode
 #+begin_src emacs-lisp
   (setup latex-mode
-    (:nixpkgs "texlab"))
+    (:nixpkgs "texliveFull"))
 #+end_src
 **** ox-latex
 Configure for exporting to LaTeX including the themeing of fonts and src blocks
@@ -2369,15 +2513,6 @@ Configure for exporting to LaTeX including the themeing of fonts and src blocks
 **** engrave-faces
 #+begin_src emacs-lisp
   (setup (:package engrave-faces))
-#+end_src
-**** TODO auctex
-:LOGBOOK:
-- Note taken on [2025-10-01 Wed 11:12] \\
-  Do some more investigating of what auctex actually does, and org-cdlatex
-:END:
-#+begin_src emacs-lisp
-(setup (:package auctex)
-  (:nixpkgs auctex))
 #+end_src
 *** Markdown
 **** markdown-mode
@@ -2543,7 +2678,6 @@ Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs Wit
     (:org-src-lang "nix"))
 #+end_src
 
-
 ***** nix-drv-mode
 #+begin_src emacs-lisp
   (setup nix-drv-mode
@@ -2625,17 +2759,43 @@ Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs Wit
 *** EPUBs :@docs:
 **** [[https://depp.brause.cc/nov.el/][nov.el]]
 #+begin_src emacs-lisp
-  (setup (:package nov)
+  (setup (:package nov djvu)
     (:file-match "\\.epub\\'")
-    (:option nov-text-width 80
-             )
+    (:option nov-text-width 80)
     )
 #+end_src
 *** PDFs :@docs:
-**** TODO pdf-tools
-(defun convert-slides2pdf (path)
-"")
+**** pdf-tools
 #+begin_src emacs-lisp
+(defun ch/ppt-to-pdf (input-file &optional output-dir)
+    "Convert INPUT-FILE to PDF using LibreOffice. Always prompt for OUTPUT-DIR."
+  (interactive
+   (list (read-file-name "Input file: " nil nil t)
+		 (read-directory-name "Output directory: " (file-name-directory input-file)))) ; Always prompt for the input file
+
+  (unless (executable-find "libreoffice")
+    (error "LibreOffice not found in PATH. Please install it."))
+
+  (let* ((output-dir (expand-file-name (or output-dir (file-name-directory input-file))))
+                   (input-file (expand-file-name input-file)) ; Ensure input file is fully expanded
+         (cmd (format "libreoffice --headless --invisible --convert-to pdf --outdir %s %s"
+                      (shell-quote-argument output-dir)
+                      (shell-quote-argument input-file))))
+    (async-shell-command cmd "*ppt-to-pdf-output*"
+                         (lambda (proc)
+                           (unless (= (process-status proc) 'exit)
+                             (message "Conversion failed. Check the output buffer *ppt-to-pdf-output*."))))))
+
+
+(defun ch/dired-ppt-to-pdf ()
+  "Convert selected PowerPoint files to PDF in Dired."
+  (interactive)
+  (dired-map-over-marks (ch/ppt-to-pdf (dired-file-name-at-point)) nil t))
+
+;; Bind the function to a key in Dired mode
+(with-eval-after-load 'dired
+  (define-key dired-mode-map (kbd "C-c C-p") #'ch/dired-ppt-to-pdf))
+
 (setup (:package pdf-tools)
   ;; listen epdfinfo is a messy package but I was frustrated with pdf-tools and haven't fixed it yet
   (:nixpkgs "poppler-utils" "epdfinfo")
@@ -2709,7 +2869,7 @@ Very useful code blocks for when all you need is a simple diagram in some notes.
     (:option archive-zip-extract '("unzip" "-q" "-p")))
 #+end_src
 
-* TODO Feature: Workstation Configuration :@workstation:
+* TODO Feature: Workstation Configuration
 
 Configuration for my primary workstation including email, calendar, and financial tracking.
 
@@ -2732,52 +2892,468 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
     (:bind-auto "M" ement-connect)))
 #+end_src
 
-*** TODO Email Client :@mail:
-
+*** Email Client :@mail:
 #+begin_src emacs-lisp
-  ;; mu4e email client configuration
+(defvar ch/mu4e-inbox-folder nil)
+(defvar ch/mu4e-junk-folder nil)
+(defcustom ch/org-capture-email-tag "EMAIL"
+  "Tag to be added to captures created from emails"
+  :type 'string)
+;; Allows you to define reusable partial queries that can be used to generate novel queries
+;; TODO Define some fragments
+(setup (:package mu4e-query-fragments))
   (setup (:package mu4e)
     (:nixpkgs mu isync msmtp)
-    (:also-load org-msg mu4e-overview mu4e-query-fragments)
+    (:also-load org-msg mu4e-query-fragments)
+
+    ;; Setup to deal with cal invites
     (:require mu4e-icalendar)
     (:when-loaded (mu4e-icalendar-setup))
-    (:with-map ch/apps-prefix-map
+    
+    (:with-map  ch/apps-prefix-map
       (:bind-auto "m" mu4e))
-    (:with-map mu4e-main-mode-map
+    
+    (:with-map  mu4e-main-mode-map
       (:bind "s" mu4e-search-edit
              "S" mu4e-search
              "J" mu4e-search-maildir
              "I" mu4e-update-index))
-    (:option mu4e-maildir "~/Mail"
-             mu4e-drafts-folder "/Drafts"
-             mu4e-sent-folder "/Sent"
-             mu4e-trash-folder "/Trash"
-             user-mail-address "carson03henrich@gmail.com"
-             user-full-name "Carson Henrich"
-             mu4e-mu-binary (executable-find "mu")
+    (:option mu4e-mu-binary (executable-find "mu")
              mu4e-get-mail-command (concat (executable-find "mbsync") " -a")
              mu4e-notification-support t
              mu4e-attachment-dir "~/Desktop"
              mu4e-completing-read-function #'completing-read
              mu4e-use-fancy-chars t
              mu4e-confirm-quit nil
+
              message-kill-buffer-on-exit t
-             message-citation-line-format "%N @ %Y-%m-%d %H:%M :\n"
+  	     message-citation-line-format "%N @ %Y-%m-%d %H:%M :\n"
              message-citation-line-function #'message-insert-formatted-citation-line
              message-mail-user-agent 'mu4e-user-agent
              mail-user-agent 'mu4e-user-agent
+
              mu4e-update-interval 300
-             mu4e-hide-index-messages t
+             mu4e-hide-index-messages t ;; Hide minibuffer spam
              mu4e-index-cleanup t
-             mu4e-trash-without-flag t
-             mu4e-index-lazy-check nil
-             mu4e-change-filenames-when-moving t))
+			 ma4e-trash-without-flag t ;; don't flag just move to the trash folder
+             mu4e-index-lazy-check nil    ;; mbsync sometimes makes changes that get past a lazy check
+             mu4e-change-filenames-when-moving 't
+             ))
 #+end_src
-**** mm-decode
+
+***** mu4e-headers
+#+begin_src emacs-lisp
+(defun ch/mu4e-mark-retag-ask ()
+  (completing-read-multiple
+   "What tags do you want to add? (leave blank to retag each message) "
+   mu4e-action-tags-completion-list))
+
+(defun ch/mu4e-mark-retag-action (docid msg target)
+  (mu4e-action-retag-message msg (mapconcat (lambda (x) x) target ",")))
+
+(defvar +mu4e-header-colorized-faces
+  '(nerd-icons-green
+    nerd-icons-lblue
+    nerd-icons-purple-alt
+    nerd-icons-blue-alt
+    nerd-icons-purple
+    nerd-icons-yellow))
+
+(defvar +mu4e-header--maildir-colors nil)
+(defun +mu4e-colorize-str (str &optional unique herring)
+  "Apply a face from `+mu4e-header-colorized-faces' to STR.
+        If HERRING is set, it will be used to determine the face instead of STR.
+        Will try to make unique when non-nil UNIQUE,
+        a quoted symbol for a alist of current strings and faces provided."
+  (unless herring
+    (setq herring str))
+  (put-text-property
+   0 (length str)
+   'face
+   (list
+    (if (not unique)
+        (+mu4e--str-color-face herring str)
+      (let ((unique-alist (eval unique)))
+        (unless (assoc herring unique-alist)
+          (if (> (length unique-alist) (length +mu4e-header-colorized-faces))
+              (push (cons herring (+mu4e--str-color-face herring)) unique-alist)
+            (let ((offset 0) color color?)
+              (while (not color)
+                (setq color? (+mu4e--str-color-face herring offset))
+                (if (not (rassoc color? unique-alist))
+                    (setq color color?)
+                  (setq offset (1+ offset))
+                  (when (> offset (length +mu4e-header-colorized-faces))
+                    (message "Warning: +mu4e-colorize-str was called with non-unique-alist UNIQUE-alist alist.")
+                    (setq color (+mu4e--str-color-face herring)))))
+              (push (cons herring color) unique-alist)))
+          (set unique unique-alist))
+        (cdr (assoc herring unique-alist))))
+    'default)
+   str)
+  str)
+
+(defun +mu4e--str-color-face (str &optional offset)
+  "Select a face from `+mu4e-header-colorized-faces' based on
+      STR and any integer OFFSET."
+  (let* ((str-sum (apply #'+ (mapcar (lambda (c) (% c 3)) str)))
+         (color (nth (% (+ str-sum (if offset offset 0))
+                        (length +mu4e-header-colorized-faces))
+                     +mu4e-header-colorized-faces)))
+    color))
+
+(setup mu4e-headers
+  (:unbind "C-<tab>")
+  (:with-map mu4e-headers-mode-map
+	(:bind "s" mu4e-search-edit
+		   "S" mu4e-search
+		   ))
+  (:bind "J" mu4e-search-maildir
+         "U" mu4e-update-mail-and-index
+         "I" mu4e-update-index
+         "m" mu4e-headers-mark-for-something
+         "M" mu4e-headers-mark-for-move
+         "X" mu4e-mark-resolve-deferred-marks
+         "#" mu4e-headers-mark-for-retag)
+  (setq mu4e-action-tags-completion-list '("record" "transaction" "notification" "article" "correspondence"))  
+  (:option (append mu4e-headers-actions) '("view in browser" . mu4e-action-view-in-browser)
+  		   mu4e-split-view 'horizontal
+  		   mu4e-headers-from-or-to-prefix '("" . "󱞫 ")
+           mu4e-headers-show-threads nil
+           mu4e-header-include-related nil
+           mu4e-headers-visible-lines 12
+           org-mu4e-link-query-in-headers-mode nil
+           mu4e-headers-new-mark '("N". " ")
+           mu4e-headers-draft-mark '("D". " ")
+           mu4e-headers-unread-mark '("u". " ")
+           mu4e-headers-flagged-mark '("F" . " ")
+           mu4e-headers-seen-mark '("S". " ")
+           mu4e-headers-replied-mark '("R". " ")
+           mu4e-headers-passed-mark '("P". " ")
+           mu4e-headers-attach-mark '("a". " ")
+           mu4e-headers-list-mark '("L". " ")
+           mu4e-headers-trashed-mark '("T". " ")
+           mu4e-headers-calendar-mark '("c". " ")
+           mu4e-headers-personal-mark '("p". " ")
+           mu4e-headers-signed-mark '("s". " ")
+           mu4e-headers-encrypted-mark '("x". " ")
+           mu4e-modeline-all-read '("R:" . " ")
+           mu4e-modeline-all-clear '("C:" . " ")
+           mu4e-modeline-new-items '("N:" . " ")
+           mu4e-modeline-unread-items '("U:" . " "))
+  
+  (:when-loaded (mu4e~headers-defun-mark-for retag))
+
+  (:option mu4e-headers-fields
+           '((:account-stripe . 1)
+             (:human-date . 10)
+             (:flags . 8) ; 4 icon flags
+             (:from-or-to . 25)
+             (:short-maildir . 30)
+             (:subject)))
+  
+  (setq mu4e-header-info-custom
+        '((:account .
+                    (:name "Account"
+                           :shortname "Account"
+                           :help "which account/maildir this email belongs to"
+                           :function
+                           (lambda (msg)
+                             (let ((maildir (replace-regexp-in-string
+                                             "\\`/?\\([^/]+\\)/.*\\'" "\\1"
+                                             (mu4e-message-field msg :maildir))))
+                               (replace-regexp-in-string
+                                "^gmail"
+                                (propertize "g" 'face 'bold-italic)
+                                maildir)
+                               '+mu4e-header--maildir-colors
+                               maildir))))
+          (:account-stripe .
+                           (:name "Account"
+                                  :shortname "▐"
+                                  :help "Which account/maildir this email belongs to"
+                                  :function
+                                  (lambda (msg)
+                                    (let ((account (replace-regexp-in-string
+                                                    "\\`/?\\([^/]+\\)/.*\\'" "\\1"
+                                                    (mu4e-message-field msg :maildir))))
+                                      (propertize
+                                       (+mu4e-colorize-str "▌" '+mu4e-header--maildir-colors account)
+                                       'help-echo account)))))
+          (:short-maildir .
+                          (:name "Shortened Maildir"
+                                 :shortname "Maildir*"
+                                 :help "The path starting from the account maildir"
+                                 :function
+                                 (lambda (msg)
+                                   (let ((short-maildir
+                                          (replace-regexp-in-string
+                                           "\\`/?\\([^/]+\\)/\\(.*\\)\\'" "\\2"
+                                           (mu4e-message-field msg :maildir)))
+                                         (account (replace-regexp-in-string
+                                                   "\\`/?\\([^/]+\\)/\\(.*\\)\\'" "\\1"
+                                                   (mu4e-message-field msg :maildir))))
+                                     (+mu4e-colorize-str short-maildir '+mu4e-header--maildir-colors account)))))
+          (:recipnum .
+                     (:name "Number of recipients"
+                            :shortname " ⭷"
+                            :help "Number of recipients for this message"
+                            :function
+                            (lambda (msg)
+                              (propertize (format "%2d"
+                                                  (+ (length (mu4e-message-field msg :to))
+                                                     (length (mu4e-message-field msg :cc))))
+                                          'face 'mu4e-footer-face))))))
+  )
+#+end_src
+
+***** mu4e-view
+#+begin_src emacs-lisp
+(defun ch/render-html-message ()
+  (let ((dom (libxml-parse-html-region (point-min) (point-max))))
+    (erase-buffer)
+    (shr-insert-document dom)
+    (goto-char (point-min))))
+
+(setup mu4e-view
+  (:with-map mu4e-view-mode-map
+	(:bind "s" mu4e-search-edit
+           "S" mu4e-search
+           "RET" browse-url-at-point 
+           "C-c C-o" browse-url-at-point 
+           "J" mu4e-search-maildir
+           "U" mu4e-update-mail-and-index
+           "I" mu4e-update-index
+           "m" mu4e-view-mark-for-something
+           "M" mu4e-view-mark-for-move
+           "X" mu4e-mark-resolve-deferred-marks
+           "#" mu4e-view-mark-for-retag))
+  (:option mu4e-view-auto-mark-as-read nil)
+  (:when-loaded (mu4e--view-defun-mark-for retag))
+  )
+#+end_src
+
+***** mu4e-context
+#+begin_src emacs-lisp
+(defun ch/mu4e-context-set-maildirs ()
+  (setq mu4e-maildir-shortcuts
+        `((:name "Inbox"    :maildir ,ch/mu4e-inbox-folder  :key ?i)
+          (:name "All Mail" :maildir ,mu4e-refile-folder    :key ?a)
+          (:name "Drafts"   :maildir ,mu4e-drafts-folder    :key ?d)
+          (:name "Junk"     :maildir ,ch/mu4e-junk-folder   :key ?j)
+          (:name "Trash"    :maildir ,mu4e-trash-folder     :key ?t))))
+
+(setup mu4e-context
+  (:when-loaded
+    (:with-hook mu4e-context-changed-hook
+      (:hook ch/mu4e-context-set-maildirs))
+    (:option mu4e-context-policy 'pick-first)
+    (setq mu4e-contexts `(,(make-mu4e-context
+                            :name "1_gmail"
+                            :match-func
+                            (lambda (msg)
+                              (when msg (string-prefix-p "/gmail1" (mu4e-message-field msg :maildir))))
+                            :vars '((user-mail-address   . "carson03henrich@gmail.com")
+                                    (user-full-name      . "Carson Henrich")
+                                    (smtpmail-smtp-user  . "carson03henrich@gmail.com")
+                                    (mu4e-drafts-folder  . "/gmail1/Drafts")
+                                    (mu4e-refile-folder  . "/gmail1/All Mail")
+                                    (mu4e-sent-folder    . "/gmail1/All Mail")
+                                    (ch/mu4e-inbox-folder . "/gmail1/Inbox")
+                                    (ch/mu4e-junk-folder . "/gmail1/Junk")
+                                    (mu4e-trash-folder   . "/gmail1/Trash")))
+                          ,(make-mu4e-context
+                            :name "2_gmail"
+                            :match-func
+                            (lambda (msg)
+                              (when msg (string-prefix-p "/gmail2" (mu4e-message-field msg :maildir))))
+                            :vars '((user-mail-address   . "carson3henrich@gmail.com")
+                                    (user-full-name      . "Carson Henrich")
+                                    (smtpmail-smtp-user  . "carson3henrich@gmail.com")
+                                    (mu4e-drafts-folder  . "/gmail2/Drafts")
+                                    (mu4e-refile-folder  . "/gmail2/All Mail")
+                                    (mu4e-sent-folder    . "/gmail2/All Mail")
+                                    (ch/mu4e-inbox-folder . "/gmail2/Inbox")
+                                    (ch/mu4e-junk-folder . "/gmail2/Junk")
+                                    (mu4e-trash-folder   . "/gmail2/Trash")))
+                          ,(make-mu4e-context
+                            :name "western"
+                            :match-func (lambda (msg)
+                                          (when msg (string-prefix-p "/school" (mu4e-message-field msg :maildir))))
+                            :vars '((user-mail-address   . "henricc5@wwu.edu")
+                                    (user-full-name      . "Carson Henrich")
+                                    (smtpmail-smtp-user  . "henricc5@wwu.edu")
+                                    (mu4e-drafts-folder  . "/school/Drafts")
+                                    (mu4e-refile-folder  . "/school/Archive")
+                                    (mu4e-sent-folder    . "/school/Sent")
+                                    (ch/mu4e-inbox-folder . "/school/Inbox")
+                                    (ch/mu4e-junk-folder . "/school/Junk")
+                                    (mu4e-trash-folder   . "/school/Trash")))))))
+#+end_src
+
+***** mu4e-bookmarks
+#+begin_src emacs-lisp
+(setup mu4e-bookmarks
+  (:when-loaded
+	(mu4e 't) ;; NOTE Need to startup the mu4e process 
+    (:option mu4e-bookmarks
+             `((:key ?u
+                     :name "Unread messages"
+                     :query ,(concat "flag:unread AND "
+                                     "NOT flag:trashed AND "
+                                     "NOT maildir:/Trash$/ AND "
+                                     "NOT maildir:/Junk$/")
+                     :favorite t
+                     )
+               (:key ?i :name "Inboxes"          :query "maildir:/Inbox$/")
+               (:key ?t :name "Today's messages" :query "date:today..now")
+               (:key ?w :name "Last 7 days"      :query "date:7d..now")
+               (:key ?f :name "Flagged messages" :query "flag:flagged")
+               (:key ?s
+                     :name "Sent"
+                     :query ,(mapconcat (lambda (x) (concat "from:" x)) (mu4e-personal-addresses) " or ")
+                     )))))
+#+end_src
+***** mu4e-compose
+#+begin_center
+Hooks related to ~mu4e-compose-mode~ are set with a depth < 0 so that the will be
+placed before the buffer is transitioned to ~OrgMsg~ otherwise they do not run
+#+end_center
+
+
+#+begin_src emacs-lisp
+(defun timu/add-cc-and-bcc ()
+  "My Function to automatically add Cc & Bcc: headers.
+   This is in the mu4e compose mode."
+  (save-excursion (message-add-header "Cc:\n"))
+  (save-excursion (message-add-header "Bcc:\n")))
+
+(defun ch/mu4e-set-reply-sender ()
+  "Select which of your participating addresses in the previous message, that should
+      be the sender of this reply."
+  (save-excursion
+    (when mu4e-compose-parent-message ;; Ensures this is a reply
+      (let* ((participants (-filter
+                            #'(lambda (rcv) (mu4e-personal-address-p (plist-get rcv :email)))
+                            (append
+                             (mu4e-message-field mu4e-compose-parent-message :to)
+                             (mu4e-message-field mu4e-compose-parent-message :cc)
+                             (mu4e-message-field mu4e-compose-parent-message :bcc)
+                             (mu4e-message-field mu4e-compose-parent-message :from)))) ;; Allows for replying to yourself
+             (participant (if (cdr participants)
+                              (widget-choose "Select an Email to Reply from:"
+                                             (mapcar (lambda (p) (cons (plist-get p :email) p)) participants))
+                            (car participants)))
+             (email (plist-get participant :email))
+             (name (plist-get participant :name))
+             (from-header (concat "From: " (message-make-from name email))))
+
+        (when participant
+          (message-remove-header "From")
+          (message-add-header from-header))))))
+
+(setup mu4e-compose
+  (:option ;; don't keep message compose buffers around after sending:
+   message-citation-line-format "On %Y-%m-%d at %R %Z, %f wrote..."
+   message-kill-buffer-on-exit t
+   mu4e-compose-format-flowed t
+   mu4e-compose-context-policy 'ask
+   ;; send function
+   send-mail-function 'sendmail-send-it
+   message-send-mail-function 'sendmail-send-it
+   message-sendmail-extra-arguments '("--read-envelope-from")
+   message-sendmail-f-is-evil t
+   ;; send program:
+   sendmail-program (executable-find "msmtp")
+   ;; select the right sender email from the context.
+   mail-specify-envelope-from t
+   message-sendmail-envelope-from 'header
+   mail-envelope-from 'header)
+
+  ;; TODO (add-hook 'mu4e-compose-mode-hook (lambda () (writegood-mode t)) -10)
+  (add-hook 'mu4e-compose-mode-hook 'timu/add-cc-and-bcc -10)
+  (add-hook 'mu4e-compose-mode-hook (lambda () (flyspell-mode t)) -10)
+  (add-hook 'mu4e-compose-mode-hook (lambda () (auto-fill-mode t)) -10)
+  (add-hook 'mu4e-compose-mode-hook 'ch/mu4e-set-reply-sender -10))
+#+end_src
+
+***** TODO Capture Emails to Agenda
+Function for correctly storing a link to an email courtesy of [[https://stackoverflow.com/questions/17254967/using-org-capture-templates-with-mu4e][emacs - Using org-capture-templates with mu4e - Stack Overflow]]
+
+#+begin_src emacs-lisp
+(setup mu4e
+  (:when-loaded
+    (:require org denote-journal)
+    (defun ch/org-capture-template-email ()
+      "The base template used by task templates"
+      (concat "* TODO %a :MAIL:\n"
+			  ":PROPERTIES:\n"
+			  ":FROM: %:from\n"
+			  ":TO:   %:to\n"
+			  ":END:"))
+
+    (:with-hook org-store-link-functions
+      (:hook
+       (defun org-mu4e-store-link ()
+         "Store a link to a mu4e query or message."
+         (cond
+          ;; storing links to queries
+          ((eq major-mode 'mu4e-headers-mode)
+           (let* ((query (mu4e-last-query))
+                  desc link)
+             (org-store-link-props :type "mu4e" :query query)
+             (setq
+              desc (concat "mu4e:query:" query)
+              link desc)
+             (org-add-link-props :link link :description desc)
+             link))
+          ;; storing links to messages
+          ((eq major-mode 'mu4e-view-mode)
+           (let* ((msg  (mu4e-message-at-point))
+                  (msgid   (or (plist-get msg :message-id) "<none>"))
+                  (from (car (car (mu4e-message-field msg :from))))
+                  (to (car (car (mu4e-message-field msg :to))))
+                  (subject (mu4e-message-field msg :subject))
+                  link)
+             (setq link (concat "mu4e:msgid:" msgid))
+             (org-store-link-props :type "mu4e" :link link :message-id msgid)
+             (setq link (concat "mu4e:msgid:" msgid))
+             (org-store-link-props :type "mu4e" :from from :to to :subject subject :message-id msgid)
+
+             (org-add-link-props :link link :description (funcall org-mu4e-link-desc-func msg))
+             link))))))
+
+
+    (:option (append org-capture-templates)
+			 '("m" "Mail" entry (file denote-journal-path-to-new-or-existing-entry)
+			   (function (lambda () (ch/org-capture-template-email))))
+			 (append org-capture-templates-contexts)
+			 '("m" ((in-mode . "mu4e-headers-mode")
+					(in-mode . "mu4e-view-mode")))
+     )
+    (org-add-link-type "mu4e" 'org-mu4e-open)))
+#+end_src
+***** mm-decode
 #+begin_src emacs-lisp
 (setup mm-decode
   (:when-loaded
     (:option (append* mm-discouraged-alternatives) '("text/richtext" "text/html"))))
+#+end_src
+***** org-msg
+#+begin_src emacs-lisp
+(setup (:package org-msg)
+  (:hook-into message-mode-hook)
+  (:option org-msg-greeting-fmt "\nHi%s,\n\n"
+           org-msg-recipient-names 'nil
+           org-msg-greeting-name-limit 3
+           org-msg-default-alternatives
+           '((new           . (text html))
+             (reply-to-html . (text html))
+             (reply-to-text . (text)))
+           org-msg-convert-citation t
+           org-msg-signature "Cheers,\n\n#+begin_signature\n--\n*Carson Henrich*\n#+end_signature\n"
+           )
+  )
 #+end_src
 
 ** TODO Financial Tracking :@finances:
@@ -2865,13 +3441,17 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
   	  (add-to-list 'flymake-hledger-checks check))))
 #+end_src
 
-** TODO Calendar Integration :@calendar:ARCHIVE:
+** TODO Calendar Integration :@calendar:
 
 #+begin_src emacs-lisp
   ;; khal calendar integration
   (setup (:package khalel)
-    (:option khalel-calendar "personal")
-    (:when-loaded
+    (:with-map ch/notes-prefix-map
+	  (:bind-auto "c" ch/khalel-import-all))
+    (:option khalel-calendar "personal"
+			 khalel-import-org-file-confirm-overwrite nil
+			 (append org-agenda-files) org-calendar-directory)
+	(:when-loaded
       (defun ch/khalel-import-all ()
         "Import all calendars configured in khal"
         (interactive)
@@ -2884,7 +3464,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
         "Import only one calendar's events via `khalel-import-events`."
         (interactive)
         (let* ((current-prefix-arg '(4))
-               (filename (concat calendar ".org"))
+               (filename (concat calendar ".calendar.org"))
                (khalel-default-calendar calendar)
                (khalel-import-org-file-header (ch/org-calendar-header))
                (khalel-import-org-file (expand-file-name filename org-calendar-directory)))
@@ -2892,21 +3472,16 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
       
       (defun ch/org-calendar-header ()
         (let ((slug (if khalel-default-calendar khalel-default-calendar "calendar")))
-          (ch/org-roam-file-node-header
-           (s-titleize slug)
-           :props
-           (ht-merge
-            ch/org-capture-template-file-props
-            ch/org-capture-template-node-props
-            (ht ("CATEGORY" "calendar") ("STYLE" "calendar")))
-           :body (concat
+          (concat
+				  "#+title :" (s-titleize slug)
+				  "\n#+filetags: :calendar:" slug ":"
                   "\n#+columns: %ITEM %TIMESTAMP %LOCATION %CALENDAR"
                   "\n\n"
                   "*NOTE*: this file has been generated by =khalel= and /any changes to this\n document will be lost on the next import/!\n"
                   "Instead,use =khalel-edit-calendar-event= or =khal edit= to edit the\n underlying calendar entries, then re-import them here.\n"
                   "\n"
                   "[[elisp:(khalel-import-events)][Import from Khal]]\n"
-                  "[[elisp:(khalel-run-vdirsyncer)][Sync Khal with Remote Calendars]]\n"))))))
+                  "[[elisp:(khalel-run-vdirsyncer)][Sync Khal with Remote Calendars]]\n")))))
 #+end_src
 
 * TODO Feature: AI Integration :@AI:

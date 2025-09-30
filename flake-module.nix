@@ -9,14 +9,14 @@ let
   lib-makeConfig = import ./nix/lib/makeConfig.nix { inherit inputs lib getEmacsFromPkgs; Readme = ./emacs-config.org; };
   inherit (lib-makeConfig) makeConfig filterReadme archiveFilter earlyFilter earlySelector featureFilter;
   getEmacsFromPkgs = pkgs: pkgs.emacs-pgtk;
+
   overlays = with inputs; [
     emacs-overlay.overlays.default
     org-babel.overlays.default
     (final: prev: {
-      epdfinfo = prev.emacsPackages.pdf-tools.overrideAttrs
-        (o: {
-          postInstall = "${o.postInstall}\\\n mkdir $out/bin;\\\n cp \"$out/share/emacs/site-lisp/elpa/${o.pname}-${o.version}/epdfinfo\" $out/bin";
-        });
+      epdfinfo = prev.emacsPackages.pdf-tools.overrideAttrs (o: {
+        postInstall = "${o.postInstall}\\\n mkdir $out/bin;\\\n cp \"$out/share/emacs/site-lisp/elpa/${o.pname}-${o.version}/epdfinfo\" $out/bin";
+      });
     })
   ];
 in

@@ -3,9 +3,9 @@
   inputs = {
     auctex = {
       flake = false;
-      ref = "main";
-      type = "git";
-      url = "https://git.savannah.gnu.org/git/auctex.git";
+      owner = "emacs-straight";
+      repo = "auctex";
+      type = "github";
     };
     avy = {
       flake = false;
@@ -31,6 +31,12 @@
       repo = "emacs";
       type = "github";
     };
+    cdlatex = {
+      flake = false;
+      owner = "cdominik";
+      repo = "cdlatex";
+      type = "github";
+    };
     closql = {
       flake = false;
       owner = "magit";
@@ -53,6 +59,12 @@
       flake = false;
       owner = "minad";
       repo = "consult";
+      type = "github";
+    };
+    consult-denote = {
+      flake = false;
+      owner = "protesilaos";
+      repo = "consult-denote";
       type = "github";
     };
     corfu = {
@@ -82,6 +94,18 @@
       flake = false;
       owner = "protesilaos";
       repo = "denote";
+      type = "github";
+    };
+    denote-journal = {
+      flake = false;
+      owner = "protesilaos";
+      repo = "denote-journal";
+      type = "github";
+    };
+    denote-org = {
+      flake = false;
+      owner = "protesilaos";
+      repo = "denote-org";
       type = "github";
     };
     dirvish = {
@@ -204,6 +228,12 @@
       repo = "ghub";
       type = "github";
     };
+    git-gutter = {
+      flake = false;
+      owner = "emacsorphanage";
+      repo = "git-gutter";
+      type = "github";
+    };
     gptel = {
       flake = false;
       owner = "karthink";
@@ -240,6 +270,12 @@
       repo = "hledger-mode";
       type = "github";
     };
+    ht = {
+      flake = false;
+      owner = "Wilfred";
+      repo = "ht.el";
+      type = "github";
+    };
     htmlize = {
       flake = false;
       owner = "emacsorphanage";
@@ -263,6 +299,12 @@
       owner = "leon-barrett";
       repo = "just-mode.el";
       type = "github";
+    };
+    khalel = {
+      flake = false;
+      owner = "hperrey";
+      repo = "khalel";
+      type = "gitlab";
     };
     kotlin-mode = {
       flake = false;
@@ -330,6 +372,12 @@
       repo = "mu";
       type = "github";
     };
+    mu4e-query-fragments = {
+      flake = false;
+      owner = "wavexx";
+      repo = "mu4e-query-fragments.el";
+      type = "gitlab";
+    };
     nerd-icons = {
       flake = false;
       owner = "rainstormstudio";
@@ -384,6 +432,12 @@
       repo = "org-appear";
       type = "github";
     };
+    org-download = {
+      flake = false;
+      owner = "abo-abo";
+      repo = "org-download";
+      type = "github";
+    };
     org-modern = {
       flake = false;
       owner = "minad";
@@ -396,10 +450,22 @@
       repo = "org-modern-indent";
       type = "github";
     };
+    org-msg = {
+      flake = false;
+      owner = "jeremy-compostella";
+      repo = "org-msg";
+      type = "github";
+    };
     org-noter = {
       flake = false;
       owner = "org-noter";
       repo = "org-noter";
+      type = "github";
+    };
+    org-super-agenda = {
+      flake = false;
+      owner = "alphapapa";
+      repo = "org-super-agenda";
       type = "github";
     };
     pdf-tools = {
@@ -517,6 +583,12 @@
       repo = "treepy.el";
       type = "github";
     };
+    ts = {
+      flake = false;
+      owner = "alphapapa";
+      repo = "ts.el";
+      type = "github";
+    };
     vertico = {
       flake = false;
       owner = "minad";
@@ -527,12 +599,6 @@
       flake = false;
       owner = "akermu";
       repo = "emacs-libvterm";
-      type = "github";
-    };
-    websocket = {
-      flake = false;
-      owner = "ahyatt";
-      repo = "emacs-websocket";
       type = "github";
     };
     with-editor = {
