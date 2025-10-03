@@ -1,6 +1,12 @@
 {
   description = "THIS IS AN AUTO-GENERATED FILE. PLEASE DON'T EDIT IT MANUALLY.";
   inputs = {
+    aidermacs = {
+      flake = false;
+      owner = "MatthewZMD";
+      repo = "aidermacs";
+      type = "github";
+    };
     auctex = {
       flake = false;
       owner = "emacs-straight";

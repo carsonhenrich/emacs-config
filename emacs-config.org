@@ -1269,11 +1269,11 @@ Secure credential management using freedesktop secret service.
  Returns nil and warns on unsucessful setup, returns `auth-sources' on sucess
  "
   (interactive)
-  (if (memq "secrets:Passwords" auth-sources) auth-sources
+  (if (memq "secrets:Secrets" auth-sources) auth-sources
 	(if (not secrets-enabled) (progn
 								(warn "There is no service providing secrets, some services will not be available until such a service is started, restart emacs once such a service is started")
 								nil)
-	  (setq auth-sources (cons "secrets:Passwords" auth-sources))
+	  (setq auth-sources (cons "secrets:Secrets" auth-sources))
 	  (message "Secrets have been configured")
 	  auth-sources)
 	)
@@ -3488,7 +3488,7 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
 
 Modern AI integration with gptel and MCP for enhanced development workflow.
 
-** TODO GPTel Backend Setup :@secrets:
+** TODO LLM Backend Setup :@secrets:
 
 Configuration for LLM backends (OpenRouter and Ollama).
 
@@ -3496,6 +3496,7 @@ Configuration for LLM backends (OpenRouter and Ollama).
   ;; API Keys setup - get from authsource and set environment variables
   (get-secret "ANTHROPIC_API_KEY" :env-var "ANTHROPIC_API_KEY")
   (get-secret "OPENAI_API_KEY" :env-var "OPENAI_API_KEY")
+  (get-secret "OPENROUTER_API_KEY" :env-var "OPENROUTER_API_KEY")
 
   ;; Utility function to fetch available OpenRouter models
   (defun fetch-openrouter-models ()
@@ -3579,7 +3580,7 @@ MCP client for Emacs that enables LLM integration with external tools and servic
      mcp-hub-servers
      `(("github" . (:command "docker"
                              :args ("run" "-i" "--rm" "-e" "GITHUB_PERSONAL_ACCESS_TOKEN" "ghcr.io/github/github-mcp-server")
-                             :env (:GITHUB_PERSONAL_ACCESS_TOKEN ,(get-secret "Github MCP API Key"))))
+                             :env (:GITHUB_PERSONAL_ACCESS_TOKEN ,(get-secret "GH_MCP_API_KEY"))))
        ("nixos" . (:command "uvx" :args ("mcp-nixos")))
        ("fetch" . (:command "uvx" :args ("mcp-server-fetch")))
        ("duckduckgo" . (:command "uvx" :args ("duckduckgo-mcp-server")))
@@ -3611,7 +3612,18 @@ repository]] for more information.
     (:load-after mcp-server-lib)
   )
 #+end_src
-
+** TODO Aidermacs :@secrets:
+#+begin_src emacs-lisp
+(setup (:package aidermacs)
+  (:with-map ch/code-prefix-map
+	(:bind-auto "C-a" aidermacs-transient-menu))
+  (:option aidermacs-backend 'comint
+		   ;; Some OpenRouter Models don't report context windows and things
+		   aidermacs-extra-args '("--no-show-model-warnings")
+		   )
+  ;; Configuration of aider done at the device/project level through aider configuration files
+  )
+#+end_src
 ** TODO Usage Instructions
 # TODO Convert these notes from markdown and also ensure accuracy
 Here's how to use the AI integration:

@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "aidermacs": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1758949320,
+        "narHash": "sha256-HXC+1+sjLK40186xgmIs0A/m20oMEyTnu4XWm+WkdlI=",
+        "owner": "MatthewZMD",
+        "repo": "aidermacs",
+        "rev": "c6cb54d58aa5434ee39db77fde3945e078559f00",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MatthewZMD",
+        "repo": "aidermacs",
+        "type": "github"
+      }
+    },
     "auctex": {
       "flake": false,
       "locked": {
@@ -1364,6 +1380,7 @@
     },
     "root": {
       "inputs": {
+        "aidermacs": "aidermacs",
         "auctex": "auctex",
         "avy": "avy",
         "calibredb": "calibredb",
