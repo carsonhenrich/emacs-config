@@ -631,7 +631,7 @@ Meow provides a modal editing experience similar to Vim but designed for Emacs.
     (message "Meow modal editing enabled with custom keybindings")))
 #+end_src
 
-** DONE Package Management
+** Package Management
 CLOSED: [2025-09-22 Mon 01:00]
 :LOGBOOK:
 - State "DONE"       from              [2025-09-22 Mon 01:00]
@@ -720,7 +720,7 @@ interaction with emacs.
   )
 #+end_src
 
-*** DONE Embark
+*** Embark
 CLOSED: [2025-09-22 Mon 00:59]
 :LOGBOOK:
 - State "DONE"       from "TODO"       [2025-09-22 Mon 00:59]
@@ -743,7 +743,7 @@ keyboard driven right-click menu.
   (:load-after embark consult))
 #+end_src
 
-*** DONE Avy
+*** Avy
 CLOSED: [2025-09-22 Mon 00:59]
 :LOGBOOK:
 - State "DONE"       from              [2025-09-22 Mon 00:59]
@@ -1017,7 +1017,7 @@ selecting of choices.
                                           (substring (abbreviate-file-name user-emacs-directory) 0 -1))
                                     :group)))))
 #+end_src
-** DONE Windows and Frames
+** Windows and Frames
 CLOSED: [2025-09-27 Sat 23:41]
 :LOGBOOK:
 - State "DONE"       from "TODO"       [2025-09-27 Sat 23:41]
@@ -1127,7 +1127,7 @@ return nil."
 
 Configuration for fonts, themes, and visual appearance.
 
-*** DONE Enhanced Fonts with Nerd Fonts
+*** Enhanced Fonts with Nerd Fonts
 
 Override default fonts with preferred fonts with icon support.
 
@@ -1209,7 +1209,21 @@ Packages and settings that improve my experience viewing and editing buffers.
 ;; Rainbow delimiters for better code readability
 (setup (:package rainbow-delimiters)
   (:hook-into prog-mode-hook))
+
+;; Get rid of some distractions when it's time to lock in
+(setup (:package darkroom)
+  (:hook git-gutter-mode)
+  (:with-map  ch/settings-prefix-map
+    (:bind-auto "z"   #'darkroom-tentative-mode
+                "C-z" #'darkroom-mode))
+    (bind-keys :repeat-map ch/darkroom-margins-repeat-map
+  			 ("+" .  darkroom-increase-margins)
+  			 ("-" .  darkroom-decrease-margins))
+	(:option darkroom-margins 0.15 ;; Use 15% of window for margins
+			  )
+    )
 #+end_src
+
 
 **** Line Numbers
 
@@ -1371,6 +1385,7 @@ my file explorer is too good to give up.
 
 #+begin_src emacs-lisp
 (setup (:package dirvish)
+  (:also-load dirvish-emerge dirvish-side dirvish-peek)
   ;; Dependencies https://github.com/alexluigit/dirvish/blob/main/docs/CUSTOMIZING.org#install-dependencies-for-an-enhanced-preview-experience
   (:nixpkgs "vips" "epub-thumbnailer" "ffmpegthumbnailer" "mediainfo" "imagemagick" "p7zip" "poppler")
   (dirvish-override-dired-mode)
@@ -1385,8 +1400,8 @@ my file explorer is too good to give up.
 
   (:option dirvish-side-auto-close t
            dirvish-reuse-session t
-		   dirvish-peek-key 'any
-		   dirvish-large-directory-threshold 20000
+           dirvish-peek-key 'any
+           dirvish-large-directory-threshold 20000
            dirvish-subtree-state-style 'nerd
            dirvish-mode-line-format '(:left (sort symlink) :right (omit yank index))
            dirvish-attributes '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg)
@@ -1394,6 +1409,16 @@ my file explorer is too good to give up.
                                     (format "  %s " (nerd-icons-codicon "nf-cod-home"))
                                     (format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
                                     (format " %s " (nerd-icons-faicon "nf-fa-angle_right")))
+		   ;; TODO Emerge mode isn't working for some reason
+		   dirvish-emerge-groups '(("Recent files"  (predicate .  recent-files-today))
+								   ("Directories"   (predicate .  directories))
+								   ("Symlinks"   (predicate .  symlinks))
+                                   ("Plaintext"     (extenstions "md" "txt" "org"))
+                                   ("Documents"     (extensions "pdf" "tex" "bib" "epub"))
+                                   ("Video"         (extensions "mp4" "mkv" "webm"))
+                                   ("Pictures"      (extensions "jpg" "png" "svg" "gif"))
+                                   ("Audio"         (extensions "mp3" "flac" "wav" "ape" "aac"))
+                                   ("Archives"      (extensions "gz" "rar" "zip")))
            dirvish-quick-access-entries
            (mapcar (lambda (item) (list (nth 0 item) (expand-file-name (nth 1 item)) (nth 2 item)))
                    '(("h" "~/"                "Home")
@@ -1415,6 +1440,7 @@ my file explorer is too good to give up.
            "C-c C-w" #'wdired-change-to-wdired-mode
            "C-c C-b" #'dirvish-quick-access
            "C-c C-r" #'dirvish-mark-menu
+		   "C-c C-e" #'dirvish-emerge-menu
            "C-c C-f" #'dirvish-file-info-menu
            "C-c C-t" #'dirvish-layout-switch
            "C-c C-y" #'dirvish-yank-menu
@@ -1423,31 +1449,19 @@ my file explorer is too good to give up.
            "C-c C-l" #'dirvish-ls-switches-menu
            "C-c C-s" #'dirvish-setup-menu
            "C-c C-j" #'dirvish-fd-jump))
+  (:with-mode dirvish-emerge-mode
+	(:hook-into dirvish-setup-hook))
 
   (:when-loaded
-	(dirvish-define-preview eza (file)
-	  "Use `eza' to generate directory preview."
-	  :require ("eza") ; tell Dirvish to check if we have the executable
-	  (when (file-directory-p file) ; we only interest in directories here
-		`(shell . ("eza" "-al" "--color=always" "--icons=always"
-				   "--group-directories-first" ,file))))
+    (dirvish-define-preview eza (file)
+      "Use `eza' to generate directory preview."
+      :require ("eza") ; tell Dirvish to check if we have the executable
+      (when (file-directory-p file) ; we only interest in directories here
+        `(shell . ("eza" "-al" "--color=always" "--icons=always"
+                   "--group-directories-first" ,file))))
 
-	(push 'eza dirvish-preview-dispatchers))
+    (push 'eza dirvish-preview-dispatchers))
   )
-
-(setup dirvish-emerge
-  (:hook-into dirvish-setup-hook)
-  (:with-map dirvish-mode-map
-	(:bind-auto "C-c C-e" dirvish-emerge-menu))
-  (:option dirvish-emerge-groups '(("Recent files"  (predicate . recent-files-2h))
-								   ("Plaintext"     (extenstions "md" "txt" "org"))
-								   ("Documents"     (extensions "pdf" "tex" "bib" "epub"))
-								   ("Video"         (extensions "mp4" "mkv" "webm"))
-								   ("Pictures"      (extensions "jpg" "png" "svg" "gif"))
-								   ("Audio"         (extensions "mp3" "flac" "wav" "ape" "aac"))
-								   ("Archives"      (extensions "gz" "rar" "zip")))
-			 )
-	)
 #+end_src
 
 *** [[https://github.com/chenyanming/calibredb.el][calibredb.el]] :@docs:

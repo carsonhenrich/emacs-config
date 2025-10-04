@@ -2013,21 +2013,6 @@ Packages needed in =early-init.el= must be requested in =init.el= for now.
       ))
 #+end_src
 
-**** [[https://github.com/joaotavora/darkroom][darkroom]]
-#+begin_src emacs-lisp
-  (setup (:package darkroom)
-    (:hook git-gutter-mode)
-    (:with-map  ch/settings-prefix-map
-      (:bind-auto "z"   #'darkroom-tentative-mode
-                  "C-z" #'darkroom-mode))
-    (bind-keys :repeat-map ch/darkroom-margins-repeat-map
-  			 ("+" .  darkroom-increase-margins)
-  			 ("-" .  darkroom-decrease-margins))
-	(:options darkroom-margins 0.15 ;; Use 15% of window for margins
-			  )
-    )
-#+end_src
-
 **** [[https://github.com/alexluigit/dirvish][dirvish]]
 #+begin_src emacs-lisp
 (setup (:package dirvish)
