@@ -1587,6 +1587,18 @@ back-end.
   (:global "M-$" jinx-correct
            "C-M-$" jinx-languages))
 #+end_src
+
+** Dictionary Search
+
+Doesn't necessarily require the running of =dictd= (or some other local dict.org
+server) but that will make offline search possible.
+
+#+begin_src emacs-lisp
+(setup dictionary
+  (:with-map ch/search-prefix-map
+	(:bind-auto "d" #'dictionary-search)))
+#+end_src
+
 ** [[https://github.com/minad/tempel?tab=readme-ov-file][tempel]]
 #+begin_src emacs-lisp
   ;; Configure Tempel
