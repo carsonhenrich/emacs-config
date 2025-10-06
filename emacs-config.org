@@ -1345,6 +1345,9 @@ Basic utilities that enhance the Emacs experience.
 		   dashboard-icon-type 'nerd-icons
 		   dashboard-navigation-cycle t
 		   dashboard-week-agenda nil
+		   dashboard-agenda-prefix-format  " %i %s "
+		   dashboard-sort-strategy '(time-up todo-state-up priority-up) 
+		   dashboard-agenda-icon "󱇘"
 		   initial-buffer-choice
 		   (lambda () (get-buffer-create dashboard-buffer-name))))
 #+end_src
