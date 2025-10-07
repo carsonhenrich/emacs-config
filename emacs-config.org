@@ -1685,10 +1685,46 @@ inheritenv.
 *** gdb
 #+begin_src emacs-lisp
 (setup gdb
+  (:with-map ch/code-prefix-map
+	(:bind-auto "C-D" gdb))
   (:with-function comint-write-input-ring
 	(:hook-into kill-buffer-hook))
   (:option gdb-restore-window-configuration-after-quit t)
    )
+#+end_src
+
+*** [[https://github.com/svaante/dape][dape: Debug Adaptor Protocol for Emacs]]
+#+begin_src emacs-lisp
+(setup (:package dape)
+  ;; Save breakpoints on quit
+  (:with-map ch/code-prefix-map
+	(:bind-auto "`" dape))
+  (:with-hook kill-emacs
+	(:hook dape-breakpoint-save))
+  ;; Load breakpoints on startup
+  (:with-hook after-init
+	(:hook dape-breakpoint-load))
+  ;; Save buffers on startup, useful for interpreted languages
+   (:with-hook 'dape-start-hook
+       (:hook (lambda () (save-some-buffers t t))))
+   ;; Pulse source line (performance hit)
+   (:with-hook dape-display-source-hook
+	 (:hook pulse-momentary-highlight-one-line))
+     ;; Kill compile buffer on build success
+   (:with-hook dape-compile-hook
+	 (:hook kill-buffer))
+
+  ;; Turn on global bindings for setting breakpoints with mouse
+  ;; (dape-breakpoint-global-mode +1)
+  
+  (:option window-sides-vertical t ;; Left and right side windows occupy full frame height
+		   dape-key-prefix "\C-x\C-a" ;; Same as gud (we could set to nil to not have a prefix arg)
+		   ;; dape-buffer-window-arrangement 'right ;; Info buffers to the right
+		   dape-buffer-window-arrangement 'right ;; Info buffers like gud (gdb-mi)
+		   dape-info-hide-mode-line nil
+		   dape-inlay-hints t
+		   )
+  )
 #+end_src
 
 *** [[https://github.com/emacsmirror/repl-toggle][repl-toggle]]

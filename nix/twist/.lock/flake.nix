@@ -84,6 +84,12 @@
       type = "git";
       url = "https://codeberg.org/akib/emacs-corfu-terminal";
     };
+    dape = {
+      flake = false;
+      owner = "svaante";
+      repo = "dape";
+      type = "github";
+    };
     darkroom = {
       flake = false;
       owner = "joaotavora";

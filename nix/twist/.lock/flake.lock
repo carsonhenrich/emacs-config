@@ -224,6 +224,22 @@
         "url": "https://codeberg.org/akib/emacs-corfu-terminal"
       }
     },
+    "dape": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759781163,
+        "narHash": "sha256-oUJSJvZ92QfOBaLvjTATZnH5qFHCmtxdtwG/z6fZ0Zc=",
+        "owner": "svaante",
+        "repo": "dape",
+        "rev": "07901bc2472d4cdcbfd4b872d16fe21485e50a18",
+        "type": "github"
+      },
+      "original": {
+        "owner": "svaante",
+        "repo": "dape",
+        "type": "github"
+      }
+    },
     "darkroom": {
       "flake": false,
       "locked": {
@@ -1410,6 +1426,7 @@
         "consult-denote": "consult-denote",
         "corfu": "corfu",
         "corfu-terminal": "corfu-terminal",
+        "dape": "dape",
         "darkroom": "darkroom",
         "dash": "dash",
         "dashboard": "dashboard",
