@@ -906,11 +906,23 @@ selecting of choices.
 #+begin_src emacs-lisp
 (setup (:package consult)
   (:global-unbind "C-o")
-  (:global "M-C-s" consult-line-multi
+  (:also-load consult-autoloads
+			  consult-kmacro
+			  consult-imenu
+			  consult-xref
+			  consult-compile
+			  consult-flymake
+			  consult-org
+			  consult-register
+			  flymake
+			  consult-info)
+  (:global "C-c A" consult-org-agenda
+           "M-C-s" consult-line-multi
            "M-#" consult-register-load
            "M-'" consult-register-store
            "C-M-#" consult-register
-           "<remap> <yank-to-pop>" consult-yank-pop
+           "M-y" consult-yank-pop
+		   "C-M-y" consult-yank-replace
            "<remap> <switch-to-buffer>" consult-buffer
            "<remap> <switch-to-buffer-other-window>" consult-buffer-other-window
            "<remap> <switch-to-buffer-other-frame>" consult-buffer-other-frame
@@ -922,29 +934,34 @@ selecting of choices.
            register-preview-function #'consult-register-format
            xref-show-xrefs-function #'consult-xref
            xref-show-definitions-function #'consult-xref)
+  (:with-map help-map
+	(:bind "i" consult-info
+		   "C-m" consult-man))
   (:with-map ch/search-prefix-map
     (:bind-auto "x" consult-mode-command
-           "k" consult-kmacro
-           "e" consult-compile-error
-           "v" consult-git-grep
-           "o" consult-outline
-           "r" consult-recent-file
-           "h" consult-isearch-history
-           "n" consult-goto-line
-           "C-m" consult-mark
-           "m" consult-global-mark
-           "i" consult-imenu
-           "C-i" consult-imenu-multi
-           "u" consult-focus-lines
-           "C-u" consult-keep-lines
-           "l" consult-line
-           "C-l" consult-line-multi
-           "g" consult-ripgrep
-           "C-g" consult-grep
-           "f" consult-fd
-           "C-f" consult-find
-           "b" consult-buffer
-           "B" consult-bookmark))
+				"k" consult-kmacro
+				"e" consult-flymake
+				"C-e" consult-compile-error
+				"v" consult-git-grep
+				"o" consult-outline
+				"r" consult-recent-file
+				"h" consult-history
+				"s" consult-isearch-history
+				"n" consult-goto-line
+				"C-m" consult-mark
+				"m" consult-global-mark
+				"i" consult-imenu
+				"C-i" consult-imenu-multi
+				"u" consult-focus-lines
+				"C-u" consult-keep-lines
+				"l" consult-line
+				"C-l" consult-line-multi
+				"g" consult-ripgrep
+				"C-g" consult-grep
+				"f" consult-fd
+				"C-f" consult-find
+				"b" consult-buffer
+				"C-b" consult-bookmark))
   (:with-map isearch-mode-map
     (:bind-auto "M-e" consult-isearch-history))
   (:with-mode consult-preview-at-point-mode
@@ -1514,6 +1531,10 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 	;; (add-to-list 'org-ref-default-bibliography calibredb-ref-default-bibliography)
 	;; (setq org-ref-get-pdf-filename-function 'org-ref-get-mendeley-filename))
   )
+(setup calibredb-consult
+  (:with-map ch/apps-prefix-map
+	(:bind-auto "C-l" calibredb-consult-read
+				"M-l" calibredb-consult-ripgrep-all)))
 #+end_src
 * TODO Editing Tools
 ** TODO Keeping Track of Comment TODOs
@@ -1659,6 +1680,15 @@ inheritenv.
     (:nixpkgs direnv)
     (:with-mode envrc-global-mode
       (:hook-into after-init-hook)))
+#+end_src
+
+*** gdb
+#+begin_src emacs-lisp
+(setup gdb
+  (:with-function comint-write-input-ring
+	(:hook-into kill-buffer-hook))
+  (:option gdb-restore-window-configuration-after-quit t)
+   )
 #+end_src
 
 *** [[https://github.com/emacsmirror/repl-toggle][repl-toggle]]
@@ -2607,6 +2637,8 @@ Configure for exporting to LaTeX including the themeing of fonts and src blocks
   (setup c-ts-mode
     (:nixpkgs "clang-tools" "gdb")
     (:file-match "\\.c\\'")
+	(:with-map c-mode-base-map
+	  (:bind "TAB" completion-at-point))
     (:org-src-lang "C")
     (:mode-remap c-mode))
 #+end_src
