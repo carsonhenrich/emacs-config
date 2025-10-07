@@ -245,6 +245,8 @@ These macros will be used throughout the configuration for common patterns.
    `(define-key ,parent ,prefix ,(if (boundp map) map (define-prefix-command map))
 				)))
 
+ 
+
 (eval-when-compile
   (defsetup
    :eglot-server (&rest assoc)
@@ -730,17 +732,67 @@ Act on targets like files, regions, links, words, and more. Think of it like a
 keyboard driven right-click menu.
 
 #+begin_src emacs-lisp
+;; From the embark wiki https://github.com/oantolin/embark/wiki/Additional-Configuration#use-which-key-like-a-key-menu-prompt
+(defun embark-which-key-indicator ()
+  "An embark indicator that displays keymaps using which-key.
+The which-key help message will show the type and value of the
+current target followed by an ellipsis if there are further
+targets."
+  (lambda (&optional keymap targets prefix)
+    (if (null keymap)
+        (which-key--hide-popup-ignore-command)
+      (which-key--show-keymap
+       (if (eq (plist-get (car targets) :type) 'embark-become)
+           "Become"
+         (format "Act on %s '%s'%s"
+                 (plist-get (car targets) :type)
+                 (embark--truncate-target (plist-get (car targets) :target))
+                 (if (cdr targets) "…" "")))
+       (if prefix
+           (pcase (lookup-key keymap prefix 'accept-default)
+             ((and (pred keymapp) km) km)
+             (_ (key-binding prefix 'accept-default)))
+         keymap)
+       nil nil t (lambda (binding)
+                   (not (string-suffix-p "-argument" (cdr binding))))))))
+
+(defun embark-hide-which-key-indicator (fn &rest args)
+  "Hide the which-key indicator immediately when using the completing-read prompter."
+  (which-key--hide-popup-ignore-command)
+  (let ((embark-indicators
+         (remq #'embark-which-key-indicator embark-indicators)))
+      (apply fn args)))
+
+(advice-add #'embark-completing-read-prompter
+            :around #'embark-hide-which-key-indicator)
+
 (setup (:package embark)
   (:load-after emacs)
-  (:global-unbind "C-,")
-  (:global "C-," embark-act
+  (:global "C-." embark-act
+		   "C-;" embark-dwim
            "<remap> <describe-bindings>" embark-bindings)
+  (:with-map 
+	(:bind "<remap> <display-local-help>" #'man))
+  
   (:when-loaded
-    (setq prefix-help-command #'embark-prefix-help-command)))
+	;; Add Embark to the mouse context menu. Also enable `context-menu-mode'.
+    (context-menu-mode 1)
+    (add-hook 'context-menu-functions #'embark-context-menu 100)
+    (setq prefix-help-command #'embark-prefix-help-command)
+	(add-to-list 'display-buffer-alist
+				 '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
+                   nil
+                   (window-parameters (mode-line-format . none)))))
+  (:option embark-indicators
+    '(embark-which-key-indicator
+      embark-highlight-indicator
+      embark-isearch-highlight-indicator))
+)
 
 ;; Embark-consult integration
 (setup (:package embark-consult)
   (:load-after embark consult))
+
 #+end_src
 
 *** Avy
@@ -757,7 +809,7 @@ Jump to any text visible on the screen, and optionally perform some action.
   (:option avy-timeout-seconds 0.2
            avy-all-windows t
            avy-single-candidate-jump nil)
-  (:global "C-;" avy-goto-char-timer)
+  (:global "C-'" avy-goto-char-2)
   (:with-map isearch-mode-map
     (:bind-auto "M-;" avy-isearch))
   (:when-loaded
@@ -923,6 +975,9 @@ selecting of choices.
            "C-M-#" consult-register
            "M-y" consult-yank-pop
 		   "C-M-y" consult-yank-replace
+		   "<remap> <man>" consult-man
+		   "<remap> <info>" consult-info
+		   "<remap> <imenu>" consult-imenu
            "<remap> <switch-to-buffer>" consult-buffer
            "<remap> <switch-to-buffer-other-window>" consult-buffer-other-window
            "<remap> <switch-to-buffer-other-frame>" consult-buffer-other-frame
@@ -1346,10 +1401,6 @@ If FALLBACK is provided, use it when secret is not found."
 Basic utilities that enhance the Emacs experience.
 
 #+begin_src emacs-lisp
-(setup (:package vterm)
-  (:with-map ch/apps-prefix-map
-    (:bind-auto "t" vterm)))
-
 (setup project
   (:with-map ch/apps-prefix-map
     (:bind-auto "p" project-switch-project)))
@@ -1536,6 +1587,30 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 	(:bind-auto "C-l" calibredb-consult-read
 				"M-l" calibredb-consult-ripgrep-all)))
 #+end_src
+*** Terminals
+:LOGBOOK:
+- Refiled on [2025-10-07 Tue 13:00]
+:END:
+**** vterm
+#+begin_src emacs-lisp
+(setup (:package vterm)
+  (:with-map ch/apps-prefix-map
+    (:bind-auto "t" vterm))
+  (:with-map vterm-mode-map
+	(:bind "<remap> <display-local-help>" #'man)))
+#+end_src
+
+**** eshell
+#+begin_src emacs-lisp
+(setup eshell
+  (:with-map ch/apps-prefix-map
+	(:bind-auto "e" eshell))
+  (:when-loaded 
+	(:with-map eshell-mode-map
+	  (:bind "<remap> <display-local-help>" #'man)))
+)
+#+end_src
+
 * TODO Editing Tools
 ** TODO Keeping Track of Comment TODOs
 
@@ -1650,8 +1725,7 @@ server) but that will make offline search possible.
 #+end_src
 
 ** Code Tools
-
-*** TODO [[https://github.com/emacsorphanage/git-gutter][git-gutter]]
+*** [[https://github.com/emacsorphanage/git-gutter][git-gutter]]
 #+begin_src emacs-lisp
 (setup (:package git-gutter)
   (global-git-gutter-mode 1)
@@ -1737,6 +1811,7 @@ inheritenv.
     (:with-map ch/code-prefix-map
       (:bind-auto "." rtog/toggle-repl)))  
 #+end_src
+
 *** [[https://github.com/zenozeng/yafolding.el][yafolding]]
 #+begin_src emacs-lisp
   (setup (:package yafolding)
