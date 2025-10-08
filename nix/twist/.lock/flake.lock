@@ -16,20 +16,30 @@
         "type": "github"
       }
     },
+    "async": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1724230971,
+        "narHash": "sha256-v3gHlynfGj+/ss7FRvCpH+D7ekmtOBt+I59cdzpIl8o=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/async-1.9.9.tar"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/async-1.9.9.tar"
+      }
+    },
     "auctex": {
       "flake": false,
       "locked": {
-        "lastModified": 1759277721,
-        "narHash": "sha256-rwmyvyNYWoZLGREQhqfLtWgIEHxG+o0m1y+pZ/wy2dY=",
-        "owner": "emacs-straight",
-        "repo": "auctex",
-        "rev": "6dd52666b03f12cc483d77564b8195bc89a277f8",
-        "type": "github"
+        "lastModified": 1752267803,
+        "narHash": "sha256-ObbLo0KJSIW+0Ivi+T0lSxePK5I2UjVXGrotDNY4mmc=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/auctex-14.1.0.tar"
       },
       "original": {
-        "owner": "emacs-straight",
-        "repo": "auctex",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/auctex-14.1.0.tar"
       }
     },
     "avy": {
@@ -67,17 +77,14 @@
     "cape": {
       "flake": false,
       "locked": {
-        "lastModified": 1758383884,
-        "narHash": "sha256-fd3JlridszlEMir0e5hNG1F0D8C0KZGJNUh5isPzICs=",
-        "owner": "minad",
-        "repo": "cape",
-        "rev": "a9b78ac918df991716de3f84a95db91bb4df44b6",
-        "type": "github"
+        "lastModified": 1747861381,
+        "narHash": "sha256-cJ9viKffAe/JJBdoHGWm3E+fCyVqalpQkLoWnOqTjHs=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/cape-2.1.tar"
       },
       "original": {
-        "owner": "minad",
-        "repo": "cape",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/cape-2.1.tar"
       }
     },
     "catppuccin-theme": {
@@ -163,49 +170,40 @@
     "consult": {
       "flake": false,
       "locked": {
-        "lastModified": 1750159531,
-        "narHash": "sha256-+DXH5CV6zFZ3Den+JzWd9qv2R8qsIcI9Wo4yHBKJgIQ=",
-        "owner": "minad",
-        "repo": "consult",
-        "rev": "b1b7abf5811b568d93d2f131804d890a9e2c3334",
-        "type": "github"
+        "lastModified": 1757365594,
+        "narHash": "sha256-9kMbm6awhLiDFf8N7VlEogpZRTNSU1pOg0oLkxL+Q1U=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/consult-2.8.tar"
       },
       "original": {
-        "owner": "minad",
-        "repo": "consult",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/consult-2.8.tar"
       }
     },
     "consult-denote": {
       "flake": false,
       "locked": {
-        "lastModified": 1754367376,
-        "narHash": "sha256-lBmiKS+PG5007mfFBKVkdTYVSThb4qNhxYKl9+eGBcQ=",
-        "owner": "protesilaos",
-        "repo": "consult-denote",
-        "rev": "b9aabc2218ae59ce94bbed447b6b861c16a1a120",
-        "type": "github"
+        "lastModified": 1745096636,
+        "narHash": "sha256-7HZj3GpGHrFIbDTYqzY6sFAvU7Wwgwfl7NobidmwGU0=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/consult-denote-0.3.1.tar"
       },
       "original": {
-        "owner": "protesilaos",
-        "repo": "consult-denote",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/consult-denote-0.3.1.tar"
       }
     },
     "corfu": {
       "flake": false,
       "locked": {
-        "lastModified": 1758631835,
-        "narHash": "sha256-3yB6hGLOlom0q0DoJN9VW8fimyi+eztabMlDO2TslOY=",
-        "owner": "minad",
-        "repo": "corfu",
-        "rev": "d6cc682c15b594f2bc9f55196a382a5fda7a7fc6",
-        "type": "github"
+        "lastModified": 1749719001,
+        "narHash": "sha256-5+HkKJBtZb6nu+77eSNyKrqabyAKP7u+0bqPYy1quw8=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/corfu-2.3.tar"
       },
       "original": {
-        "owner": "minad",
-        "repo": "corfu",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/corfu-2.3.tar"
       }
     },
     "corfu-terminal": {
@@ -259,11 +257,11 @@
     "dash": {
       "flake": false,
       "locked": {
-        "lastModified": 1741784833,
-        "narHash": "sha256-1TxfU88Ouc9Tx+ouzLxTKNpS/HjJPOsFobyZuIJxUyQ=",
+        "lastModified": 1755165091,
+        "narHash": "sha256-X1ugYAPFgoQoD6teyvGoqcfEau6Jp2akci2fAMgYkS0=",
         "owner": "magnars",
         "repo": "dash.el",
-        "rev": "fcb5d831fc08a43f984242c7509870f30983c27c",
+        "rev": "af5ea5d8a13735fa27d2c3e6f756d065639a7b45",
         "type": "github"
       },
       "original": {
@@ -291,49 +289,40 @@
     "denote": {
       "flake": false,
       "locked": {
-        "lastModified": 1758709233,
-        "narHash": "sha256-KX9YdpZxFgFV7zXZiZgzUR5sPP3ahjuUjLy1dYqbUMk=",
-        "owner": "protesilaos",
-        "repo": "denote",
-        "rev": "d1dcab874ecc0d408d7959a0f64e3b51b6d2f7bb",
-        "type": "github"
+        "lastModified": 1744751106,
+        "narHash": "sha256-/l0vd8bFKiJMp796FoUiBXTqtCBK93vAE9M55hLI5tI=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/denote-4.0.0.tar"
       },
       "original": {
-        "owner": "protesilaos",
-        "repo": "denote",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/denote-4.0.0.tar"
       }
     },
     "denote-journal": {
       "flake": false,
       "locked": {
-        "lastModified": 1757324522,
-        "narHash": "sha256-6MuGSrFCeYSGburr9tFhMcIAyCH4r/uYLPBtEJNCiBA=",
-        "owner": "protesilaos",
-        "repo": "denote-journal",
-        "rev": "cd703cab0f06af8bdf62b8ad7d7d40b2f2efadab",
-        "type": "github"
+        "lastModified": 1745096688,
+        "narHash": "sha256-4q3iRmK+1R9xEzqEZ/bzXTOna7FD8CnpVOPjpQX7jzo=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/denote-journal-0.1.1.tar"
       },
       "original": {
-        "owner": "protesilaos",
-        "repo": "denote-journal",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/denote-journal-0.1.1.tar"
       }
     },
     "denote-org": {
       "flake": false,
       "locked": {
-        "lastModified": 1756491330,
-        "narHash": "sha256-Ktf+S49uhfq67oUx2VLQu1QP5wIFeWs/MNt7qBx6Wbk=",
-        "owner": "protesilaos",
-        "repo": "denote-org",
-        "rev": "58498668d71f0f7734049c262ded9e1f30bdb9eb",
-        "type": "github"
+        "lastModified": 1745096746,
+        "narHash": "sha256-KAXaPXSLkq6CxBgbKwDToO/hEaeXYcjzoFVSzUmcDfo=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/denote-org-0.1.1.tar"
       },
       "original": {
-        "owner": "protesilaos",
-        "repo": "denote-org",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/denote-org-0.1.1.tar"
       }
     },
     "dirvish": {
@@ -350,6 +339,19 @@
         "owner": "alexluigit",
         "repo": "dirvish",
         "type": "github"
+      }
+    },
+    "djvu": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1711876707,
+        "narHash": "sha256-mxb+geGzBfWC23RG0bI7ofhToSKZ4/ZQrKKSSXxyniY=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/djvu-1.1.2.tar"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/djvu-1.1.2.tar"
       }
     },
     "dockerfile-mode": {
@@ -387,11 +389,11 @@
     "elisp-dev-mcp": {
       "flake": false,
       "locked": {
-        "lastModified": 1753352964,
-        "narHash": "sha256-FV/ZnE0FZV+byvrNnhhO2kmmpVHLAuzWVfUFNUHBW7s=",
+        "lastModified": 1759579634,
+        "narHash": "sha256-uv+/n6WArywmIDJiUcAubUB1Mj6b4dTt8aTQ5Ee7OEg=",
         "owner": "laurynas-biveinis",
         "repo": "elisp-dev-mcp",
-        "rev": "836b02fc673488aa9bf3a6788d4333d97ce3c657",
+        "rev": "aa4691eac4cbde575dca8a730d7f224d0bacf32d",
         "type": "github"
       },
       "original": {
@@ -435,11 +437,11 @@
     "embark": {
       "flake": false,
       "locked": {
-        "lastModified": 1748634522,
-        "narHash": "sha256-ad5UcpsJnPg5IkHG808aMMo15hTLLdO+0+lH9IjdwpE=",
+        "lastModified": 1756129933,
+        "narHash": "sha256-bIueN2Z72uAtPdDTHtg3H+ZPX3to3fxLEsTiO25hKOo=",
         "owner": "oantolin",
         "repo": "embark",
-        "rev": "2941f2ea36d61c1a84c3f79ebe47d604c9a92b5d",
+        "rev": "1371a1e33e3a3d96557beb28dccf1fa762f6ae22",
         "type": "github"
       },
       "original": {
@@ -451,11 +453,11 @@
     "embark-consult": {
       "flake": false,
       "locked": {
-        "lastModified": 1748634522,
-        "narHash": "sha256-ad5UcpsJnPg5IkHG808aMMo15hTLLdO+0+lH9IjdwpE=",
+        "lastModified": 1756129933,
+        "narHash": "sha256-bIueN2Z72uAtPdDTHtg3H+ZPX3to3fxLEsTiO25hKOo=",
         "owner": "oantolin",
         "repo": "embark",
-        "rev": "2941f2ea36d61c1a84c3f79ebe47d604c9a92b5d",
+        "rev": "1371a1e33e3a3d96557beb28dccf1fa762f6ae22",
         "type": "github"
       },
       "original": {
@@ -595,11 +597,11 @@
     "forge": {
       "flake": false,
       "locked": {
-        "lastModified": 1758905058,
-        "narHash": "sha256-u8S7QbBuVhF4c70fVHxXX9QX7arRhmi/sNhbaoi4RJE=",
+        "lastModified": 1759837925,
+        "narHash": "sha256-UuRnp7aPqgPolKcPp5s+dFA7SHM0gtkEU8auOil9qEE=",
         "owner": "magit",
         "repo": "forge",
-        "rev": "6cb29a985a501914c6d4794b3df8dbfdb981f5fa",
+        "rev": "54a33e91aed1ce30f083b01b2ffee54ec1311313",
         "type": "github"
       },
       "original": {
@@ -643,11 +645,11 @@
     "ghub": {
       "flake": false,
       "locked": {
-        "lastModified": 1759094556,
-        "narHash": "sha256-GLo1Xqh8oJVyR/c6ulq0FScdwV6rJhyfi4n/vRla/tI=",
+        "lastModified": 1759774869,
+        "narHash": "sha256-ANJ3DslF+XMgjHokllZlCPlC0h3g3amyaBgDNR7CCN0=",
         "owner": "magit",
         "repo": "ghub",
-        "rev": "ae821ac8d040a90d3cd321cdf031213d5c8d133d",
+        "rev": "6dc4ff700fc515157131b2106a17bb667579d449",
         "type": "github"
       },
       "original": {
@@ -675,11 +677,11 @@
     "gptel": {
       "flake": false,
       "locked": {
-        "lastModified": 1756877149,
-        "narHash": "sha256-8iGeWpx1OFb243S1HFpCQALpC+32MouNjfYCp15IwwE=",
+        "lastModified": 1759805857,
+        "narHash": "sha256-ER7N/78RXnthUnUqxfKQMadNxx6o4jCcbmRUaBNGNMY=",
         "owner": "karthink",
         "repo": "gptel",
-        "rev": "81618f24e2190568ea745dca82ba50267eed321a",
+        "rev": "4275350d7769fb8fdd09353e3e6d991b05c7a673",
         "type": "github"
       },
       "original": {
@@ -691,11 +693,11 @@
     "graphviz-dot-mode": {
       "flake": false,
       "locked": {
-        "lastModified": 1752587887,
-        "narHash": "sha256-3QkYvuuVK5D6WkSkNf0v7urt6Nc6DFKFMtfd9AlrhW8=",
+        "lastModified": 1758803214,
+        "narHash": "sha256-tIrPD1PIm7r0thrdVSikkt3VLeatm1PmOV5qV7pxyhU=",
         "owner": "ppareit",
         "repo": "graphviz-dot-mode",
-        "rev": "2c7ba85d19cbed4984d0cab31aa33800ffa89f78",
+        "rev": "516c151b845a3eb2da73eb4ee648ad99172087ac",
         "type": "github"
       },
       "original": {
@@ -707,11 +709,11 @@
     "haskell-mode": {
       "flake": false,
       "locked": {
-        "lastModified": 1755007087,
-        "narHash": "sha256-psw2tMssmCi25rWxMmquE7s/1F3szcHWuzrbcCokR6w=",
+        "lastModified": 1759253292,
+        "narHash": "sha256-m9sj6js76g1bTuZCvQlfzCqJ7wpgtw5764Fu23/MfVY=",
         "owner": "haskell",
         "repo": "haskell-mode",
-        "rev": "e5d32021ea30438fb957976760b94af66a55b53b",
+        "rev": "bd89438b0e6e6b6877d635699e265da85e85ca06",
         "type": "github"
       },
       "original": {
@@ -739,11 +741,11 @@
     "hl-todo": {
       "flake": false,
       "locked": {
-        "lastModified": 1748729901,
-        "narHash": "sha256-AgGbZpEymYpLzlWVtOLntnhJ61ogOhX1fnEQV8EfpZM=",
+        "lastModified": 1759774299,
+        "narHash": "sha256-LS93hnt+vHT4jGMYQ09X795DRVYVQUYV02rBUIKj+b8=",
         "owner": "tarsius",
         "repo": "hl-todo",
-        "rev": "7ed8bbcadb5229d648b194e0e4c4d261825aa91b",
+        "rev": "2e9504511aa393686f44a36716c1d2ebdc5def1f",
         "type": "github"
       },
       "original": {
@@ -787,11 +789,11 @@
     "htmlize": {
       "flake": false,
       "locked": {
-        "lastModified": 1751657320,
-        "narHash": "sha256-h9M5/3yLuRWX4bTtq15yrPW/EtV07AyAIOATYWrNiDo=",
+        "lastModified": 1753376607,
+        "narHash": "sha256-3+ofCHbunmdlWRfnjpWXtWeDknE5URKQIW0lDUOqjiA=",
         "owner": "emacsorphanage",
         "repo": "htmlize",
-        "rev": "bb9690081e251458041025484becbb9b2500c924",
+        "rev": "c9a8196a59973fabb3763b28069af9a4822a5260",
         "type": "github"
       },
       "original": {
@@ -819,17 +821,14 @@
     "jinx": {
       "flake": false,
       "locked": {
-        "lastModified": 1758362214,
-        "narHash": "sha256-TaLwvPqySiL8WcUn23J7EGH9TL546C28oij4F7/+5iE=",
-        "owner": "minad",
-        "repo": "jinx",
-        "rev": "55c844066601ec1a4741ff8f459ff6321f6935b7",
-        "type": "github"
+        "lastModified": 1753693509,
+        "narHash": "sha256-3kjBJKH30PAeH18ZxZ4bJL0p7db61OGAigD5NaO1p5k=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/jinx-2.3.tar"
       },
       "original": {
-        "owner": "minad",
-        "repo": "jinx",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/jinx-2.3.tar"
       }
     },
     "just-mode": {
@@ -899,11 +898,11 @@
     "magit": {
       "flake": false,
       "locked": {
-        "lastModified": 1757536942,
-        "narHash": "sha256-8VY477HdsK2WnDiRLGkzCDNNvDNWpV4nkTdC+3SMbQU=",
+        "lastModified": 1759776033,
+        "narHash": "sha256-T8Dnufpo3QRadZdT3jpg2yHcJ6Qrv3uKSQaKLX2jXVM=",
         "owner": "magit",
         "repo": "magit",
-        "rev": "2cca6a4be5e6c7e347f96afcc6da9f13c2b49c9a",
+        "rev": "b828afbb4b45641998fb6483a08effb1efb214e1",
         "type": "github"
       },
       "original": {
@@ -915,11 +914,11 @@
     "magit-section": {
       "flake": false,
       "locked": {
-        "lastModified": 1757536942,
-        "narHash": "sha256-8VY477HdsK2WnDiRLGkzCDNNvDNWpV4nkTdC+3SMbQU=",
+        "lastModified": 1759776033,
+        "narHash": "sha256-T8Dnufpo3QRadZdT3jpg2yHcJ6Qrv3uKSQaKLX2jXVM=",
         "owner": "magit",
         "repo": "magit",
-        "rev": "2cca6a4be5e6c7e347f96afcc6da9f13c2b49c9a",
+        "rev": "b828afbb4b45641998fb6483a08effb1efb214e1",
         "type": "github"
       },
       "original": {
@@ -931,17 +930,14 @@
     "marginalia": {
       "flake": false,
       "locked": {
-        "lastModified": 1750159599,
-        "narHash": "sha256-ESptFCDJBSej73DvImST/RaUc+k2foNjkrlVcTncjz4=",
-        "owner": "minad",
-        "repo": "marginalia",
-        "rev": "fc5f4de19c7d932c696874ef5a08fe75097f07c2",
-        "type": "github"
+        "lastModified": 1757365666,
+        "narHash": "sha256-OEYMi6UQ2Gdq/2dr5fNNYXSm+021EvjkQS1fJ53Dzv8=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/marginalia-2.3.tar"
       },
       "original": {
-        "owner": "minad",
-        "repo": "marginalia",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/marginalia-2.3.tar"
       }
     },
     "markdown-mode": {
@@ -963,11 +959,11 @@
     "mcp": {
       "flake": false,
       "locked": {
-        "lastModified": 1756471271,
-        "narHash": "sha256-2mupVLWK2o76SXfscNhEAHFEU+ULs2hiuvRxVPvZqJg=",
+        "lastModified": 1759060839,
+        "narHash": "sha256-dXgpZmqoejaRimKBq3dcNbYdko7ceGF+cZmoyW7XFJE=",
         "owner": "lizqwerscott",
         "repo": "mcp.el",
-        "rev": "5f06a78fe74f58888f115bf30838ede5e013f4af",
+        "rev": "b9782bb80027c13a84ae3ffff1e363a674ed6cf1",
         "type": "github"
       },
       "original": {
@@ -979,11 +975,11 @@
     "mcp-server-lib": {
       "flake": false,
       "locked": {
-        "lastModified": 1756957930,
-        "narHash": "sha256-WHK59sGTM0EJOtzjZO5QdpKvOHfFEF9Dt4lnOHPUVzU=",
+        "lastModified": 1759657180,
+        "narHash": "sha256-Tv/671fCPi6qtHCRmD4OAhhYblmakc3V3luO277xpro=",
         "owner": "laurynas-biveinis",
         "repo": "mcp-server-lib.el",
-        "rev": "361ea32cc1559d43abc211fed4df6c3484918226",
+        "rev": "82d8655498f35e8eb8adae35009dc45e58e8dd90",
         "type": "github"
       },
       "original": {
@@ -1027,11 +1023,11 @@
     "mu4e": {
       "flake": false,
       "locked": {
-        "lastModified": 1750060656,
-        "narHash": "sha256-tP6qguzgfD1qz/Y/yGgNXWw+v9qzKnJ2dknVq2VeB60=",
+        "lastModified": 1759074961,
+        "narHash": "sha256-z5IgNbJmGgXlmwAgexLHsvWH+ZjZ2CgOkbtsdG59yvo=",
         "owner": "djcb",
         "repo": "mu",
-        "rev": "7f274fe518cc7521c6a64f0526877ffbcf8570f3",
+        "rev": "0a4fabbf446d15b538600dfe7d879cad70ce941e",
         "type": "github"
       },
       "original": {
@@ -1059,11 +1055,11 @@
     "nerd-icons": {
       "flake": false,
       "locked": {
-        "lastModified": 1757004847,
-        "narHash": "sha256-Iab9g2yuWbatwpApFheX8cRhkpoLayvq+yQyiGWlyU8=",
+        "lastModified": 1759713700,
+        "narHash": "sha256-p0pmsBjEJ4PpIsXS8ebrW6cJFEnAi5HLfX19elTu6o4=",
         "owner": "rainstormstudio",
         "repo": "nerd-icons.el",
-        "rev": "3774e0578b1023bd2ae10735e28c0cd1ccf46889",
+        "rev": "a4f905718b9236d3ac2614e84fc15859d5bd23ed",
         "type": "github"
       },
       "original": {
@@ -1155,11 +1151,11 @@
     "orderless": {
       "flake": false,
       "locked": {
-        "lastModified": 1742158008,
-        "narHash": "sha256-iGpDDteSXzaWC++RTX4lhLVs1OlbWU4gAMYKMaYLSdE=",
+        "lastModified": 1758548650,
+        "narHash": "sha256-psI93/dgYbiowni0IIGJtfSIcsh9GidAZdRMgIMIoxE=",
         "owner": "oantolin",
         "repo": "orderless",
-        "rev": "254f2412489bbbf62700f9d3d5f18e537841dcc3",
+        "rev": "9cf1c90e2501566ceba59f3220b4630995004efd",
         "type": "github"
       },
       "original": {
@@ -1220,17 +1216,14 @@
     "org-modern": {
       "flake": false,
       "locked": {
-        "lastModified": 1756296797,
-        "narHash": "sha256-tGArzTuSmVgU6uQd3Ue78Ew1tax40huR7lkaavflpvM=",
-        "owner": "minad",
-        "repo": "org-modern",
-        "rev": "d5e1f5af65cce53113e017d319edaff25641e15b",
-        "type": "github"
+        "lastModified": 1749719065,
+        "narHash": "sha256-U6rwnhsOYj5iVinWNZg1MypSzwUZkYJGXj6+ocQVnP8=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/org-modern-1.9.tar"
       },
       "original": {
-        "owner": "minad",
-        "repo": "org-modern",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/org-modern-1.9.tar"
       }
     },
     "org-modern-indent": {
@@ -1313,21 +1306,30 @@
         "type": "github"
       }
     },
+    "persist": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759223317,
+        "narHash": "sha256-HKWNy3sIX6kY262TCGdLx17JpJWn0Ik1+4zUL1FLH5E=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/persist-0.7.tar"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/persist-0.7.tar"
+      }
+    },
     "plz": {
       "flake": false,
       "locked": {
-        "lastModified": 1723842760,
-        "narHash": "sha256-GRdYTm+7lslbfiMzT3xFKWiekQrYXWW8RXkuThDPL/Y=",
-        "owner": "alphapapa",
-        "repo": "plz.el",
-        "rev": "c579f039ffdb52ff61775ff25510a9c26e25d0c5",
-        "type": "github"
+        "lastModified": 1723885414,
+        "narHash": "sha256-kbT1QQqYeEYZvpkOZVCXA7sEs1Bb+m49FcfepPJUrmA=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/plz-0.9.1.tar"
       },
       "original": {
-        "owner": "alphapapa",
-        "ref": "stable",
-        "repo": "plz.el",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/plz-0.9.1.tar"
       }
     },
     "popon": {
@@ -1349,11 +1351,11 @@
     "popup": {
       "flake": false,
       "locked": {
-        "lastModified": 1745363547,
-        "narHash": "sha256-l6A0YV3tEbvxPgif18N/lpA8boKFXtwMm2TWOOvMjag=",
+        "lastModified": 1755007360,
+        "narHash": "sha256-3Rkb9mjOqOGuSsAa7yW83Ny4AxW3ClDieBeSIY9imXQ=",
         "owner": "auto-complete",
         "repo": "popup-el",
-        "rev": "24dd22186403a6566c26ce4996cdb1eedb1cc5cd",
+        "rev": "b189a4e8ccf18356395878c3d38a23df834d3898",
         "type": "github"
       },
       "original": {
@@ -1413,6 +1415,7 @@
     "root": {
       "inputs": {
         "aidermacs": "aidermacs",
+        "async": "async",
         "auctex": "auctex",
         "avy": "avy",
         "calibredb": "calibredb",
@@ -1434,6 +1437,7 @@
         "denote-journal": "denote-journal",
         "denote-org": "denote-org",
         "dirvish": "dirvish",
+        "djvu": "djvu",
         "dockerfile-mode": "dockerfile-mode",
         "doom-modeline": "doom-modeline",
         "elisp-dev-mcp": "elisp-dev-mcp",
@@ -1494,6 +1498,7 @@
         "org-noter": "org-noter",
         "org-super-agenda": "org-super-agenda",
         "pdf-tools": "pdf-tools",
+        "persist": "persist",
         "plz": "plz",
         "popon": "popon",
         "popup": "popup",
@@ -1539,11 +1544,11 @@
     "setup": {
       "flake": false,
       "locked": {
-        "lastModified": 1735044405,
-        "narHash": "sha256-cIIPrzQvQjBekM5YJcWUYDIp1xV/YBEKm5txdASl4qY=",
+        "lastModified": 1756464926,
+        "narHash": "sha256-i8jJGv8nJ3f/vuZEyB1Fkn7ujIboWZCY9j1oTgVUvyc=",
         "ref": "refs/heads/master",
-        "rev": "992e7b49f0dbbd6979598902e67079fa9607febf",
-        "revCount": 219,
+        "rev": "0cf74c50d90c00450f8a3425c1b84b3bccd99f84",
+        "revCount": 223,
         "type": "git",
         "url": "https://codeberg.org/pkal/setup.el"
       },
@@ -1653,17 +1658,14 @@
     "tempel": {
       "flake": false,
       "locked": {
-        "lastModified": 1758358114,
-        "narHash": "sha256-6+a2uZclsMi64ATu0xsiP6n5Y+5YYrmlW5lEVe+KLHE=",
-        "owner": "minad",
-        "repo": "tempel",
-        "rev": "79e0538f7c273a1ae73ec3f8c77563e38ed31e84",
-        "type": "github"
+        "lastModified": 1757365703,
+        "narHash": "sha256-9o/+YDxsLOLTqjF7qWIg+dcXr7KXj6sbVEa+d+RQDRw=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/tempel-1.6.tar"
       },
       "original": {
-        "owner": "minad",
-        "repo": "tempel",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/tempel-1.6.tar"
       }
     },
     "tempel-collection": {
@@ -1685,11 +1687,11 @@
     "transient": {
       "flake": false,
       "locked": {
-        "lastModified": 1757520077,
-        "narHash": "sha256-8b/UVX3x85woyOZWfDsOKY6/NMGMhijnK5Haje4OG3Y=",
+        "lastModified": 1759774532,
+        "narHash": "sha256-yKhejHTOKJFTSmQ8CGfpzE7XrPovsFXAjtJv/Ea/JwE=",
         "owner": "magit",
         "repo": "transient",
-        "rev": "9c5b936ce8a22f4d13cc07da75749d62508d4d23",
+        "rev": "053d56e4de2dd78bf32f7af7ed5f289a91cdb6ac",
         "type": "github"
       },
       "original": {
@@ -1733,27 +1735,24 @@
     "vertico": {
       "flake": false,
       "locked": {
-        "lastModified": 1750165242,
-        "narHash": "sha256-CYa2cGQneLBAMMLlUzxF2QGBSsQ0R2oYK6MOqagzaBg=",
-        "owner": "minad",
-        "repo": "vertico",
-        "rev": "3c5ef81af7216ecebd9aba3a9f5b6e4d108d3c4b",
-        "type": "github"
+        "lastModified": 1757365742,
+        "narHash": "sha256-5YDhmq/c0mjZ52Ww8gNdm/XcsRv0GHZlQcy2GGfTkKk=",
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/vertico-2.5.tar"
       },
       "original": {
-        "owner": "minad",
-        "repo": "vertico",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://elpa.gnu.org/packages/vertico-2.5.tar"
       }
     },
     "vterm": {
       "flake": false,
       "locked": {
-        "lastModified": 1736786730,
-        "narHash": "sha256-ZBAQOUr+IrDlXUKpG2HUzNjVfGdphXqrmiPn90bvAVY=",
+        "lastModified": 1759158857,
+        "narHash": "sha256-JyjlMejvinKAh8PHziAq9yZT1sc3xfkkfKZcLHl65Yg=",
         "owner": "akermu",
         "repo": "emacs-libvterm",
-        "rev": "056ad74653704bc353d8ec8ab52ac75267b7d373",
+        "rev": "adf8d10212d15f9bd5ca62b96c7b423be02ce3c4",
         "type": "github"
       },
       "original": {

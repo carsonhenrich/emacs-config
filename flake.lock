@@ -107,6 +107,18 @@
         "type": "github"
       }
     },
+    "gnu-elpa-archive": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-mUjf0sOXhC71R1yLs8t5PEVucOIpri0VIy9OiKuLoTA=",
+        "type": "file",
+        "url": "https://elpa.gnu.org/packages/archive-contents"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://elpa.gnu.org/packages/archive-contents"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -191,6 +203,18 @@
         "type": "github"
       }
     },
+    "nongnu-elpa-archive": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-i1pBYSL4lE4Rj1Zz1RsdViHXD5pEIT65kmuCF6ng+iQ=",
+        "type": "file",
+        "url": "https://elpa.nongnu.org/nongnu/archive-contents"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://elpa.nongnu.org/nongnu/archive-contents"
+      }
+    },
     "org-babel": {
       "locked": {
         "lastModified": 1731256202,
@@ -212,10 +236,12 @@
         "emacs-overlay": "emacs-overlay",
         "flake-parts": "flake-parts",
         "gnu-elpa": "gnu-elpa",
+        "gnu-elpa-archive": "gnu-elpa-archive",
         "home-manager": "home-manager",
         "melpa": "melpa",
         "nixpkgs": "nixpkgs",
         "nongnu-elpa": "nongnu-elpa",
+        "nongnu-elpa-archive": "nongnu-elpa-archive",
         "org-babel": "org-babel",
         "systems": "systems",
         "twist": "twist"

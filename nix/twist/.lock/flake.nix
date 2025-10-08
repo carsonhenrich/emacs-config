@@ -7,11 +7,15 @@
       repo = "aidermacs";
       type = "github";
     };
+    async = {
+      flake = false;
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/async-1.9.9.tar";
+    };
     auctex = {
       flake = false;
-      owner = "emacs-straight";
-      repo = "auctex";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/auctex-14.1.0.tar";
     };
     avy = {
       flake = false;
@@ -27,9 +31,8 @@
     };
     cape = {
       flake = false;
-      owner = "minad";
-      repo = "cape";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/cape-2.1.tar";
     };
     catppuccin-theme = {
       flake = false;
@@ -63,21 +66,18 @@
     };
     consult = {
       flake = false;
-      owner = "minad";
-      repo = "consult";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/consult-2.8.tar";
     };
     consult-denote = {
       flake = false;
-      owner = "protesilaos";
-      repo = "consult-denote";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/consult-denote-0.3.1.tar";
     };
     corfu = {
       flake = false;
-      owner = "minad";
-      repo = "corfu";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/corfu-2.3.tar";
     };
     corfu-terminal = {
       flake = false;
@@ -110,27 +110,29 @@
     };
     denote = {
       flake = false;
-      owner = "protesilaos";
-      repo = "denote";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/denote-4.0.0.tar";
     };
     denote-journal = {
       flake = false;
-      owner = "protesilaos";
-      repo = "denote-journal";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/denote-journal-0.1.1.tar";
     };
     denote-org = {
       flake = false;
-      owner = "protesilaos";
-      repo = "denote-org";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/denote-org-0.1.1.tar";
     };
     dirvish = {
       flake = false;
       owner = "alexluigit";
       repo = "dirvish";
       type = "github";
+    };
+    djvu = {
+      flake = false;
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/djvu-1.1.2.tar";
     };
     dockerfile-mode = {
       flake = false;
@@ -308,9 +310,8 @@
     };
     jinx = {
       flake = false;
-      owner = "minad";
-      repo = "jinx";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/jinx-2.3.tar";
     };
     just-mode = {
       flake = false;
@@ -350,9 +351,8 @@
     };
     marginalia = {
       flake = false;
-      owner = "minad";
-      repo = "marginalia";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/marginalia-2.3.tar";
     };
     markdown-mode = {
       flake = false;
@@ -458,9 +458,8 @@
     };
     org-modern = {
       flake = false;
-      owner = "minad";
-      repo = "org-modern";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/org-modern-1.9.tar";
     };
     org-modern-indent = {
       flake = false;
@@ -492,12 +491,15 @@
       repo = "pdf-tools";
       type = "github";
     };
+    persist = {
+      flake = false;
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/persist-0.7.tar";
+    };
     plz = {
       flake = false;
-      owner = "alphapapa";
-      ref = "stable";
-      repo = "plz.el";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/plz-0.9.1.tar";
     };
     popon = {
       flake = false;
@@ -579,9 +581,8 @@
     };
     tempel = {
       flake = false;
-      owner = "minad";
-      repo = "tempel";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/tempel-1.6.tar";
     };
     tempel-collection = {
       flake = false;
@@ -609,9 +610,8 @@
     };
     vertico = {
       flake = false;
-      owner = "minad";
-      repo = "vertico";
-      type = "github";
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/vertico-2.5.tar";
     };
     vterm = {
       flake = false;

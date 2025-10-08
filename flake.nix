@@ -39,6 +39,14 @@
       url = "github:elpa-mirrors/nongnu";
       flake = false;
     };
+    gnu-elpa-archive = {
+      url = "file+https://elpa.gnu.org/packages/archive-contents";
+      flake = false;
+    };
+    nongnu-elpa-archive = {
+      url = "file+https://elpa.nongnu.org/nongnu/archive-contents";
+      flake = false;
+    };
     emacs-overlay = {
       url = "github:nix-community/emacs-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
