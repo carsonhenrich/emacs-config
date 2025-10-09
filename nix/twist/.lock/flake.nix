@@ -9,11 +9,13 @@
     };
     async = {
       flake = false;
+      lastModified = 1724230971;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/async-1.9.9.tar";
     };
     auctex = {
       flake = false;
+      lastModified = 1752267803;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/auctex-14.1.0.tar";
     };
@@ -31,6 +33,7 @@
     };
     cape = {
       flake = false;
+      lastModified = 1747861381;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/cape-2.1.tar";
     };
@@ -66,16 +69,19 @@
     };
     consult = {
       flake = false;
+      lastModified = 1757365594;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/consult-2.8.tar";
     };
     consult-denote = {
       flake = false;
+      lastModified = 1745096636;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/consult-denote-0.3.1.tar";
     };
     corfu = {
       flake = false;
+      lastModified = 1749719001;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/corfu-2.3.tar";
     };
@@ -110,16 +116,19 @@
     };
     denote = {
       flake = false;
+      lastModified = 1744751106;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/denote-4.0.0.tar";
     };
     denote-journal = {
       flake = false;
+      lastModified = 1745096688;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/denote-journal-0.1.1.tar";
     };
     denote-org = {
       flake = false;
+      lastModified = 1745096746;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/denote-org-0.1.1.tar";
     };
@@ -131,6 +140,7 @@
     };
     djvu = {
       flake = false;
+      lastModified = 1711876707;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/djvu-1.1.2.tar";
     };
@@ -310,6 +320,7 @@
     };
     jinx = {
       flake = false;
+      lastModified = 1753693509;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/jinx-2.3.tar";
     };
@@ -351,6 +362,7 @@
     };
     marginalia = {
       flake = false;
+      lastModified = 1757365666;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/marginalia-2.3.tar";
     };
@@ -458,6 +470,7 @@
     };
     org-modern = {
       flake = false;
+      lastModified = 1749719065;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/org-modern-1.9.tar";
     };
@@ -493,11 +506,13 @@
     };
     persist = {
       flake = false;
+      lastModified = 1759223317;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/persist-0.7.tar";
     };
     plz = {
       flake = false;
+      lastModified = 1723885414;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/plz-0.9.1.tar";
     };
@@ -547,6 +562,12 @@
       repo = "shrink-path.el";
       type = "gitlab";
     };
+    smartparens = {
+      flake = false;
+      owner = "Fuco1";
+      repo = "smartparens";
+      type = "github";
+    };
     surround = {
       flake = false;
       owner = "mkleehammer";
@@ -581,6 +602,7 @@
     };
     tempel = {
       flake = false;
+      lastModified = 1757365703;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/tempel-1.6.tar";
     };
@@ -610,6 +632,7 @@
     };
     vertico = {
       flake = false;
+      lastModified = 1757365742;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/vertico-2.5.tar";
     };

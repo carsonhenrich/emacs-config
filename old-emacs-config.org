@@ -1811,14 +1811,6 @@ Make temp buffers inherit buffer-local environment variables
   (setup (:package inheritenv)
     (:load-after envrc))
 #+end_src
-**** [[https://github.com/Fuco1/smartparens][smartparens]]
-#+begin_src emacs-lisp
-  (setup (:package smartparens)
-    (:hook-into prog-mode-hook text-mode-hook)
-    (:when-loaded
-      ;; load default config
-      (:require smartparens-config)))
-#+end_src
 **** TODO [[https://codeberg.org/ideasman42/emacs-undo-fu-session][undo-fu-session]]
 #+begin_src emacs-lisp
   (setup (:package undo-fu-session)

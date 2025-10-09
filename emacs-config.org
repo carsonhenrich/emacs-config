@@ -1612,6 +1612,21 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 #+end_src
 
 * TODO Editing Tools
+
+** TODO [[https://github.com/Fuco1/smartparens][smartparens]]
+:LOGBOOK:
+- Note taken on [2025-10-08 Wed 16:21] \\
+  Figure out bindings for this
+:END:
+#+begin_src emacs-lisp
+  (setup (:package smartparens)
+    (:hook-into prog-mode-hook text-mode-hook)
+    (:when-loaded
+      ;; load default config
+      (:require smartparens-config)))
+#+end_src
+
+
 ** TODO Keeping Track of Comment TODOs
 
 #+begin_src emacs-lisp
