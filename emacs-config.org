@@ -471,6 +471,7 @@ binding keymaps.
 			 "C-x C-k" (lambda () (interactive) (kill-buffer nil)))
     (:prefix-map ch/search-prefix-map   "C-c s" global-map
                  ch/window-prefix-map   "C-c w" global-map
+				 ch/desktop-prefix-map  "C-x 9" global-map
                  ch/tab-prefix-map      "C-c t" global-map
                  ch/project-prefix-map  "C-c p" global-map
                  ch/vc-prefix-map       "C-c v" global-map
@@ -1202,6 +1203,29 @@ return nil."
     "<right>" #'winner-redo
     )
   )
+
+(setup desktop
+  (:with-mode desktop-save-mode
+	(:hook-into after-init-hook))
+  (:with-hook server-after-make-frame-hook
+	(:hook desktop-read))
+  (:with-map ch/desktop-prefix-map
+	(:bind "r" desktop-read
+		   "n" desktop-change-dir
+		   "s" desktop-save-in-desktop-dir
+		   "C-s" desktop-save
+		   "l" desktop-lazy-complete
+		   "C-l" desktop-lazy-abort
+		   "c" desktop-clear
+		   "k" desktop-remove
+		   "p" desktop-revert))
+  (when (daemonp)
+	;; When using daemon mode we'll wait until client connects to restore
+	(setopt desktop-restore-frames 'nil))
+  (setopt desktop-restore-forces-onscreen 'all
+		  desktop-restore-eager 20
+		  desktop-path `("." ,user-emacs-directory "~")
+		  ))
 #+end_src
 
 ** Look and Feel
