@@ -1932,15 +1932,6 @@ Packages needed in =early-init.el= must be requested in =init.el= for now.
 #+end_src
 
 *** User Interface
-**** [[https://github.com/abo-abo/ace-window][ace-window]]
-#+begin_src emacs-lisp
-  (setup (:package ace-window)
-    (:global "C-M-;" ace-window)
-
-    (:option aw-dispatch-always t
-             aw-keys '(?a ?s ?d ?f ?g ?h ?j ?l ?\;)))
-#+end_src
-
 **** TODO [[https://elpa.gnu.org/packages/avy.html][avy]]
 :LOGBOOK:
 - Note taken on [2025-04-22 Tue 19:13] \\

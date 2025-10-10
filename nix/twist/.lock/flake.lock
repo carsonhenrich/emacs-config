@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "ace-window": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1662868721,
+        "narHash": "sha256-eGmOL272H5X7BmeXRCfMjB3ucf9GH2xThyozgkW62dA=",
+        "owner": "abo-abo",
+        "repo": "ace-window",
+        "rev": "77115afc1b0b9f633084cf7479c767988106c196",
+        "type": "github"
+      },
+      "original": {
+        "owner": "abo-abo",
+        "repo": "ace-window",
+        "type": "github"
+      }
+    },
     "aidermacs": {
       "flake": false,
       "locked": {
@@ -1429,6 +1445,7 @@
     },
     "root": {
       "inputs": {
+        "ace-window": "ace-window",
         "aidermacs": "aidermacs",
         "async": "async",
         "auctex": "auctex",

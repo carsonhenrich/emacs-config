@@ -853,6 +853,15 @@ Jump to any text visible on the screen, and optionally perform some action.
                                               t))))
 #+end_src
 
+*** [[https://github.com/abo-abo/ace-window][ace-window]]
+#+begin_src emacs-lisp
+  (setup (:package ace-window)
+    (:global "C-M-'" ace-window)
+
+    (:option aw-dispatch-always t
+             aw-keys '(?a ?s ?d ?f ?g ?h ?j ?l ?\;)))
+#+end_src
+
 *** Minibuffer and Minibuffer Completion
 CLOSED: [2025-09-22 Mon 01:00]
 :LOGBOOK:
@@ -1608,7 +1617,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
   (:when-loaded 
 	(:with-map eshell-mode-map
 	  (:bind "<remap> <display-local-help>" #'man)))
-)
+  )
 #+end_src
 
 * TODO Editing Tools
