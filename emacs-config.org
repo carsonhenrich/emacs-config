@@ -466,24 +466,29 @@ binding keymaps.
 #+begin_src emacs-lisp
 ;; Organized keybinding structure maps under C-c.
 (setup keymaps
-    (:global "C-x M-k" kmacro-keymap
-			 "C-x C-n" scratch-buffer
-			 "C-x C-k" (lambda () (interactive) (kill-buffer nil)))
-    (:prefix-map ch/search-prefix-map   "C-c s" global-map
-                 ch/window-prefix-map   "C-c w" global-map
-				 ch/desktop-prefix-map  "C-x 9" global-map
-                 ch/tab-prefix-map      "C-c t" global-map
-                 ch/project-prefix-map  "C-c p" global-map
-                 ch/vc-prefix-map       "C-c v" global-map
-                 ch/settings-prefix-map "C-c m" global-map
-                 ch/apps-prefix-map     "C-c o" global-map
-                 ch/code-prefix-map     "C-c z" global-map
-                 ch/notes-prefix-map    "C-c n" global-map
-                 ch/notes-clock-prefix-map "," ch/notes-prefix-map
-                 ch/notes-daily-prefix-map "d" ch/notes-prefix-map
-                 ch/notes-query-prefix-map "q" ch/notes-prefix-map))
+  (define-keymap :keymap global-map
+    "C-x M-k" #'kmacro-keymap
+    "C-x C-n" #'scratch-buffer
+    "C-x C-k" (lambda () (interactive) (kill-buffer nil)))
 
+  (define-keymap :keymap global-map
+	"M-s"   (define-prefix-command 'ch/search-prefix-map)  
+	"C-c n" (define-prefix-command 'ch/notes-prefix-map)
+	"C-c w" (define-prefix-command 'ch/window-prefix-map)  
+	"C-x 9" (define-prefix-command 'ch/desktop-prefix-map) 
+	"C-c t" (define-prefix-command 'ch/tab-prefix-map)     
+	"C-c v" (define-prefix-command 'ch/vc-prefix-map)      
+	"C-c m" (define-prefix-command 'ch/settings-prefix-map)
+	"C-c o" (define-prefix-command 'ch/apps-prefix-map)    
+	"C-c z" (define-prefix-command 'ch/code-prefix-map))
 
+  (define-keymap :keymap ch/notes-prefix-map 
+	"," (define-prefix-command 'ch/notes-clock-prefix-map)
+	"d" (define-prefix-command 'ch/notes-daily-prefix-map)
+	"q" (define-prefix-command 'ch/notes-query-prefix-map)
+	)
+  
+  )
 
 ;; Allow the repeating of keybinds without retyping the full sequence
 (setup repeat
@@ -492,146 +497,16 @@ binding keymaps.
 ;; Which-key for keybinding hints
 (setup which-key
   (:hook-into after-init-hook)
-  (:global "C-h C-b" describe-bindings
-           "C-h b"   which-key-show-top-level)
-  (:option which-key-idle-delay 0.3
-           which-key-min-display-lines 3
-           which-key-idle-secondary-delay 0.05
-           which-key-show-early-on-C-h t
-           which-key-pojpup-type 'minibuffer
-           which-key-add-column-padding 1)
+  (define-keymap :keymap global-map
+	"C-h C-b" #'describe-bindings
+    "C-h b"   #'which-key-show-top-level)
+  (setopt which-key-idle-delay 0.3
+          which-key-min-display-lines 3
+          which-key-idle-secondary-delay 0.05
+          which-key-show-early-on-C-h t
+          which-key-pojpup-type 'minibuffer
+          which-key-add-column-padding 1)
   )
-#+end_src
-
-*** Modal Editing with Meow :ARCHIVE:
-
-Meow provides a modal editing experience similar to Vim but designed for Emacs.
-
-#+begin_src emacs-lisp
-;; Meow modal editing
-(setup (:package meow)
-  (:load-after emacs)
-  (:option
-   meow-use-clipboard t
-   meow-mode-state-list
-   '((conf-mode . normal)
-     (fundamental-mode . normal)
-     (help-mode . motion)
-     (prog-mode . normal)
-     (text-mode . normal)))
-  
-  (:when-loaded
-	(meow-global-mode 1)
-	(setq meow-cheatsheet-layout meow-cheatsheet-layout-qwerty
-		  meow-grab-fill-commands
-		  '(isearch
-			isearch-forward
-			isearch-backward
-			consult-line consult-omni)
-		  meow-selection-command-fallback
-		  '((meow-change . meow-change-char)
-			(meow-kill . meow-C-k)
-			(meow-cancel-selection . keyboard-quit)
-			(meow-pop-selection . meow-pop-grab)
-			(meow-beacon-change . meow-beacon-change-char)
-			(meow-expand . meow-digit-argument))
-		  )
-
-  	(meow-motion-overwrite-define-key
-  	 '("j" . meow-next)
-  	 '("k" . meow-prev)
-  	 '("C-<escape>" . meow-normal-mode)
-  	 )
-  	
-  	(meow-leader-define-key
-  	 ;; <SPC> j/k to run original command while staying in motion state
-  	 '("j" . self-insert-command)
-  	 '("k" . self-insert-command)
-  	 ;; Use SPC (0-9) for digit arguments.
-  	 '("u" . meow-universal-argument)
-  	 '("1" . meow-digit-argument)
-  	 '("2" . meow-digit-argument)
-  	 '("3" . meow-digit-argument)
-  	 '("4" . meow-digit-argument)
-  	 '("5" . meow-digit-argument)
-  	 '("6" . meow-digit-argument)
-  	 '("7" . meow-digit-argument)
-  	 '("8" . meow-digit-argument)
-  	 '("9" . meow-digit-argument)
-  	 '("0" . meow-digit-argument)
-  	 '("/" . meow-keypad-describe-key)
-  	 '("?" . meow-cheatsheet))
-  	
-  	(meow-normal-define-key
-  	 '("9" . meow-expand-9)
-  	 '("8" . meow-expand-8)
-  	 '("7" . meow-expand-7)
-  	 '("6" . meow-expand-6)
-  	 '("5" . meow-expand-5)
-  	 '("4" . meow-expand-4)
-  	 '("3" . meow-expand-3)
-  	 '("2" . meow-expand-2)
-  	 '("1" . meow-expand-1)
-  	 '("-" . negative-argument)
-  	 '("C-o" . meow-pop-to-mark)
-  	 '("C-S-o" . meow-unpop-to-mark)
-  	 '("C-<escape>" . meow-motion-mode)
-  	 '(";" . meow-reverse)
-  	 '("," . meow-inner-of-thing)
-  	 '("." . meow-bounds-of-thing)
-  	 '("[" . meow-beginning-of-thing)
-  	 '("]" . meow-end-of-thing)
-  	 '("a" . meow-append)
-  	 '("A" . meow-open-below)
-  	 '("b" . meow-back-word)
-  	 '("B" . meow-back-symbol)
-  	 '("c" . meow-change)
-  	 '("d" . meow-delete)
-  	 '("D" . meow-backward-delete)
-  	 '("e" . meow-next-word)
-  	 '("E" . meow-next-symbol)
-  	 '("f" . meow-find)
-  	 '("F" . isearch-forward)
-  	 '("g" . meow-cancel-selection)
-  	 '("G" . meow-grab)
-  	 '("h" . meow-left)
-  	 '("H" . meow-left-expand)
-  	 '("i" . meow-insert)
-  	 '("I" . meow-open-above)
-  	 '("j" . meow-next)
-  	 '("J" . meow-next-expand)
-  	 '("k" . meow-prev)
-  	 '("K" . meow-prev-expand)
-  	 '("l" . meow-right)
-  	 '("L" . meow-right-expand)
-  	 '("m" . meow-join)
-  	 '("n" . meow-search)
-  	 '("o" . meow-block)
-  	 '("O" . meow-to-block)
-  	 '("p" . meow-yank)
-  	 '("P" . consult-yank-pop)
-  	 '("q" . meow-quit)
-  	 '("Q" . meow-goto-line)
-  	 '("r" . meow-replace)
-  	 '("R" . meow-swap-grab)
-  	 '("s" . meow-kill)
-  	 '("t" . meow-till)
-  	 '("u" . meow-undo)
-  	 '("U" . meow-undo-in-selection)
-  	 '("v" . meow-visit)
-  	 '("w" . meow-mark-word)
-  	 '("W" . meow-mark-symbol)
-  	 '("x" . meow-line)
-  	 '("X" . meow-goto-line)
-  	 '("y" . meow-save)
-  	 '("Y" . meow-sync-grab)
-  	 '("z" . meow-pop-selection)
-  	 '("/" . consult-line)
-  	 '("%" . meow-query-replace)
-  	 '("'" . repeat)
-  	 '("<escape>" . ignore))
-    
-    (message "Meow modal editing enabled with custom keybindings")))
 #+end_src
 
 ** Package Management
@@ -649,12 +524,12 @@ from.
 #+begin_src emacs-lisp
 (setup package
   ;; In my opinion this is far more useful way to find a package
-  (:with-map help-map
-	(:bind  "p" list-packages))
-  (:option package-archives '(("gnu"    . "https://elpa.gnu.org/packages/")
-                              ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-                              ("melpa"  . "https://melpa.org/packages/")))
- )
+  (define-keymap :keymap help-map
+	"p" #'list-packages)
+  (setopt package-archives '(("gnu"    . "https://elpa.gnu.org/packages/")
+                             ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+                             ("melpa"  . "https://melpa.org/packages/")))
+  )
 #+end_src
 ** User Interface
 
@@ -669,30 +544,24 @@ interaction with emacs.
     (menu-bar-mode -1)
     (scroll-bar-mode -1)
     
-    (:option
-	 ;; y-or-n-p instead of yes-or-no-p?
-	 use-short-answers t
-     ;; Disable startup screen
-     inhibit-startup-screen t
-     initial-scratch-message nil
-     
-     ;; Better scrolling
-     scroll-margin 3
-     scroll-conservatively 101
-     scroll-preserve-screen-position t
-
-	 ;; If I'm running a function, please let me, thx
-	 disabled-command-function nil
-
-	 ;; Memory is free, if I asked you to do something dumb, let me be stupid
-	 async-shell-command-buffer 'new-buffer
-     ;; Better window management
-     split-width-threshold 160
-     split-height-threshold 60
-     ;; Better frame management
-     frame-resize-pixelwise t
-     frame-inhibit-implied-resize t
-     ))
+    (setopt use-short-answers t ;; y-or-n-p instead of yes-or-no-p?
+			disabled-command-function nil ;; If I'm running a function, please let me, thx
+			async-shell-command-buffer 'new-buffer ;; Memory is free, if I asked you to do something dumb, let me be stupid
+			;; Disable startup screen
+			inhibit-startup-screen t
+			initial-scratch-message nil
+			;; Better scrolling
+			scroll-margin 3
+			scroll-conservatively 101
+			scroll-preserve-screen-position t
+			;; Better window management
+			split-width-threshold 160
+			split-height-threshold 60
+			;; Better frame management
+			frame-resize-pixelwise t
+			frame-inhibit-implied-resize t
+     )
+	)
 
 ;; Customize system
 (setup customize
@@ -705,21 +574,27 @@ interaction with emacs.
 #+begin_src emacs-lisp
 (setup (:package helpful)
   (:require embark)
-  (:with-map embark-symbol-map
-    (:bind-auto "h" helpful-symbol))
-  (:with-map embark-function-map
-    (:bind-auto "h" helpful-callable))
-  (:with-map embark-variable-map
-    (:bind-auto "h" helpful-variable))
-  (:with-map embark-command-map
-    (:bind-auto "h" helpful-command))
-  (:global "<remap> <describe-function>" helpful-callable ;; I usually mean callable rather than function, why even exclude macros
-           "<remap> <describe-symbol>"   helpful-symbol
-           "<remap> <describe-variable>" helpful-variable
-           "<remap> <describe-command>"  helpful-command
-           "<remap> <describe-key>"      helpful-key)
-  (:option counsel-describe-function-function #'helpful-callable
-           counsel-describe-variable-function #'helpful-variable)
+  (:autoload 'helpful-symbol
+			 'helpful-callable
+			 'helpful-command
+			 'helpful-variable
+			 )
+  
+  (define-keymap :keymap embark-symbol-map   "h" #'helpful-symbol)
+  (define-keymap :keymap embark-function-map "h" #'helpful-callable)
+  (define-keymap :keymap embark-variable-map "h" #'helpful-variable)
+  (define-keymap :keymap embark-command-map  "h" #'helpful-command)
+  (define-keymap :keymap global-map
+	"<remap> <describe-function>" #'helpful-callable ;; I usually mean callable rather than function, why even exclude macros
+    "<remap> <describe-symbol>"   #'helpful-symbol
+    "<remap> <describe-variable>" #'helpful-variable
+    "<remap> <describe-command>"  #'helpful-command
+    "<remap> <describe-key>"      #'helpful-key
+	)
+  
+  (setopt counsel-describe-function-function #'helpful-callable
+          counsel-describe-variable-function #'helpful-variable
+		  )
   )
 #+end_src
 
@@ -769,11 +644,15 @@ targets."
 
 (setup (:package embark)
   (:load-after emacs)
-  (:global "C-." embark-act
-		   "C-;" embark-dwim
-           "<remap> <describe-bindings>" embark-bindings)
-  (:with-map 
-	(:bind "<remap> <display-local-help>" #'man))
+  (define-keymap :keymap global-map
+	"C-." #'embark-act
+	"C-;" #'embark-dwim
+    "<remap> <describe-bindings>" #'embark-bindings)
+  
+  (setopt embark-indicators
+		  '(embark-which-key-indicator
+			embark-highlight-indicator
+			embark-isearch-highlight-indicator))
   
   (:when-loaded
 	;; Add Embark to the mouse context menu. Also enable `context-menu-mode'.
@@ -783,12 +662,9 @@ targets."
 	(add-to-list 'display-buffer-alist
 				 '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
                    nil
-                   (window-parameters (mode-line-format . none)))))
-  (:option embark-indicators
-    '(embark-which-key-indicator
-      embark-highlight-indicator
-      embark-isearch-highlight-indicator))
-)
+                   (window-parameters (mode-line-format . none))))
+	)
+  )
 
 ;; Embark-consult integration
 (setup (:package embark-consult)
@@ -807,12 +683,20 @@ Jump to any text visible on the screen, and optionally perform some action.
 #+begin_src emacs-lisp
 (setup (:package avy)
   (:load-after emacs)
-  (:option avy-timeout-seconds 0.2
-           avy-all-windows t
-           avy-single-candidate-jump nil)
-  (:global "C-'" avy-goto-char-2)
-  (:with-map isearch-mode-map
-    (:bind-auto "M-;" avy-isearch))
+  (:autoload avy-isearch
+			 avy-goto-char-2
+			 avy-pop-mark)
+  (define-keymap :keymap global-map
+	"C-'"   #'avy-goto-char-2
+	"C-M-'" #'avy-pop-mark)
+  
+  (define-keymap :keymap isearch-mode-map
+	"M-;" #'avy-isearch)
+  
+  (setopt avy-timeout-seconds 0.2
+          avy-all-windows t
+          avy-single-candidate-jump nil)
+
   (:when-loaded
     (setf (alist-get ?t avy-dispatch-alist) 'avy-action-teleport
           (alist-get ?w avy-dispatch-alist) 'avy-action-copy
@@ -874,7 +758,7 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
 #+begin_src emacs-lisp
 ;; Builtin Minibuffer Configuration
 (defun ch/switch-to-minibuffer ()
-  "switch to minibuffer window."
+  "switch to minibuffer window or other window."
   (interactive)
   (if (and (active-minibuffer-window) (not (minibufferp (current-buffer))))
 	  (select-window (active-minibuffer-window))
@@ -1434,23 +1318,20 @@ If FALLBACK is provided, use it when secret is not found."
 Basic utilities that enhance the Emacs experience.
 
 #+begin_src emacs-lisp
-(setup project
-  (:with-map ch/apps-prefix-map
-    (:bind-auto "p" project-switch-project)))
-
 (setup (:package dashboard)
+  (:autoload dashboard-open)
   (dashboard-setup-startup-hook)
-  (:with-map ch/apps-prefix-map
-	(:bind-auto "d" dashboard-open))
-  (:option dashboard-items '((agenda . 15)(bookmarks . 5)(recents . 5)(projects . 5))
-		   dashboard-icon-type 'nerd-icons
-		   dashboard-navigation-cycle t
-		   dashboard-week-agenda nil
-		   dashboard-agenda-prefix-format  " %i %s "
-		   dashboard-sort-strategy '(time-up todo-state-up priority-up) 
-		   dashboard-agenda-icon "󱇘"
-		   initial-buffer-choice
-		   (lambda () (get-buffer-create dashboard-buffer-name))))
+  (define-keymap :keymap ch/apps-prefix-map "d" #'dashboard-open)
+  (setopt dashboard-items '((agenda . 15)(bookmarks . 5)(recents . 5)(projects . 5))
+		  dashboard-icon-type 'nerd-icons
+		  dashboard-navigation-cycle t
+		  dashboard-week-agenda nil
+		  dashboard-agenda-prefix-format  " %i %s "
+		  dashboard-sort-strategy '(time-up todo-state-up priority-up) 
+		  dashboard-agenda-icon "󱇘"
+		  initial-buffer-choice (lambda () (get-buffer-create dashboard-buffer-name))
+		  )
+  )
 #+end_src
 *** [[https://github.com/magit/magit][magit]]
 
@@ -1460,12 +1341,16 @@ Truly a joy to use - I wouldn't be the Git wizard I can be without it.
 #+begin_src emacs-lisp
 (setup (:package magit transient) ;; NOTE Requires newer version of transient
   (:nixpkgs git)
-  (:with-map ch/apps-prefix-map
-    (:bind-auto "v" magit-status))
-  (:with-map  ch/code-prefix-map
-    (:bind-auto "v"    magit-file-dispatch
-                "C-v"  magit-dispatch
-                "M-v"  magit-status)))
+  (:autoload magit-staus
+			 magit-dispatch
+			 magit-file-dispatch)
+  (define-keymap :keymap ch/apps-prefix-map "v" #'magit-status)
+  (define-keymap :keymap ch/code-prefix-map
+	"v"   #'magit-file-dispatch
+    "C-v" #'magit-dispatch
+    "M-v" #'magit-status
+	)
+)
 #+end_src
 
 *** [[https://github.com/magit/forge][forge]]
@@ -1475,9 +1360,10 @@ Allows you to pull and push issues and PRs from remotes all within magit.
 #+begin_src emacs-lisp
 (setup (:package forge)
   (:load-after magit)
-  (:with-map  ch/code-prefix-map
-    (:bind-auto "/" forge-dispatch))
-  (:option forge-topic-list-limit '(30 . -1))
+  (:autoload forge-dispatch)
+  (define-keymap :keymap ch/code-prefix-map
+	"/" #'forge-dispatch)
+  (setopt forge-topic-list-limit '(30 . -1))
   )
 #+end_src
 
@@ -1492,17 +1378,38 @@ my file explorer is too good to give up.
   (:also-load dirvish-emerge dirvish-side dirvish-peek)
   ;; Dependencies https://github.com/alexluigit/dirvish/blob/main/docs/CUSTOMIZING.org#install-dependencies-for-an-enhanced-preview-experience
   (:nixpkgs "vips" "epub-thumbnailer" "ffmpegthumbnailer" "mediainfo" "imagemagick" "p7zip" "poppler")
+  (define-keymap :keymap global-map "C-c f" #'dirvish-side)
+  (define-keymap :keymap ch/apps-prefix-map "f" #'dirvish)
+  (:bind ;; Dirvish inherits `dired-mode-map'
+    "TAB"     #'dirvish-subtree-toggle
+    "M-n"     #'dired-next-dirline
+    "I"       #'dired-insert-subdir
+    "K"       #'dired-kill-subdir
+    "M-p"     #'dired-prev-dirline
+    "b"       #'dired-up-directory
+    "M-f"     #'dirvish-history-go-forward
+    "M-b"     #'dirvish-history-go-backward
+    "C-c ^"   #'dirvish-quicksort
+    "C-c C-w" #'wdired-change-to-wdired-mode
+    "C-c C-b" #'dirvish-quick-access
+    "C-c C-r" #'dirvish-mark-menu
+	"C-c C-e" #'dirvish-emerge-menu
+    "C-c C-f" #'dirvish-file-info-menu
+    "C-c C-t" #'dirvish-layout-switch
+    "C-c C-y" #'dirvish-yank-menu
+    "C-c C-n" #'dirvish-narrow
+    "C-c C-v" #'dirvish-vc-menu
+    "C-c C-l" #'dirvish-ls-switches-menu
+    "C-c C-s" #'dirvish-setup-menu
+    "C-c C-j" #'dirvish-fd-jump
+	)
+  
   (dirvish-override-dired-mode)
   (dirvish-peek-mode)
   (dirvish-side-follow-mode)
 
-  (:with-map global-map
-    (:bind-auto "C-c f" dirvish-side))
 
-  (:with-map ch/apps-prefix-map
-    (:bind-auto "f" dirvish))
-
-  (:option dirvish-side-auto-close t
+  (setopt dirvish-side-auto-close t
            dirvish-reuse-session t
            dirvish-peek-key 'any
            dirvish-large-directory-threshold 20000
@@ -1510,10 +1417,10 @@ my file explorer is too good to give up.
            dirvish-mode-line-format '(:left (sort symlink) :right (omit yank index))
            dirvish-attributes '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg)
            dirvish-path-separators (list
-                                    (format "  %s " (nerd-icons-codicon "nf-cod-home"))
-                                    (format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
-                                    (format " %s " (nerd-icons-faicon "nf-fa-angle_right")))
-		   ;; TODO Emerge mode isn't working for some reason
+									(format "  %s " (nerd-icons-codicon "nf-cod-home"))
+									(format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
+									(format " %s " (nerd-icons-faicon "nf-fa-angle_right")))
+		 ;; TODO Emerge mode isn't working for some reason
 		   dirvish-emerge-groups '(("Recent files"  (predicate .  recent-files-today))
 								   ("Directories"   (predicate .  directories))
 								   ("Symlinks"   (predicate .  symlinks))
@@ -1526,46 +1433,24 @@ my file explorer is too good to give up.
            dirvish-quick-access-entries
            (mapcar (lambda (item) (list (nth 0 item) (expand-file-name (nth 1 item)) (nth 2 item)))
                    '(("h" "~/"                "Home")
-                     ("H" "~/.config/hive"    "Hive")
-                     ("o" "~/org"             "Org")
-                     ("d" "~/Downloads/"      "Downloads")
-                     ("D" "~/Desktop/"        "Desktop"))))
+					 ("H" "~/.config/hive"    "Hive")
+					 ("o" "~/org"             "Org")
+					 ("d" "~/Downloads/"      "Downloads")
+					 ("D" "~/Desktop/"        "Desktop"))))
 
-  (:with-map  dirvish-mode-map ;; Dirvish inherits `dired-mode-map'
-    (:bind "TAB"     #'dirvish-subtree-toggle
-           "M-n"     #'dired-next-dirline
-           "I"       #'dired-insert-subdir
-           "K"       #'dired-kill-subdir
-           "M-p"     #'dired-prev-dirline
-           "b"       #'dired-up-directory
-           "M-f"     #'dirvish-history-go-forward
-           "M-b"     #'dirvish-history-go-backward
-           "C-c ^"   #'dirvish-quicksort
-           "C-c C-w" #'wdired-change-to-wdired-mode
-           "C-c C-b" #'dirvish-quick-access
-           "C-c C-r" #'dirvish-mark-menu
-		   "C-c C-e" #'dirvish-emerge-menu
-           "C-c C-f" #'dirvish-file-info-menu
-           "C-c C-t" #'dirvish-layout-switch
-           "C-c C-y" #'dirvish-yank-menu
-           "C-c C-n" #'dirvish-narrow
-           "C-c C-v" #'dirvish-vc-menu
-           "C-c C-l" #'dirvish-ls-switches-menu
-           "C-c C-s" #'dirvish-setup-menu
-           "C-c C-j" #'dirvish-fd-jump))
-  (:with-mode dirvish-emerge-mode
-	(:hook-into dirvish-setup-hook))
+(:with-mode dirvish-emerge-mode
+  (:hook-into dirvish-setup-hook))
 
-  (:when-loaded
-    (dirvish-define-preview eza (file)
-      "Use `eza' to generate directory preview."
-      :require ("eza") ; tell Dirvish to check if we have the executable
-      (when (file-directory-p file) ; we only interest in directories here
-        `(shell . ("eza" "-al" "--color=always" "--icons=always"
-                   "--group-directories-first" ,file))))
+(:when-loaded
+  (dirvish-define-preview eza (file)
+    "Use `eza' to generate directory preview."
+    :require ("eza") ; tell Dirvish to check if we have the executable
+    (when (file-directory-p file) ; we only interest in directories here
+      `(shell . ("eza" "-al" "--color=always" "--icons=always"
+                 "--group-directories-first" ,file))))
 
-    (push 'eza dirvish-preview-dispatchers))
-  )
+  (push 'eza dirvish-preview-dispatchers))
+)
 #+end_src
 
 *** [[https://github.com/chenyanming/calibredb.el][calibredb.el]] :@docs:
@@ -1666,23 +1551,17 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 ;; Highlight TODO/WARN/NOTE keywords in comments
 (setup (:package hl-todo)
   (:require catppuccin-theme)
-  (:with-mode global-hl-todo-mode
-    (:hook-into after-init-hook))
-  (:with-map ch/code-prefix-map
-    (:bind-auto ";" hl-todo-insert
-				"n" hl-todo-next
-				"p" hl-todo-prev))
+  (:hook-into after-init-hook)
+  (define-keymap :keymap ch/code-prefix-map
+    ";" #'hl-todo-insert
+	":" #'hl-todo-occur
+	)
 
-  ;; TODO Should just be using flymake here but can't get it working at the
-  ;; moment 
-  (defvar-keymap hl-todo-repeat-map
-	:repeat (:entern (hl-todo-insert) :exit (hl-todo-occur))
-	"n" #'hl-todo-next
-	"p" #'hl-todo-previous
-	"o" #'hl-todo-occur)
+  ;; TODO Get this working (Potentially helpful https://github.com/tarsius/hl-todo/issues/73)
+  (:hook
+   (lambda ()
+	 (add-hook 'flymake-diagnostic-functions #'hl-todo-flymake nil 'local)))
 
-  ;; TODO This doesn't actually seem to add diagnostics
-  (add-hook 'flymake-diagnostic-functions #'hl-todo-flymake)
   (:option hl-todo-color-background nil
            hl-todo-highlight-punctuation ":"
            hl-todo-wrap-movement t
