@@ -1,3 +1,4 @@
+
 # SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #+title: Emacs Configuration
@@ -927,6 +928,116 @@ selecting of choices.
     (consult-customize consult--source-recent-file :hidden t)
     (:option consult-narrow-key "<")))
 #+end_src
+
+***** Consult-Omni
+#+begin_src emacs-lisp
+  (setup (:package consult-omni mpv)
+    (:load-after consult)
+    (:nixpkgs "gh"
+              "fd")
+    (:also-load mu4e
+                elfeed
+                ispell)
+	(:autoload consult-omni)
+    (:require consult-omni-sources
+              consult-omni-embark)
+    
+    (consult-omni-sources-load-modules)
+    
+    (keymap-global-set "C-c <SPC>" #'consult-omni)
+    (keymap-set embark-file-map "X" #'consult-omni-open-with-app)
+	
+    (:option consult-omni-default-interactive-command #'consult-omni-multi
+             consult-omni-default-preview-function #'eww-browse-url
+             consult-omni-preview-key (kbd "C-o")
+             consult-omni-show-preview t
+             consult-omni-default-count 10
+             consult-omni-url-use-queue nil
+             consult-omni-url-queue-timeout 60
+             consult-omni-dynamic-input-debounce 0.8
+             consult-omni-dynamic-input-throttle 1.8
+             consult-omni-dynamic-input-throttle 1.6
+             consult-omni-apps-open-command-args "uwsm app --"
+             consult-omni-projects-vc-backend 'magit
+             consult-omni-dict-number-of-lines 5
+             consult-omni-default-search-engine "Brave"
+             consult-omni-dict-search-interface nil
+             consult-omni-dict-short-definition-wordcount 100
+             consult-omni-projects-default-projects-folder project-directory
+             ;; consult-omni-elfeed-default-filter
+             ;; consult-omni-google-customsearch-key ""
+             ;; consult-omni-google-customsearch-cx (lambda () (ch/get-secret "Brave Autosuggest API"))
+             consult-omni-dict-default-predicate-lead "define"
+             consult-omni-openai-api-key (lambda () (get-secret "OPENAI_API_KEY"))
+             consult-omni-brave-autosuggest-api-key (lambda () (get-secret "BRAVE_AUTOSUGGEST_API_KEY"))
+             consult-omni-brave-api-key (lambda () (get-secret "BRAVE_AUTOSUGGEST_API_KEY"))
+             consult-omni-embark-video-default-player  #'mpv-play-url
+             consult-omni-open-with-prompt "  "
+             ;; consult-omni-gptel-backend ch/gptel-ollama-backend
+             consult-omni-gptel-model "deepseek-r1"
+             consult-omni-default-browse-function #'browse-url
+             consult-omni-alternate-browse-function #'eww-browse-url
+             consult-omni-default-autosuggest-command #'consult-omni-dynamic-brave-autosuggest
+             ;; (append consult-omni-ripgrep-all-args) "--max-count 10"
+             consult-omni-multi-sources '("calc"
+                                          "File"
+                                          "Buffer"
+                                          "Projects"
+                                          "Bookmark"
+                                          "man"
+                                          "Apps"
+                                          ;;"gptel"
+                                          "Brave AutoSuggest"
+                                          "Brave"
+                                          ;; "Google"
+                                          "Org Agenda"
+                                          "ripgrep-all"
+                                          "buffers text search"
+                                          "elfeed"
+                                          "mu4e"
+                                          "GitHub"
+                                          "Wikipedia"
+                                          "Dictionary"
+                                          "Invidious"
+                                          ))
+    (:with-map embark-file-map
+      (:bind "X" consult-omni-open-with-app))
+    )
+#+end_src
+***** [[https://github.com/mohkale/consult-eglot][consult-eglot]]
+#+begin_src emacs-lisp
+(setup (:package consult-eglot)
+  (:with-map  ch/code-prefix-map
+    (:bind "j" #'consult-eglot-symbols)))
+
+(setup (:package consult-eglot-embark)
+  (:load-after embark consult-eglot)
+  (consult-eglot-embark-mode))
+#+end_src
+
+***** [[https://github.com/armindarvish/consult-mu][consult-mu]]
+#+begin_src emacs-lisp
+  (setup (:package consult-mu))
+#+end_src
+
+***** [[https://github.com/armindarvish/consult-gh][consult-gh]]
+#+begin_src emacs-lisp
+  (setup (:package consult-gh)
+    (:load-after consult)
+    (:require consult-gh-transient
+              consult-gh-embark
+              consult-gh-forge)
+    (consult-gh-embark-mode +1)
+    (consult-gh-forge-mode +1))
+#+end_src
+
+***** [[https://github.com/agzam/browser-hist.el][browser-hist]]
+#+begin_src emacs-lisp
+  (setup (:package browser-hist)
+    (:require embark)
+    (:option browser-hist-default-browser 'firefox))
+#+end_src
+
 ** TODO Files and Buffers
 
 
@@ -1521,12 +1632,111 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 **** eshell
 #+begin_src emacs-lisp
 (setup eshell
-  (:with-map ch/apps-prefix-map
-	(:bind-auto "e" eshell))
-  (:when-loaded 
-	(:with-map eshell-mode-map
-	  (:bind "<remap> <display-local-help>" #'man)))
+  (:autoload eshell)
+  (define-keymap :keymap ch/apps-prefix-map "e" #'eshell)
+  (:when-loaded
+	(require 'esh-mode)
+	(define-keymap :keymap eshell-mode-map
+	  "<remap> <display-local-help>" #'man)))
+#+end_src
+*** Emms
+#+begin_src emacs-lisp
+(setup (:package emms mpv)
+  (:autoload emms)
+  (:nixpkgs "mpv" "mpvScripts.mpris")
+  (:when-loaded
+	(require 'emms-mpris)
+	(emms-mpris-enable)
+    (emms-playing-time-mode 1)
+    )  
+  (define-keymap :keymap ch/apps-prefix-map "p" #'emms)
+  (setopt
+   emms-mode-line-length-limit 20
+   emms-browser-covers #'emms-browser-cache-thumbnail-async
+   emms-browser-thumbnail-small-size 64
+   emms-browser-thumbnail-medium-size 128
+   emms-source-playlist-default-format 'm3u
+   emms-playlist-mode-center-when-go t
+   emms-playlist-default-major-mode 'emms-playlist-mode
+   emms-player-list '(emms-player-mpv)
+   emms-player-mpv-environment '("PULSE_PROP_media.role=music")
+   emms-player-mpv-parameters '("--quiet" "--really-quiet" "--no-audio-display" "--force-window=no" "--vo=null")
+   emms-volume-change-function 'emms-volume-mpv-change
+   emms-volume-mpv-method 'smart
+   emms-show-format ": %s"
+   emms-mode-line-format ": %s"
+   emms-source-file-default-directory (or (getenv "XDG-MUSIC-DIR") "~/Music"))
+  (emms-mode-line-mode)
+)
+#+end_src
+*** **** RSS
+***** [[https://github.com/skeeto/elfeed][elfeed]]
+#+begin_src emacs-lisp
+  (setup (:package elfeed)
+    (:autoload elfeed)
+    (define-keymap :keymap ch/apps-prefix-map "n" #'elfeed)) ;; N for News
+#+end_src
+
+***** [[https://github.com/remyhonig/elfeed-org][elfeed-org]]
+#+begin_src emacs-lisp
+(defun ime-elfeed-media-tagger (entry)
+  "Tag entries with a media enclosure with the media tag"
+  (when (elfeed-entry-enclosures entry)
+    (elfeed-tag entry 'media)))
+
+(setup (:package elfeed-org)
+  (:load-after elfeed)
+  (:with-hook elfeed-new-entry-hook
+	(:hook ime-elfeed-media-tagger))
+
+  (:with-hook 'elfeed-search-mode-hook
+	(:hook elfeed-update))
+
+  (require 'denote-journal)
+  (setopt rmh-elfeed-org-files `(,(expand-file-name "elfeed.org" denote-journal-directory))
+		  rmh-elfeed-org-tree-id "elfeed"
+		  rmh-elfeed-org-ignore-tag org-archive-tag)
+  (:when-loaded (elfeed-org))
   )
+#+end_src
+
+***** TODO [[https://github.com/sp1ff/elfeed-score][elfeed-score]]
+#+begin_src emacs-lisp
+(setup (:package elfeed-score)
+  (:load-after elfeed)
+  (:with-map  elfeed-search-mode-map
+    (:bind "=" #'elfeed-score-map))
+
+  (:when-loaded (elfeed-score-enable)))
+#+end_src
+***** [[https://github.com/karthink/elfeed-tube?tab=readme-ov-file#step-i-add-youtube-subscriptions-to-elfeed][elfeed-tube]]
+#+begin_src emacs-lisp
+(setup (:package elfeed-tube)
+  (:nixpkgs yt-dlp)
+  (:load-after elfeed)
+  (setopt elfeed-tube-auto-save-p nil
+          elfeed-tube-captions-languages '("en" "english (auto generated)")
+          elfeed-tube-auto-fetch-p t) 
+  (:when-loaded
+    (elfeed-tube-setup)
+    (define-keymap :keymap elfeed-show-mode-map
+      "F" #'elfeed-tube-fetch
+      "<remap> <save-buffer>" #'elfeed-tube-save)
+
+    (define-keymap :keymap elfeed-search-mode-map
+      "F" #'elfeed-tube-fetch
+      "<remap> <save-buffer>" #'elfeed-tube-save)))
+
+(setup (:package elfeed-tube-mpv mpv)
+  (:when-loaded
+	(define-keymap :keymap elfeed-search-mode-map
+	  "P" #'elfeed-tube-mpv)
+    (define-keymap
+	  :keymap elfeed-show-mode-map
+	  "RET" #'elfeed-tube-mpv
+	  "<mouse-1>" #'elfeed-tube-mpv
+      "C-c C-f" #'elfeed-tube-mpv-follow-mode
+      "C-c C-w" #'elfeed-tube-mpv-where)))
 #+end_src
 
 * TODO Editing Tools
@@ -2414,16 +2624,6 @@ as follows:
 		   denote-rename-confirmations '(rewrite-front-matter modify-file-name)
 		   denote-save-buffers nil))
 
-
-(setup (:package consult-denote)
-  (:load-after consult denote)
-  (:with-map ch/notes-prefix-map
-	(:bind-auto "g" consult-denote-grep
-				"f" consult-denote-find))
-  (:when-loaded (consult-denote-mode 1))
-  (:option consult-denote-grep-command #'consult-ripgrep
-		   consult-denote-find-command #'consult-fd))
-
 ;; TODO Investigate denote-explore https://lucidmanager.org/productivity/denote-explore/
 ;; Provides facilities for accessing random notes, visualizing notes, cleaning things up, and looking at stats
 (setup (:package denote-journal)
@@ -2473,7 +2673,34 @@ as follows:
     (:hook org-download-enable)))
 #+end_src
 
+**** [[https://github.com/mclear-tools/consult-notes][consult-notes]]
 
+#+begin_src emacs-lisp
+(defun consult-notes-embark-denote-rename (cand)
+  "Do something with CAND"
+  (interactive "fNote: ")
+  (message cand))
+  
+
+(defvar-keymap consult-notes-map
+  :doc "Keymap for Embark notes actions."
+  :parent embark-file-map
+  "r" #'consult-notes-embark-denote-rename)
+
+(add-to-list 'embark-keymap-alist `(,consult-notes-category . consult-notes-map))
+
+;; make embark-export use dired for notes
+(setf (alist-get consult-notes-category embark-exporters-alist) #'embark-export-dired)
+
+(setup (:package consult-notes)
+  (:with-map ch/notes-prefix-map
+	(:bind "f" consult-notes
+           "g" consult-notes-search-in-all-notes))
+    (when (locate-library "denote")
+    (consult-notes-denote-mode))
+  ;; search only for text files in denote dir
+  (setq consult-notes-denote-files-function (lambda () (denote-directory-files nil t t))))
+#+end_src
 
 **** [[https://github.com/org-noter/org-noter][org-noter]]
 #+begin_src emacs-lisp
@@ -2977,7 +3204,7 @@ Configuration for my primary workstation including email, calendar, and financia
 Various clients for different communications protocols, I have plans to bridge
 several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/news.r.html][bitlbee]].
 
-*** TODO IRC Client :@irc:
+*** TODO IRC Client
 #+begin_src emacs-lisp
 (setup erc
   (:with-map ch/apps-prefix-map
@@ -3042,14 +3269,6 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
 
 ***** mu4e-headers
 #+begin_src emacs-lisp
-(defun ch/mu4e-mark-retag-ask ()
-  (completing-read-multiple
-   "What tags do you want to add? (leave blank to retag each message) "
-   mu4e-action-tags-completion-list))
-
-(defun ch/mu4e-mark-retag-action (docid msg target)
-  (mu4e-action-retag-message msg (mapconcat (lambda (x) x) target ",")))
-
 (defvar +mu4e-header-colorized-faces
   '(nerd-icons-green
     nerd-icons-lblue
@@ -3113,7 +3332,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
          "m" mu4e-headers-mark-for-something
          "M" mu4e-headers-mark-for-move
          "X" mu4e-mark-resolve-deferred-marks
-         "#" mu4e-headers-mark-for-retag)
+         )
   (setq mu4e-action-tags-completion-list '("record" "transaction" "notification" "article" "correspondence"))  
   (:option (append mu4e-headers-actions) '("view in browser" . mu4e-action-view-in-browser)
   		   mu4e-split-view 'horizontal
@@ -3140,17 +3359,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
            mu4e-modeline-all-clear '("C:" . " ")
            mu4e-modeline-new-items '("N:" . " ")
            mu4e-modeline-unread-items '("U:" . " "))
-  
-  (:when-loaded (mu4e~headers-defun-mark-for retag))
-
-  (:option mu4e-headers-fields
-           '((:account-stripe . 1)
-             (:human-date . 10)
-             (:flags . 8) ; 4 icon flags
-             (:from-or-to . 25)
-             (:short-maildir . 30)
-             (:subject)))
-  
+    
   (setq mu4e-header-info-custom
         '((:account .
                     (:name "Account"
@@ -3226,9 +3435,8 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
            "m" mu4e-view-mark-for-something
            "M" mu4e-view-mark-for-move
            "X" mu4e-mark-resolve-deferred-marks
-           "#" mu4e-view-mark-for-retag))
-  (:option mu4e-view-auto-mark-as-read nil)
-  (:when-loaded (mu4e--view-defun-mark-for retag))
+           ))
+  (:option mu4e-view-auto-mark-as-read t)
   )
 #+end_src
 
@@ -3424,8 +3632,8 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
 
 
     (:option (append org-capture-templates)
-			 '("m" "Mail" entry (file denote-journal-path-to-new-or-existing-entry)
-			   (function (lambda () (ch/org-capture-template-email))))
+			 `("m" "Mail" entry (file denote-journal-path-to-new-or-existing-entry)
+			   ,(ch/org-capture-template-email))
 			 (append org-capture-templates-contexts)
 			 '("m" ((in-mode . "mu4e-headers-mode")
 					(in-mode . "mu4e-view-mode")))

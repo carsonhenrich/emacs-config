@@ -13,15 +13,19 @@
       repo = "aidermacs";
       type = "github";
     };
+    aio = {
+      flake = false;
+      owner = "skeeto";
+      repo = "emacs-aio";
+      type = "github";
+    };
     async = {
       flake = false;
-      lastModified = 1724230971;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/async-1.9.9.tar";
     };
     auctex = {
       flake = false;
-      lastModified = 1752267803;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/auctex-14.1.0.tar";
     };
@@ -29,6 +33,12 @@
       flake = false;
       owner = "abo-abo";
       repo = "avy";
+      type = "github";
+    };
+    browser-hist = {
+      flake = false;
+      owner = "agzam";
+      repo = "browser-hist.el";
       type = "github";
     };
     calibredb = {
@@ -39,7 +49,6 @@
     };
     cape = {
       flake = false;
-      lastModified = 1747861381;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/cape-2.1.tar";
     };
@@ -75,19 +84,47 @@
     };
     consult = {
       flake = false;
-      lastModified = 1757365594;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/consult-2.8.tar";
     };
-    consult-denote = {
+    consult-eglot = {
       flake = false;
-      lastModified = 1745096636;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/consult-denote-0.3.1.tar";
+      owner = "mohkale";
+      repo = "consult-eglot";
+      type = "github";
+    };
+    consult-eglot-embark = {
+      flake = false;
+      owner = "mohkale";
+      repo = "consult-eglot";
+      type = "github";
+    };
+    consult-gh = {
+      flake = false;
+      owner = "armindarvish";
+      repo = "consult-gh";
+      type = "github";
+    };
+    consult-mu = {
+      flake = false;
+      owner = "armindarvish";
+      repo = "consult-mu";
+      type = "github";
+    };
+    consult-notes = {
+      flake = false;
+      owner = "mclear-tools";
+      repo = "consult-notes";
+      type = "github";
+    };
+    consult-omni = {
+      flake = false;
+      owner = "armindarvish";
+      repo = "consult-omni";
+      type = "github";
     };
     corfu = {
       flake = false;
-      lastModified = 1749719001;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/corfu-2.3.tar";
     };
@@ -122,19 +159,16 @@
     };
     denote = {
       flake = false;
-      lastModified = 1744751106;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/denote-4.0.0.tar";
     };
     denote-journal = {
       flake = false;
-      lastModified = 1745096688;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/denote-journal-0.1.1.tar";
     };
     denote-org = {
       flake = false;
-      lastModified = 1745096746;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/denote-org-0.1.1.tar";
     };
@@ -146,7 +180,6 @@
     };
     djvu = {
       flake = false;
-      lastModified = 1711876707;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/djvu-1.1.2.tar";
     };
@@ -160,6 +193,36 @@
       flake = false;
       owner = "seagle0128";
       repo = "doom-modeline";
+      type = "github";
+    };
+    elfeed = {
+      flake = false;
+      owner = "skeeto";
+      repo = "elfeed";
+      type = "github";
+    };
+    elfeed-org = {
+      flake = false;
+      owner = "remyhonig";
+      repo = "elfeed-org";
+      type = "github";
+    };
+    elfeed-score = {
+      flake = false;
+      owner = "sp1ff";
+      repo = "elfeed-score";
+      type = "github";
+    };
+    elfeed-tube = {
+      flake = false;
+      owner = "karthink";
+      repo = "elfeed-tube";
+      type = "github";
+    };
+    elfeed-tube-mpv = {
+      flake = false;
+      owner = "karthink";
+      repo = "elfeed-tube";
       type = "github";
     };
     elisp-dev-mcp = {
@@ -196,6 +259,13 @@
       flake = false;
       owner = "alphapapa";
       repo = "ement.el";
+      type = "github";
+    };
+    emms = {
+      flake = false;
+      owner = "emacsmirror";
+      repo = "emms";
+      rev = "43b3204d22b0a80aeb278c70b36aea81cb77a880";
       type = "github";
     };
     engrave-faces = {
@@ -326,7 +396,6 @@
     };
     jinx = {
       flake = false;
-      lastModified = 1753693509;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/jinx-2.3.tar";
     };
@@ -368,7 +437,6 @@
     };
     marginalia = {
       flake = false;
-      lastModified = 1757365666;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/marginalia-2.3.tar";
     };
@@ -401,6 +469,12 @@
       owner = "jabranham";
       repo = "mixed-pitch";
       type = "gitlab";
+    };
+    mpv = {
+      flake = false;
+      owner = "kljohann";
+      repo = "mpv.el";
+      type = "github";
     };
     mu4e = {
       flake = false;
@@ -476,7 +550,6 @@
     };
     org-modern = {
       flake = false;
-      lastModified = 1749719065;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/org-modern-1.9.tar";
     };
@@ -504,6 +577,12 @@
       repo = "org-super-agenda";
       type = "github";
     };
+    ox-gfm = {
+      flake = false;
+      owner = "larstvei";
+      repo = "ox-gfm";
+      type = "github";
+    };
     pdf-tools = {
       flake = false;
       owner = "vedang";
@@ -512,13 +591,11 @@
     };
     persist = {
       flake = false;
-      lastModified = 1759223317;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/persist-0.7.tar";
+      url = "https://elpa.gnu.org/packages/persist-0.8.tar";
     };
     plz = {
       flake = false;
-      lastModified = 1723885414;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/plz-0.9.1.tar";
     };
@@ -608,7 +685,6 @@
     };
     tempel = {
       flake = false;
-      lastModified = 1757365703;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/tempel-1.6.tar";
     };
@@ -638,7 +714,6 @@
     };
     vertico = {
       flake = false;
-      lastModified = 1757365742;
       type = "tarball";
       url = "https://elpa.gnu.org/packages/vertico-2.5.tar";
     };

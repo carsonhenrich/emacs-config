@@ -32,6 +32,22 @@
         "type": "github"
       }
     },
+    "aio": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1591815868,
+        "narHash": "sha256-5jh7UYD6qVo1uLMf1G55xzyODXDQvpIl7C/Tfstf3UI=",
+        "owner": "skeeto",
+        "repo": "emacs-aio",
+        "rev": "da93523e235529fa97d6f251319d9e1d6fc24a41",
+        "type": "github"
+      },
+      "original": {
+        "owner": "skeeto",
+        "repo": "emacs-aio",
+        "type": "github"
+      }
+    },
     "async": {
       "flake": false,
       "locked": {
@@ -41,7 +57,6 @@
         "url": "https://elpa.gnu.org/packages/async-1.9.9.tar"
       },
       "original": {
-        "lastModified": 1724230971,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/async-1.9.9.tar"
       }
@@ -55,7 +70,6 @@
         "url": "https://elpa.gnu.org/packages/auctex-14.1.0.tar"
       },
       "original": {
-        "lastModified": 1752267803,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/auctex-14.1.0.tar"
       }
@@ -73,6 +87,22 @@
       "original": {
         "owner": "abo-abo",
         "repo": "avy",
+        "type": "github"
+      }
+    },
+    "browser-hist": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1746111000,
+        "narHash": "sha256-LRqSwASZwDtfdkiKQTaV3cS4+hFHrU/DCdkopgvPSoo=",
+        "owner": "agzam",
+        "repo": "browser-hist.el",
+        "rev": "1cd80081feaab99fef9e8eadd55d68b3cef90144",
+        "type": "github"
+      },
+      "original": {
+        "owner": "agzam",
+        "repo": "browser-hist.el",
         "type": "github"
       }
     },
@@ -101,7 +131,6 @@
         "url": "https://elpa.gnu.org/packages/cape-2.1.tar"
       },
       "original": {
-        "lastModified": 1747861381,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/cape-2.1.tar"
       }
@@ -195,23 +224,104 @@
         "url": "https://elpa.gnu.org/packages/consult-2.8.tar"
       },
       "original": {
-        "lastModified": 1757365594,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/consult-2.8.tar"
       }
     },
-    "consult-denote": {
+    "consult-eglot": {
       "flake": false,
       "locked": {
-        "lastModified": 1745096636,
-        "narHash": "sha256-7HZj3GpGHrFIbDTYqzY6sFAvU7Wwgwfl7NobidmwGU0=",
-        "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/consult-denote-0.3.1.tar"
+        "lastModified": 1756632318,
+        "narHash": "sha256-T6ZYTnc9tqwU+UE7f7Yk74mgPg8O5S9rnNZOQs5seBA=",
+        "owner": "mohkale",
+        "repo": "consult-eglot",
+        "rev": "d8b444aac39edfc6473ffbd228df3e9119451b51",
+        "type": "github"
       },
       "original": {
-        "lastModified": 1745096636,
-        "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/consult-denote-0.3.1.tar"
+        "owner": "mohkale",
+        "repo": "consult-eglot",
+        "type": "github"
+      }
+    },
+    "consult-eglot-embark": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1756632318,
+        "narHash": "sha256-T6ZYTnc9tqwU+UE7f7Yk74mgPg8O5S9rnNZOQs5seBA=",
+        "owner": "mohkale",
+        "repo": "consult-eglot",
+        "rev": "d8b444aac39edfc6473ffbd228df3e9119451b51",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mohkale",
+        "repo": "consult-eglot",
+        "type": "github"
+      }
+    },
+    "consult-gh": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759503424,
+        "narHash": "sha256-UMMhbs0d+zM6R8voy8hM5jKD48qgYjaL7+i9SLztnrk=",
+        "owner": "armindarvish",
+        "repo": "consult-gh",
+        "rev": "f078379a50ebace30252447ad4b4b7c4514b7f95",
+        "type": "github"
+      },
+      "original": {
+        "owner": "armindarvish",
+        "repo": "consult-gh",
+        "type": "github"
+      }
+    },
+    "consult-mu": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1750227552,
+        "narHash": "sha256-cRFYTnfwWz4bxCirDHJ43Vw3eAYthJ5auRHLd+Cgo5c=",
+        "owner": "armindarvish",
+        "repo": "consult-mu",
+        "rev": "4958fb651917b0f9f79f436f7a753263c8003537",
+        "type": "github"
+      },
+      "original": {
+        "owner": "armindarvish",
+        "repo": "consult-mu",
+        "type": "github"
+      }
+    },
+    "consult-notes": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1755110095,
+        "narHash": "sha256-nAkXNdwmrZOyuGQ+c0Bb40sOWeuMA1XYN8f2NCF7+Lo=",
+        "owner": "mclear-tools",
+        "repo": "consult-notes",
+        "rev": "38d7d441d42404b5cbac755a4c404107084e90b7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mclear-tools",
+        "repo": "consult-notes",
+        "type": "github"
+      }
+    },
+    "consult-omni": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759038543,
+        "narHash": "sha256-ghFB5NiheDO01I1quQywu8Sz+yWruYP/S00sm+aewMY=",
+        "owner": "armindarvish",
+        "repo": "consult-omni",
+        "rev": "9fb21c08ed0f836727f2d325516e3232ce31ef97",
+        "type": "github"
+      },
+      "original": {
+        "owner": "armindarvish",
+        "repo": "consult-omni",
+        "type": "github"
       }
     },
     "corfu": {
@@ -223,7 +333,6 @@
         "url": "https://elpa.gnu.org/packages/corfu-2.3.tar"
       },
       "original": {
-        "lastModified": 1749719001,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/corfu-2.3.tar"
       }
@@ -317,7 +426,6 @@
         "url": "https://elpa.gnu.org/packages/denote-4.0.0.tar"
       },
       "original": {
-        "lastModified": 1744751106,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/denote-4.0.0.tar"
       }
@@ -331,7 +439,6 @@
         "url": "https://elpa.gnu.org/packages/denote-journal-0.1.1.tar"
       },
       "original": {
-        "lastModified": 1745096688,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/denote-journal-0.1.1.tar"
       }
@@ -345,7 +452,6 @@
         "url": "https://elpa.gnu.org/packages/denote-org-0.1.1.tar"
       },
       "original": {
-        "lastModified": 1745096746,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/denote-org-0.1.1.tar"
       }
@@ -375,7 +481,6 @@
         "url": "https://elpa.gnu.org/packages/djvu-1.1.2.tar"
       },
       "original": {
-        "lastModified": 1711876707,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/djvu-1.1.2.tar"
       }
@@ -409,6 +514,86 @@
       "original": {
         "owner": "seagle0128",
         "repo": "doom-modeline",
+        "type": "github"
+      }
+    },
+    "elfeed": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1733098948,
+        "narHash": "sha256-cNf6u0DI5fojn52k3xibpV97DXilMtcO+IVYqM8v2uc=",
+        "owner": "skeeto",
+        "repo": "elfeed",
+        "rev": "a39fb78e34ee25dc8baea83376f929d7c128344f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "skeeto",
+        "repo": "elfeed",
+        "type": "github"
+      }
+    },
+    "elfeed-org": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1741687204,
+        "narHash": "sha256-Lw35ETQM9xFxuBSfVx4uI7Vs/rl7ve5erCCDsUT3UJE=",
+        "owner": "remyhonig",
+        "repo": "elfeed-org",
+        "rev": "34c0b4d758942822e01a5dbe66b236e49a960583",
+        "type": "github"
+      },
+      "original": {
+        "owner": "remyhonig",
+        "repo": "elfeed-org",
+        "type": "github"
+      }
+    },
+    "elfeed-score": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1739816906,
+        "narHash": "sha256-P0HHqNPy4KmgbSovZt8r5rIrqCnWXr5Renarpo+UrBY=",
+        "owner": "sp1ff",
+        "repo": "elfeed-score",
+        "rev": "e66a686dbcb6d3483e9a6a96c0d6c1d972b97764",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sp1ff",
+        "repo": "elfeed-score",
+        "type": "github"
+      }
+    },
+    "elfeed-tube": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1755239396,
+        "narHash": "sha256-KTHXdENKz5oTfxKbBPHi/sTNkISeKAQocWMuI7ONh9Y=",
+        "owner": "karthink",
+        "repo": "elfeed-tube",
+        "rev": "99e55ac428dc50bff271575cffddc5060f22087d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "karthink",
+        "repo": "elfeed-tube",
+        "type": "github"
+      }
+    },
+    "elfeed-tube-mpv": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1755239396,
+        "narHash": "sha256-KTHXdENKz5oTfxKbBPHi/sTNkISeKAQocWMuI7ONh9Y=",
+        "owner": "karthink",
+        "repo": "elfeed-tube",
+        "rev": "99e55ac428dc50bff271575cffddc5060f22087d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "karthink",
+        "repo": "elfeed-tube",
         "type": "github"
       }
     },
@@ -505,6 +690,23 @@
       "original": {
         "owner": "alphapapa",
         "repo": "ement.el",
+        "type": "github"
+      }
+    },
+    "emms": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1757020775,
+        "narHash": "sha256-lpw1dJCwPg7MQmtcs6cz1Yyp2ya+OYCHN5Wi70u2tkc=",
+        "owner": "emacsmirror",
+        "repo": "emms",
+        "rev": "43b3204d22b0a80aeb278c70b36aea81cb77a880",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emacsmirror",
+        "repo": "emms",
+        "rev": "43b3204d22b0a80aeb278c70b36aea81cb77a880",
         "type": "github"
       }
     },
@@ -853,7 +1055,6 @@
         "url": "https://elpa.gnu.org/packages/jinx-2.3.tar"
       },
       "original": {
-        "lastModified": 1753693509,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/jinx-2.3.tar"
       }
@@ -963,7 +1164,6 @@
         "url": "https://elpa.gnu.org/packages/marginalia-2.3.tar"
       },
       "original": {
-        "lastModified": 1757365666,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/marginalia-2.3.tar"
       }
@@ -1046,6 +1246,22 @@
         "owner": "jabranham",
         "repo": "mixed-pitch",
         "type": "gitlab"
+      }
+    },
+    "mpv": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1732230517,
+        "narHash": "sha256-Xl34+ZbNTPwaHnuH51iBXAmXSoFS0vIE+nLV9GFNf+Q=",
+        "owner": "kljohann",
+        "repo": "mpv.el",
+        "rev": "62cb8825d525d7c9475dd93d62ba84d419bc4832",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kljohann",
+        "repo": "mpv.el",
+        "type": "github"
       }
     },
     "mu4e": {
@@ -1250,7 +1466,6 @@
         "url": "https://elpa.gnu.org/packages/org-modern-1.9.tar"
       },
       "original": {
-        "lastModified": 1749719065,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/org-modern-1.9.tar"
       }
@@ -1319,6 +1534,22 @@
         "type": "github"
       }
     },
+    "ox-gfm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1702666878,
+        "narHash": "sha256-b499Esw/hWRBr0DEGG2vIkVk5zyFUSUm3NOgHgnukkE=",
+        "owner": "larstvei",
+        "repo": "ox-gfm",
+        "rev": "4f774f13d34b3db9ea4ddb0b1edc070b1526ccbb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "larstvei",
+        "repo": "ox-gfm",
+        "type": "github"
+      }
+    },
     "pdf-tools": {
       "flake": false,
       "locked": {
@@ -1338,15 +1569,14 @@
     "persist": {
       "flake": false,
       "locked": {
-        "lastModified": 1759223317,
-        "narHash": "sha256-HKWNy3sIX6kY262TCGdLx17JpJWn0Ik1+4zUL1FLH5E=",
+        "lastModified": 1760216608,
+        "narHash": "sha256-U0em7vsRvAqh7F2Tjmwu4HYsyZbN0zfhby65nhceqz4=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/persist-0.7.tar"
+        "url": "https://elpa.gnu.org/packages/persist-0.8.tar"
       },
       "original": {
-        "lastModified": 1759223317,
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/persist-0.7.tar"
+        "url": "https://elpa.gnu.org/packages/persist-0.8.tar"
       }
     },
     "plz": {
@@ -1358,7 +1588,6 @@
         "url": "https://elpa.gnu.org/packages/plz-0.9.1.tar"
       },
       "original": {
-        "lastModified": 1723885414,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/plz-0.9.1.tar"
       }
@@ -1447,9 +1676,11 @@
       "inputs": {
         "ace-window": "ace-window",
         "aidermacs": "aidermacs",
+        "aio": "aio",
         "async": "async",
         "auctex": "auctex",
         "avy": "avy",
+        "browser-hist": "browser-hist",
         "calibredb": "calibredb",
         "cape": "cape",
         "catppuccin-theme": "catppuccin-theme",
@@ -1458,7 +1689,12 @@
         "compat": "compat",
         "cond-let": "cond-let",
         "consult": "consult",
-        "consult-denote": "consult-denote",
+        "consult-eglot": "consult-eglot",
+        "consult-eglot-embark": "consult-eglot-embark",
+        "consult-gh": "consult-gh",
+        "consult-mu": "consult-mu",
+        "consult-notes": "consult-notes",
+        "consult-omni": "consult-omni",
         "corfu": "corfu",
         "corfu-terminal": "corfu-terminal",
         "dape": "dape",
@@ -1472,12 +1708,18 @@
         "djvu": "djvu",
         "dockerfile-mode": "dockerfile-mode",
         "doom-modeline": "doom-modeline",
+        "elfeed": "elfeed",
+        "elfeed-org": "elfeed-org",
+        "elfeed-score": "elfeed-score",
+        "elfeed-tube": "elfeed-tube",
+        "elfeed-tube-mpv": "elfeed-tube-mpv",
         "elisp-dev-mcp": "elisp-dev-mcp",
         "elisp-refs": "elisp-refs",
         "emacsql": "emacsql",
         "embark": "embark",
         "embark-consult": "embark-consult",
         "ement": "ement",
+        "emms": "emms",
         "engrave-faces": "engrave-faces",
         "envrc": "envrc",
         "esxml": "esxml",
@@ -1512,6 +1754,7 @@
         "mcp-server-lib": "mcp-server-lib",
         "mermaid-mode": "mermaid-mode",
         "mixed-pitch": "mixed-pitch",
+        "mpv": "mpv",
         "mu4e": "mu4e",
         "mu4e-query-fragments": "mu4e-query-fragments",
         "nerd-icons": "nerd-icons",
@@ -1529,6 +1772,7 @@
         "org-msg": "org-msg",
         "org-noter": "org-noter",
         "org-super-agenda": "org-super-agenda",
+        "ox-gfm": "ox-gfm",
         "pdf-tools": "pdf-tools",
         "persist": "persist",
         "plz": "plz",
@@ -1713,7 +1957,6 @@
         "url": "https://elpa.gnu.org/packages/tempel-1.6.tar"
       },
       "original": {
-        "lastModified": 1757365703,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/tempel-1.6.tar"
       }
@@ -1791,7 +2034,6 @@
         "url": "https://elpa.gnu.org/packages/vertico-2.5.tar"
       },
       "original": {
-        "lastModified": 1757365742,
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/vertico-2.5.tar"
       }

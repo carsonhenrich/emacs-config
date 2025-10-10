@@ -67,6 +67,8 @@ in
     buildInputs = o.buildInputs ++ (with final; [
       llama
       embark-consult
+      nerd-icons
+      cond-let
       forge
       magit
       magit-section
@@ -81,6 +83,7 @@ in
     ]);
     nativeBuildInputs = with pkgs; [
       git
+      gh
     ];
   });
 
@@ -133,6 +136,7 @@ in
       elfeed
       consult-gh
       mu4e
+      yaml
       gptel
       markdown-mode
       ox-gfm
