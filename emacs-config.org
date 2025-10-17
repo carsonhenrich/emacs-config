@@ -786,6 +786,12 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
            read-buffer-completion-ignore-case t
            read-file-name-completion-ignore-case t))
 
+;; Orderless - flexible completion style
+(setup (:package orderless)
+  (:option completion-styles '(orderless)
+           completion-category-defaults nil
+           completion-category-overrides '((file (styles partial-completion)))))
+
 ;; Vertico - VERTical Interactive COmpletion in the minibuffer
 (setup (:package vertico)
   (:hook-into after-init-hook)
@@ -794,14 +800,9 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
            vertico-resize t
            vertico-cycle t)
   (:when-loaded
-    (vertico-mode 1)))
-
-;; Orderless - flexible completion style
-(setup (:package orderless)
-  (:option completion-styles '(orderless)
-           completion-category-defaults nil
-           completion-category-overrides '((file (styles partial-completion)))))
-           #+end_src
+    (vertico-mode 1))
+  )
+#+end_src
 
 **** Marginalia
 
@@ -1249,7 +1250,8 @@ with icon support (tty will not work).*
 
 ;; Additional utilities for dashboard
 (setup (:package nerd-icons)
-  (:load-after catppuccin-theme))
+  (:load-after catppuccin-theme)
+  (setopt nerd-icons-font-family "IosevkaTermSlab Nerd Font Mono"))
 #+end_src
 
 *** Doom Modeline
@@ -1262,6 +1264,9 @@ Clean, minimal modeline that displays in the minibuffer, inspired by akirak's ap
   (:option display-time-format "%Y-%m-%d %H:%M"
            display-time-mode 1
            doom-modeline-height 15
+		   doom-modeline-irc t
+		   doom-modeline-irc-buffers t
+		   doom-modeline-project-name t
            doom-modeline-enable-word-count t
            doom-modeline-mode 1))
 #+end_src
@@ -1895,7 +1900,7 @@ inheritenv.
 
 *** gdb
 #+begin_src emacs-lisp
-(setup gdb
+(setup gdb-mi
   (:with-map ch/code-prefix-map
 	(:bind-auto "C-D" gdb))
   (:with-function comint-write-input-ring
@@ -2231,8 +2236,10 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
            org-tags-column 0
            org-ellipsis "…"
            org-cycle-inline-images-display t
-           org-startup-with-latex-preview t
-           org-startup-with-inline-images t
+		   ;; Massively slows down preview 
+           org-startup-with-latex-preview nil
+           org-startup-with-inline-images nil
+		   
            org-startup-indented t
            org-startup-folded 'show2levels
            org-hide-emphasis-markers t
@@ -2558,7 +2565,7 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
                                            (:tangle . "no")))
   )
 #+end_src
-*** Org Workflow
+*** Org Workflow - Denote
 As workflows goes mine has definitely taken some time to get together and it has
 been made with the intention of being specialized to my needs. Those needs are
 as follows:
@@ -2622,7 +2629,7 @@ as follows:
 		   denote-excluded-directories-regexp nil
 		   denote-excluded-keywords-regexp nil
 		   denote-rename-confirmations '(rewrite-front-matter modify-file-name)
-		   denote-save-buffers nil))
+		   denote-save-buffers t))
 
 ;; TODO Investigate denote-explore https://lucidmanager.org/productivity/denote-explore/
 ;; Provides facilities for accessing random notes, visualizing notes, cleaning things up, and looking at stats
@@ -3207,6 +3214,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
 *** TODO IRC Client
 #+begin_src emacs-lisp
 (setup erc
+  (:require doom-modeline)
   (:with-map ch/apps-prefix-map
     (:bind-auto "i" erc)))
 #+end_src
@@ -3244,7 +3252,8 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
              "S" mu4e-search
              "J" mu4e-search-maildir
              "I" mu4e-update-index))
-    (:option mu4e-mu-binary (executable-find "mu")
+    (:option doom-modeline-mu4e t
+			 mu4e-mu-binary (executable-find "mu")
              mu4e-get-mail-command (concat (executable-find "mbsync") " -a")
              mu4e-notification-support t
              mu4e-attachment-dir "~/Desktop"
@@ -3333,33 +3342,43 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
          "M" mu4e-headers-mark-for-move
          "X" mu4e-mark-resolve-deferred-marks
          )
-  (setq mu4e-action-tags-completion-list '("record" "transaction" "notification" "article" "correspondence"))  
-  (:option (append mu4e-headers-actions) '("view in browser" . mu4e-action-view-in-browser)
-  		   mu4e-split-view 'horizontal
-  		   mu4e-headers-from-or-to-prefix '("" . "󱞫 ")
-           mu4e-headers-show-threads nil
-           mu4e-header-include-related nil
-           mu4e-headers-visible-lines 12
-           org-mu4e-link-query-in-headers-mode nil
-           mu4e-headers-new-mark '("N". " ")
-           mu4e-headers-draft-mark '("D". " ")
-           mu4e-headers-unread-mark '("u". " ")
-           mu4e-headers-flagged-mark '("F" . " ")
-           mu4e-headers-seen-mark '("S". " ")
-           mu4e-headers-replied-mark '("R". " ")
-           mu4e-headers-passed-mark '("P". " ")
-           mu4e-headers-attach-mark '("a". " ")
-           mu4e-headers-list-mark '("L". " ")
-           mu4e-headers-trashed-mark '("T". " ")
-           mu4e-headers-calendar-mark '("c". " ")
-           mu4e-headers-personal-mark '("p". " ")
-           mu4e-headers-signed-mark '("s". " ")
-           mu4e-headers-encrypted-mark '("x". " ")
-           mu4e-modeline-all-read '("R:" . " ")
-           mu4e-modeline-all-clear '("C:" . " ")
-           mu4e-modeline-new-items '("N:" . " ")
-           mu4e-modeline-unread-items '("U:" . " "))
-    
+  (setopt mu4e-headers-time-format "%T"
+          mu4e-headers-date-format "%F"
+          mu4e-split-view 'horizontal
+		  mu4e-headers-from-or-to-prefix '("" . " ")
+          mu4e-headers-show-threads nil
+          mu4e-header-include-related nil
+          mu4e-headers-visible-lines 12
+          org-mu4e-link-query-in-headers-mode nil
+          mu4e-headers-new-mark '("N". " ")
+          mu4e-headers-draft-mark '("D". " ")
+          mu4e-headers-unread-mark '("u". " ")
+          mu4e-headers-flagged-mark '("F" . " ")
+          mu4e-headers-seen-mark '("S". " ")
+          mu4e-headers-replied-mark '("R". " ")
+          mu4e-headers-passed-mark '("P". " ")
+          mu4e-headers-attach-mark '("a". " ")
+          mu4e-headers-list-mark '("L". " ")
+          mu4e-headers-trashed-mark '("T". " ")
+          mu4e-headers-calendar-mark '("c". " ")
+          mu4e-headers-personal-mark '("p". " ")
+          mu4e-headers-signed-mark '("s". " ")
+          mu4e-headers-encrypted-mark '("x". " ")
+          mu4e-modeline-all-read '("R:" . " ")
+          mu4e-modeline-all-clear '("C:" . " ")
+          mu4e-modeline-new-items '("N:" . " ")
+          mu4e-modeline-unread-items '("U:" . " ")
+		  mu4e-headers-fields
+		  '((:account-stripe . 1)
+			(:human-date . 10)
+            (:flags . 8) ; 4 Icons flags
+			(:labels . 10)
+            (:from-or-to . 25)
+            (:short-maildir . 30)
+            (:subject)))
+  
+  (add-to-list 'mu4e-headers-actions '("view in browser" . mu4e-action-view-in-browser))
+  
   (setq mu4e-header-info-custom
         '((:account .
                     (:name "Account"

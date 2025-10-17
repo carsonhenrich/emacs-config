@@ -50,7 +50,7 @@
     cape = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/cape-2.1.tar";
+      url = "https://elpa.gnu.org/packages/cape-2.2.tar";
     };
     catppuccin-theme = {
       flake = false;
@@ -85,7 +85,7 @@
     consult = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/consult-2.8.tar";
+      url = "https://elpa.gnu.org/packages/consult-2.9.tar";
     };
     consult-eglot = {
       flake = false;
@@ -126,7 +126,7 @@
     corfu = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/corfu-2.3.tar";
+      url = "https://elpa.gnu.org/packages/corfu-2.4.tar";
     };
     corfu-terminal = {
       flake = false;
@@ -397,7 +397,7 @@
     jinx = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/jinx-2.3.tar";
+      url = "https://elpa.gnu.org/packages/jinx-2.4.tar";
     };
     just-mode = {
       flake = false;
@@ -438,7 +438,7 @@
     marginalia = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/marginalia-2.3.tar";
+      url = "https://elpa.gnu.org/packages/marginalia-2.4.tar";
     };
     markdown-mode = {
       flake = false;
@@ -551,7 +551,7 @@
     org-modern = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/org-modern-1.9.tar";
+      url = "https://elpa.gnu.org/packages/org-modern-1.10.tar";
     };
     org-modern-indent = {
       flake = false;
@@ -686,7 +686,7 @@
     tempel = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/tempel-1.6.tar";
+      url = "https://elpa.gnu.org/packages/tempel-1.7.tar";
     };
     tempel-collection = {
       flake = false;
@@ -710,6 +710,12 @@
       flake = false;
       owner = "alphapapa";
       repo = "ts.el";
+      type = "github";
+    };
+    verb = {
+      flake = false;
+      owner = "federicotdn";
+      repo = "verb";
       type = "github";
     };
     vertico = {

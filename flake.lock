@@ -21,11 +21,11 @@
     "emacs": {
       "flake": false,
       "locked": {
-        "lastModified": 1760281968,
-        "narHash": "sha256-2rLUS91aIeN6PD7nn/DKO8Jg1imosCJK0nWe6fOUwQQ=",
+        "lastModified": 1760660941,
+        "narHash": "sha256-zfeiaxGJEDHNameAuLwca6pEncse1I2eAJgqUVBieNw=",
         "owner": "emacs-mirror",
         "repo": "emacs",
-        "rev": "081686423119daac61023b6d059138a1f4fa0b6f",
+        "rev": "90ec5ef01bb227ec69f4d41f9554ee0cde8421fb",
         "type": "github"
       },
       "original": {
@@ -42,11 +42,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1760289806,
-        "narHash": "sha256-G9K6sJUZ4ejWJGwtvMAb+Lia2SArA4Muv+HKBlFAB5Y=",
+        "lastModified": 1760666828,
+        "narHash": "sha256-wQ43JXlK0rd9D1IjqfpzIJZwqj7YtRt/WvWSKebXQS8=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "11d1564ac8a9135e6abfea64a915f855bb3754da",
+        "rev": "97346a378089a06acf6431304ee14a665a26a984",
         "type": "github"
       },
       "original": {
@@ -110,7 +110,7 @@
     "gnu-elpa-archive": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-/mjTJkpZ3nInzMY1N8ZJLB9xA+enGc0p2r9D9L0tkrw=",
+        "narHash": "sha256-SP2z75y0TKDSnOauGCzNgZKUJ3Tb4DXiivCZRYuzYzA=",
         "type": "file",
         "url": "https://elpa.gnu.org/packages/archive-contents"
       },
@@ -126,11 +126,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1760295538,
-        "narHash": "sha256-SgnrSgyWj2ezIftKRpf+C6AdYqTkXN4iJA+JRQtdjrk=",
+        "lastModified": 1760662441,
+        "narHash": "sha256-mlDqR1Ntgs9uYYEAUR1IhamKBO0lxoNS4zGLzEZaY0A=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "904fa32d77609f281ef32d5209926d81848b687a",
+        "rev": "722792af097dff5790f1a66d271a47759f477755",
         "type": "github"
       },
       "original": {
@@ -142,11 +142,11 @@
     "melpa": {
       "flake": false,
       "locked": {
-        "lastModified": 1760291135,
-        "narHash": "sha256-s4e9GYTmJOPnPLpg8gKgUa5ET6i12Qw6pOEfCpNh9HU=",
+        "lastModified": 1760439287,
+        "narHash": "sha256-Sr/xp+JtRxpICSQtALHI1jhNAE/gwh2rUwHYgx+vg8o=",
         "owner": "melpa",
         "repo": "melpa",
-        "rev": "7ac3767ca976c2820c07e0fc43168cdf71a1e875",
+        "rev": "b076512819264d79f0235f53faf26f2592480843",
         "type": "github"
       },
       "original": {
@@ -157,11 +157,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1760164275,
-        "narHash": "sha256-gKl2Gtro/LNf8P+4L3S2RsZ0G390ccd5MyXYrTdMCFE=",
+        "lastModified": 1760596604,
+        "narHash": "sha256-J/i5K6AAz/y5dBePHQOuzC7MbhyTOKsd/GLezSbEFiM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "362791944032cb532aabbeed7887a441496d5e6e",
+        "rev": "3cbe716e2346710d6e1f7c559363d14e11c32a43",
         "type": "github"
       },
       "original": {
@@ -173,11 +173,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1759994382,
-        "narHash": "sha256-wSK+3UkalDZRVHGCRikZ//CyZUJWDJkBDTQX1+G77Ow=",
+        "lastModified": 1760423683,
+        "narHash": "sha256-Tb+NYuJhWZieDZUxN6PgglB16yuqBYQeMJyYBGCXlt8=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5da4a26309e796daa7ffca72df93dbe53b8164c7",
+        "rev": "a493e93b4a259cd9fea8073f89a7ed9b1c5a1da2",
         "type": "github"
       },
       "original": {
@@ -206,7 +206,7 @@
     "nongnu-elpa-archive": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-c9KS99DA8SiXEKjPYu+8Uxl3aW8xaLvK8JnOFnjojUQ=",
+        "narHash": "sha256-XmO6Xa8e6uvCTLa+U08fd3VRFcEelrZ8YP7w/Aoum6U=",
         "type": "file",
         "url": "https://elpa.nongnu.org/nongnu/archive-contents"
       },

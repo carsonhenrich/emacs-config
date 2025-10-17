@@ -126,13 +126,13 @@
       "flake": false,
       "locked": {
         "lastModified": 1747861381,
-        "narHash": "sha256-cJ9viKffAe/JJBdoHGWm3E+fCyVqalpQkLoWnOqTjHs=",
+        "narHash": "sha256-x0pyas888eyOxemlQlr5sJ3O5Dgblx9wQx9igIKIeXQ=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/cape-2.1.tar"
+        "url": "https://elpa.gnu.org/packages/cape-2.2.tar"
       },
       "original": {
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/cape-2.1.tar"
+        "url": "https://elpa.gnu.org/packages/cape-2.2.tar"
       }
     },
     "catppuccin-theme": {
@@ -219,13 +219,13 @@
       "flake": false,
       "locked": {
         "lastModified": 1757365594,
-        "narHash": "sha256-9kMbm6awhLiDFf8N7VlEogpZRTNSU1pOg0oLkxL+Q1U=",
+        "narHash": "sha256-kHlPog+Bexosjq+ifMgXWB8eDiC3KfQR1CO3c/TBSCA=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/consult-2.8.tar"
+        "url": "https://elpa.gnu.org/packages/consult-2.9.tar"
       },
       "original": {
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/consult-2.8.tar"
+        "url": "https://elpa.gnu.org/packages/consult-2.9.tar"
       }
     },
     "consult-eglot": {
@@ -328,13 +328,13 @@
       "flake": false,
       "locked": {
         "lastModified": 1749719001,
-        "narHash": "sha256-5+HkKJBtZb6nu+77eSNyKrqabyAKP7u+0bqPYy1quw8=",
+        "narHash": "sha256-q0tf2OdLBCEu7TJMDM7HpZOWsN5N1SiyfuKwBkVipvs=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/corfu-2.3.tar"
+        "url": "https://elpa.gnu.org/packages/corfu-2.4.tar"
       },
       "original": {
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/corfu-2.3.tar"
+        "url": "https://elpa.gnu.org/packages/corfu-2.4.tar"
       }
     },
     "corfu-terminal": {
@@ -1050,13 +1050,13 @@
       "flake": false,
       "locked": {
         "lastModified": 1753693509,
-        "narHash": "sha256-3kjBJKH30PAeH18ZxZ4bJL0p7db61OGAigD5NaO1p5k=",
+        "narHash": "sha256-HkfxoQJIkjk+UIcqQHIkRq35OQbDS0fbYHMv6r0AKxo=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/jinx-2.3.tar"
+        "url": "https://elpa.gnu.org/packages/jinx-2.4.tar"
       },
       "original": {
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/jinx-2.3.tar"
+        "url": "https://elpa.gnu.org/packages/jinx-2.4.tar"
       }
     },
     "just-mode": {
@@ -1159,13 +1159,13 @@
       "flake": false,
       "locked": {
         "lastModified": 1757365666,
-        "narHash": "sha256-OEYMi6UQ2Gdq/2dr5fNNYXSm+021EvjkQS1fJ53Dzv8=",
+        "narHash": "sha256-hkMAo11MZKHn2w0jGQrydogSkmdvUcsEpxaZCk8TAcU=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/marginalia-2.3.tar"
+        "url": "https://elpa.gnu.org/packages/marginalia-2.4.tar"
       },
       "original": {
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/marginalia-2.3.tar"
+        "url": "https://elpa.gnu.org/packages/marginalia-2.4.tar"
       }
     },
     "markdown-mode": {
@@ -1461,13 +1461,13 @@
       "flake": false,
       "locked": {
         "lastModified": 1749719065,
-        "narHash": "sha256-U6rwnhsOYj5iVinWNZg1MypSzwUZkYJGXj6+ocQVnP8=",
+        "narHash": "sha256-FAzAdbjM4KEXwGvo+O59+BXvMgCekhNJQ12xybz7ILY=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/org-modern-1.9.tar"
+        "url": "https://elpa.gnu.org/packages/org-modern-1.10.tar"
       },
       "original": {
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/org-modern-1.9.tar"
+        "url": "https://elpa.gnu.org/packages/org-modern-1.10.tar"
       }
     },
     "org-modern-indent": {
@@ -1795,6 +1795,7 @@
         "transient": "transient",
         "treepy": "treepy",
         "ts": "ts",
+        "verb": "verb",
         "vertico": "vertico",
         "vterm": "vterm",
         "with-editor": "with-editor",
@@ -1952,13 +1953,13 @@
       "flake": false,
       "locked": {
         "lastModified": 1757365703,
-        "narHash": "sha256-9o/+YDxsLOLTqjF7qWIg+dcXr7KXj6sbVEa+d+RQDRw=",
+        "narHash": "sha256-uCM1rONYbC2cU/uu6YuEaRA+fP4+iwSlMi9gKeTzVRI=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/tempel-1.6.tar"
+        "url": "https://elpa.gnu.org/packages/tempel-1.7.tar"
       },
       "original": {
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/tempel-1.6.tar"
+        "url": "https://elpa.gnu.org/packages/tempel-1.7.tar"
       }
     },
     "tempel-collection": {
@@ -2022,6 +2023,22 @@
       "original": {
         "owner": "alphapapa",
         "repo": "ts.el",
+        "type": "github"
+      }
+    },
+    "verb": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1757994632,
+        "narHash": "sha256-DKMDp+xoZvwCETZTLLGgJRiC2c0peUPMeU1Rtab+lnc=",
+        "owner": "federicotdn",
+        "repo": "verb",
+        "rev": "3179e53373b9c39845a460474e5483a28c0d22c5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "federicotdn",
+        "repo": "verb",
         "type": "github"
       }
     },
