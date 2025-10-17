@@ -1,4 +1,3 @@
-
 # SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #+title: Emacs Configuration
@@ -841,9 +840,9 @@ A Package allowing Annotations for Minibuffer Candidates "in the margin"
         (format " (%s)" name)))
     
     ;; Add custom annotators
-    (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'command marginalia-annotator-registry))
-    (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'function marginalia-annotator-registry))
-    (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'symbol marginalia-annotator-registry))))
+    (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'command marginalia-annotators))
+    (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'function marginalia-annotators))
+    (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'symbol marginalia-annotators))))
 #+end_src
 **** Consult
 
@@ -1070,9 +1069,10 @@ selecting of choices.
 
 ;; Defines Emacs filesystem functions
 (setup files
-  (:option make-backup-files  nil ;; No backups, that's what version control is for
-           confirm-kill-emacs #'yes-or-no-p ;; Confirm on kill emacs
-           safe-local-variable-values '((buffer-read-only . 1))))
+  (setopt large-file-warning-threshold 50000000
+          make-backup-files  nil ;; No backups, that's what version control is for
+          confirm-kill-emacs #'yes-or-no-p ;; Confirm on kill emacs
+          safe-local-variable-values '((buffer-read-only . 1))))
 
 ;; Save history, last location in a file, and recent files
 (setup savehist
@@ -1867,6 +1867,16 @@ server) but that will make offline search possible.
 #+end_src
 
 ** Code Tools
+
+*** [[https://github.com/federicotdn/verb][verb]]
+#+begin_src emacs-lisp
+(setup (:package verb)
+  (:load-after org-mode)
+  (with-eval-after-load 'org
+	(define-keymap :keymap org-mode-map
+	  "C-c C-\\" verb-command-map)))
+#+end_src
+
 *** [[https://github.com/emacsorphanage/git-gutter][git-gutter]]
 #+begin_src emacs-lisp
 (setup (:package git-gutter)
@@ -2110,7 +2120,8 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
 #+begin_src emacs-lisp
 ;; Org mode configuration
 (setup (:package org)
-  (:require org-protocol)
+  (:require org-protocol
+			ol-man)
   (:with-map global-map
     (:bind-auto "C-c l" org-store-link
 				"C-c a" org-agenda
@@ -3946,8 +3957,12 @@ repository]] for more information.
 ** TODO Aidermacs :@secrets:
 #+begin_src emacs-lisp
 (setup (:package aidermacs)
-  (:with-map ch/code-prefix-map
-	(:bind-auto "C-a" aidermacs-transient-menu))
+  (:autoload aidermacs-transient-menu)
+  (:when-loaded
+  (define-keymap :keymap aidermacs-comint-mode-map
+	"C-c RET" #'aidermacs-transient-menu))
+  (define-keymap :keymap ch/code-prefix-map
+	"RET" #'aidermacs-transient-menu)
   (:option aidermacs-backend 'comint
 		   ;; Some OpenRouter Models don't report context windows and things
 		   aidermacs-extra-args '("--no-show-model-warnings")

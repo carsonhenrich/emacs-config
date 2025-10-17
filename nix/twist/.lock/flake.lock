@@ -421,39 +421,39 @@
       "flake": false,
       "locked": {
         "lastModified": 1744751106,
-        "narHash": "sha256-/l0vd8bFKiJMp796FoUiBXTqtCBK93vAE9M55hLI5tI=",
+          "narHash": "sha256-72eEgyJIS67pe8MpmGQpg4cLRMIyLFzVGCjjxTJscwk=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/denote-4.0.0.tar"
+        "url": "https://elpa.gnu.org/packages/denote-4.1.1.tar"
       },
       "original": {
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/denote-4.0.0.tar"
+        "url": "https://elpa.gnu.org/packages/denote-4.1.1.tar"
       }
     },
     "denote-journal": {
       "flake": false,
       "locked": {
         "lastModified": 1745096688,
-        "narHash": "sha256-4q3iRmK+1R9xEzqEZ/bzXTOna7FD8CnpVOPjpQX7jzo=",
+        "narHash": "sha256-U5WjN9ornnnOmExEI7E/ELSaDjIOXwnfyNXQli81kBU=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/denote-journal-0.1.1.tar"
+        "url": "https://elpa.gnu.org/packages/denote-journal-0.2.0.tar"
       },
       "original": {
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/denote-journal-0.1.1.tar"
+        "url": "https://elpa.gnu.org/packages/denote-journal-0.2.0.tar"
       }
     },
     "denote-org": {
       "flake": false,
       "locked": {
         "lastModified": 1745096746,
-        "narHash": "sha256-KAXaPXSLkq6CxBgbKwDToO/hEaeXYcjzoFVSzUmcDfo=",
+        "narHash": "sha256-3Up8ZzApPn355kD4kNDFnReGBW2ueq5MvTuGrRfNxWU=",
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/denote-org-0.1.1.tar"
+        "url": "https://elpa.gnu.org/packages/denote-org-0.2.0.tar"
       },
       "original": {
         "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/denote-org-0.1.1.tar"
+        "url": "https://elpa.gnu.org/packages/denote-org-0.2.0.tar"
       }
     },
     "dirvish": {

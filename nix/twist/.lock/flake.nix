@@ -160,17 +160,17 @@
     denote = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/denote-4.0.0.tar";
+      url = "https://elpa.gnu.org/packages/denote-4.1.1.tar";
     };
     denote-journal = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/denote-journal-0.1.1.tar";
+      url = "https://elpa.gnu.org/packages/denote-journal-0.2.0.tar";
     };
     denote-org = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/denote-org-0.1.1.tar";
+      url = "https://elpa.gnu.org/packages/denote-org-0.2.0.tar";
     };
     dirvish = {
       flake = false;
