@@ -195,6 +195,12 @@
       repo = "doom-modeline";
       type = "github";
     };
+    eldoc-mouse = {
+      flake = false;
+      owner = "huangfeiyu";
+      repo = "eldoc-mouse";
+      type = "github";
+    };
     elfeed = {
       flake = false;
       owner = "skeeto";
@@ -292,6 +298,18 @@
       repo = "f.el";
       type = "github";
     };
+    "fabric-gpt.el" = {
+      flake = false;
+      owner = "rajp152k";
+      repo = "fabric-gpt.el";
+      type = "github";
+    };
+    fish-mode = {
+      flake = false;
+      owner = "wwwjfy";
+      repo = "emacs-fish";
+      type = "github";
+    };
     flymake-easy = {
       flake = false;
       owner = "purcell";
@@ -338,6 +356,12 @@
       flake = false;
       owner = "emacsorphanage";
       repo = "git-gutter";
+      type = "github";
+    };
+    go-mode = {
+      flake = false;
+      owner = "dominikh";
+      repo = "go-mode.el";
       type = "github";
     };
     gptel = {
@@ -511,16 +535,45 @@
       type = "git";
       url = "https://depp.brause.cc/nov.el.git";
     };
+    ob-browser = {
+      flake = false;
+      owner = "krisajenkins";
+      repo = "ob-browser";
+      type = "github";
+    };
     ob-duckdb = {
       flake = false;
       owner = "smurp";
       repo = "ob-duckdb";
       type = "github";
     };
+    ob-go = {
+      flake = false;
+      owner = "pope";
+      repo = "ob-go";
+      type = "github";
+    };
+    ob-kotlin = {
+      flake = false;
+      owner = "zweifisch";
+      repo = "ob-kotlin";
+      type = "github";
+    };
     ob-mermaid = {
       flake = false;
       owner = "arnm";
       repo = "ob-mermaid";
+      type = "github";
+    };
+    ob-nix = {
+      flake = false;
+      type = "git";
+      url = "https://codeberg.org/theesm/ob-nix.git";
+    };
+    ob-rust = {
+      flake = false;
+      owner = "micanzhang";
+      repo = "ob-rust";
       type = "github";
     };
     orderless = {
@@ -610,6 +663,12 @@
       repo = "popup-el";
       type = "github";
     };
+    posframe = {
+      flake = false;
+      owner = "tumashu";
+      repo = "posframe";
+      type = "github";
+    };
     rainbow-delimiters = {
       flake = false;
       owner = "Fanael";
@@ -626,6 +685,12 @@
       flake = false;
       owner = "tkf";
       repo = "emacs-request";
+      type = "github";
+    };
+    rust-mode = {
+      flake = false;
+      owner = "rust-lang";
+      repo = "rust-mode";
       type = "github";
     };
     "s" = {

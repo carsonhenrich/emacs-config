@@ -421,7 +421,7 @@
       "flake": false,
       "locked": {
         "lastModified": 1744751106,
-          "narHash": "sha256-72eEgyJIS67pe8MpmGQpg4cLRMIyLFzVGCjjxTJscwk=",
+        "narHash": "sha256-72eEgyJIS67pe8MpmGQpg4cLRMIyLFzVGCjjxTJscwk=",
         "type": "tarball",
         "url": "https://elpa.gnu.org/packages/denote-4.1.1.tar"
       },
@@ -514,6 +514,22 @@
       "original": {
         "owner": "seagle0128",
         "repo": "doom-modeline",
+        "type": "github"
+      }
+    },
+    "eldoc-mouse": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1761191475,
+        "narHash": "sha256-Q2eGeSoJtHLunLWLPpFyRxeTTPHWveK+w22ruNoK/GI=",
+        "owner": "huangfeiyu",
+        "repo": "eldoc-mouse",
+        "rev": "85ea74c922f238e88e7886349c102f206493e106",
+        "type": "github"
+      },
+      "original": {
+        "owner": "huangfeiyu",
+        "repo": "eldoc-mouse",
         "type": "github"
       }
     },
@@ -774,6 +790,38 @@
         "type": "github"
       }
     },
+    "fabric-gpt.el": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1749016410,
+        "narHash": "sha256-+vyQ6cifE4y3sX/g63ogsbYW6mLrmx82a291weD+iLo=",
+        "owner": "rajp152k",
+        "repo": "fabric-gpt.el",
+        "rev": "bfc412946acae142af205e5bac6013ef5b7ec62f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rajp152k",
+        "repo": "fabric-gpt.el",
+        "type": "github"
+      }
+    },
+    "fish-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1706530431,
+        "narHash": "sha256-hkBKYCP3plY4zdBPqx0Ucfu3D+cEmBtgWHSXT+ckTtg=",
+        "owner": "wwwjfy",
+        "repo": "emacs-fish",
+        "rev": "2526b1803b58cf145bc70ff6ce2adb3f6c246f89",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wwwjfy",
+        "repo": "emacs-fish",
+        "type": "github"
+      }
+    },
     "flymake-easy": {
       "flake": false,
       "locked": {
@@ -899,6 +947,22 @@
       "original": {
         "owner": "emacsorphanage",
         "repo": "git-gutter",
+        "type": "github"
+      }
+    },
+    "go-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1741658559,
+        "narHash": "sha256-nKeOlhvJWSw9/Nc6GYUyW81NEPrVjDksk05aiN3GpjA=",
+        "owner": "dominikh",
+        "repo": "go-mode.el",
+        "rev": "0ed3c5227e7f622589f1411b4939c3ee34711ebd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dominikh",
+        "repo": "go-mode.el",
         "type": "github"
       }
     },
@@ -1360,6 +1424,22 @@
         "url": "https://depp.brause.cc/nov.el.git"
       }
     },
+    "ob-browser": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1500578311,
+        "narHash": "sha256-LAkn2QyADTGlCpWPbGstmt+D7LYJixGKsfMJOIWrSmA=",
+        "owner": "krisajenkins",
+        "repo": "ob-browser",
+        "rev": "a347d9df1c87b7eb660be8723982c7ad2563631a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "krisajenkins",
+        "repo": "ob-browser",
+        "type": "github"
+      }
+    },
     "ob-duckdb": {
       "flake": false,
       "locked": {
@@ -1376,6 +1456,38 @@
         "type": "github"
       }
     },
+    "ob-go": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1751206630,
+        "narHash": "sha256-zCcLIfnhYDzI+8hy0Xvt6Er4unmRnbV0GvUz8hFxjGA=",
+        "owner": "pope",
+        "repo": "ob-go",
+        "rev": "c6c7c811fba278924888010ac1fa555297fe760a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pope",
+        "repo": "ob-go",
+        "type": "github"
+      }
+    },
+    "ob-kotlin": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1535030527,
+        "narHash": "sha256-j0xL3WkRR9UApZUMRbN+0EYo765ZtxmQiTqfA86NVj0=",
+        "owner": "zweifisch",
+        "repo": "ob-kotlin",
+        "rev": "96e420cbd2e9ea8a77043e5dcaebdfc6da17492a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zweifisch",
+        "repo": "ob-kotlin",
+        "type": "github"
+      }
+    },
     "ob-mermaid": {
       "flake": false,
       "locked": {
@@ -1389,6 +1501,38 @@
       "original": {
         "owner": "arnm",
         "repo": "ob-mermaid",
+        "type": "github"
+      }
+    },
+    "ob-nix": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1671852863,
+        "narHash": "sha256-9qynUmMxR55HC2DSlYNyrOJowrX46vRGdnExOxHvPdU=",
+        "ref": "refs/heads/main",
+        "rev": "76d71b37fb031f25bd52ff9c98b29292ebe0424e",
+        "revCount": 7,
+        "type": "git",
+        "url": "https://codeberg.org/theesm/ob-nix.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/theesm/ob-nix.git"
+      }
+    },
+    "ob-rust": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1661368993,
+        "narHash": "sha256-tvUCOINO7ZvqLCEoeNPzLvV42oLmo68j0USg7C2czGQ=",
+        "owner": "micanzhang",
+        "repo": "ob-rust",
+        "rev": "be059d231fafeb24a658db212a55ccdc55c0c500",
+        "type": "github"
+      },
+      "original": {
+        "owner": "micanzhang",
+        "repo": "ob-rust",
         "type": "github"
       }
     },
@@ -1624,6 +1768,22 @@
         "type": "github"
       }
     },
+    "posframe": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1739236257,
+        "narHash": "sha256-E03a24j9WvJJZpyjJ0nyciYQuBiZEwL0W+5hPuqUhes=",
+        "owner": "tumashu",
+        "repo": "posframe",
+        "rev": "12f540c9ad5da09673b2bca1132b41f94c134e82",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tumashu",
+        "repo": "posframe",
+        "type": "github"
+      }
+    },
     "rainbow-delimiters": {
       "flake": false,
       "locked": {
@@ -1708,6 +1868,7 @@
         "djvu": "djvu",
         "dockerfile-mode": "dockerfile-mode",
         "doom-modeline": "doom-modeline",
+        "eldoc-mouse": "eldoc-mouse",
         "elfeed": "elfeed",
         "elfeed-org": "elfeed-org",
         "elfeed-score": "elfeed-score",
@@ -1724,6 +1885,8 @@
         "envrc": "envrc",
         "esxml": "esxml",
         "f": "f",
+        "fabric-gpt.el": "fabric-gpt.el",
+        "fish-mode": "fish-mode",
         "flymake-easy": "flymake-easy",
         "flymake-haskell-multi": "flymake-haskell-multi",
         "flymake-hledger": "flymake-hledger",
@@ -1732,6 +1895,7 @@
         "gcmh": "gcmh",
         "ghub": "ghub",
         "git-gutter": "git-gutter",
+        "go-mode": "go-mode",
         "gptel": "gptel",
         "graphviz-dot-mode": "graphviz-dot-mode",
         "haskell-mode": "haskell-mode",
@@ -1761,8 +1925,13 @@
         "nix-haskell-mode": "nix-haskell-mode",
         "nix-mode": "nix-mode",
         "nov": "nov",
+        "ob-browser": "ob-browser",
         "ob-duckdb": "ob-duckdb",
+        "ob-go": "ob-go",
+        "ob-kotlin": "ob-kotlin",
         "ob-mermaid": "ob-mermaid",
+        "ob-nix": "ob-nix",
+        "ob-rust": "ob-rust",
         "orderless": "orderless",
         "org": "org",
         "org-appear": "org-appear",
@@ -1778,9 +1947,11 @@
         "plz": "plz",
         "popon": "popon",
         "popup": "popup",
+        "posframe": "posframe",
         "rainbow-delimiters": "rainbow-delimiters",
         "repl-toggle": "repl-toggle",
         "request": "request",
+        "rust-mode": "rust-mode",
         "s": "s",
         "setup": "setup",
         "shrink-path": "shrink-path",
@@ -1801,6 +1972,22 @@
         "with-editor": "with-editor",
         "yafolding": "yafolding",
         "yaml": "yaml"
+      }
+    },
+    "rust-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1755342444,
+        "narHash": "sha256-7AYPVZ9zd5gsKDt76amVulwpxeZsUa2UnNMhect9RBw=",
+        "owner": "rust-lang",
+        "repo": "rust-mode",
+        "rev": "9915b3a585a7a75e9126df9e0e9d1df8057ae3cf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rust-lang",
+        "repo": "rust-mode",
+        "type": "github"
       }
     },
     "s": {

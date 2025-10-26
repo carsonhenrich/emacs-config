@@ -258,13 +258,6 @@ These macros will be used throughout the configuration for common patterns.
 			(push (cons ',(setup-get 'mode) ',assoc) eglot-server-programs)
           (push (cons ,head  ',tail) eglot-server-programs))))))
 (eval-when-compile
-  (defsetup :org-src-lang (lang)
-            "Associate the current mode with LANG src blocks in org-mode"
-            :repeatable t
-            :indent 1
-            `(with-eval-after-load 'org
-               (:option (append org-src-lang-modes) (cons ,lang (intern (replace-regexp-in-string (rx "-mode" eos) "" (symbol-name ',(setup-get 'mode)))))))))
-(eval-when-compile
   (defsetup :mode-repl (repl-fn)
                         "Add an entry to `rtog/mode-repl-alist'."
                         `(progn
@@ -278,8 +271,20 @@ These macros will be used throughout the configuration for common patterns.
             "Associate the current mode as a replacement for major mode MODE in `major-mode-remap-alist'"
             :repeatable t
             :indent 1
+            `(add-to-list 'major-mode-remap-alist (cons ',mode ',(setup-get 'mode)))))
+
+(eval-when-compile
+  (defsetup :org-babel-lang (identifier &rest block-strings)
+            "Associate the current mode with LANG src blocks in org-mode"
+            :repeatable nil
+			:indent 1
             `(with-eval-after-load 'org
-               (:option (append major-mode-remap-alist) (cons 'mode ',(setup-get 'mode))))))
+			   (with-eval-after-load 'ob
+				 (when ',identifier
+				   (org-babel-do-load-languages 'org-babel-load-languages (cons '(,identifier . t) org-babel-load-languages)))
+				 (mapcar (lambda (string) (add-to-list 'org-src-lang-modes (cons string (intern (replace-regexp-in-string (rx "-mode" eos) "" (symbol-name ',(setup-get 'mode)))))))
+						 ',block-strings
+						 )))))
 #+end_src
 
 ** Startup Configuration
@@ -2106,6 +2111,13 @@ the
            eglot-confirm-server-edits nil
            eglot-sync-connect nil))
 
+(setup (:package eldoc-mouse)
+  (:autoload #'eldoc-mouse-pop-doc-at-cursor)
+  (:hook-into eglot-managed-mode-hook)
+  (define-keymap :keymap global-map
+	"C-`" #'eldoc-mouse-pop-doc-at-cursor)
+  )
+
 (setup jsonrpc
   ;; (:option jsonrpc-event-hook nil)
   (:when-loaded
@@ -2762,10 +2774,7 @@ as follows:
 Configuration that applies exclusively to some type(s) of buffers.
 
 ** Text Modes
-*** text-mode
-:LOGBOOK:
-- Refiled on [2025-06-22 Sun 13:59]
-:END:
+*** Text
 #+begin_src emacs-lisp
 (setup text-mode
   (:require ispell)
@@ -2787,77 +2796,67 @@ Configuration that applies exclusively to some type(s) of buffers.
   (:with-map ch/settings-prefix-map
   	(:bind-auto "w" toggle-text-mode-auto-fill)))
 #+end_src
-**** TODO org-cdlatex
-:LOGBOOK:
-- Note taken on [2025-10-01 Wed 11:12] \\
-  Do some more investigating of what auctex actually does, and org-cdlatex
-:END:
+
+*** HTML
 #+begin_src emacs-lisp
+(setup html-mode
+  (:package ob-browser)
+  (:nixpkgs "vscode-langservers-extracted")
+  (:org-babel-lang browser "html" "browser")
+  )
+#+end_src
+ 
+*** Latex :@latex:
+
+#+begin_src emacs-lisp
+(setup latex-mode
+  (:nixpkgs "texliveFull")
+  (:org-babel-lang latex "latex" "tex"))
 (setup org-cdlatex
   (:package cdlatex auctex)
   (:nixpkgs auctex)
   (:with-map org-mode-map 
 	(:bind-auto "C-c C-x l" org-cdlatex-mode))
   )
-#+end_src
 
-*** HTML
-**** html-mode
-#+begin_src emacs-lisp
-  (setup html-mode
-    (:nixpkgs "vscode-langservers-extracted"))
-#+end_src
- 
-*** Latex :@latex:
-**** latex-mode
-#+begin_src emacs-lisp
-  (setup latex-mode
-    (:nixpkgs "texliveFull"))
-#+end_src
-**** ox-latex
-Configure for exporting to LaTeX including the themeing of fonts and src blocks
-#+begin_src emacs-lisp
-  (setup ox-latex
-    (:option org-latex-prefer-user-labels t
-             org-latex-src-block-backend 'engraved
-             org-latex-compiler "lualatex"
-             org-preview-latex-default-process 'dvisvgm
-             org-latex-engraved-theme    t
-  		   org-format-latex-options '(:foreground default :background default :scale 0.5 :html-foreground "Black"
-  												  :html-background "Transparent" :html-scale 0.5 :matchers
-  												  ("begin" "$1" "$" "$$" "\\(" "\\["))
-             org-preview-latex-process-alist
-             '((dvipng :programs ("dvilualatex" "dvipng") :description "dvi > png" :message
-                       "you need to install the programs: luatex and dvipng." :image-input-type
-                       "dvi" :image-output-type "png" :image-size-adjust (1.0 . 1.0)
-                       :latex-compiler
-                       ("dvilualatex -interaction nonstopmode -output-directory %o %f")
-                       :image-converter ("dvipng -D %D -T tight -o %O %f")
-                       :transparent-image-converter
-                       ("dvipng -D %D -T tight -bg Transparent -o %O %f"))
-               (dvisvgm :programs ("dvilualatex" "dvisvgm") :description "dvi > svg" :message
-                        "you need to install the programs: luatex and dvisvgm."
-                        :image-input-type "dvi" :image-output-type "svg" :image-size-adjust
-                        (1.7 . 1.5) :latex-compiler
-                        ("dvilualatex -interaction nonstopmode -output-directory %o %f")
-                        :image-converter
-                        ("dvisvgm %f --no-fonts --exact-bbox --scale=%S --output=%O"))
-               (imagemagick :programs ("lualatex" "convert") :description "pdf > png" :message
-                            "you need to install the programs: luatex and imagemagick."
-                            :image-input-type "pdf" :image-output-type "png"
-                            :image-size-adjust (1.0 . 1.0) :latex-compiler
-                            ("lualatex -interaction nonstopmode -output-directory %o %f")
-                            :image-converter
-                            ("convert -density %D -trim -antialias %f -quality 100 %O")))
-             )
-    )
-#+end_src
-**** engrave-faces
-#+begin_src emacs-lisp
-  (setup (:package engrave-faces))
+;; Configure for exporting to LaTeX including the themeing of fonts and src blocks
+(setup ox-latex
+  (:package engrave-faces)
+  (:option org-latex-prefer-user-labels t
+           org-latex-src-block-backend 'engraved
+           org-latex-compiler "lualatex"
+           org-preview-latex-default-process 'dvisvgm
+           org-latex-engraved-theme    t
+           org-format-latex-options '(:foreground default :background default :scale 0.5 :html-foreground "Black"
+                                                  :html-background "Transparent" :html-scale 0.5 :matchers
+                                                  ("begin" "$1" "$" "$$" "\\(" "\\["))
+           org-preview-latex-process-alist
+           '((dvipng :programs ("dvilualatex" "dvipng") :description "dvi > png" :message
+                     "you need to install the programs: luatex and dvipng." :image-input-type
+                     "dvi" :image-output-type "png" :image-size-adjust (1.0 . 1.0)
+                     :latex-compiler
+                     ("dvilualatex -interaction nonstopmode -output-directory %o %f")
+                     :image-converter ("dvipng -D %D -T tight -o %O %f")
+                     :transparent-image-converter
+                     ("dvipng -D %D -T tight -bg Transparent -o %O %f"))
+             (dvisvgm :programs ("dvilualatex" "dvisvgm") :description "dvi > svg" :message
+                      "you need to install the programs: luatex and dvisvgm."
+                      :image-input-type "dvi" :image-output-type "svg" :image-size-adjust
+                      (1.7 . 1.5) :latex-compiler
+                      ("dvilualatex -interaction nonstopmode -output-directory %o %f")
+                      :image-converter
+                      ("dvisvgm %f --no-fonts --exact-bbox --scale=%S --output=%O"))
+             (imagemagick :programs ("lualatex" "convert") :description "pdf > png" :message
+                          "you need to install the programs: luatex and imagemagick."
+                          :image-input-type "pdf" :image-output-type "png"
+                          :image-size-adjust (1.0 . 1.0) :latex-compiler
+                          ("lualatex -interaction nonstopmode -output-directory %o %f")
+                          :image-converter
+                          ("convert -density %D -trim -antialias %f -quality 100 %O")))
+           )
+  )
 #+end_src
 *** Markdown
-**** markdown-mode
 #+begin_src emacs-lisp
   (setup markdown-mode
     (:nixpkgs "vscode-langservers-extracted")
@@ -2873,136 +2872,69 @@ Configure for exporting to LaTeX including the themeing of fonts and src blocks
 #+end_src
 
 ** Prog Modes 
-*** DuckDB
-**** ob-duckdb
+*** Interpreted Languages
+**** Bash
 #+begin_src emacs-lisp
-  (setup (:package ob-duckdb)
-    (:nixpkgs "duckdb")
-    (:with-mode sql-mode
-  	(:org-src-lang "duckdb"))
-    (:option (append org-babel-load-languages) '(duckdb . t)))
+(setup bash-ts-mode
+  (:org-babel-lang shell "bash")
+  (:nixpkgs "bash-language-server")
+  )
+#+end_src
+**** Fish
+#+begin_src emacs-lisp
+(setup (:package fish-mode)
+  (:nixpkgs "fish-lsp")
+  (:match-file "\\.fish\\'")
+  (:org-babel-lang shell "fish")
+  (:hook (lambda () (add-hook 'before-save-hook 'fish_indent-before-save))))
+#+end_src
+**** Python
+#+begin_src emacs-lisp
+(setup python-mode
+  (:nixpkgs "python312Packages.python-lsp-server" "python312Packages.debugpy")
+  (:file-match "\\.py\\'")
+  (:mode-repl run-python)
+  (:org-babel-lang python "py" "python")
+  (:with-mode python-ts-mode (:mode-remap python-mode))
+  )
 #+end_src
 
-*** Bash
-**** bash-ts-mode
+**** JavaScript
 #+begin_src emacs-lisp
-  (setup bash-ts-mode
-    (:nixpkgs "bash-language-server"))
+(setup js-mode
+  (:nixpkgs "vscode-langservers-extracted")
+  (:match-file "\\.js\\'")
+  (:org-babel-lang js "js" "javascript")
+  (:with-mode js-ts-mode (:mode-remap javascript-mode))
+  )
 #+end_src
-*** Emacs-Lisp
-**** ob-emacs
+*** Query Languages
+**** DuckDB
 #+begin_src emacs-lisp
-  (setup ob-emacs
-    (:option (append org-babel-load-languages) '(emacs-lisp . t)))
-#+end_src
-**** emacs-lisp-mode
-#+begin_src emacs-lisp
-  (setup emacs-lisp-mode
-    (:mode-repl ielm))
-#+end_src
-**** pp
-#+begin_src emacs-lisp
-  (setup pp
-    (:with-map ctl-x-map
-      (:bind "C-e" pp-eval-last-sexp
-             "C-M-e" pp-macroexpand-last-sexp))
-    )
-#+end_src
-*** C/C++
-**** ob-C
-#+begin_src emacs-lisp
-  (setup ob-C
-    (:option (append org-babel-load-languages) '(C . t)))
-#+end_src
+(setup (:package ob-duckdb)
+  (:nixpkgs "duckdb")
+  (:with-mode sql-mode (:org-babel-lang duckdb "duckdb"))
+  )
+#+end_src  
 
-**** c-ts-mode
+**** SQL
 #+begin_src emacs-lisp
-  (setup c-ts-mode
-    (:nixpkgs "clang-tools" "gdb")
-    (:file-match "\\.c\\'")
-	(:with-map c-mode-base-map
-	  (:bind "TAB" completion-at-point))
-    (:org-src-lang "C")
-    (:mode-remap c-mode))
-#+end_src
+(setup sql-mode
+  (:match-file "\\.sql\\'")
+  (:org-babel-lang sql "sql"))
 
-*** Python
-**** python-ts-mode
-#+begin_src emacs-lisp
-  (setup python-ts-mode
-    (:nixpkgs "python312Packages.python-lsp-server" "python312Packages.debugpy")
-    (:file-match "\\.py\\'")
-    (:mode-repl run-python)
-    (:org-src-lang "py" "python")
-    (:mode-remap python-mode))
-#+end_src
 
-**** ob-python
-#+begin_src emacs-lisp
-  (setup ob-python
-    (:option (append org-babel-load-languages) '(python . t)))
-#+end_src
+;; Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs With PostgreSQL]]
 
-*** Rust
-**** rust-ts-mode
-#+begin_src emacs-lisp
-  (setup rust-ts-mode
-    (:nixpkgs "rust-analyzer")
-    (:file-match "\\.rs\\'")
-    (:org-src-lang "rs" "rust"))
-#+end_src
-
-*** JavaScript
-**** js-ts-mode
-#+begin_src emacs-lisp
-  (setup js-ts-mode
-    (:nixpkgs "vscode-langservers-extracted"))
-#+end_src
-*** Go
-**** go-ts-mode
-#+begin_src emacs-lisp
-  (setup go-ts-mode
-    (:nixpkgs "gopls")
-    (:file-match "\\.go\\'")
-    (:org-src-lang "go")
-    (:mode-remap go-mode)
-    (:with-mode go-mod-ts-mode
-      (:file-match "go\\.mod\\'")))
-#+end_src
-
-*** Java
-**** java-mode
-#+begin_src emacs-lisp
-  (setup java-mode
-    (:nixpkgs "jdk23" "jdt-language-server")
-	(:eglot-server "jdtls" :initializationOptions
-                (:bundles ["/PATH/TO/java-debug/com.microsoft.java.debug.plugin/target/com.microsoft.java.debug.plugin-VERSION.jar"])))
-#+end_src
-*** Kotlin
-
-**** kotlin-mode
-#+begin_src emacs-lisp
-  (setup (:package kotlin-mode)
-    (:nixpkgs "kotlin"
-              "kotlin-language-server"
-              "ktlint"
-              "ktfmt")
-    (:org-src-lang "kt" "kotlin"))
-#+end_src
-*** SQL
-**** Defs
-***** sql-specify-connections
-Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs With PostgreSQL]]
-#+begin_src emacs-lisp
-  (defmacro sql-specify-connections (&rest connections)
-    "Set the sql-connection-alist from CONNECTIONS.
+(defmacro sql-specify-connections (&rest connections)
+  "Set the sql-connection-alist from CONNECTIONS.
   Generates respective interactive functions to establish each
   connection."
-    `(progn
-       ,@(mapcar (lambda (conn)
+  `(progn
+     ,@(mapcar (lambda (conn)
   				 `(add-to-list 'sql-connection-alist ',conn))
   			   connections)
-       ,@(mapcar (lambda (conn)
+     ,@(mapcar (lambda (conn)
   				 (let* ((varname (car conn))
   						(fn-name (intern (format "sql-connect-to-%s" varname)))
   						(buf-name (format "*%s*" varname)))
@@ -3011,87 +2943,169 @@ Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs Wit
   					  (sql-connect ',varname ,buf-name))))
   			   connections)))
 #+end_src
-*** Nix
-**** nix-mode
-#+begin_src emacs-lisp
-  (setup (:package nix-mode)
-    (:nixpkgs "nil" "nixpkgs-fmt")
-    (:file-match "\\.nix\\'")
-    (:eglot-server "nil" :initializationOptions (:formatting (:command ["nixpkgs-fmt"])))
-    (:mode-repl nix-repl)
-    (:org-src-lang "nix"))
-#+end_src
 
-***** nix-drv-mode
-#+begin_src emacs-lisp
-  (setup nix-drv-mode
-    (:file-match "\\.drv\\'")
-    (:org-src-lang "drv"))
-#+end_src
+*** Functional 
+**** Haskell
 
-*** Haskell
-**** [[https://github.com/haskell/haskell-mode][haskell-mode]]
 #+begin_src emacs-lisp
 (setup (:package haskell-mode)
   (:nixpkgs "ghc" "cabal-install" "haskell-language-server")
-  ;; TODO (:mode-repl )
+  (:org-babel-lang haskell "haskell" "hs")
   (:eglot-server "haskell-language-server-wrapper" "--lsp" )
   (:file-match "\\.hs\\'"))
-#+end_src
-**** [[https://github.com/purcell/flymake-haskell-multi][flymake-haskell-multi]]
-#+begin_src emacs-lisp
+(setup haskell-ts-mode (:mode-remap haskell-mode))
+
 (setup (:package flymake-haskell-multi)
   (:nixpkgs "hlint")
   (:with-hook haskell-mode-hook
 	(:hook flymake-haskell-multi-load))
   )
-#+end_src
-**** [[https://github.com/matthewbauer/nix-haskell-mode][nix-haskell-mode]]
-#+begin_src emacs-lisp
+
 (setup (:package nix-haskell-mode)
   (:load-after haskell-mode)
   (:hook-into haskell-mode-hook))
 #+end_src
 
+**** Emacs-Lisp
+#+begin_src emacs-lisp
+(setup emacs-lisp-mode
+  (:mode-repl ielm)
+  (:org-babel-lang emacs-lisp "elisp" "emacs-lisp"))
+
+(setup pp
+  (define-keymap :keymap ctl-x-map
+    "C-e"   #'pp-eval-last-sexp
+    "C-M-e" #'pp-macroexpand-last-sexp))
+#+end_src
+
+**** Nix
+#+begin_src emacs-lisp
+(setup (:package nix-mode)
+  (:nixpkgs "nil" "nixpkgs-fmt")
+  (:file-match "\\.nix\\'")
+  (:eglot-server "nil" :initializationOptions (:formatting (:command ["nixpkgs-fmt"])))
+  (:mode-repl nix-repl)
+  (:org-babel-lang nix "nix")
+  )
+
+(setup (:package ob-nix))
+
+(setup nix-drv-mode
+  (:file-match "\\.drv\\'"))
+#+end_src
+
+*** Imperative
+**** C/C++
+#+begin_src emacs-lisp
+(setup c-mode
+  (:nixpkgs "clang-tools" "gdb")
+  (:file-match "\\(\\.c\\|\\.cpp\\)\\'")
+  (:org-babel-lang C "C" "c")
+  (:with-map c-mode-base-map
+	(:bind "TAB" completion-at-point)))
+
+(setup c-ts-mode (:mode-remap c-mode))
+#+end_src
+
+**** Go
+#+begin_src emacs-lisp
+(setup (:package go-mode
+				 ob-go)
+  (:nixpkgs "gopls")
+  (:match-file "\\.go\\'")
+  (:org-babel-lang go "go" "golang")
+  )
+(setup go-ts-mode (:mode-remap go-mode))
+#+end_src
+
+**** Rust
+#+begin_src emacs-lisp
+(setup (:package rust-mode
+				 ob-rust)
+  (:nixpkgs "rust-analyzer")
+  (:match-file "\\.rs\\'")
+  (:org-babel-lang rust "rs" "rust")
+  (setopt rust-mode-treesitter-derive t)
+  )
+#+end_src
+
+**** Java
+#+begin_src emacs-lisp
+(setup java-mode
+  (:nixpkgs "jdk23" "jdt-language-server")
+  (:org-babel-lang java "java")
+  (:eglot-server "jdtls" :initializationOptions
+                 (:bundles ["/PATH/TO/java-debug/com.microsoft.java.debug.plugin/target/com.microsoft.java.debug.plugin-VERSION.jar"])))
+(setup java-ts-mode (:mode-remap java-mode))
+#+end_src
+**** Kotlin
+#+begin_src emacs-lisp
+(setup (:package kotlin-mode
+				 ob-kotlin)
+  (:nixpkgs "kotlin"
+            "kotlin-language-server"
+            "ktlint"
+            "ktfmt")
+  (:org-babel-lang kotlin "kt" "kotlin")
+  )
+(setup kotlin-ts-mode (:mode-remap kotlin-mode))
+#+end_src
 ** Config Modes
-*** dockerfile-mode
+*** Dockerfile
 #+begin_src emacs-lisp
-  (setup (:package dockerfile-mode)
-    (:nixpkgs "docker" "dockerfile-language-server"))
+(setup (:package dockerfile-mode)
+  (:nixpkgs "docker" "dockerfile-language-server"))
+(setup dockerfile-ts-mode (:mode-remap dockerfile-mode))
 #+end_src
 
-*** css-mode
+*** CSS
 #+begin_src emacs-lisp
-  (setup css-mode
-    (:nixpkgs "vscode-langservers-extracted"))
+(setup css-mode
+  (:nixpkgs "vscode-langservers-extracted"
+			"tailwindcss-language-server")
+  (:org-babel-lang css "css" "CSS")
+  (:with-mode css-ts-mode (:mode-remap css-mode))
+  )
 #+end_src
 
-*** just-mode
+*** Just
 #+begin_src emacs-lisp
   (setup (:package just-mode)
     (:nixpkgs "just" "just-lsp")
     (:eglot-server "just-lsp"))
 #+end_src
-*** json-ts-mode
+
+*** Make
 #+begin_src emacs-lisp
-  (setup json-ts-mode
-    (:nixpkgs "vscode-langservers-extracted")
-    (:org-src-lang "json" "lock")
-    (:file-match
-     "\\(?:\\(?:\\.json\\|\\.jsonld\\|\\.babelrc\\|\\.bowerrc\\|compser\\.lock\\)\\'\\)"))
+(setup makefile-mode
+  (:nixpkgs "cmake-language-server")
+  (:match-file "\\^[Mm]akefile\\'")
+  (:org-babel-lang makefile "make" "makefile"))
 #+end_src
 
-*** toml-ts-mode
+*** JSON
 #+begin_src emacs-lisp
-  (setup toml-ts-mode
-    (:file-match "\\.toml\\'"))
+(setup js-json-mode
+  (:nixpkgs "vscode-langservers-extracted")
+  (:org-babel-lang nil "json" "lock")
+  (:match-file "\\(?:\\(?:\\.json\\|\\.jsonld\\|\\.babelrc\\|\\.bowerrc\\|compser\\.lock\\)\\'\\)")
+  )
+
+(setup json-ts-mode (:mode-remap js-json-mode))
 #+end_src
 
-*** yaml-ts-mode
+*** TOML
+#+begin_src emacs-lisp
+(setup conf-toml-mode
+  (:file-match "\\.toml\\'"))
+(setup toml-ts-mode (:mode-remap conf-toml-mode))
+#+end_src
+
+*** YAML
 #+begin_src emacs-lisp
   (setup yaml-ts-mode
     (:nixpkgs "yaml-language-server")
-    (:org-src-lang "yaml" "yml" "eyaml" "eyml" "raml")
+    (:org-babel-lang nil "yaml" "yml" "eyaml" "eyml" "raml")
     (:file-match (rx (or ".eyaml"
                          ".yaml"
                          ".eyml"
@@ -3101,15 +3115,13 @@ Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs Wit
 #+end_src
 ** Media Modes 
 *** EPUBs :@docs:
-**** [[https://depp.brause.cc/nov.el/][nov.el]]
 #+begin_src emacs-lisp
-  (setup (:package nov djvu)
-    (:file-match "\\.epub\\'")
-    (:option nov-text-width 80)
-    )
+(setup (:package nov djvu)
+  (:match-file "\\.epub\\'")
+  (setopt nov-text-width 80)
+  )
 #+end_src
 *** PDFs :@docs:
-**** pdf-tools
 #+begin_src emacs-lisp
 (defun ch/ppt-to-pdf (input-file &optional output-dir)
     "Convert INPUT-FILE to PDF using LibreOffice. Always prompt for OUTPUT-DIR."
@@ -3145,7 +3157,7 @@ Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs Wit
   (:nixpkgs "poppler-utils" "epdfinfo")
   (pdf-tools-install)
   (:with-mode pdf-view-mode
-    (:file-match "\\.pdf\\'"))
+    (:match-file "\\.pdf\\'"))
   )
 #+end_src
 *** DocView Mode :@docs:
@@ -3155,62 +3167,43 @@ Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs Wit
 #+end_src
 
 *** Plantuml
-**** plantuml-mode
-#+begin_src emacs-lisp
-  (setup plantuml-mode
-    (:nixpkgs "plantuml")
-    (:file-match "\\.plantuml\\'")
-    )
-#+end_src
 
-**** ob-plantuml
 #+begin_src emacs-lisp
-  (setup ob-plantuml
-    (:option (append org-babel-load-languages) '(plantuml . t)
-             org-plantuml-exec-mode 'plantuml))
+(setup plantuml-mode
+  (:nixpkgs "plantuml")
+  (:file-match "\\.plantuml\\'")
+  (:org-babel-lang plantuml "plantuml")
+  )
+
+(setup ob-plantuml
+  (setopt org-plantuml-exec-mode 'plantuml))
 #+end_src
 
 *** Dot
-**** graphviz-dot-mode
 #+begin_src emacs-lisp
-  (setup (:package graphviz-dot-mode)
-    (:nixpkgs "graphviz" "dot-language-server")
-    (:file-match (rx (or ".dot" ".gv")))
-    )
-#+end_src
-
-**** ob-dot
-#+begin_src emacs-lisp
-  (setup ob-dot
-    (:option (append org-babel-load-languages) '(dot . t)))
+(setup (:package graphviz-dot-mode)
+  (:nixpkgs "graphviz" "dot-language-server")
+  (:match-file "\\(\\.dot\\|\\.gv\\)\\'")
+  (:org-babel-lang dot "dot" "gv")
+  )
 #+end_src
 *** TODO Mermaid
 :LOGBOOK:
 - Note taken on [2025-04-30 Wed 20:14] \\
   We'll try it out.... Later
 :END:
-**** mermaid-mode
-:LOGBOOK:
-- Note taken on [2025-05-01 Thu 09:23] \\
-  Looked into both this and [[https://github.com/JonathanHope/mermaid-ts-mode][JonathanHope/mermaid-ts-mode]] decided support is better
-  with this package
-:END:
 #+begin_src emacs-lisp
   (setup (:package mermaid-mode)
     (:nixpkgs "mermaid-cli")
-    (:file-match (rx ".mermaid" eos)))
-#+end_src
-**** ob-mermaid
-Very useful code blocks for when all you need is a simple diagram in some notes.
-#+begin_src emacs-lisp
-  (setup (:package ob-mermaid)
-    (:option (append org-babel-load-languages) '(mermaid . t)))
+	(:org-babel-lang mermaid "mermaid" "mm")
+    (:match-file "\\.mermaid\\'")
+	)
+(setup (:package ob-mermaid))
 #+end_src
 *** Archives
-**** arc-mode
 #+begin_src emacs-lisp
-  (setup arc-mode
-    (:option archive-zip-extract '("unzip" "-q" "-p")))
+(setup arc-mode
+  (:option archive-zip-extract '("unzip" "-q" "-p")))
 #+end_src
 
 * TODO Feature: Workstation Configuration
@@ -3830,7 +3823,7 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
 
 Modern AI integration with gptel and MCP for enhanced development workflow.
 
-** TODO LLM Backend Setup :@secrets:
+** LLM Backend Setup :@secrets:
 
 Configuration for LLM backends (OpenRouter and Ollama).
 
@@ -3882,33 +3875,42 @@ Configuration for LLM backends (OpenRouter and Ollama).
       :models (get-ollama-models)))
 #+end_src
 
-** TODO GPTel - LLM Client :@secrets:
+** GPTel - LLM Client :@secrets:
 
 Simple yet powerful LLM client for Emacs, allowing interaction with LLMs anywhere in Emacs.
 
 #+begin_src emacs-lisp
-  ;; GPTel configuration
-  (setup (:package gptel)
-	(:load-after secrets ai-api-access)
-    (:require gptel-integrations gptel-org)
-    (:option gptel-default-mode 'org-mode
-  	   gptel-crowdsourced-prompts-file (expand-file-name "gptel-crowdsourced-prompts.csv" user-emacs-directory)
-             gptel-org-convert-response t
-             gptel-use-curl t
-             gptel-use-tools t
-             gptel-confirm-tool-calls 'always
-             gptel-include-tool-results 'auto)
-    (:when-loaded
-      ;; Helper function to explore available models
-      ;; Keybindings for AI integration
-      (:with-map ch/apps-prefix-map
-        (:bind-auto "c" gptel))
-      (:with-map ch/code-prefix-map
-        (:bind-auto "c" gptel-send))
-      (message "GPTel loaded - configure your API keys to start using LLMs")))
+;; GPTel configuration
+(setup (:package gptel)
+  (:load-after secrets ai-api-access)
+  (:require gptel-integrations gptel-org)
+  (:option gptel-default-mode 'org-mode
+  		   gptel-crowdsourced-prompts-file (expand-file-name "gptel-crowdsourced-prompts.csv" user-emacs-directory)
+           gptel-org-convert-response t
+           gptel-use-curl t
+           gptel-use-tools t
+           gptel-confirm-tool-calls 'always
+           gptel-include-tool-results 'auto)
+  (:when-loaded
+    ;; Helper function to explore available models
+    ;; Keybindings for AI integration
+    (:with-map ch/apps-prefix-map
+      (:bind-auto "c" gptel))
+    (:with-map ch/code-prefix-map
+      (:bind-auto "c" gptel-send))
+    (message "GPTel loaded - configure your API keys to start using LLMs"))
+  )
+(setup (:package fabric-gpt.el)
+  (:autoload fabric-gpt.el-send)
+  (define-keymap :keymap ch/code-prefix-map
+	"M-c" #'fabric-gpt.el-send)
+  
+  (setopt fabric-gpt.el-root (expand-file-name user-emacs-directory "fabric-gpt/"))
+  (:when-loaded (fabric-gpt.el-sync-patterns))
+  )
 #+end_src
 
-** TODO MCP.el - Model Context Protocol Client :@secrets:
+** MCP.el - Model Context Protocol Client :@secrets:
 
 MCP client for Emacs that enables LLM integration with external tools and services.
 
@@ -3940,7 +3942,7 @@ MCP client for Emacs that enables LLM integration with external tools and servic
       (message "MCP.el loaded - external tools available for LLM integration")))
 #+end_src
 
-** TODO MCP-Server-Lib - Emacs Model Context Protocol Server Library
+** MCP-Server-Lib - Emacs Model Context Protocol Server Library
 
 MCP Server framework allowing the creation of limitless MCP servers, see [[https://github.com/utsahi/mcp-server.el/blob/main/README.org][the
 repository]] for more information.
@@ -3954,7 +3956,7 @@ repository]] for more information.
     (:load-after mcp-server-lib)
   )
 #+end_src
-** TODO Aidermacs :@secrets:
+** Aidermacs :@secrets:
 #+begin_src emacs-lisp
 (setup (:package aidermacs)
   (:autoload aidermacs-transient-menu)
@@ -3970,68 +3972,6 @@ repository]] for more information.
   ;; Configuration of aider done at the device/project level through aider configuration files
   )
 #+end_src
-** TODO Usage Instructions
-# TODO Convert these notes from markdown and also ensure accuracy
-Here's how to use the AI integration:
-
-1. *Set up your API keys and Ollama:*
-   
-   *Option A: Using Secret Service (Recommended)*
-   - Install secret service: `sudo apt install libsecret-tools` (Ubuntu/Debian)
-   - Store secrets using your system's secret manager:
-     ```bash
-     # Store API keys in secret service
-     secret-tool store --label="OPENROUTER_API_KEY" OpenRouter API Key
-     secret-tool store --label="ANTHROPIC_API_KEY" Anthropic API Key
-     secret-tool store --label="OPENAI_API_KEY" OpenAI API Key
-     ```
-   - Keys are stored in your system keyring and retrieved automatically
-   - Use `C-c , s` to browse and manage secrets with `secrets-show-secrets`
-   
-   *Option B: Environment Variables*
-   ```bash
-   # For OpenRouter access
-   export OPENROUTER_API_KEY="your-openrouter-api-key"
-   export ANTHROPIC_API_KEY="your-anthropic-api-key"
-   export OPENAI_API_KEY="your-openai-api-key"
-   ```
-   
-   *For local Ollama models:*
-   ```bash
-   # Install Ollama: https://ollama.ai
-   # Pull models
-   ollama pull llama3.2, ollama pull codellama, etc.
-   ```
-
-2. *Basic usage:*
-   - `C-c a g` - Start a new chat session
-   - `C-c a G` - Open the gptel menu to switch models/backends
-   - `C-c a q` - Quick query about text at cursor position
-   - `C-c a m` - Explore all available models
-   - `C-c a r` - Explore OpenRouter models only
-   - `C-c a o` - Explore Ollama models only
-
-3. *Available backends:*
-   - *OpenRouter*: Dynamic access to all available models from multiple providers
-     - Models are fetched automatically from OpenRouter's API
-     - Always up-to-date with the latest models from all providers
-   - *Ollama*: Local models running on your machine
-     - Models are detected automatically from `ollama list`
-     - No API keys required, completely private
-     - Popular models: llama3.2, codellama, mistral, gemma, etc.
-
-4. *MCP Tools available:*
-   - Filesystem access for reading/writing files
-   - Sequential thinking for complex reasoning
-   - Web fetch for getting information from URLs
-   - Memory for persistent context across sessions
-
-5. *Example workflows:*
-   - Use `gptel-quick` (`C-c a q`) to explain code at cursor
-   - Start a chat session to discuss complex problems
-   - Use MCP tools to analyze files or fetch web content
-   - Switch between backends using `C-c a G` menu
-
 * TODO References and Inspiration
 - Note taken on [2025-09-21 Sun 19:49] \\
   Expand on inspirations (ie. mention doom emacs, neovim, terlar, akirak, Sacha Chu, System Crafters, etc.)
