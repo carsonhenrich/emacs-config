@@ -394,6 +394,17 @@ Just a few functions for working with CSVs mostly used in org-mode src blocks.
 
 #+end_src
 
+*** ANSI Color Mode
+Allow ANSI Color Sequences to be interpretted in a buffer
+
+Courtesy of [[https://emacs.stackexchange.com/a/69939/49141][This stackexchange comment]]
+#+begin_src emacs-lisp
+(define-minor-mode ansi-color-mode
+  "Minor mode allowing ANSI Color Sequences to be interpretted in a buffer"
+  nil nil nil
+    (ansi-color-apply-on-region 1 (buffer-size)))
+#+end_src
+
 ** Directory Configuration
 
 Standard directory setup using XDG environment variables.
