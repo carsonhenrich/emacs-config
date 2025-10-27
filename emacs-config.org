@@ -1761,7 +1761,6 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 #+end_src
 
 * TODO Editing Tools
-
 ** TODO [[https://github.com/Fuco1/smartparens][smartparens]]
 :LOGBOOK:
 - Note taken on [2025-10-08 Wed 16:21] \\
@@ -1775,29 +1774,30 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
       (:require smartparens-config)))
 #+end_src
 
-
 ** TODO Keeping Track of Comment TODOs
 
 #+begin_src emacs-lisp
 ;; Highlight TODO/WARN/NOTE keywords in comments
 (setup (:package hl-todo)
   (:require catppuccin-theme)
-  (:hook-into after-init-hook)
   (define-keymap :keymap ch/code-prefix-map
     ";" #'hl-todo-insert
 	":" #'hl-todo-occur
 	)
 
-  ;; TODO Get this working (Potentially helpful https://github.com/tarsius/hl-todo/issues/73)
-  (:hook
-   (lambda ()
-	 (add-hook 'flymake-diagnostic-functions #'hl-todo-flymake nil 'local)))
+  ;; TODO(current): Get this working (Potentially helpful https://github.com/tarsius/hl-todo/issues/73 )
+  (:hook-into prog-mode text-mode)
+  (:with-mode prog-mode
+	(:local-hook flymake-diagnostic-functions #'hl-todo-flymake))
+  (:with-mode text-mode
+	(:local-hook flymake-diagnostic-functions #'hl-todo-flymake))
+  
 
-  (:option hl-todo-color-background nil
-           hl-todo-highlight-punctuation ":"
-           hl-todo-wrap-movement t
-           hl-todo-keyword-faces
-           `(("TODO" . ,(catppuccin-color 'blue))
+  (setopt hl-todo-color-background nil
+          hl-todo-highlight-punctuation ":"
+          hl-todo-wrap-movement t
+          hl-todo-keyword-faces
+          `(("TODO" . ,(catppuccin-color 'blue))
 			 ("NEXT" . ,(catppuccin-color 'teal))
 			 ("HOLD" . ,(catppuccin-color 'lavender))
 			 ("REVIEW" . ,(catppuccin-color 'sapphire))
@@ -1822,7 +1822,7 @@ Flymake provides a framework for a variety of checks to run and expose errors.
 
 #+begin_src emacs-lisp
 (setup flymake
-  (:hook-into after-init-hook)
+  (:hook-into prog-mode text-mode)
   (:with-map ch/code-prefix-map
 	(:bind-auto "e" flymake-show-project-diagnostics
 				"M-n" flymake-goto-next-error
