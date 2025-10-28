@@ -459,7 +459,7 @@ Standard directory setup using XDG environment variables.
 
 (setopt org-directory
 		(or (getenv "XDG_ORG_DIR")
-			(file-truename "~/Documents/notes")))
+			(file-truename "~/Documents/org/")))
 
 ;; TODO Do I even want this? I think I'd rather just put TODOs in any note file,
 ;; but that might take a while to load the agenda or mobile app, idk
@@ -1714,7 +1714,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 	(:hook elfeed-update))
 
   (require 'denote-journal)
-  (setopt rmh-elfeed-org-files `(,(expand-file-name "elfeed.org" denote-journal-directory))
+  (setopt rmh-elfeed-org-files `(,(expand-file-name "elfeed.org" org-directory))
 		  rmh-elfeed-org-tree-id "elfeed"
 		  rmh-elfeed-org-ignore-tag org-archive-tag)
   (:when-loaded (elfeed-org))
@@ -2646,7 +2646,7 @@ as follows:
 				"C-c C-d C-R" denote-dired-rename-marked-files-using-front-matter))
   (:when-loaded (denote-rename-buffer-mode 1))
   
-  (:option denote-directory (expand-file-name "~/Documents/notes/")
+  (:option denote-directory (expand-file-name "notes" org-directory)
 		   (append org-agenda-files) denote-directory
 		   ;; Pick dates, where relevant, with Org's advanced interface:
 		   denote-date-prompt-use-org-read-date t
@@ -2673,7 +2673,7 @@ as follows:
 		    "M-j" denote-journal-link-or-create-entry)
 	(:bind "C-j" calendar))
   (:with-hook calendar-mode-hook (:hook denote-journal-calendar-mode))
-  (:option denote-journal-directory (expand-file-name "journal" denote-directory)
+  (:option denote-journal-directory (expand-file-name "journal" org-directory)
 		   (append org-agenda-files) denote-journal-directory
 		   denote-journal-keyword "journal"
 		   denote-journal-interval 'daily
@@ -2771,7 +2771,8 @@ as follows:
   
   (:when-loaded
     (setq org-noter-notes-search-path
-          (mapcar (lambda (x) (expand-file-name x org-directory)) '("agenda" "" "graph")))
+          (mapcar (lambda (x) (expand-file-name x org-directory)) '("notes"
+																	"journal")))
 
     (unless org-noter-notes-search-path
       (setq org-noter-notes-search-path (list org-directory)))
