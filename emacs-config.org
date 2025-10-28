@@ -3500,7 +3500,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
                                     (mu4e-drafts-folder  . "/gmail1/Drafts")
                                     (mu4e-refile-folder  . "/gmail1/All Mail")
                                     (mu4e-sent-folder    . "/gmail1/All Mail")
-                                    (ch/mu4e-inbox-folder . "/gmail1/Inbox")
+                                    (ch/mu4e-inbox-folder . "/gmail1/All Mail")
                                     (ch/mu4e-junk-folder . "/gmail1/Junk")
                                     (mu4e-trash-folder   . "/gmail1/Trash")))
                           ,(make-mu4e-context
@@ -3514,7 +3514,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
                                     (mu4e-drafts-folder  . "/gmail2/Drafts")
                                     (mu4e-refile-folder  . "/gmail2/All Mail")
                                     (mu4e-sent-folder    . "/gmail2/All Mail")
-                                    (ch/mu4e-inbox-folder . "/gmail2/Inbox")
+                                    (ch/mu4e-inbox-folder . "/gmail2/All Mail")
                                     (ch/mu4e-junk-folder . "/gmail2/Junk")
                                     (mu4e-trash-folder   . "/gmail2/Trash")))
                           ,(make-mu4e-context
@@ -3537,7 +3537,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
 (setup mu4e-bookmarks
   (:when-loaded
 	(mu4e 't) ;; NOTE Need to startup the mu4e process 
-    (:option mu4e-bookmarks
+    (setopt mu4e-bookmarks
              `((:key ?u
                      :name "Unread messages"
                      :query ,(concat "flag:unread AND "
@@ -3546,13 +3546,13 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
                                      "NOT maildir:/Junk$/")
                      :favorite t
                      )
-               (:key ?i :name "Inboxes"          :query "maildir:/Inbox$/")
+			             (:key ?a :name "Actionable"       :query "label:actionable")
+						 (:key ?* :name "All Mail"         :query "")
                (:key ?t :name "Today's messages" :query "date:today..now")
                (:key ?w :name "Last 7 days"      :query "date:7d..now")
                (:key ?f :name "Flagged messages" :query "flag:flagged")
-               (:key ?s
-                     :name "Sent"
-                     :query ,(mapconcat (lambda (x) (concat "from:" x)) (mu4e-personal-addresses) " or ")
+               (:key ?s :name "Sent"             :query
+					 (lambda () (mapconcat (lambda (x) (concat "from:" x)) (mu4e-personal-addresses) " or "))
                      )))))
 #+end_src
 ***** mu4e-compose
