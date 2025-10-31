@@ -553,7 +553,10 @@ interaction with emacs.
   (tool-bar-mode -1)
   (menu-bar-mode -1)
   (scroll-bar-mode -1)
-  
+  (define-keymap :keymap global-map
+	"C-<tab>" #'tab-next
+	"C-S-<tab>" #'tab-previous
+	"C-M-<tab>" #'tab-switcher)
   (setopt use-short-answers t ;; y-or-n-p instead of yes-or-no-p?
           disabled-command-function nil ;; If I'm running a function, please let me, thx
           async-shell-command-buffer 'new-buffer ;; Memory is free, if I asked you to do something dumb, let me be stupid
@@ -570,6 +573,7 @@ interaction with emacs.
           ;; Better frame management
           frame-resize-pixelwise t
           frame-inhibit-implied-resize t
+		  tab-bar-show nil
 		  )
   )
 
@@ -746,7 +750,7 @@ Jump to any text visible on the screen, and optionally perform some action.
                                                 (select-window
                                                  (cdr (ring-ref avy-ring 0))))
                                               t))))
-#+end_src
+          #+end_src
 
 *** [[https://github.com/abo-abo/ace-window][ace-window]]
 #+begin_src emacs-lisp
@@ -861,19 +865,19 @@ completing read, allowing for interactive and performant, narrowing and
 selecting of choices.
 
 #+begin_src emacs-lisp
-  (setup (:package consult)
-    (define-keymap :keymap global-map "C-o" nil)
-    (:also-load consult-autoloads
-                consult-kmacro
-                consult-imenu
-                consult-xref
-                consult-compile
-                consult-flymake
-                consult-org
-                consult-register
-                flymake
-                consult-info)
-    (define-keymap :keymap global-map
+(setup (:package consult)
+  (define-keymap :keymap global-map "C-o" nil)
+  (:also-load consult-autoloads
+              consult-kmacro
+              consult-imenu
+              consult-xref
+              consult-compile
+              consult-flymake
+              consult-org
+              consult-register
+              flymake
+              consult-info)
+  (define-keymap :keymap global-map
   	"C-c A" #'consult-org-agenda
   	"C-M-s" #'consult-line-multi
   	"M-#" #'consult-register-load
@@ -890,55 +894,55 @@ selecting of choices.
   	"<remap> <bookmark-jump>" #'consult-bookmark
   	"<remap> <repeat-complex-command>" #'consult-complex-command
   	"<remap> <project-switch-to-buffer>" #'consult-project-buffer)
-    (setopt consult-preview-key "C-o"
-            register-preview-delay 0.5
-            register-preview-function #'consult-register-format
-            xref-show-xrefs-function #'consult-xref
-            xref-show-definitions-function #'consult-xref)
-    (:with-map help-map
-      (:bind "i" consult-info
-             "C-m" consult-man))
-    (:with-map ch/search-prefix-map
-      (:bind-auto "x" consult-mode-command
-                  "k" consult-kmacro
-                  "e" consult-flymake
-                  "C-e" consult-compile-error
-                  "v" consult-git-grep
-                  "o" consult-outline
-                  "r" consult-recent-file
-                  "h" consult-history
-                  "s" consult-isearch-history
-                  "n" consult-goto-line
-                  "C-m" consult-mark
-                  "m" consult-global-mark
-                  "i" consult-imenu
-                  "C-i" consult-imenu-multi
-                  "u" consult-focus-lines
-                  "C-u" consult-keep-lines
-                  "l" consult-line
-                  "C-l" consult-line-multi
-                  "g" consult-ripgrep
-                  "C-g" consult-grep
-                  "f" consult-fd
-                  "C-f" consult-find
-                  "b" consult-buffer
-                  "C-b" consult-bookmark))
-    (:with-map isearch-mode-map
-      (:bind-auto "M-e" consult-isearch-history))
-    (:with-mode consult-preview-at-point-mode
-      (:hook-into completion-list-mode-hook))
-    (:advice register-preview :override consult-register-window)
-    (:when-loaded
-      (consult-customize
-       consult-theme
-       consult-ripgrep consult-git-grep consult-grep
-       consult-bookmark consult-recent-file consult-xref
-       consult--source-bookmark consult--source-recent-file
-       consult--source-project-recent-file
-       :preview-key '(:debounce 0.2 any))
-      (consult-customize consult--source-recent-file :hidden t)
-      (setopt consult-narrow-key "<"))
-	)
+  (setopt consult-preview-key "C-o"
+          register-preview-delay 0.5
+          register-preview-function #'consult-register-format
+          xref-show-xrefs-function #'consult-xref
+          xref-show-definitions-function #'consult-xref)
+  (:with-map help-map
+    (:bind "i" consult-info
+           "C-m" consult-man))
+  (:with-map ch/search-prefix-map
+    (:bind-auto "x" consult-mode-command
+                "k" consult-kmacro
+                "e" consult-flymake
+                "C-e" consult-compile-error
+                "v" consult-git-grep
+                "o" consult-outline
+                "r" consult-recent-file
+                "h" consult-history
+                "s" consult-isearch-history
+                "n" consult-goto-line
+                "C-m" consult-mark
+                "m" consult-global-mark
+                "i" consult-imenu
+                "C-i" consult-imenu-multi
+                "u" consult-focus-lines
+                "C-u" consult-keep-lines
+                "l" consult-line
+                "C-l" consult-line-multi
+                "g" consult-ripgrep
+                "C-g" consult-grep
+                "f" consult-fd
+                "C-f" consult-find
+                "b" consult-buffer
+                "C-b" consult-bookmark))
+  (:with-map isearch-mode-map
+    (:bind-auto "M-e" consult-isearch-history))
+  (:with-mode consult-preview-at-point-mode
+    (:hook-into completion-list-mode-hook))
+  (:advice register-preview :override consult-register-window)
+  (:when-loaded
+    (consult-customize
+     consult-theme
+     consult-ripgrep consult-git-grep consult-grep
+     consult-bookmark consult-recent-file consult-xref
+     consult--source-bookmark consult--source-recent-file
+     consult--source-project-recent-file
+     :preview-key '(:debounce 0.2 any))
+    (consult-customize consult--source-recent-file :hidden t)
+    (setopt consult-narrow-key "<"))
+  )
 #+end_src
 
 ***** Consult-Omni
@@ -1254,7 +1258,7 @@ with icon support (tty will not work).*
     ;; Override default fonts with Nerd Font variants
     (let ((faces '((default      . "IosevkaTermSlab Nerd Font Mono")
                    (fixed-pitch    . "IosevkaTermSlab Nerd Font Mono")
-                   (variable-pitch . "IosevkaTermSlab Nerd Font Propo")
+                   (variable-pitch . "Liberation Sans")
                    )))
       (dolist (face faces)
 		(when (find-font (font-spec :name (cdr face)))
@@ -1282,7 +1286,7 @@ Clean, minimal modeline that displays in the minibuffer, inspired by akirak's ap
           doom-modeline-project-name t
           doom-modeline-enable-word-count t
           ))
-#+end_src
+          #+end_src
 
 *** Theme
 
@@ -1329,18 +1333,35 @@ Packages and settings that improve my experience viewing and editing buffers.
   (:hook-into prog-mode-hook))
 
 ;; Get rid of some distractions when it's time to lock in
-(setup (:package darkroom)
-  (:hook git-gutter-mode)
-  (:with-mode darkroom-tentative-mode
-    (:hook-into org-mode-hook))
-  (:with-map  ch/settings-prefix-map
-    (:bind-auto "C-z"   #'darkroom-tentative-mode
-                "z" #'darkroom-mode))
-  (bind-keys :repeat-map ch/darkroom-margins-repeat-map
-             ("+" .  darkroom-increase-margins)
-             ("-" .  darkroom-decrease-margins))
-  (setopt darkroom-margins 0.15 ;; Use 15% of window for margins
-          )
+(setup (:package writeroom-mode
+		         visual-fill-column)
+  (define-keymap :keymap  ch/settings-prefix-map
+    "z" #'writeroom-mode)
+  (:bind "s-?"   nil
+		 "C-M-/" #'writeroom-toggle-mode-line
+         "C-M--" #'writeroom-decrease-width
+		 "C-M-=" #'writeroom-increase-width
+		 "C-M-+" #'writeroom-increase-width
+		 "C-M-0" #'writeroom-adjust-width)
+  (bind-keys :repeat-map ch/writeroom-repeat-map
+             ("C-M-+" .  writeroom-increase-width)
+			 ("C-M-=" .  writeroom-increase-width)
+             ("C-M--" .  writeroom-decrease-width)
+			 ("C-M-0" .  writeroom-adjust-width)
+			 ("+" .  writeroom-increase-width)
+			 ("=" .  writeroom-increase-width)
+             ("-" .  writeroom-decrease-width)
+			 ("0" .  writeroom-adjust-width)
+			 )
+  
+  (setopt writeroom-major-modes '(text-mode
+								  org-mode
+								  markdown-mode
+								  )
+          writeroom-maximize-window nil
+		  writeroom-width 84
+		  writeroom-global-effects nil
+		  )
   )
 #+end_src
 
@@ -1695,7 +1716,10 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 (setup (:package elfeed)
   (:autoload elfeed)
   (:with-mode elfeed-show-mode
-    (:hook darkroom-mode))
+	(:local-set writeroom-width 120)
+     (:hook writeroom-mode
+			toggle-word-wrap))
+  
   (define-keymap :keymap ch/apps-prefix-map "n" #'elfeed)) ;; N for News
 #+end_src
 
@@ -2147,11 +2171,17 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
 *** Core Org Mode Setup
 #+begin_src emacs-lisp
   ;; Org mode configuration
+(defun ch/fix-org-block-background ()
+  "Setup blocks to match the background"
+  (set-face-background 'org-block (face-background 'default))
+  (set-face-background 'org-block-begin-line (face-background 'default))
+  (set-face-background 'org-block-end-line (face-background 'default)))
+
   (setup (:package org)
     (:require org-protocol
               ol-man)
-    (:hook darkroom-tentative-mode
-           )
+	(:hook writeroom-mode
+		   ch/fix-org-block-background)
     (:autoload org-store-link org-agenda org-capture)
     (define-keymap :keymap global-map
        "C-c l" #'org-store-link
@@ -2252,12 +2282,6 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
       "C-u" #'outline-up-heading
       "C-n" #'org-next-visible-heading
       "C-p" #'org-previous-visible-heading)
-
-    (:when-loaded
-      ;; Setting up blocks to match the background
-      (set-face-background 'org-block (face-background 'default))
-      (set-face-background 'org-block-begin-line (face-background 'default))
-      (set-face-background 'org-block-end-line (face-background 'default)))
 
     ;; Autosave org files as often as possible
     (:with-hook auto-save-hook (:hook org-save-all-org-buffers))
@@ -2402,8 +2426,8 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
   (define-keymap :keymap global-map
 	"C-c a" #'org-agenda)
   (:hook +org-habit-resize-graph-h
-		 (lambda () (text-scale-adjust 0)) ;; Needed because of darkroom mode ¯\_(ツ)_/¯
-         darkroom-mode)
+         writeroom-mode
+		)
 
   (setopt
    org-agenda-bulk-custom-functions
@@ -2794,8 +2818,8 @@ as follows:
   (:load-after nov pdf-tools)
   (:with-map  ch/notes-prefix-map
     (:bind-auto "s" org-noter))
-  (:with-map pdf-view-mode-map
-
+  (:with-mode pdf-view-mode
+    (:hook writeroom-mode)
     (:bind "C-c C-n" #'org-noter
            "C-c C-t" #'org-noter-create-skeleton
            "C-c C-i" #'org-noter-insert-note
@@ -2872,6 +2896,7 @@ Configuration that applies exclusively to some type(s) of buffers.
 (setup org-cdlatex
   (:package cdlatex auctex)
   (:nixpkgs auctex)
+  (:hook-into org-mode-hook)
   (:with-map org-mode-map 
     (:bind-auto "C-c C-x l" org-cdlatex-mode))
   )
@@ -2919,7 +2944,7 @@ Configuration that applies exclusively to some type(s) of buffers.
   (:nixpkgs "vscode-langservers-extracted")
   (:match-file "\\.md\\'")
   (:hook flyspell-mode
-         darkroom-tentative-mode
+         writeroom-mode
          visual-line-mode
          toggle-word-wrap)
   (setopt markdown-command "multimarkdown"
@@ -3309,7 +3334,8 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
     (:bind-auto "m" mu4e))
 
   (:with-mode mu4e-main-mode
-	(:hook darkroom-mode))
+	(:hook writeroom-mode
+	 ))
   (:with-map  mu4e-main-mode-map
     (:bind "s" mu4e-search-edit
            "S" mu4e-search
@@ -3507,7 +3533,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
     (goto-char (point-min))))
 
 (setup mu4e-view
-  (:hook darkroom-mode
+  (:hook writeroom-mode
 		 toggle-word-wrap)
   (:with-map mu4e-view-mode-map
     (:bind "s" mu4e-search-edit

@@ -369,22 +369,6 @@
         "type": "github"
       }
     },
-    "darkroom": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1588873012,
-        "narHash": "sha256-10e0oxpD3DXysx6AZmQNiu+Lnu27VU1K5/Cx9ETfc6k=",
-        "owner": "joaotavora",
-        "repo": "darkroom",
-        "rev": "4496945487130ae1123a9f17b40674ec24c54e8f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "joaotavora",
-        "repo": "darkroom",
-        "type": "github"
-      }
-    },
     "dash": {
       "flake": false,
       "locked": {
@@ -1858,7 +1842,6 @@
         "corfu": "corfu",
         "corfu-terminal": "corfu-terminal",
         "dape": "dape",
-        "darkroom": "darkroom",
         "dash": "dash",
         "dashboard": "dashboard",
         "denote": "denote",
@@ -1968,8 +1951,10 @@
         "ts": "ts",
         "verb": "verb",
         "vertico": "vertico",
+        "visual-fill-column": "visual-fill-column",
         "vterm": "vterm",
         "with-editor": "with-editor",
+        "writeroom-mode": "writeroom-mode",
         "yafolding": "yafolding",
         "yaml": "yaml"
       }
@@ -2242,6 +2227,22 @@
         "url": "https://elpa.gnu.org/packages/vertico-2.5.tar"
       }
     },
+    "visual-fill-column": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1758802579,
+        "narHash": "sha256-LLkDSu19ZKGZQMWglvirCPLUso8jGJfhYqiOnyjLlIg=",
+        "ref": "refs/heads/main",
+        "rev": "aeca29f8ce16b21dce9a989461e7fa445f6ecfd5",
+        "revCount": 165,
+        "type": "git",
+        "url": "https://codeberg.org/joostkremers/visual-fill-column.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/joostkremers/visual-fill-column.git"
+      }
+    },
     "vterm": {
       "flake": false,
       "locked": {
@@ -2271,6 +2272,22 @@
       "original": {
         "owner": "magit",
         "repo": "with-editor",
+        "type": "github"
+      }
+    },
+    "writeroom-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1738712137,
+        "narHash": "sha256-tj3jMvOyEzdND39PK2uogy/PxCndlNjfLvscxKNYMv8=",
+        "owner": "joostkremers",
+        "repo": "writeroom-mode",
+        "rev": "cca2b4b3cfcfea1919e1870519d79ed1a69aa5e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "joostkremers",
+        "repo": "writeroom-mode",
         "type": "github"
       }
     },

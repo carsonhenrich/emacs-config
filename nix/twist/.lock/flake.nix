@@ -139,12 +139,6 @@
       repo = "dape";
       type = "github";
     };
-    darkroom = {
-      flake = false;
-      owner = "joaotavora";
-      repo = "darkroom";
-      type = "github";
-    };
     dash = {
       flake = false;
       owner = "magnars";
@@ -788,6 +782,11 @@
       type = "tarball";
       url = "https://elpa.gnu.org/packages/vertico-2.5.tar";
     };
+    visual-fill-column = {
+      flake = false;
+      type = "git";
+      url = "https://codeberg.org/joostkremers/visual-fill-column.git";
+    };
     vterm = {
       flake = false;
       owner = "akermu";
@@ -798,6 +797,12 @@
       flake = false;
       owner = "magit";
       repo = "with-editor";
+      type = "github";
+    };
+    writeroom-mode = {
+      flake = false;
+      owner = "joostkremers";
+      repo = "writeroom-mode";
       type = "github";
     };
     yafolding = {
