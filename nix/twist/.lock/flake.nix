@@ -159,7 +159,7 @@
     denote-journal = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/denote-journal-0.2.0.tar";
+      url = "https://elpa.gnu.org/packages/denote-journal-0.2.1.tar";
     };
     denote-org = {
       flake = false;
