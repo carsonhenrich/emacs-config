@@ -759,6 +759,12 @@
       repo = "transient";
       type = "github";
     };
+    transpose-frame = {
+      flake = false;
+      owner = "emacsorphanage";
+      repo = "transpose-frame";
+      type = "github";
+    };
     treepy = {
       flake = false;
       owner = "volrath";

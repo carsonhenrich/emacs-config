@@ -1947,6 +1947,7 @@
         "tempel": "tempel",
         "tempel-collection": "tempel-collection",
         "transient": "transient",
+        "transpose-frame": "transpose-frame",
         "treepy": "treepy",
         "ts": "ts",
         "verb": "verb",
@@ -2163,6 +2164,22 @@
       "original": {
         "owner": "magit",
         "repo": "transient",
+        "type": "github"
+      }
+    },
+    "transpose-frame": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1668027203,
+        "narHash": "sha256-fq+pLV+dqbNMcDkluFzGUjDQeUGj84IQdzif5r/t2YA=",
+        "owner": "emacsorphanage",
+        "repo": "transpose-frame",
+        "rev": "94c87794d53883a2358d13da264ad8dab9a52daa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emacsorphanage",
+        "repo": "transpose-frame",
         "type": "github"
       }
     },

@@ -754,11 +754,27 @@ Jump to any text visible on the screen, and optionally perform some action.
 
 *** [[https://github.com/abo-abo/ace-window][ace-window]]
 #+begin_src emacs-lisp
-(setup (:package ace-window)
+(setup (:package ace-window
+				 transpose-frame)
   (define-keymap :keymap global-map "C-M-'" #'ace-window)
 
   (setopt aw-dispatch-always t
-          aw-keys '(?a ?s ?d ?f ?g ?h ?j ?l ?\;)))
+          aw-keys '(?a ?s ?d ?f ?g ?h ?j ?l ?\;)
+		  aw-dispatch-alist '((?0 aw-delete-window "Delete Window")
+							  (?1 delete-other-windows "Delete Other Windows")
+							  (?2 aw-split-window-vert "Split Vert Window")
+							  (?3 aw-split-window-horz "Split Horz Window")
+							  (?4 aw-split-window-fair "Split Fair Window")
+							  (?b aw-switch-buffer-in-window "Select Buffer")
+							  (?B aw-switch-buffer-other-window "Switch Buffer Other Window")
+							  (?r aw-flip-window "Flip Window")
+							  (?x aw-swap-window "Swap Windows")
+							  (?m aw-move-window "Move Window")
+							  (?c aw-copy-window "Copy Window")
+							  (?e aw-execute-command-other-window "Execute Command Other Window")
+							  (?t aw-transpose-frame "Transpose Frame")
+							  (?h aw-show-dispatch-help)))
+  )
 #+end_src
 
 *** Minibuffer and Minibuffer Completion
@@ -1117,127 +1133,127 @@ CLOSED: [2025-09-27 Sat 23:41]
 - State "DONE"       from "TODO"       [2025-09-27 Sat 23:41]
 :END:
 #+begin_src emacs-lisp
-(setup xdisp.c (setq frame-title-format "Emacs: %b"))
+  (setup xdisp.c (setq frame-title-format "Emacs: %b"))
 
-(setup windmove
-  (:with-map ch/window-prefix-map
-    (:bind-auto "<left>"    #'windmove-left
-                "<down>"    #'windmove-down
-                "<up>"      #'windmove-up
-                "<right>"   #'windmove-right
-                "S-<left>"  #'windmove-swap-states-left
-                "S-<right>" #'windmove-swap-states-right
-                "S-<up>"    #'windmove-swap-states-up
-                "S-<down>"  #'windmove-swap-states-down
-                ))
-  (defvar-keymap windmove-repeat-map
-    :doc "Move Windows and Move between them"
-    :repeat t
-    "<left>"    #'windmove-left
-    "<down>"    #'windmove-down
-    "<up>"      #'windmove-up
-    "<right>"   #'windmove-right
-    "S-<left>"  #'windmove-swap-states-left
-    "S-<right>" #'windmove-swap-states-right
-    "S-<up>"    #'windmove-swap-states-up
-    "S-<down>"  #'windmove-swap-states-down
+  (setup windmove
+    (:with-map ch/window-prefix-map
+      (:bind-auto "<left>"    #'windmove-left
+                  "<down>"    #'windmove-down
+                  "<up>"      #'windmove-up
+                  "<right>"   #'windmove-right
+                  "S-<left>"  #'windmove-swap-states-left
+                  "S-<right>" #'windmove-swap-states-right
+                  "S-<up>"    #'windmove-swap-states-up
+                  "S-<down>"  #'windmove-swap-states-down
+                  ))
+    (defvar-keymap windmove-repeat-map
+      :doc "Move Windows and Move between them"
+      :repeat t
+      "<left>"    #'windmove-left
+      "<down>"    #'windmove-down
+      "<up>"      #'windmove-up
+      "<right>"   #'windmove-right
+      "S-<left>"  #'windmove-swap-states-left
+      "S-<right>" #'windmove-swap-states-right
+      "S-<up>"    #'windmove-swap-states-up
+      "S-<down>"  #'windmove-swap-states-down
+      )
     )
-  )
 
 
-(defun display-buffer-same-window-unless-one-window (buffer alist)
-  "Display BUFFER in the selected window, if other windows exist.
+  (defun display-buffer-same-window-unless-one-window (buffer alist)
+    "Display BUFFER in the selected window, if other windows exist.
 
-ALIST is an association list of action symbols and values.  See
-Info node (elisp) Buffer Display Action Alists for details of
-such alists.
+  ALIST is an association list of action symbols and values.  See
+  Info node (elisp) Buffer Display Action Alists for details of
+  such alists.
 
-If `one-window-p' returns non-nil for BUFFER's name, call
-display-buffer-same-window and return its value.  Otherwise,
-return nil."
-  (unless (one-window-p 't)
-    (display-buffer-same-window buffer alist)))
+  If `one-window-p' returns non-nil for BUFFER's name, call
+  display-buffer-same-window and return its value.  Otherwise,
+  return nil."
+    (unless (one-window-p 't)
+      (display-buffer-same-window buffer alist)))
 
 
-(setup window
-  (setopt split-window-preferred-direction 'longest)
-  (:with-map ch/window-prefix-map
-    (:bind-auto "o" other-window
-                "0" delete-window
-                "1" delete-other-windows
-                "2" split-window-below
-                "3" split-window-right
-				"^" #'enlarge-window
-				"-" #'shrink-window
-				"}" #'enlarge-window-horizontally
-				"{" #'shrink-window-horizontally
-				))
-  (defvar-keymap window-repeat-map
-    :prefix 'ch/window-prefix-map
-    :doc "Shrink and Grow Windows"
-    :repeat t
-    "^" #'enlarge-window
-    "-" #'shrink-window
-    "}" #'enlarge-window-horizontally
-    "{" #'shrink-window-horizontally
+  (setup window
+    (setopt split-window-preferred-direction 'longest)
+    (:with-map ch/window-prefix-map
+      (:bind-auto "o" other-window
+                  "0" delete-window
+                  "1" delete-other-windows
+                  "2" split-window-below
+                  "3" split-window-right
+  				"^" #'enlarge-window
+  				"-" #'shrink-window
+  				"}" #'enlarge-window-horizontally
+  				"{" #'shrink-window-horizontally
+  				))
+    (defvar-keymap window-repeat-map
+      :prefix 'ch/window-prefix-map
+      :doc "Shrink and Grow Windows"
+      :repeat t
+      "^" #'enlarge-window
+      "-" #'shrink-window
+      "}" #'enlarge-window-horizontally
+      "{" #'shrink-window-horizontally
+      )
     )
-  )
 
-(setup window-x
-  (:with-map ch/window-prefix-map
-    (:bind-auto "t"         #'window-layout-transpose
-                "v"         #'flip-window-layout-vertically
-                "h"         #'flip-window-layout-horizontally
-                "r"         #'rotate-windows
-                "R"         #'rotate-windows-back))
+  (setup (:package transpose-frame)
+    (define-keymap :keymap ch/window-prefix-map
+      "t"         #'transpose-frame
+      "v"         #'flip-frame
+      "h"         #'flop-frame
+      "r"         #'rotate-frame
+      "R"         #'rotate-frame-clockwise)
 
-  (defvar-keymap window-layout-repeat-map
-    :parent ch/window-prefix-map
-    :doc "Mirror, Rotate, and Transpose Windows"
-    :repeat t
-    "t"         #'window-layout-transpose
-    "v"         #'flip-window-layout-vertically
-    "h"         #'flip-window-layout-horizontally
-    "r"         #'rotate-windows
-    "R"         #'rotate-windows-back
+    (defvar-keymap window-layout-repeat-map
+      :parent ch/window-prefix-map
+      :doc "Mirror, Rotate, and Transpose Windows"
+      :repeat t
+  	"t"         #'transpose-frame
+      "v"         #'flip-frame
+      "h"         #'flop-frame
+      "r"         #'rotate-frame
+      "R"         #'rotate-frame-clockwise
+      )
     )
-  )
 
-(setup winner
-  (:hook-into after-init-hook)
-  (defvar-keymap winner-repeat-map
-    :parent ch/window-prefix-map
-    :doc "Undo and Redo Changes in Window Layout"
-    :repeat t
-    "C-<left>"  #'winner-undo
-    "C-<right>" #'winner-redo
-    "<left>"  #'winner-undo
-    "<right>" #'winner-redo
+  (setup winner
+    (:hook-into after-init-hook)
+    (defvar-keymap winner-repeat-map
+      :parent ch/window-prefix-map
+      :doc "Undo and Redo Changes in Window Layout"
+      :repeat t
+      "C-<left>"  #'winner-undo
+      "C-<right>" #'winner-redo
+      "<left>"  #'winner-undo
+      "<right>" #'winner-redo
+      )
     )
-  )
 
-(setup desktop
-  (:with-mode desktop-save-mode
-    (:hook-into after-init-hook))
-  (:with-hook server-after-make-frame-hook
-    (:hook desktop-read))
-  (:with-map ch/desktop-prefix-map
-    (:bind "r" desktop-read
-           "n" desktop-change-dir
-           "s" desktop-save-in-desktop-dir
-           "C-s" desktop-save
-           "l" desktop-lazy-complete
-           "C-l" desktop-lazy-abort
-           "c" desktop-clear
-           "k" desktop-remove
-           "p" desktop-revert))
-  (when (daemonp)
-    ;; When using daemon mode we'll wait until client connects to restore
-    (setopt desktop-restore-frames 'nil))
-  (setopt desktop-restore-forces-onscreen 'all
-          desktop-restore-eager 20
-          desktop-path `("." ,user-emacs-directory "~")
-          ))
+  (setup desktop
+    (:with-mode desktop-save-mode
+      (:hook-into after-init-hook))
+    (:with-hook server-after-make-frame-hook
+      (:hook desktop-read))
+    (:with-map ch/desktop-prefix-map
+      (:bind "r" desktop-read
+             "n" desktop-change-dir
+             "s" desktop-save-in-desktop-dir
+             "C-s" desktop-save
+             "l" desktop-lazy-complete
+             "C-l" desktop-lazy-abort
+             "c" desktop-clear
+             "k" desktop-remove
+             "p" desktop-revert))
+    (when (daemonp)
+      ;; When using daemon mode we'll wait until client connects to restore
+      (setopt desktop-restore-frames 'nil))
+    (setopt desktop-restore-forces-onscreen 'all
+            desktop-restore-eager 20
+            desktop-path `("." ,user-emacs-directory "~")
+            ))
 #+end_src
 
 ** Look and Feel
