@@ -2715,68 +2715,67 @@ as follows:
                 ;; Date is a field used by exports, I would not like to
                 ;; interfere with such a
 				(add-to-list 'denote-file-types
-                 (cons 'org (plist-put (alist-get 'org denote-file-types) :date-key-regexp "^#\\+created\\s-*:")))
+							 (cons 'org (plist-put (alist-get 'org denote-file-types) :date-key-regexp "^#\\+created\\s-*:")))
 				)
   
   
   (setopt denote-directory (expand-file-name "notes" org-directory)
           ;; Pick dates, where relevant, with Org's advanced interface:
-          denote-date-prompt-use-org-read-date t
-          denote-org-store-link-to-heading 'id
-          denote-known-keywords
-          '("meta" ;; Notes about notes
-            "source" ;; Notes relating to a specific source, the source should be somehow linked
-            "journal" ;; Daily journal entry
-            "ephemeral" 
-            )
+		  denote-date-prompt-use-org-read-date t
+		  denote-org-store-link-to-heading 'id
+		  denote-known-keywords
+		  '("meta" ;; Notes about notes
+			"source" ;; Notes relating to a specific source, the source should be somehow linked
+			"journal" ;; Daily journal entry
+			)
 		  denote-org-front-matter (concat "#+title:      %s\n"
 										  "#+created:    %s\n"
 										  "#+filetags:   %s\n"
 										  "#+identifier: %s\n"
 										  "#+signature:  %s\n"
 										  )
-          denote-infer-keywords t
-          denote-sort-keywords t
-          denote-prompts '(title keywords)
-          denote-excluded-directories-regexp ""
-          denote-excluded-keywords-regexp ""
-          denote-rename-confirmations '(rewrite-front-matter modify-file-name)
-          denote-save-buffers t))
-
-;; TODO Investigate denote-explore
-;; https://lucidmanager.org/productivity/denote-explore/ Provides facilities for
-;; accessing random notes, visualizing notes, cleaning things up, and looking at
-;; stats
-
-;; TODO Investigate worthiness of denote-templates, I kinda like not having
-;; templates to overcomplicate
-(setup (:package denote-journal)
-  (:with-map ch/notes-prefix-map
-    (:bind-auto "j" denote-journal-new-or-existing-entry
-				"M-j" denote-journal-link-or-create-entry)
-    (:bind "C-j" calendar))
-  (:with-hook calendar-mode-hook (:hook denote-journal-calendar-mode))
-  (setopt  denote-journal-directory (expand-file-name "journal" org-directory)
-           org-agenda-files (cons denote-journal-directory org-agenda-files)
-           denote-journal-keyword "journal"
-           denote-journal-interval 'daily
-           denote-journal-title-format 'day-date-month-year)
-    
-  (:require org-capture)
-  (setopt org-capture-templates (append org-capture-templates
-                                        '(("j" "Journal" entry
-                                           (file denote-journal-path-to-new-or-existing-entry)
-                                           "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
-                                           :kill-buffer t
-                                           :empty-lines 1)
-                                          ("w" "Web" entry
-                                           (file denote-journal-path-to-new-or-existing-entry)
-                                           "* %:annotation%?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
-                                           ))))
+		  denote-infer-keywords t
+		  denote-sort-keywords t
+		  denote-prompts '(title keywords)
+		  ;; denote-excluded-directories-regexp nil
+		  ;; denote-excluded-keywords-regexp nil
+		  denote-rename-confirmations '(add-front-matter rewrite-front-matter modify-file-name)
+		  denote-save-buffers t)
   )
-(setup (:package denote-org)
-  (:with-map org-mode-map
-    (:bind-auto "C-c C-x n" denote-org-extract-org-subtree)))
+
+  ;; TODO Investigate denote-explore
+  ;; https://lucidmanager.org/productivity/denote-explore/ Provides facilities for
+  ;; accessing random notes, visualizing notes, cleaning things up, and looking at
+  ;; stats
+
+  ;; TODO Investigate worthiness of denote-templates, I kinda like not having
+  ;; templates to overcomplicate
+  (setup (:package denote-journal)
+	(:with-map ch/notes-prefix-map
+      (:bind-auto "j" denote-journal-new-or-existing-entry
+				  "M-j" denote-journal-link-or-create-entry)
+      (:bind "C-j" calendar))
+	(:with-hook calendar-mode-hook (:hook denote-journal-calendar-mode))
+	(setopt  denote-journal-directory (expand-file-name "journal" denote-directory)
+			 org-agenda-files (cons denote-journal-directory org-agenda-files)
+			 denote-journal-keyword "journal"
+			 denote-journal-interval 'daily
+			 denote-journal-title-format 'day-date-month-year)
+	(:require org-capture)
+	(setopt org-capture-templates (append org-capture-templates
+                                          '(("j" "Journal" entry
+											 (file denote-journal-path-to-new-or-existing-entry)
+											 "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
+											 :kill-buffer t
+											 :empty-lines 1)
+											("w" "Web" entry
+											 (file denote-journal-path-to-new-or-existing-entry)
+											 "* %:annotation%?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
+											 ))))
+	)
+  (setup (:package denote-org)
+	(:with-map org-mode-map
+      (:bind-auto "C-c C-x n" denote-org-extract-org-subtree)))
 #+end_src
 
 **** [[https://github.com/abo-abo/org-download][org-download]]
@@ -2807,7 +2806,6 @@ as follows:
   (interactive "fNote: ")
   (message cand))
 
-
 (defvar-keymap consult-notes-map
   :doc "Keymap for Embark notes actions."
   :parent embark-file-map
@@ -2824,7 +2822,7 @@ as follows:
            "g" consult-notes-search-in-all-notes))
   (when (locate-library "denote")
     (consult-notes-denote-mode))
-  ;; search only for text files in denote dir
+  ;; search only for denote files in denote dir
   (setq consult-notes-denote-files-function (lambda () (denote-directory-files nil t t))))
 #+end_src
 
