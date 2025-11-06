@@ -702,7 +702,7 @@ Jump to any text visible on the screen, and optionally perform some action.
              avy-pop-mark)
   (define-keymap :keymap global-map
     "C-'"   #'avy-goto-char-2
-    "C-M-'" #'avy-pop-mark)
+    "C-\"" #'avy-pop-mark)
   
   (define-keymap :keymap isearch-mode-map
     "M-;" #'avy-isearch)
@@ -882,7 +882,6 @@ selecting of choices.
 
 #+begin_src emacs-lisp
 (setup (:package consult)
-  (define-keymap :keymap global-map "C-o" nil)
   (:also-load consult-autoloads
               consult-kmacro
               consult-imenu
@@ -980,8 +979,7 @@ selecting of choices.
   (define-keymap :keymap embark-file-map
     "X" #'consult-omni-open-with-app)
 
-  (setq consult-omni-dict-number-of-lines 5
-		consult-omni-preview-key consult-preview-key)
+  (setq consult-omni-dict-number-of-lines 5)
   (setopt consult-omni-default-interactive-command #'consult-omni-multi
           consult-omni-default-preview-function #'eww-browse-url
           consult-omni-show-preview t
@@ -994,14 +992,14 @@ selecting of choices.
           consult-omni-apps-open-command-args "uwsm app --"
           consult-omni-projects-vc-backend 'magit
           consult-omni-default-search-engine "Brave"
-          consult-omni-dict-search-interface nil
+          consult-omni-dict-search-interface 'nil
           consult-omni-dict-short-definition-wordcount 100
           consult-omni-projects-default-projects-folder project-directory
           ;; consult-omni-elfeed-default-filter
           ;; consult-omni-google-customsearch-key ""
           ;; consult-omni-google-customsearch-cx (lambda () (ch/get-secret "Brave Autosuggest API"))
           consult-omni-dict-default-predicate-lead "define"
-          consult-omni-openai-api-key (lambda () (get-secret "OPENAI_API_KEY"))
+          ;consult-omni-openai-api-key (lambda () (get-secret "OPENAI_API_KEY"))
           consult-omni-brave-autosuggest-api-key (lambda () (get-secret "BRAVE_AUTOSUGGEST_API_KEY"))
           consult-omni-brave-api-key (lambda () (get-secret "BRAVE_AUTOSUGGEST_API_KEY"))
           consult-omni-embark-video-default-player  #'mpv-play-url
@@ -1628,15 +1626,20 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 [[Media Modes]] for supporting different document types.
 
 #+begin_src emacs-lisp
+(defun consult-rga-calibre (&optional initial)
+  (interactive "P")
+  (let* ((default-directory calibredb-root-dir))
+		 (consult-omni-ripgrep-all initial "Calibre Search: ")))
+
 (setup (:package calibredb)
   (:load-after org)
   (:with-map calibredb-search-mode-map
     (:bind "f" calibredb-add-format))
   (:with-map ch/apps-prefix-map
-    (:bind-auto "l" calibredb))
+    (:bind-auto "c" calibredb))
   (setopt calibredb-size-show t
           calibredb-format-nerd-icons t
-          calibredb-root-dir "~/Documents/Calibre Library"
+          calibredb-root-dir "~/Documents/Calibre_Library"
           calibredb-db-dir (expand-file-name "metadata.db" calibredb-root-dir) ;; for folder driver metadata: it should be .metadata.calibre
           calibredb-search-page-max-rows 100
           calibredb-id-width 4
@@ -1669,10 +1672,11 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
   ;; (add-to-list 'org-ref-default-bibliography calibredb-ref-default-bibliography)
   ;; (setq org-ref-get-pdf-filename-function 'org-ref-get-mendeley-filename))
   )
+
 (setup calibredb-consult
-  (:with-map ch/apps-prefix-map
-    (:bind-auto "C-l" calibredb-consult-read
-                "M-l" calibredb-consult-ripgrep-all)))
+  (:with-map ch/search-prefix-map
+    (:bind-auto "c" calibredb-consult-read
+                "C-c" consult-rga-calibre)))
 #+end_src
 *** Terminals
 :LOGBOOK:
@@ -1697,6 +1701,16 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
     (define-keymap :keymap eshell-mode-map
       "<remap> <display-local-help>" #'man)))
 #+end_src
+
+*** Calc
+#+begin_src emacs-lisp
+(setup calc
+  (define-keymap :keymap ch/apps-prefix-map
+	"="   #'quick-calc
+	"C-=" #'calc))
+#+end_src
+
+
 *** Emms
 #+begin_src emacs-lisp
 (setup (:package emms mpv)
@@ -2833,7 +2847,6 @@ as follows:
   (:with-map  ch/notes-prefix-map
     (:bind-auto "s" org-noter))
   (:with-mode pdf-view-mode
-    (:hook writeroom-mode)
     (:bind "C-c C-n" #'org-noter
            "C-c C-t" #'org-noter-create-skeleton
            "C-c C-i" #'org-noter-insert-note
@@ -3989,15 +4002,15 @@ Simple yet powerful LLM client for Emacs, allowing interaction with LLMs anywher
     ;; Helper function to explore available models
     ;; Keybindings for AI integration
     (:with-map ch/apps-prefix-map
-      (:bind-auto "c" gptel))
+      (:bind-auto "g" gptel))
     (:with-map ch/code-prefix-map
-      (:bind-auto "c" gptel-send))
+      (:bind-auto "g" gptel-send))
     (message "GPTel loaded - configure your API keys to start using LLMs"))
   )
 (setup (:package fabric-gpt.el)
   (:autoload fabric-gpt.el-send)
   (define-keymap :keymap ch/code-prefix-map
-    "M-c" #'fabric-gpt.el-send)
+    "M-g" #'fabric-gpt.el-send)
   
   (setopt fabric-gpt.el-root (expand-file-name user-emacs-directory "fabric-gpt/"))
   (:when-loaded (fabric-gpt.el-sync-patterns))
@@ -4040,8 +4053,6 @@ MCP client for Emacs that enables LLM integration with external tools and servic
   
   (:when-loaded
     (:require mcp-hub)
-    (:with-map ch/apps-prefix-map
-      (:bind-auto "C-c" mcp-hub))
     (message "MCP.el loaded - external tools available for LLM integration")))
 #+end_src
 
