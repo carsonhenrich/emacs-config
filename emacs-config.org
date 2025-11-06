@@ -2992,6 +2992,14 @@ Configuration that applies exclusively to some type(s) of buffers.
   (:nixpkgs "bash-language-server")
   )
 #+end_src
+
+#+begin_src bash
+echo "Hello world"
+#+end_src
+
+#+RESULTS:
+: Hello world
+
 **** Fish
 #+begin_src emacs-lisp
 (setup (:package fish-mode)
@@ -3000,6 +3008,14 @@ Configuration that applies exclusively to some type(s) of buffers.
   (:org-babel-lang shell "fish")
   (:hook (lambda () (add-hook 'before-save-hook 'fish_indent-before-save))))
 #+end_src
+
+#+begin_src fish
+echo "Hello world"
+#+end_src
+
+#+RESULTS:
+: Hello world
+
 **** Python
 #+begin_src emacs-lisp
 (setup python-mode
@@ -3010,6 +3026,12 @@ Configuration that applies exclusively to some type(s) of buffers.
   (:with-mode python-ts-mode (:mode-remap python-mode))
   )
 #+end_src
+#+begin_src python
+print("hello world")
+#+end_src
+
+#+RESULTS:
+: hello world
 
 **** JavaScript
 #+begin_src emacs-lisp
@@ -3020,6 +3042,14 @@ Configuration that applies exclusively to some type(s) of buffers.
   (:with-mode js-ts-mode (:mode-remap javascript-mode))
   )
 #+end_src
+
+#+begin_src js
+console.log("Hello world")
+#+end_src
+
+#+RESULTS:
+: Hello world
+
 *** Query Languages
 **** DuckDB
 #+begin_src emacs-lisp
@@ -3078,6 +3108,13 @@ Configuration that applies exclusively to some type(s) of buffers.
   (:hook-into haskell-mode-hook))
 #+end_src
 
+#+begin_src haskell
+putStrLn "Hello, World!"
+#+end_src
+
+#+RESULTS:
+: Hello, World!
+
 **** Emacs-Lisp
 #+begin_src emacs-lisp
 (setup emacs-lisp-mode
@@ -3088,6 +3125,10 @@ Configuration that applies exclusively to some type(s) of buffers.
   (define-keymap :keymap ctl-x-map
     "C-e"   #'pp-eval-last-sexp
     "C-M-e" #'pp-macroexpand-last-sexp))
+#+end_src
+
+#+begin_src emacs-lisp :tangle no :results none
+(message "Hey there chief")
 #+end_src
 
 **** Nix
@@ -3106,11 +3147,23 @@ Configuration that applies exclusively to some type(s) of buffers.
   (:match-file "\\.drv\\'"))
 #+end_src
 
+#+begin_src nix 
+  let
+    delimiter = " ";
+    a = "hello";
+    b = "world";
+  in a + delimiter + b
+#+end_src
+
+#+RESULTS:
+: "hello world"
+
+
 *** Imperative
 **** C/C++
 #+begin_src emacs-lisp
 (setup c-mode
-  (:nixpkgs "clang-tools" "gdb")
+  (:nixpkgs "clang-tools" "gdb" "glibc")
   (:match-file "\\(\\.c\\|\\.cpp\\)\\'")
   (:org-babel-lang C "C" "c")
   (:with-map c-mode-base-map
@@ -3119,37 +3172,81 @@ Configuration that applies exclusively to some type(s) of buffers.
 (setup c-ts-mode (:mode-remap c-mode))
 #+end_src
 
+#+begin_src C
+#include <stdio.h>
+
+int main(){
+  printf("hello there");
+  return 0;
+}
+#+end_src
+
+#+RESULTS:
+: hello there
+
 **** Go
 #+begin_src emacs-lisp
 (setup (:package go-mode
                  ob-go)
-  (:nixpkgs "gopls")
+  (:nixpkgs "gopls" "go")
   (:match-file "\\.go\\'")
   (:org-babel-lang go "go" "golang")
   )
 (setup go-ts-mode (:mode-remap go-mode))
 #+end_src
 
+#+begin_src go
+func hello(){
+    print("hello there");
+}
+
+hello();
+#+end_src
+
+#+RESULTS:
+
 **** Rust
 #+begin_src emacs-lisp
 (setup (:package rust-mode
                  ob-rust)
-  (:nixpkgs "rust-analyzer")
+  (:nixpkgs "rust-analyzer" "rustc" "rust-script")
   (:match-file "\\.rs\\'")
   (:org-babel-lang rust "rs" "rust")
   (setopt rust-mode-treesitter-derive t)
   )
 #+end_src
 
+#+begin_src rust
+fn hello(){
+    print("hello there");
+}
+
+hello();
+#+end_src
+
+#+RESULTS:
+
 **** Java
 #+begin_src emacs-lisp
 (setup java-mode
-  (:nixpkgs "jdk23" "jdt-language-server")
+  (:nixpkgs "jdk23" "jdt-language-server" )
   (:org-babel-lang java "java")
   (:eglot-server "jdtls" :initializationOptions
                  (:bundles ["/PATH/TO/java-debug/com.microsoft.java.debug.plugin/target/com.microsoft.java.debug.plugin-VERSION.jar"])))
 (setup java-ts-mode (:mode-remap java-mode))
 #+end_src
+
+#+begin_src java
+class Main {
+  public static void main(String[] args){
+    System.out.println("Hello, World!");
+  }
+}
+#+end_src
+
+#+RESULTS:
+: Hello, World!
+
 **** Kotlin
 #+begin_src emacs-lisp
 (setup (:package kotlin-mode
@@ -3162,6 +3259,13 @@ Configuration that applies exclusively to some type(s) of buffers.
   )
 (setup kotlin-ts-mode (:mode-remap kotlin-mode))
 #+end_src
+
+#+begin_src kotlin
+fun main() {
+     print("Hello, World!")
+}
+#+end_src
+
 ** Config Modes
 *** Dockerfile
 #+begin_src emacs-lisp
@@ -3340,6 +3444,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
 #+end_src
 
 *** Email Client :@mail:
+
 #+begin_src emacs-lisp
 (defvar ch/mu4e-inbox-folder nil)
 (defvar ch/mu4e-junk-folder nil)
