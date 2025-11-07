@@ -1125,6 +1125,57 @@ selecting of choices.
                                          (substring (abbreviate-file-name user-emacs-directory) 0 -1))
                                    :group)))))
 #+end_src
+
+** Projects
+#+begin_src emacs-lisp
+(defun project-vterm ()
+  (interactive)
+  (defvar vterm-buffer-name)
+  (let* ((default-directory (project-root (project-current t)))
+         (vterm-buffer-name (project-prefixed-buffer-name "vterm"))
+         (vterm-buffer (get-buffer vterm-buffer-name)))
+    (if (and vterm-buffer (not current-prefix-arg))
+        (pop-to-buffer vterm-buffer (bound-and-true-p display-comint-buffer-action))
+      (vterm t))))
+
+(setup project
+  (define-keymap :keymap project-prefix-map
+    "b"    #'project-switch-to-buffer
+    "k"    #'project-kill-buffers
+    "C-b"  #'project-list-buffers
+    "f"    #'project-find-file
+    "r"    #'project-dired
+    "d"    #'project-find-dir
+    "g"    #'consult-ripgrep
+    "o"    #'project-any-command
+    "p"    #'project-switch-project
+    "v"    #'magit-project-status
+    "c"    #'project-compile
+    "t"    #'project-vterm
+    "s"    #'project-shell
+    "e"    #'project-eshell
+    "x"    #'project-execute-extended-command
+    "%"    #'project-query-replace-regexp
+    "!"    #'project-shell-command
+    "&"    #'project-async-shell-command
+    )
+  (setopt project-switch-use-entire-map nil
+          project-kill-buffers-display-buffer-list t
+		  project-buffers-viewer #'project-list-buffers-ibuffer
+		  project-switch-commands
+          '((project-dired        "Project Root")
+            (project-find-file    "Find File")
+            (project-find-dir     "Find Dir")
+            (consult-ripgrep      "Grep")
+            (magit-project-status "Magit")
+            (project-vterm        "Vterm")
+            (project-eshell       "Eshell")
+            (project-any-command  "Other")
+            )
+          )
+  )
+#+end_src
+
 ** Windows and Frames
 CLOSED: [2025-09-27 Sat 23:41]
 :LOGBOOK:
