@@ -823,6 +823,12 @@
       repo = "yaml.el";
       type = "github";
     };
+    yequake = {
+      flake = false;
+      owner = "alphapapa";
+      repo = "yequake";
+      type = "github";
+    };
   };
   outputs = _: { };
 }

@@ -453,14 +453,7 @@ Standard directory setup using XDG environment variables.
 
 (setopt org-directory
         (or (getenv "XDG_ORG_DIR")
-            (file-truename "~/Documents/org/")))
-
-;; TODO Do I even want this? I think I'd rather just put TODOs in any note file,
-;; but that might take a while to load the agenda or mobile app, idk
-;; (defcustom org-agenda-directory
-;;   (expand-file-name "agenda/" org-directory)
-;;   "The Directory in which to place agenda files"
-;;   :type 'directory)
+            (file-truename "~/Org/")))
 
 (defcustom org-calendar-directory
   (expand-file-name "org-calendars" calendar-directory)
@@ -956,12 +949,13 @@ selecting of choices.
      consult--source-project-recent-file
      :preview-key '(:debounce 0.2 any))
     (consult-customize consult--source-recent-file :hidden t)
-    (setopt consult-narrow-key "<"))
+    (setopt consult-narrow-key "M-o"))
   )
 #+end_src
 
 ***** Consult-Omni
 #+begin_src emacs-lisp
+
 (setup (:package consult-omni mpv)
   (:load-after consult)
   (:nixpkgs "gh"
@@ -999,9 +993,11 @@ selecting of choices.
           ;; consult-omni-google-customsearch-key ""
           ;; consult-omni-google-customsearch-cx (lambda () (ch/get-secret "Brave Autosuggest API"))
           consult-omni-dict-default-predicate-lead "define"
-          ;consult-omni-openai-api-key (lambda () (get-secret "OPENAI_API_KEY"))
-          consult-omni-brave-autosuggest-api-key (lambda () (get-secret "BRAVE_AUTOSUGGEST_API_KEY"))
-          consult-omni-brave-api-key (lambda () (get-secret "BRAVE_AUTOSUGGEST_API_KEY"))
+										;consult-omni-openai-api-key (lambda () (get-secret "OPENAI_API_KEY"))
+          consult-omni-brave-autosuggest-api-key
+		  (lambda () (get-secret "BRAVE_AUTOSUGGEST_API_KEY" :env-var BRAVE_AUTOSUGGEST_API_KEY))
+          consult-omni-brave-api-key
+		  (lambda () (get-secret "BRAVE_SEARCH_API_KEY" :env-var BRAVE_SEARCH_API_KEY))
           consult-omni-embark-video-default-player  #'mpv-play-url
           consult-omni-open-with-prompt "  "
           ;; consult-omni-gptel-backend ch/gptel-ollama-backend
@@ -1009,29 +1005,29 @@ selecting of choices.
           consult-omni-default-browse-function #'browse-url
           consult-omni-alternate-browse-function #'eww-browse-url
           consult-omni-default-autosuggest-command #'consult-omni-brave-autosuggest
-          ;; consult-omni-ripgrep-all-args (cons "--max-count 10" consult-omni-ripgrep-all-args) 
-          consult-omni-multi-sources '("calc"
-                                       "File"
-                                       "Buffer"
-                                       "Projects"
-                                       "Bookmark"
-                                       "man"
-                                       "Apps"
-                                       ;;"gptel"
-                                       "Brave AutoSuggest"
-                                       "Brave"
-                                       ;; "Google"
-                                       "Org Agenda"
-                                       "ripgrep-all"
-                                       "buffers text search"
-                                       "elfeed"
-                                       "mu4e"
-                                       "GitHub"
-                                       "Wikipedia"
-                                       "Dictionary"
-                                       "Invidious"
-                                       ))
-  )
+          consult-omni-ripgrep-all-args (cons "--max-count 10" consult-omni-ripgrep-all-args)
+		  consult-omni-multi-sources '("calc"
+									   "File"
+									   "Buffer"
+									   "Projects"
+									   "Bookmark"
+									   "man"
+									   ;;"Apps"
+									   ;;"gptel"
+									   "Brave AutoSuggest"
+									   "Brave"
+									   ;; "Google"
+									   "Org Agenda"
+									   "ripgrep-all"
+									   "buffers text search"
+									   "elfeed"
+									   "mu4e"
+									   "GitHub"
+									   "Wikipedia"
+									   "Dictionary"
+									   "Invidious"
+									   ))
+)
 #+end_src
 ***** [[https://github.com/mohkale/consult-eglot][consult-eglot]]
 #+begin_src emacs-lisp
@@ -1482,53 +1478,58 @@ EasyPG, GPG Support made easy
 Secure credential management using freedesktop secret service.
 
 #+begin_src emacs-lisp
-;; Allow Authsource to use FreeDesktop's Secrets Service
-(defun setup-secrets ()
-  "Setup the secret-service auth-source ensuring there is a service providing it.
+  ;; Allow Authsource to use FreeDesktop's Secrets Service
+  (defun setup-secrets ()
+    "Setup the secret-service auth-source ensuring there is a service providing it.
 
- Returns nil and warns on unsucessful setup, returns `auth-sources' on sucess
- "
-  (interactive)
-  (if (memq "secrets:Secrets" auth-sources) auth-sources
-    (if (not secrets-enabled) (progn
-                                (warn "There is no service providing secrets, some services will not be available until such a service is started, restart emacs once such a service is started")
-                                nil)
-      (setq auth-sources (cons "secrets:Secrets" auth-sources))
-      (message "Secrets have been configured")
-      auth-sources)
-    )
-  )
+   Returns nil and warns on unsucessful setup, returns `auth-sources' on sucess
+   "
+    (interactive)
+    (if (memq "secrets:Secrets" auth-sources)
+  	  auth-sources
+      (if (not secrets-enabled)
+  		(progn
+            (warn "There is no service providing secrets, some services will not be available until such a service is started, restart emacs once such a service is started")
+            nil)
+  	  (with-timeout ( 1 ;; Second
+  					 (warn "Secrets were not unlocked, must be unlocked before they can be used")
+  					 nil
+  					 )
+  		(secrets-unlock-collection "Secrets")
+  		(setq auth-sources (cons "secrets:Secrets" auth-sources))
+  		(message "Secrets have been configured"))
+  	  )))
 
-;; Helper function to get secrets from environment or authsource
-(defun get-secret (title &optional &key env-var fallback)
-  "Get secret from environment variable or authsource for the given title (if secrets are set up),
-If ENV-VAR is provided, check that environment variable first, then auth-source.
-If FALLBACK is provided, use it when secret is not found."
-  (when (setup-secrets) 
-    (let ((secret (or (when env-var (getenv env-var))
-                      (let ((auth-info (auth-source-search :Title title :max 1)))
-                        (if auth-info
-                            (auth-info-password (car auth-info))
-                          (message "No secret found for %s in authsource" title)
-                          nil)))))
-      (when secret
-        (when env-var
-          (setenv env-var secret)))
-      (or secret fallback))))
+  ;; Helper function to get secrets from environment or authsource
+  (defun get-secret (title &optional &key env-var fallback)
+    "Get secret from environment variable or authsource for the given title (if secrets are set up),
+  If ENV-VAR is provided, check that environment variable first, then auth-source.
+  If FALLBACK is provided, use it when secret is not found."
+    (when (setup-secrets) 
+      (let ((secret (or (when env-var (getenv env-var))
+                        (let ((auth-info (auth-source-search :Title title :max 1)))
+                          (if auth-info
+                              (auth-info-password (car auth-info))
+                            (message "No secret found for %s in authsource" title)
+                            nil)))))
+        (when secret
+          (when env-var
+            (setenv env-var secret)))
+        (or secret fallback))))
 
-(setup secrets
-  (:load-after auth-source)
-  (:when-loaded (setup-secrets))
-  ;; Keybinding for secrets UI
-  (:with-map ch/apps-prefix-map
-    (:bind "s" secrets-show-secrets)))
+  (setup secrets
+    (:load-after auth-source)
+    (:when-loaded (setup-secrets))
+    ;; Keybinding for secrets UI
+    (:with-map ch/apps-prefix-map
+      (:bind "s" secrets-show-secrets)))
 
-;; Authsource configuration for secure credential management
-(setup auth-source
-  (setopt auth-sources '("~/.authinfo" "~/.authinfo.gpg" "~/.netrc")
-          auth-source-cache-expiry nil
-          auth-source-debug t
-          auth-source-secrets-save-function 'auth-source-secrets-save))
+  ;; Authsource configuration for secure credential management
+  (setup auth-source
+    (setopt auth-sources '("~/.authinfo" "~/.authinfo.gpg" "~/.netrc")
+            auth-source-cache-expiry nil
+            auth-source-debug t
+            auth-source-secrets-save-function 'auth-source-secrets-save))
 #+end_src
 ** TODO Applications
 
@@ -1551,10 +1552,67 @@ Basic utilities that enhance the Emacs experience.
           )
   )
 #+end_src
+*** [[https://github.com/alphapapa/yequake][yequake]]
+
+Popup Emacs windows
+
+#+begin_src emacs-lisp
+(defun yequake-org-agenda ()
+  (require 'org-agenda)
+  (let* ((buffer (get-buffer-create "yequake-org-agenda")))
+    (switch-to-buffer buffer)
+    (setq-local org-agenda-window-setup 'only-window); agenda takes whole window
+	(display-line-numbers-mode -1)
+    (org-agenda nil "a")
+	(toggle-window-dedicated)
+    (kill-buffer buffer)
+    )
+  )
+
+(setup (:package yequake)
+  (:load-after consult-omni)
+  (setopt yequqake-frames
+		  ;; TODO Fix these
+            `(
+		   ;; ("yequake-omni-preview" 
+           ;;    (width . 0.8)
+           ;;    (height . 0.8)
+           ;;    (left . 0.1)
+           ;;    (top . 0.1)
+           ;;    (buffer-fns . (yequake-consult-omni-preview-ui))
+           ;;    (frame-parameters . ((alpha . (0.98 0.85))
+           ;;                         (window-system . pgtk)
+           ;;                         (minibuffer . t)
+           ;;                         )))
+             ;; ("yequake-org-capture"
+             ;;  (width . 0.75)
+             ;;  (height . 0.5)
+             ;;  (alpha . 0.95)
+             ;;  (buffer-fns . (yequake-org-capture nil "j"))
+             ;;  (frame-parameters . ((undecorated . t)
+             ;;                       (skip-taskbar . t)
+             ;;                       (window-system . pgtk)
+			 ;; 					   (sticky . t)
+			 ;; 					   (display . ,(or (getenv "DISPLAY") ":0"))
+             ;;                       )
+             ;;                    ))
+			 ("yequake-org-agenda"
+              (width . 0.5)
+              (height . 0.5)
+              (alpha . 1.0)
+              (buffer-fns . (yequake-org-agenda))
+              (frame-parameters . ((undecorated . t)
+                                   (skip-taskbar . t)
+                                   (window-system . pgtk))
+                                ))))
+  )
+#+end_src
+
 *** [[https://github.com/magit/magit][magit]]
 
 The one true Git porcelain!
 Truly a joy to use - I wouldn't be the Git wizard I can be without it.
+
 
 #+begin_src emacs-lisp
 (setup (:package magit transient) ;; NOTE Requires newer version of transient
@@ -1756,6 +1814,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 *** Calc
 #+begin_src emacs-lisp
 (setup calc
+  (setopt calc-make-windows-dedicated t)
   (define-keymap :keymap ch/apps-prefix-map
 	"="   #'quick-calc
 	"C-=" #'calc))
