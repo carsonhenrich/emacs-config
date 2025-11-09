@@ -2177,8 +2177,8 @@ at point functions.
                    ))
 
 (setup (:package cape)
-  (:with-map ch/code-prefix-map
-    (:bind-auto "<tab>" cape-prefix-map))
+  (define-keymap :keymap global-map
+    "C-c <tab>" cape-prefix-map)
   (:require tempel)
   (:load-after corfu)
   (:with-feature tabspaces
