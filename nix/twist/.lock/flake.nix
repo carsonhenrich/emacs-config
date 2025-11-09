@@ -612,6 +612,12 @@
       repo = "org-msg";
       type = "github";
     };
+    org-nix-shell = {
+      flake = false;
+      owner = "AntonHakansson";
+      repo = "org-nix-shell";
+      type = "github";
+    };
     org-noter = {
       flake = false;
       owner = "org-noter";

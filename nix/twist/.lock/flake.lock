@@ -1630,6 +1630,22 @@
         "type": "github"
       }
     },
+    "org-nix-shell": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1717405157,
+        "narHash": "sha256-dSo5oFkEOooX52EJscFjh1dfM1os2TgmcXYIOTkWd/0=",
+        "owner": "AntonHakansson",
+        "repo": "org-nix-shell",
+        "rev": "f359d9e1053fadee86dd668f4789ae2e700d8e8a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AntonHakansson",
+        "repo": "org-nix-shell",
+        "type": "github"
+      }
+    },
     "org-noter": {
       "flake": false,
       "locked": {
@@ -1922,6 +1938,7 @@
         "org-modern": "org-modern",
         "org-modern-indent": "org-modern-indent",
         "org-msg": "org-msg",
+        "org-nix-shell": "org-nix-shell",
         "org-noter": "org-noter",
         "org-super-agenda": "org-super-agenda",
         "ox-gfm": "ox-gfm",

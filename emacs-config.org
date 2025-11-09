@@ -3255,6 +3255,10 @@ putStrLn "Hello, World!"
 
 (setup nix-drv-mode
   (:match-file "*.drv"))
+
+;; Allow running code blocks with a nix shell enabled
+(setup (:package org-nix-shell)
+  (:hook-into org-mode))
 #+end_src
 
 #+begin_src nix 
