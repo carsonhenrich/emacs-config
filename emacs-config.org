@@ -3079,7 +3079,7 @@ Configuration that applies exclusively to some type(s) of buffers.
 #+begin_src emacs-lisp
 (setup markdown-mode
   (:nixpkgs "vscode-langservers-extracted")
-  (:match-file "\\.md\\'")
+  (:match-file "*.md")
   (:hook flyspell-mode
          writeroom-mode
          visual-line-mode
@@ -3114,7 +3114,7 @@ echo "Hello world"
 #+begin_src emacs-lisp
 (setup (:package fish-mode)
   (:nixpkgs "fish-lsp")
-  (:match-file "\\.fish\\'")
+  (:match-file "*.fish")
   (:org-babel-lang shell "fish")
   (:hook (lambda () (add-hook 'before-save-hook 'fish_indent-before-save))))
 #+end_src
@@ -3130,7 +3130,7 @@ echo "Hello world"
 #+begin_src emacs-lisp
 (setup python-mode
   (:nixpkgs "python312Packages.python-lsp-server" "python312Packages.debugpy")
-  (:match-file "\\.py\\'")
+  (:match-file "*.py")
   (:mode-repl run-python)
   (:org-babel-lang python "py" "python")
   (:with-mode python-ts-mode (:mode-remap python-mode))
@@ -3147,7 +3147,7 @@ print("hello world")
 #+begin_src emacs-lisp
 (setup js-mode
   (:nixpkgs "vscode-langservers-extracted")
-  (:match-file "\\.js\\'")
+  (:match-file "*.js")
   (:org-babel-lang js "js" "javascript")
   (:with-mode js-ts-mode (:mode-remap javascript-mode))
   )
@@ -3172,7 +3172,7 @@ console.log("Hello world")
 **** SQL
 #+begin_src emacs-lisp
 (setup sql-mode
-  (:match-file "\\.sql\\'")
+  (:match-file "*.sql")
   (:org-babel-lang sql "sql"))
 
 
@@ -3204,7 +3204,7 @@ console.log("Hello world")
   (:nixpkgs "ghc" "cabal-install" "haskell-language-server")
   (:org-babel-lang haskell "haskell" "hs")
   (:eglot-server "haskell-language-server-wrapper" "--lsp" )
-  (:match-file "\\.hs\\'"))
+  (:match-file "*.hs"))
 (setup haskell-ts-mode (:mode-remap haskell-mode))
 
 (setup (:package flymake-haskell-multi)
@@ -3245,7 +3245,7 @@ putStrLn "Hello, World!"
 #+begin_src emacs-lisp
 (setup (:package nix-mode)
   (:nixpkgs "nil" "nixpkgs-fmt")
-  (:match-file "\\.nix\\'")
+  (:match-file "*.nix")
   (:eglot-server "nil" :initializationOptions (:formatting (:command ["nixpkgs-fmt"])))
   (:mode-repl nix-repl)
   (:org-babel-lang nix "nix")
@@ -3254,7 +3254,7 @@ putStrLn "Hello, World!"
 (setup (:package ob-nix))
 
 (setup nix-drv-mode
-  (:match-file "\\.drv\\'"))
+  (:match-file "*.drv"))
 #+end_src
 
 #+begin_src nix 
@@ -3274,7 +3274,8 @@ putStrLn "Hello, World!"
 #+begin_src emacs-lisp
 (setup c-mode
   (:nixpkgs "clang-tools" "gdb" "glibc")
-  (:match-file "\\(\\.c\\|\\.cpp\\)\\'")
+  (:match-file "*.c"
+			   "*.cpp")
   (:org-babel-lang C "C" "c")
   (:with-map c-mode-base-map
     (:bind "TAB" completion-at-point)))
@@ -3299,7 +3300,7 @@ int main(){
 (setup (:package go-mode
                  ob-go)
   (:nixpkgs "gopls" "go")
-  (:match-file "\\.go\\'")
+  (:match-file "*.go")
   (:org-babel-lang go "go" "golang")
   )
 (setup go-ts-mode (:mode-remap go-mode))
@@ -3320,7 +3321,7 @@ hello();
 (setup (:package rust-mode
                  ob-rust)
   (:nixpkgs "rust-analyzer" "rustc" "rust-script")
-  (:match-file "\\.rs\\'")
+  (:match-file "*.rs")
   (:org-babel-lang rust "rs" "rust")
   (setopt rust-mode-treesitter-derive t)
   )
@@ -3398,6 +3399,8 @@ fun main() {
 #+begin_src emacs-lisp
 (setup (:package just-mode)
   (:nixpkgs "just" "just-lsp")
+  (:match-file "justfile"
+			   "Justfile")
   (:eglot-server "just-lsp"))
 #+end_src
 
@@ -3405,7 +3408,8 @@ fun main() {
 #+begin_src emacs-lisp
 (setup makefile-mode
   (:nixpkgs "cmake-language-server")
-  (:match-file "\\^[Mm]akefile\\'")
+  (:match-file "Makefile"
+			   "makefile")
   (:org-babel-lang makefile "make" "makefile"))
 #+end_src
 
@@ -3414,7 +3418,9 @@ fun main() {
 (setup js-json-mode
   (:nixpkgs "vscode-langservers-extracted")
   (:org-babel-lang nil "json" "lock")
-  (:match-file "\\(?:\\(?:\\.json\\|\\.jsonld\\|\\.babelrc\\|\\.bowerrc\\|compser\\.lock\\)\\'\\)")
+  (:match-file "*.json"
+			   "flake.lock"
+			   "compser.lock")
   )
 
 (setup json-ts-mode (:mode-remap js-json-mode))
@@ -3423,7 +3429,7 @@ fun main() {
 *** TOML
 #+begin_src emacs-lisp
 (setup conf-toml-mode
-  (:match-file "\\.toml\\'"))
+  (:match-file "*.toml"))
 (setup toml-ts-mode (:mode-remap conf-toml-mode))
 #+end_src
 
@@ -3433,14 +3439,18 @@ fun main() {
   (:nixpkgs "yaml-language-server")
 
   (:org-babel-lang nil "yaml" "yml" "eyaml" "eyml" "raml")
-  (:match-file "\\(?:\\(?:\\.eyaml\\| \\.yaml\\|\\.yml\\|\\.eyml\\|\\.raml\\)\\'\\)")
+  (:match-file "*.eyaml"
+			   "*.yaml"
+			   "*.yml"
+			   "*.eyml"
+			   "*.raml")
   )
 #+end_src
 ** Media Modes 
 *** EPUBs :@docs:
 #+begin_src emacs-lisp
 (setup (:package nov djvu)
-  (:match-file "\\.epub\\'")
+  (:match-file "*.epub")
   (setopt nov-text-width 80)
   )
 #+end_src
@@ -3480,7 +3490,7 @@ fun main() {
   (:nixpkgs "poppler-utils" "epdfinfo")
   (pdf-tools-install)
   (:with-mode pdf-view-mode
-    (:match-file "\\.pdf\\'"))
+    (:match-file "*.pdf'"))
   )
 #+end_src
 *** DocView Mode :@docs:
@@ -3494,7 +3504,7 @@ fun main() {
 #+begin_src emacs-lisp
 (setup plantuml-mode
   (:nixpkgs "plantuml")
-  (:match-file "\\.plantuml\\'")
+  (:match-file "*.plantuml")
   (:org-babel-lang plantuml "plantuml")
   )
 
@@ -3506,7 +3516,8 @@ fun main() {
 #+begin_src emacs-lisp
 (setup (:package graphviz-dot-mode)
   (:nixpkgs "graphviz" "dot-language-server")
-  (:match-file "\\(\\.dot\\|\\.gv\\)\\'")
+  (:match-file "*.dot"
+			   "*.gv")
   (:org-babel-lang dot "dot" "gv")
   )
 #+end_src
@@ -3519,7 +3530,7 @@ fun main() {
 (setup (:package mermaid-mode)
   (:nixpkgs "mermaid-cli")
   (:org-babel-lang mermaid "mermaid" "mm")
-  (:match-file "\\.mermaid\\'")
+  (:match-file "*.mermaid")
   )
 (setup (:package ob-mermaid))
 #+end_src
@@ -4052,7 +4063,9 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
   (:nixpkgs hledger)
   ;; (:nixpkgs "hledger-language-server")
   ;; (:eglot-server "hledger-language-server")
-  (:match-file "\\.journal\\'" "\\.h?ledger\\'")
+  (:match-file "*.journal"
+			   "*.hledger"
+			   "*.ledger")
   (:with-map ch/apps-prefix-map
     (:bind-auto "h" hledger-run-command))
 
