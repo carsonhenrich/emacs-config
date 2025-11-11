@@ -16,6 +16,23 @@
         "type": "github"
       }
     },
+    "activities": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1734398406,
+        "narHash": "sha256-jlJAdYZ6hiiwlQu/LmuXyVFmD6c3yHIS3tezVeUQGhk=",
+        "owner": "alphapapa",
+        "repo": "activities.el",
+        "rev": "a7e7842c615e149ad7d7e57f383936b49dcb129f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alphapapa",
+        "ref": "stable",
+        "repo": "activities.el",
+        "type": "github"
+      }
+    },
     "aidermacs": {
       "flake": false,
       "locked": {
@@ -1850,6 +1867,7 @@
     "root": {
       "inputs": {
         "ace-window": "ace-window",
+        "activities": "activities",
         "aidermacs": "aidermacs",
         "aio": "aio",
         "async": "async",

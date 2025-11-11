@@ -1577,7 +1577,6 @@ Popup Emacs windows
   )
 
 (setup (:package yequake)
-  (:hook-into after-init-hook)
   (setq yequake-frames
 		  `(("yequake-org-agenda"
 			 (width . 0.5)
@@ -1845,7 +1844,6 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
    emms-mode-line-format ": %s"
    emms-source-file-default-directory (or (getenv "XDG-MUSIC-DIR") "~/Music")
    (emms-mode-line-mode)
-   (emms-streams-install)
    )
 (setup (:package org-emms))
 #+end_src

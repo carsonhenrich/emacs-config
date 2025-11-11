@@ -7,6 +7,13 @@
       repo = "ace-window";
       type = "github";
     };
+    activities = {
+      flake = false;
+      owner = "alphapapa";
+      ref = "stable";
+      repo = "activities.el";
+      type = "github";
+    };
     aidermacs = {
       flake = false;
       owner = "MatthewZMD";
