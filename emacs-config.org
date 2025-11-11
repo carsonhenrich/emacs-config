@@ -478,7 +478,7 @@ binding keymaps.
     "M-s"   (define-prefix-command 'ch/search-prefix-map)  
     "C-c n" (define-prefix-command 'ch/notes-prefix-map)
     "C-c w" (define-prefix-command 'ch/window-prefix-map)  
-    "C-x 9" (define-prefix-command 'ch/desktop-prefix-map) 
+    "C-x 9" (define-prefix-command 'ch/activities-prefix-map) 
     "C-c t" (define-prefix-command 'ch/tab-prefix-map)     
     "C-c v" (define-prefix-command 'ch/vc-prefix-map)      
     "C-c m" (define-prefix-command 'ch/settings-prefix-map)
@@ -785,11 +785,20 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
   (interactive)
   (if (and (active-minibuffer-window) (not (minibufferp (current-buffer))))
       (select-window (active-minibuffer-window))
-    (select-window (previous-window))))
+    (other-window 1)))
+
+(defun ch/switch-to-minibuffer-reverse ()
+  "switch to minibuffer window or other window."
+  (interactive)
+  (if (and (active-minibuffer-window) (not (minibufferp (current-buffer))))
+      (select-window (active-minibuffer-window))
+    (other-window -1)))
 
 (setup minibuf.c
   ;; Simple function to focus the minibuffer, from [[https://www.emacswiki.org/emacs/MiniBuffer#minibuffer][Emacs Wiki]].
-  (define-keymap :keymap global-map "M-o" #'ch/switch-to-minibuffer)
+  (define-keymap :keymap global-map
+	"M-o" #'ch/switch-to-minibuffer
+	"M-O" #'ch/switch-to-minibuffer-reverse)
   (setopt enable-recursive-minibuffers t
           history-length t
           history-delete-duplicates t
@@ -1277,28 +1286,23 @@ CLOSED: [2025-09-27 Sat 23:41]
       )
     )
 
-  (setup desktop
-    (:with-mode desktop-save-mode
-      (:hook-into after-init-hook))
-    (:with-hook server-after-make-frame-hook
-      (:hook desktop-read))
-    (:with-map ch/desktop-prefix-map
-      (:bind "r" desktop-read
-             "n" desktop-change-dir
-             "s" desktop-save-in-desktop-dir
-             "C-s" desktop-save
-             "l" desktop-lazy-complete
-             "C-l" desktop-lazy-abort
-             "c" desktop-clear
-             "k" desktop-remove
-             "p" desktop-revert))
-    (when (daemonp)
-      ;; When using daemon mode we'll wait until client connects to restore
-      (setopt desktop-restore-frames 'nil))
-    (setopt desktop-restore-forces-onscreen 'all
-            desktop-restore-eager 20
-            desktop-path `("." ,user-emacs-directory "~")
-            ))
+(setup (:package activities)
+	(activities-mode)
+	(activities-tabs-mode)
+	(setopt activities-bookmark-store t)
+	;; Prevent `edebug' default bindings from interfering.
+	(define-keymap :keymap ch/activities-prefix-map
+	  "n" #'activities-new
+	  "d" #'activities-define
+	  "r" #'activities-resume
+	  "s" #'activities-suspend
+	  "k" #'activities-kill
+	  "RET" #'activities-switch
+	  "b" #'activities-switch-buffer
+	  "v" #'activities-revert
+	  "l" #'activities-list
+	  )
+    )
 #+end_src
 
 ** Look and Feel
@@ -1392,7 +1396,10 @@ Packages and settings that improve my experience viewing and editing buffers.
 ;; Rainbow delimiters for better code readability
 (setup (:package rainbow-delimiters)
   (:hook-into prog-mode-hook))
+#+end_src
 
+**** Writeroom-mode
+#+begin_src emacs-lisp
 ;; Get rid of some distractions when it's time to lock in
 (setup (:package writeroom-mode
 		         visual-fill-column)
@@ -1420,7 +1427,7 @@ Packages and settings that improve my experience viewing and editing buffers.
 								  markdown-mode
 								  )
           writeroom-maximize-window nil
-		  writeroom-width 84
+		        writeroom-width 84
 		  writeroom-global-effects nil
 		  )
   )
@@ -1570,41 +1577,17 @@ Popup Emacs windows
   )
 
 (setup (:package yequake)
-  (:load-after consult-omni)
-  (setopt yequqake-frames
-		  ;; TODO Fix these
-            `(
-		   ;; ("yequake-omni-preview" 
-           ;;    (width . 0.8)
-           ;;    (height . 0.8)
-           ;;    (left . 0.1)
-           ;;    (top . 0.1)
-           ;;    (buffer-fns . (yequake-consult-omni-preview-ui))
-           ;;    (frame-parameters . ((alpha . (0.98 0.85))
-           ;;                         (window-system . pgtk)
-           ;;                         (minibuffer . t)
-           ;;                         )))
-             ;; ("yequake-org-capture"
-             ;;  (width . 0.75)
-             ;;  (height . 0.5)
-             ;;  (alpha . 0.95)
-             ;;  (buffer-fns . (yequake-org-capture nil "j"))
-             ;;  (frame-parameters . ((undecorated . t)
-             ;;                       (skip-taskbar . t)
-             ;;                       (window-system . pgtk)
-			 ;; 					   (sticky . t)
-			 ;; 					   (display . ,(or (getenv "DISPLAY") ":0"))
-             ;;                       )
-             ;;                    ))
-			 ("yequake-org-agenda"
-              (width . 0.5)
-              (height . 0.5)
-              (alpha . 1.0)
-              (buffer-fns . (yequake-org-agenda))
-              (frame-parameters . ((undecorated . t)
-                                   (skip-taskbar . t)
-                                   (window-system . pgtk))
-                                ))))
+  (:hook-into after-init-hook)
+  (setq yequake-frames
+		  `(("yequake-org-agenda"
+			 (width . 0.5)
+			 (height . 0.5)
+			 (alpha . 1.0)
+			 (buffer-fns . (yequake-org-agenda))
+			 (frame-parameters . ((undecorated . t)
+								  (skip-taskbar . t)
+								  (window-system . pgtk))
+                               ))))
   )
 #+end_src
 
