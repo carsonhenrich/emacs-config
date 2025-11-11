@@ -1265,7 +1265,7 @@ CLOSED: [2025-09-27 Sat 23:41]
       :parent ch/window-prefix-map
       :doc "Mirror, Rotate, and Transpose Windows"
       :repeat t
-  	"t"         #'transpose-frame
+  	  "t"         #'transpose-frame
       "v"         #'flip-frame
       "h"         #'flop-frame
       "r"         #'rotate-frame
@@ -1805,47 +1805,44 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 
 *** Emms
 #+begin_src emacs-lisp
-(defun my-emms-track-desc (track)
-  (cond
-   ((eq (emms-track-type track)
-		'streamlist)
-	(format "%-42s(%s)"
-            (car (emms-track-get track 'metadata))
-            (emms-track-get track 'name)))
-  (t
-   (emms-track-simple-description track))))
+  (defun my-emms-track-desc (track)
+    (cond
+     ((eq (emms-track-type track)
+  		'streamlist)
+  	(format "%-42s(%s)"
+              (car (emms-track-get track 'metadata))
+              (emms-track-get track 'name)))
+    (t
+     (emms-track-simple-description track))))
 
-(setup (:package emms mpv)
-  (:autoload emms)
-  (:nixpkgs "mpv"
-			"mpvScripts.mpris"
-			"python313Packages.tinytag"
-			"python313Packages.python")
-  (emms-all)
-  (require 'emms-mpris)
-  (emms-mpris-enable)
-  (emms-playing-time-mode 1)
-  (add-to-list 'emms-player-list 'emms-player-mpv)
-  (define-keymap :keymap ch/apps-prefix-map "p" #'emms)
-  (setopt
-   emms-track-description-function 'my-emms-track-desc
-   emms-mode-line-length-limit 20
-   emms-browser-thumbnail-small-size 64
-   emms-browser-thumbnail-medium-size 128
-   emms-source-playlist-default-format 'm3u
-   emms-info-functions '(emms-info-tinytag))
-   emms-playlist-mode-center-when-go t
-   emms-playlist-default-major-mode 'emms-playlist-mode
-   emms-player-mpv-environment '("PULSE_PROP_media.role=music")
-   emms-player-mpv-parameters '("--quiet" "--really-quiet" "--no-audio-display" "--force-window=no" "--vo=null")
-   emms-volume-change-function 'emms-volume-mpv-change
-   emms-volume-mpv-method 'smart
-   emms-show-format ": %s"
-   emms-mode-line-format ": %s"
-   emms-source-file-default-directory (or (getenv "XDG-MUSIC-DIR") "~/Music")
-   (emms-mode-line-mode)
-   )
-(setup (:package org-emms))
+  (setup (:package emms mpv)
+    (:autoload emms)
+    (:nixpkgs "mpv"
+  			"python313Packages.tinytag"
+  			"python313Packages.python")
+    (emms-all)
+    (emms-playing-time-mode 1)
+    (add-to-list 'emms-player-list 'emms-player-mpv)
+    (define-keymap :keymap ch/apps-prefix-map "p" #'emms)
+    (setopt
+     emms-track-description-function 'my-emms-track-desc
+     emms-mode-line-length-limit 20
+     emms-browser-thumbnail-small-size 64
+     emms-browser-thumbnail-medium-size 128
+     emms-source-playlist-default-format 'm3u
+     emms-info-functions '(emms-info-tinytag))
+     emms-playlist-mode-center-when-go t
+     emms-playlist-default-major-mode 'emms-playlist-mode
+     emms-player-mpv-environment '("PULSE_PROP_media.role=music")
+     emms-player-mpv-parameters '("--quiet" "--really-quiet" "--no-audio-display" "--force-window=no" "--vo=null")
+     emms-volume-change-function 'emms-volume-mpv-change
+     emms-volume-mpv-method 'smart
+     emms-show-format ": %s"
+     emms-mode-line-format ": %s"
+     emms-source-file-default-directory (or (getenv "XDG-MUSIC-DIR") "~/Music")
+     (emms-mode-line-mode)
+     )
+  (setup (:package org-emms))
 #+end_src
 *** **** RSS
 ***** [[https://github.com/skeeto/elfeed][elfeed]]
