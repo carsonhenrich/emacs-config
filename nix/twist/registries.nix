@@ -15,7 +15,6 @@ let
     "denote-journal"
     "denote-org"
     "ement"
-    "emms"
     "jinx"
     "marginalia"
     "org-modern"
