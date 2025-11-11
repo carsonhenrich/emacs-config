@@ -263,10 +263,8 @@
     };
     emms = {
       flake = false;
-      owner = "emacsmirror";
-      repo = "emms";
-      rev = "43b3204d22b0a80aeb278c70b36aea81cb77a880";
-      type = "github";
+      type = "git";
+      url = "https://git.savannah.gnu.org/git/emms.git";
     };
     engrave-faces = {
       flake = false;
@@ -594,6 +592,12 @@
       owner = "abo-abo";
       repo = "org-download";
       type = "github";
+    };
+    org-emms = {
+      flake = false;
+      owner = "~jagrg";
+      repo = "org-emms";
+      type = "sourcehut";
     };
     org-modern = {
       flake = false;

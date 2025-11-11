@@ -696,18 +696,17 @@
     "emms": {
       "flake": false,
       "locked": {
-        "lastModified": 1757020775,
-        "narHash": "sha256-lpw1dJCwPg7MQmtcs6cz1Yyp2ya+OYCHN5Wi70u2tkc=",
-        "owner": "emacsmirror",
-        "repo": "emms",
-        "rev": "43b3204d22b0a80aeb278c70b36aea81cb77a880",
-        "type": "github"
+        "lastModified": 1760283031,
+        "narHash": "sha256-aGw+fHeuqu45PpqnvmO2td6lGFfdqaUtgNBXF5eCm28=",
+        "ref": "refs/heads/master",
+        "rev": "53db2bf1f0475c9404f56d67ab75edf1fdf18dfe",
+        "revCount": 1735,
+        "type": "git",
+        "url": "https://git.savannah.gnu.org/git/emms.git"
       },
       "original": {
-        "owner": "emacsmirror",
-        "repo": "emms",
-        "rev": "43b3204d22b0a80aeb278c70b36aea81cb77a880",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.savannah.gnu.org/git/emms.git"
       }
     },
     "engrave-faces": {
@@ -1585,6 +1584,22 @@
         "type": "github"
       }
     },
+    "org-emms": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1687777331,
+        "narHash": "sha256-sYOkllVWXxQkh47N/ncL3Wckotg8QaVf4oJlVowSzik=",
+        "owner": "~jagrg",
+        "repo": "org-emms",
+        "rev": "13c8f245885a7f4f87bf88c5ad5612af03be1e77",
+        "type": "sourcehut"
+      },
+      "original": {
+        "owner": "~jagrg",
+        "repo": "org-emms",
+        "type": "sourcehut"
+      }
+    },
     "org-modern": {
       "flake": false,
       "locked": {
@@ -1935,6 +1950,7 @@
         "org": "org",
         "org-appear": "org-appear",
         "org-download": "org-download",
+        "org-emms": "org-emms",
         "org-modern": "org-modern",
         "org-modern-indent": "org-modern-indent",
         "org-msg": "org-msg",
