@@ -2423,7 +2423,8 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
     (:with-function org-save-all-org-buffers
       (:hook-into org-clock-in-hook org-clock-out-hook))
 
-	(setq org-clock-sound "~/.local/share/bell.oga")
+	;; Must have xdg-freedesktop-sounds installed system-wide
+	(setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga")
     (setopt org-archive-location "./archive/%s_archive::"
             org-return-follows-link t
             org-insert-heading-respect-content nil
