@@ -2422,7 +2422,8 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
     (:with-hook org-after-refile-insert (:hook save-buffer))
     (:with-function org-save-all-org-buffers
       (:hook-into org-clock-in-hook org-clock-out-hook))
-    
+
+	(setq org-clock-sound "~/.local/share/bell.oga")
     (setopt org-archive-location "./archive/%s_archive::"
             org-return-follows-link t
             org-insert-heading-respect-content nil
@@ -2915,12 +2916,6 @@ as follows:
     (:hook org-download-enable)))
 #+end_src
 
-**** [[https://github.com/marcinkoziej/org-pomodoro][org-pomodoro:]]
-#+begin_src emacs-lisp
-(setup (:package org-pomodoro)
-  (define-keymap :keymap ch/org-clock-prefix-map
-	"p" #'org-pomodoro))
-#+end_src
 
 **** [[https://github.com/mclear-tools/consult-notes][consult-notes]]
 
