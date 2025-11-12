@@ -477,16 +477,14 @@ binding keymaps.
   (define-keymap :keymap global-map
     "M-s"   (define-prefix-command 'ch/search-prefix-map)  
     "C-c n" (define-prefix-command 'ch/notes-prefix-map)
-    "C-c w" (define-prefix-command 'ch/window-prefix-map)  
+	"C-c t" (define-prefix-command 'ch/org-clock-prefix-map)
     "C-x 9" (define-prefix-command 'ch/activities-prefix-map) 
-    "C-c t" (define-prefix-command 'ch/tab-prefix-map)     
     "C-c v" (define-prefix-command 'ch/vc-prefix-map)      
     "C-c m" (define-prefix-command 'ch/settings-prefix-map)
     "C-c o" (define-prefix-command 'ch/apps-prefix-map)    
     "C-c z" (define-prefix-command 'ch/code-prefix-map))
 
   (define-keymap :keymap ch/notes-prefix-map 
-    "," (define-prefix-command 'ch/notes-clock-prefix-map)
     "d" (define-prefix-command 'ch/notes-daily-prefix-map)
     "q" (define-prefix-command 'ch/notes-query-prefix-map)
     )
@@ -2336,7 +2334,7 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
              "M-l" org-insert-last-stored-link
              "C-M-l" org-insert-all-links))
     
-    (:with-map ch/notes-clock-prefix-map
+    (:with-map ch/org-clock-prefix-map
       (:bind-auto "e" org-clock-modify-effort-estimate
                   "d" org-clock-display
                   "j" org-clock-goto
@@ -2345,12 +2343,12 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
                   "i" org-clock-in
                   "o" org-clock-out
                   "r" org-resolve-clocks
-                  "-" org-timer-item
-                  "," org-timer
-                  "M-," org-timer-pause-or-continue
-                  ";" org-timer-set-timer
-                  "C-s" org-timer-start
-                  "s" org-timer-stop))
+                  "C-t" org-timer-item
+                  "t" org-timer
+                  ";" org-timer-pause-or-continue
+                  "//" org-timer-set-timer
+                  "," org-timer-start
+                  "." org-timer-stop))
     
     (:with-map org-mode-map
       (:unbind "C-," "C-'")
@@ -2917,6 +2915,12 @@ as follows:
     (:hook org-download-enable)))
 #+end_src
 
+**** [[https://github.com/marcinkoziej/org-pomodoro][org-pomodoro:]]
+#+begin_src emacs-lisp
+(setup (:package org-pomodoro)
+  (define-keymap :keymap ch/org-clock-prefix-map
+	"p" #'org-pomodoro))
+#+end_src
 
 **** [[https://github.com/mclear-tools/consult-notes][consult-notes]]
 
