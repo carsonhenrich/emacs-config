@@ -3142,6 +3142,28 @@ print("hello world")
 
 #+RESULTS:
 : hello world
+**** Lua
+
+#+begin_src emacs-lisp
+(setup (:package lua-mode
+				 eglot-luau
+				 )
+  (:nixpkgs "lua"
+			"luajit"
+			"luau"
+			"luau-lsp"
+			"lua52Packages.lua-lsp"
+			"lua52Packages.luacheck")
+  (:match-file "*.lua" "*.luau")
+  (:mode-repl lua-show-process-buffer)
+  (:org-babel-lang lua "lua")
+  (:with-mode lua-ts-mode (:mode-remap python-mode))
+  )
+#+end_src
+
+#+begin_src lua
+print("Hello world!")
+#+end_src
 
 **** JavaScript
 #+begin_src emacs-lisp
@@ -3311,20 +3333,24 @@ int main(){
 #+end_src
 
 #+begin_src go
-func hello(){
+func main(){
     print("hello there");
-}
-
-hello();
+};
 #+end_src
 
 #+RESULTS:
+
+
 
 **** Rust
 #+begin_src emacs-lisp
 (setup (:package rust-mode
                  ob-rust)
-  (:nixpkgs "rust-analyzer" "rustc" "rust-script")
+  (:nixpkgs "rust-analyzer"
+			"rustc"
+			"rust-script"
+			"rustup"
+			"cargo")
   (:match-file "*.rs")
   (:org-babel-lang rust "rs" "rust")
   (setopt rust-mode-treesitter-derive t)
@@ -3332,12 +3358,11 @@ hello();
 #+end_src
 
 #+begin_src rust
-fn hello(){
+fn main(){
     print("hello there");
 }
-
-hello();
 #+end_src
+
 
 #+RESULTS:
 
@@ -3506,7 +3531,7 @@ fun main() {
 *** Plantuml
 
 #+begin_src emacs-lisp
-(setup plantuml-mode
+(setup (:package plantuml-mode)
   (:nixpkgs "plantuml")
   (:match-file "*.plantuml")
   (:org-babel-lang plantuml "plantuml")
@@ -3514,6 +3539,18 @@ fun main() {
 
 (setup ob-plantuml
   (setopt org-plantuml-exec-mode 'plantuml))
+#+end_src
+
+#+begin_src plantuml :file temp.png
+@startuml
+digraph foo {
+  node [style=rounded]
+  node1 [shape=box]
+  node2 [fillcolor=yellow, style="rounded,filled", shape=diamond]
+  node3 [shape=record, label="{ a | b | c }"]
+  node1 -> node2 -> node3
+}
+@enduml
 #+end_src
 
 *** Dot
@@ -3525,6 +3562,14 @@ fun main() {
   (:org-babel-lang dot "dot" "gv")
   )
 #+end_src
+
+#+begin_src dot :file temp.png
+digraph {
+    A -> B
+    A -> C
+}
+#+end_src
+
 *** TODO Mermaid
 :LOGBOOK:
 - Note taken on [2025-04-30 Wed 20:14] \\
@@ -3538,6 +3583,15 @@ fun main() {
   )
 (setup (:package ob-mermaid))
 #+end_src
+
+#+begin_src mermaid :file temp.png
+graph LR
+	A[Square Rect] -- Link text --> B((Circle))
+    A --> C(Round Rect)
+    B --> D{Rhombus}
+    C --> D
+#+end_src
+
 *** Archives
 #+begin_src emacs-lisp
 (setup arc-mode
