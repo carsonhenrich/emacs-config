@@ -566,9 +566,12 @@ interaction with emacs.
           ;; Better frame management
           frame-resize-pixelwise t
           frame-inhibit-implied-resize t
-		  tab-bar-show nil
 		  )
   )
+
+(setup tab-bar
+  (setopt tab-bar-show nil
+		  tab-bar-new-tab-choice #'dashboard-open))
 
 ;; Customize system
 (setup customize
@@ -1187,36 +1190,36 @@ CLOSED: [2025-09-27 Sat 23:41]
 - State "DONE"       from "TODO"       [2025-09-27 Sat 23:41]
 :END:
 #+begin_src emacs-lisp
-  (setup xdisp.c (setq frame-title-format "Emacs: %b"))
+(setup xdisp.c (setq frame-title-format "Emacs: %b"))
 
-  (setup windmove
-    (:with-map ch/window-prefix-map
-      (:bind-auto "<left>"    #'windmove-left
-                  "<down>"    #'windmove-down
-                  "<up>"      #'windmove-up
-                  "<right>"   #'windmove-right
-                  "S-<left>"  #'windmove-swap-states-left
-                  "S-<right>" #'windmove-swap-states-right
-                  "S-<up>"    #'windmove-swap-states-up
-                  "S-<down>"  #'windmove-swap-states-down
-                  ))
-    (defvar-keymap windmove-repeat-map
-      :doc "Move Windows and Move between them"
-      :repeat t
-      "<left>"    #'windmove-left
-      "<down>"    #'windmove-down
-      "<up>"      #'windmove-up
-      "<right>"   #'windmove-right
-      "S-<left>"  #'windmove-swap-states-left
-      "S-<right>" #'windmove-swap-states-right
-      "S-<up>"    #'windmove-swap-states-up
-      "S-<down>"  #'windmove-swap-states-down
-      )
+(setup windmove
+  (:with-map window-prefix-map
+    (:bind-auto "<left>"    #'windmove-left
+                "<down>"    #'windmove-down
+                "<up>"      #'windmove-up
+                "<right>"   #'windmove-right
+                "S-<left>"  #'windmove-swap-states-left
+                "S-<right>" #'windmove-swap-states-right
+                "S-<up>"    #'windmove-swap-states-up
+                "S-<down>"  #'windmove-swap-states-down
+                ))
+  (defvar-keymap windmove-repeat-map
+    :doc "Move Windows and Move between them"
+    :repeat t
+    "<left>"    #'windmove-left
+    "<down>"    #'windmove-down
+    "<up>"      #'windmove-up
+    "<right>"   #'windmove-right
+    "S-<left>"  #'windmove-swap-states-left
+    "S-<right>" #'windmove-swap-states-right
+    "S-<up>"    #'windmove-swap-states-up
+    "S-<down>"  #'windmove-swap-states-down
     )
+  )
 
 
-  (defun display-buffer-same-window-unless-one-window (buffer alist)
-    "Display BUFFER in the selected window, if other windows exist.
+(defun display-buffer-same-window-unless-one-window (buffer alist)
+  "Display BUFFER in the selected window, if other windows exist.
 
   ALIST is an association list of action symbols and values.  See
   Info node (elisp) Buffer Display Action Alists for details of
@@ -1225,84 +1228,86 @@ CLOSED: [2025-09-27 Sat 23:41]
   If `one-window-p' returns non-nil for BUFFER's name, call
   display-buffer-same-window and return its value.  Otherwise,
   return nil."
-    (unless (one-window-p 't)
-      (display-buffer-same-window buffer alist)))
+  (unless (one-window-p 't)
+    (display-buffer-same-window buffer alist)))
 
 
-  (setup window
-    (setopt split-window-preferred-direction 'longest)
-    (:with-map ch/window-prefix-map
-      (:bind-auto "o" other-window
-                  "0" delete-window
-                  "1" delete-other-windows
-                  "2" split-window-below
-                  "3" split-window-right
-  				"^" #'enlarge-window
-  				"-" #'shrink-window
-  				"}" #'enlarge-window-horizontally
-  				"{" #'shrink-window-horizontally
-  				))
-    (defvar-keymap window-repeat-map
-      :prefix 'ch/window-prefix-map
-      :doc "Shrink and Grow Windows"
-      :repeat t
-      "^" #'enlarge-window
-      "-" #'shrink-window
-      "}" #'enlarge-window-horizontally
-      "{" #'shrink-window-horizontally
-      )
+(setup window
+  (setopt split-window-preferred-direction 'longest)
+  (define-keymap :keymap window-prefix-map
+	"-"    #'fit-window-to-buffer
+	"0"    #'delete-windows-on
+    "1"    #'delete-other-windows
+	"2"    #'split-root-window-below
+	"3"    #'split-root-window-right
+	"4"    #'tab-window-detach
+	"5"    #'tear-off-window
+	"d"    #'toggle-window-dedicated
+	"q"    #'quit-window
+	"s"    #'window-toggle-side-windows
+	)
+
+  (defvar-keymap window-repeat-map
+	:doc "Shrink and Grow Windows"
+	:repeat t
+	"^" #'enlarge-window
+	"-" #'shrink-window
+	"}" #'enlarge-window-horizontally
+	"{" #'shrink-window-horizontally
+	)
+  )
+
+(setup (:package transpose-frame)
+  (define-keymap :keymap window-prefix-map
+    "t"         #'transpose-frame
+    "v"         #'flip-frame
+    "h"         #'flop-frame
+    "r"         #'rotate-frame
+    "R"         #'rotate-frame-clockwise)
+
+  (defvar-keymap window-layout-repeat-map
+    :parent window-prefix-map
+    :doc "Mirror, Rotate, and Transpose Windows"
+    :repeat t
+  	"t"         #'transpose-frame
+    "v"         #'flip-frame
+    "h"         #'flop-frame
+    "r"         #'rotate-frame
+    "R"         #'rotate-frame-clockwise
     )
+  )
 
-  (setup (:package transpose-frame)
-    (define-keymap :keymap ch/window-prefix-map
-      "t"         #'transpose-frame
-      "v"         #'flip-frame
-      "h"         #'flop-frame
-      "r"         #'rotate-frame
-      "R"         #'rotate-frame-clockwise)
-
-    (defvar-keymap window-layout-repeat-map
-      :parent ch/window-prefix-map
-      :doc "Mirror, Rotate, and Transpose Windows"
-      :repeat t
-  	  "t"         #'transpose-frame
-      "v"         #'flip-frame
-      "h"         #'flop-frame
-      "r"         #'rotate-frame
-      "R"         #'rotate-frame-clockwise
-      )
+(setup winner
+  (:hook-into after-init-hook)
+  (defvar-keymap winner-repeat-map
+    :parent window-prefix-map
+    :doc "Undo and Redo Changes in Window Layout"
+    :repeat t
+    "C-<left>"  #'winner-undo
+    "C-<right>" #'winner-redo
+    "<left>"  #'winner-undo
+    "<right>" #'winner-redo
     )
-
-  (setup winner
-    (:hook-into after-init-hook)
-    (defvar-keymap winner-repeat-map
-      :parent ch/window-prefix-map
-      :doc "Undo and Redo Changes in Window Layout"
-      :repeat t
-      "C-<left>"  #'winner-undo
-      "C-<right>" #'winner-redo
-      "<left>"  #'winner-undo
-      "<right>" #'winner-redo
-      )
-    )
+  )
 
 (setup (:package activities)
-	(activities-mode)
-	(activities-tabs-mode)
-	(setopt activities-bookmark-store t)
-	;; Prevent `edebug' default bindings from interfering.
-	(define-keymap :keymap ch/activities-prefix-map
-	  "n" #'activities-new
-	  "d" #'activities-define
-	  "r" #'activities-resume
-	  "s" #'activities-suspend
-	  "k" #'activities-kill
-	  "RET" #'activities-switch
-	  "b" #'activities-switch-buffer
-	  "v" #'activities-revert
-	  "l" #'activities-list
-	  )
-    )
+  (activities-mode)
+  (activities-tabs-mode)
+  (setopt activities-bookmark-store t)
+  ;; Prevent `edebug' default bindings from interfering.
+  (define-keymap :keymap ch/activities-prefix-map
+	"n" #'activities-new
+	"d" #'activities-define
+	"r" #'activities-resume
+	"s" #'activities-suspend
+	"k" #'activities-kill
+	"C-k" #'activities-discard
+	"RET" #'activities-switch
+	"b" #'activities-switch-buffer
+	"v" #'activities-revert
+	"l" #'activities-list
+	)
+  )
 #+end_src
 
 ** Look and Feel
@@ -2175,9 +2180,6 @@ at point functions.
     "C-c <tab>" cape-prefix-map)
   (:require tempel)
   (:load-after corfu)
-  (:with-feature tabspaces
-    (:when-loaded
-      (setopt cape-dabbrev-check-other-buffers #'tabspaces--buffer-list)))
   (:with-hook completion-at-point-functions
     (:hook cape-default-capf))
   )
