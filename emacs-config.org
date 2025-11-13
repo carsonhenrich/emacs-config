@@ -1821,8 +1821,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
   (setup (:package emms mpv)
     (:autoload emms)
     (:nixpkgs "mpv"
-  			"python313Packages.tinytag"
-  			"python313Packages.python")
+              "exiftool"
     (emms-all)
     (emms-playing-time-mode 1)
     (add-to-list 'emms-player-list 'emms-player-mpv)
@@ -1833,7 +1832,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
      emms-browser-thumbnail-small-size 64
      emms-browser-thumbnail-medium-size 128
      emms-source-playlist-default-format 'm3u
-     emms-info-functions '(emms-info-tinytag))
+     emms-info-functions '(emms-info-exiftool))
      emms-playlist-mode-center-when-go t
      emms-playlist-default-major-mode 'emms-playlist-mode
      emms-player-mpv-environment '("PULSE_PROP_media.role=music")
