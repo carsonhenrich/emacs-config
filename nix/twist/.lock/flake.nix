@@ -42,6 +42,24 @@
       repo = "avy";
       type = "github";
     };
+    biblio = {
+      flake = false;
+      owner = "cpitclaudel";
+      repo = "biblio.el";
+      type = "github";
+    };
+    biblio-core = {
+      flake = false;
+      owner = "cpitclaudel";
+      repo = "biblio.el";
+      type = "github";
+    };
+    bibtex-completion = {
+      flake = false;
+      owner = "tmalsburg";
+      repo = "helm-bibtex";
+      type = "github";
+    };
     browser-hist = {
       flake = false;
       owner = "agzam";
@@ -69,6 +87,12 @@
       flake = false;
       owner = "cdominik";
       repo = "cdlatex";
+      type = "github";
+    };
+    citeproc = {
+      flake = false;
+      owner = "andras-simonyi";
+      repo = "citeproc-el";
       type = "github";
     };
     closql = {
@@ -653,6 +677,12 @@
       repo = "org-noter";
       type = "github";
     };
+    org-ref = {
+      flake = false;
+      owner = "jkitchin";
+      repo = "org-ref";
+      type = "github";
+    };
     org-super-agenda = {
       flake = false;
       owner = "alphapapa";
@@ -663,6 +693,18 @@
       flake = false;
       owner = "larstvei";
       repo = "ox-gfm";
+      type = "github";
+    };
+    ox-pandoc = {
+      flake = false;
+      owner = "emacsorphanage";
+      repo = "ox-pandoc";
+      type = "github";
+    };
+    parsebib = {
+      flake = false;
+      owner = "joostkremers";
+      repo = "parsebib";
       type = "github";
     };
     pdf-tools = {
@@ -703,6 +745,11 @@
       owner = "tumashu";
       repo = "posframe";
       type = "github";
+    };
+    queue = {
+      flake = false;
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/queue-0.2.tar";
     };
     rainbow-delimiters = {
       flake = false;
@@ -749,6 +796,12 @@
       flake = false;
       owner = "Fuco1";
       repo = "smartparens";
+      type = "github";
+    };
+    string-inflection = {
+      flake = false;
+      owner = "akicho8";
+      repo = "string-inflection";
       type = "github";
     };
     surround = {
@@ -838,6 +891,19 @@
       flake = false;
       owner = "akermu";
       repo = "emacs-libvterm";
+      type = "github";
+    };
+    whisper = {
+      flake = false;
+      owner = "natrys";
+      repo = "whisper.el";
+      type = "github";
+    };
+    whisper-live = {
+      flake = false;
+      owner = "ywatanabe1989";
+      repo = "whisper-live.el";
+      rev = "aca5eacb221b63f42e44b92d68ae84bd7bb9e4fc";
       type = "github";
     };
     with-editor = {
