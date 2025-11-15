@@ -4386,9 +4386,9 @@ repository]] for more information.
 #+begin_src emacs-lisp
 (setup (:package whisper)
   (:nixpkgs whisper-cpp cmake ffmpeg)
-  (:with-map ch/settings-prefix-map
-    (:bind-auto "C->" whisper-run
-                "M->"   whisper-file))
+  (define-keymap :keymap ch/settings-prefix-map
+	"C->" #'whisper-run
+    "M->" #'whisper-file)
   
   (:option whisper-install-directory cache-dir;; (f-dirname (executable-find "whisper-cli"))
            whisper-model "base"
@@ -4407,8 +4407,8 @@ repository]] for more information.
 #+begin_src emacs-lisp
 (setup (:package whisper-live)
   (:load-after whisper)
-  (:with-map ch/settings-prefix-map
-	(:bind-auto ">" whisper-live-run))
+  (define-keymap :keymap ch/settings-prefix-map
+    ">" #'whisper-live-run)
   
   (:option whisper-live-clean-with-llm nil
            whisper-live-anthropic-key (get-secret "ANTHROPIC_API_KEY" :env-var "ANTHROPIC_API_KEY")
