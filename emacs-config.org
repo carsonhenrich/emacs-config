@@ -1977,7 +1977,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
               #'hl-todo-search-and-highlight t)))
 #+end_src
 
-** TODO Syntax Checking and Diagnostics
+** Syntax Checking and Diagnostics - Flymake
 
 Flymake provides a framework for a variety of checks to run and expose errors.
 
@@ -1990,21 +1990,21 @@ Flymake provides a framework for a variety of checks to run and expose errors.
                 "M-p" flymake-goto-prev-error)))
 #+end_src
 
-** TODO Feature: Spell Checking :@spelling:
+** Spell Checking - Jinx :@spelling:
 
-Spell checking configuration with [[https://github.com/minad/jinx?tab=readme-ov-file][minad/jinx: 🪄 Enchanted Spell Checker]] using Hunspell as the
-back-end.
+Spell checking configuration with [[https://github.com/minad/jinx?tab=readme-ov-file][minad/jinx: 🪄 Enchanted Spell Checker]] using
+Hunspell as the back-end.
 
 *Requires configuration of Hunspell on the system.*
 
 #+begin_src emacs-lisp
-  ;; TODO Do we need jinx to support LocalWords? https://github.com/minad/jinx/wiki#make-jinx-read-from-localwords
-  (setup (:package jinx)
-    (:nixpkgs "enchant")
-    (:hook-into text-mode-hook)
-    (define-keymap :keymap global-map
+;; TODO Do we need jinx to support LocalWords? https://github.com/minad/jinx/wiki#make-jinx-read-from-localwords
+(setup (:package jinx)
+  (:nixpkgs "enchant")
+  (:hook-into text-mode-hook)
+  (define-keymap :keymap global-map
   	"M-$"   #'jinx-correct
-      "C-M-$" #'jinx-languages))
+    "C-M-$" #'jinx-languages))
 #+end_src
 
 ** Dictionary Search
@@ -2018,7 +2018,7 @@ server) but that will make offline search possible.
     (:bind-auto "d" #'dictionary-search)))
 #+end_src
 
-** Thesaurus -
+** Thesaurus - Synosaurus
 
 #+begin_src emacs-lisp
 (setup (:package synosaurus popup)
@@ -2032,36 +2032,24 @@ server) but that will make offline search possible.
 		  synosaurus-backend #'synosaurus-backend-wordnet))
 #+end_src
 
-** [[https://github.com/minad/tempel?tab=readme-ov-file][tempel]]
+** Snippets - [[https://github.com/minad/tempel?tab=readme-ov-file][tempel]]
 #+begin_src emacs-lisp
-  ;; Configure Tempel
-  (setup (:package tempel)
-    ;; Require trigger prefix before template name when completing.
-    (setopt tempel-trigger-prefix "<")
-    (define-keymap :keymap global-map
+;; Configure Tempel
+(setup (:package tempel
+				 tempel-collection)
+  ;; Require trigger prefix before template name when completing.
+  (setopt tempel-trigger-prefix "<")
+  (define-keymap :keymap global-map
   	"M-+" #'tempel-complete
-      "M-*" #'tempel-insert)
-    
-    ;; Optionally make the Tempel templates available to Abbrev,
-    ;; either locally or globally. `expand-abbrev' is bound to C-x '.
-    ;; (global-tempel-abbrev-mode)
-    )
-#+end_src
-
-#+begin_src emacs-lisp
-(setup (:package tempel-collection))
-#+end_src
-** [[https://github.com/mkleehammer/surround][Surround]]
-
-#+begin_src emacs-lisp
-  (setup (:package surround)
-    (:require surround)
-    (define-keymap :keymap global-map
-  	 "M-'"  #'surround-keymap))
+    "M-*" #'tempel-insert)
+  
+  ;; Optionally make the Tempel templates available to Abbrev,
+  ;; either locally or globally. `expand-abbrev' is bound to C-x '.
+  ;; (global-tempel-abbrev-mode)
+  )
 #+end_src
 
 ** Code Tools
-
 *** [[https://github.com/federicotdn/verb][verb]]
 #+begin_src emacs-lisp
 (setup (:package verb)
@@ -3308,11 +3296,11 @@ putStrLn "Hello, World!"
 #+end_src
 
 #+begin_src nix 
-  let
-    delimiter = " ";
-    a = "hello";
-    b = "world";
-  in a + delimiter + b
+let
+  delimiter = " ";
+  a = "hello";
+  b = "world";
+in a + delimiter + b
 #+end_src
 
 #+RESULTS:
@@ -3426,7 +3414,7 @@ class Main {
 
 #+begin_src kotlin
 fun main() {
-     print("Hello, World!")
+    print("Hello, World!")
 }
 #+end_src
 
@@ -3669,8 +3657,8 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
     (:bind-auto "m" mu4e))
 
   (:with-mode mu4e-main-mode
-	(:hook writeroom-mode
-	 ))
+	(:hook writeroom-mode))
+  
   (:with-map  mu4e-main-mode-map
     (:bind "s" mu4e-search-edit
            "S" mu4e-search
@@ -4235,11 +4223,11 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
   )
 #+end_src
 
-* TODO Feature: AI Integration :@AI:
+* TODO Feature: AI Integration :@AI:@secrets:
 
 Modern AI integration with gptel and MCP for enhanced development workflow.
 
-** LLM Backend Setup :@secrets:
+** LLM Backend Setup
 
 Configuration for LLM backends (OpenRouter and Ollama).
 
@@ -4292,7 +4280,7 @@ Configuration for LLM backends (OpenRouter and Ollama).
 #+end_src
 
 
-** GPTel - LLM Client :@secrets:
+** GPTel - LLM Client
 
 Simple yet powerful LLM client for Emacs, allowing interaction with LLMs anywhere in Emacs.
 
@@ -4327,7 +4315,7 @@ Simple yet powerful LLM client for Emacs, allowing interaction with LLMs anywher
   )
 #+end_src
 
-** MCP.el - Model Context Protocol Client :@secrets:
+** MCP.el - Model Context Protocol Client
 
 MCP client for Emacs that enables LLM integration with external tools and services.
 
@@ -4380,7 +4368,7 @@ repository]] for more information.
   (:load-after mcp-server-lib)
   )
 #+end_src
-** Aidermacs :@secrets:
+** Aidermacs
 #+begin_src emacs-lisp
 (setup (:package aidermacs)
   (:autoload aidermacs-transient-menu)
@@ -4396,6 +4384,99 @@ repository]] for more information.
   ;; Configuration of aider done at the device/project level through aider configuration files
   )
 #+end_src
+
+** Autocomplete - [[https://github.com/milanglacier/minuet-ai.el][minuet]]
+#+begin_src emacs-lisp
+(defvar openrouter-minuet-options
+  '(:name "OpenRouter"
+		  :end-point "https://openrouter.ai/api/v1/chat/completions"
+		  :api-key "OPENROUTER_API_KEY"
+		  :model "qwen/qwen3-coder:free"
+		  :template (:prompt minuet--default-fim-prompt-function
+							 :suffix minuet--default-fim-suffix-function)
+		  :transform nil
+		  :get-text-fn minuet--openai-fim-get-text-fn
+		  :optional (:provider
+					 '(:sort "throughput")
+					 :max_tokens 64
+					 :top_p 0.9)))
+
+(defvar ollama-minuet-options
+  '(:name "Ollama"
+		  :end-point "http://localhost:11434/v1/completions"
+		  :model "hf.co/bartowski/Qwen2.5-Coder-3B-GGUF:Q4_K_M"                                                                                                             
+		  :api-key "TERM"           ;; an arbitrary non-null environment variable as placeholder.
+		  :template (:prompt minuet--default-fim-prompt-function
+							 :suffix minuet--default-fim-suffix-function)
+		  :transform nil
+		  :get-text-fn minuet--openai-fim-get-text-fn
+		  :optional (:max_tokens 64)))
+
+(setup (:package minuet)
+  (:with-map global-map
+	(:bind-auto "M-<SPC>"   minuet-show-suggestion))
+  (:with-map ch/code-prefix-map
+    (:bind-auto "A"     minuet-auto-suggestion-mode
+				"z"     minuet-show-suggestion 
+				"M-z"   minuet-complete-with-minibuffer 
+				"C-M-z" minuet-configure-provider))
+  (:with-map minuet-active-mode-map
+    ;; These keymaps activate only when a minuet suggestion is displayed in the current buffer
+    (:bind "M-p" minuet-previous-suggestion
+		   "M-n" minuet-next-suggestion
+		   "M-<SPC>" minuet-accept-suggestion
+		   "C-M-<SPC>" minuet-accept-suggestion-line
+		   "M-q" minuet-dismiss-suggestion))
+
+  ;; You can use M-x minuet-configure-provider to interactively configure provider and model
+  (setopt minuet-provider 'openai-fim-compatible
+
+		  minuet-request-timeout 3
+		  minuet-auto-suggestion-throttle-delay 1.5 ;; Increase to reduce costs and avoid rate limits
+		  minuet-auto-suggestion-debounce-delay 0.6 ;; Increase to reduce costs and avoid rate limits
+
+		  minuet-openai-fim-compatible-options openrouter-minuet-options
+		  minuet-openai-options
+		  '(:model "gpt-4.1-mini"
+				   :api-key "OPENAI_API_KEY"
+				   :system (:template minuet-default-system-template
+									  :prompt minuet-default-prompt
+									  :guidelines minuet-default-guidelines
+									  :n-completions-template minuet-default-n-completion-template)
+				   :fewshots minuet-default-fewshots
+				   :chat-input (:template minuet-default-chat-input-template
+										  :language-and-tab minuet--default-chat-input-language-and-tab-function
+										  :context-before-cursor minuet--default-chat-input-before-cursor-function
+										  :context-after-cursor minuet--default-chat-input-after-cursor-function
+										  )
+				   :optional nil)
+		  minuet-claude-options
+		  '(:model "claude-3-5-haiku-20241022"
+				   :end-point "https://api.anthropic.com/v1/messages"
+				   :max_tokens 512
+				   :api-key "ANTHROPIC_API_KEY"
+				   :system (:template minuet-default-system-template
+									  :prompt minuet-default-prompt
+									  :guidelines minuet-default-guidelines
+									  :n-completions-template minuet-default-n-completion-template)
+				   :fewshots minuet-default-fewshots
+				   :chat-input (:template minuet-default-chat-input-template
+										  :language-and-tab minuet--default-chat-input-language-and-tab-function
+										  :context-before-cursor minuet--default-chat-input-before-cursor-function
+										  :context-after-cursor minuet--default-chat-input-after-cursor-function)
+				   :optional nil)
+          ;; I recommend beginning with a small context window size and incrementally
+          ;; expanding it, depending on your local computing power. A context window
+          ;; of 512, serves as an good starting point to estimate your computing
+          ;; power. Once you have a reliable estimate of your local computing power,
+          ;; you should adjust the context window to a larger value.
+          minuet-context-window 512
+          minuet-n-completions 1 ; recommended for Local LLM for resource saving
+		  ))
+#+end_src
+
+
+
 ** [[https://github.com/natrys/whisper.el][whisper]]
 #+begin_src emacs-lisp
 (setup (:package whisper)

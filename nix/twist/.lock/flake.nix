@@ -505,6 +505,12 @@
       repo = "mermaid-mode";
       type = "github";
     };
+    minuet = {
+      flake = false;
+      owner = "milanglacier";
+      repo = "minuet-ai.el";
+      type = "github";
+    };
     mixed-pitch = {
       flake = false;
       owner = "jabranham";
@@ -749,12 +755,6 @@
       flake = false;
       owner = "Fuco1";
       repo = "smartparens";
-      type = "github";
-    };
-    surround = {
-      flake = false;
-      owner = "mkleehammer";
-      repo = "surround";
       type = "github";
     };
     svg-lib = {

@@ -1344,6 +1344,22 @@
         "type": "github"
       }
     },
+    "minuet": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1760552042,
+        "narHash": "sha256-dfopEw6jztrFPWjbu0DZM7NWH4AlX7rIf09f1YcKA64=",
+        "owner": "milanglacier",
+        "repo": "minuet-ai.el",
+        "rev": "6d48b96f09ce3418971cd3ae8ff083b47e440047",
+        "type": "github"
+      },
+      "original": {
+        "owner": "milanglacier",
+        "repo": "minuet-ai.el",
+        "type": "github"
+      }
+    },
     "mixed-pitch": {
       "flake": false,
       "locked": {
@@ -2016,6 +2032,7 @@
         "mcp": "mcp",
         "mcp-server-lib": "mcp-server-lib",
         "mermaid-mode": "mermaid-mode",
+        "minuet": "minuet",
         "mixed-pitch": "mixed-pitch",
         "mpv": "mpv",
         "mu4e": "mu4e",
@@ -2058,7 +2075,6 @@
         "setup": "setup",
         "shrink-path": "shrink-path",
         "smartparens": "smartparens",
-        "surround": "surround",
         "svg-lib": "svg-lib",
         "synosaurus": "synosaurus",
         "tablist": "tablist",
@@ -2160,22 +2176,6 @@
       "original": {
         "owner": "Fuco1",
         "repo": "smartparens",
-        "type": "github"
-      }
-    },
-    "surround": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1753420299,
-        "narHash": "sha256-ERPJlTspgAr74fl64Jn548uNKixJ8ockxY4vc72FIG4=",
-        "owner": "mkleehammer",
-        "repo": "surround",
-        "rev": "6807bf69be1591a419a009adf8a5071b1cdcc76e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mkleehammer",
-        "repo": "surround",
         "type": "github"
       }
     },
