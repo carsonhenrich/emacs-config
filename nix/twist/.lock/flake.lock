@@ -107,54 +107,6 @@
         "type": "github"
       }
     },
-    "biblio": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1755007698,
-        "narHash": "sha256-3SK7Uls8p3oysopN60rai9auUZnceIVLvm8Zhj8mW/Y=",
-        "owner": "cpitclaudel",
-        "repo": "biblio.el",
-        "rev": "bb9d6b4b962fb2a4e965d27888268b66d868766b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "cpitclaudel",
-        "repo": "biblio.el",
-        "type": "github"
-      }
-    },
-    "biblio-core": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1755007698,
-        "narHash": "sha256-3SK7Uls8p3oysopN60rai9auUZnceIVLvm8Zhj8mW/Y=",
-        "owner": "cpitclaudel",
-        "repo": "biblio.el",
-        "rev": "bb9d6b4b962fb2a4e965d27888268b66d868766b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "cpitclaudel",
-        "repo": "biblio.el",
-        "type": "github"
-      }
-    },
-    "bibtex-completion": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1731742005,
-        "narHash": "sha256-57TDV/TQVS7TMOILB5jOeU/9jETo10dtJqH3xkmoDeE=",
-        "owner": "tmalsburg",
-        "repo": "helm-bibtex",
-        "rev": "6064e8625b2958f34d6d40312903a85c173b5261",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tmalsburg",
-        "repo": "helm-bibtex",
-        "type": "github"
-      }
-    },
     "browser-hist": {
       "flake": false,
       "locked": {
@@ -229,22 +181,6 @@
       "original": {
         "owner": "cdominik",
         "repo": "cdlatex",
-        "type": "github"
-      }
-    },
-    "citeproc": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1762154200,
-        "narHash": "sha256-OSpoHph99Vk7TmMOi33Ze3snPTO567ugQOV92IWA3bk=",
-        "owner": "andras-simonyi",
-        "repo": "citeproc-el",
-        "rev": "a3d62ab8e40a75fcfc6e4c0c107e3137b4db6db8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "andras-simonyi",
-        "repo": "citeproc-el",
         "type": "github"
       }
     },
@@ -1806,22 +1742,6 @@
         "type": "github"
       }
     },
-    "org-ref": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1761169511,
-        "narHash": "sha256-4J/jB21Afpl048YOJ3HH+l+rkMYXFvuFtF42FSIYlv4=",
-        "owner": "jkitchin",
-        "repo": "org-ref",
-        "rev": "34e484eb78709f8875f8164fa49c701947a80c17",
-        "type": "github"
-      },
-      "original": {
-        "owner": "jkitchin",
-        "repo": "org-ref",
-        "type": "github"
-      }
-    },
     "org-super-agenda": {
       "flake": false,
       "locked": {
@@ -1851,38 +1771,6 @@
       "original": {
         "owner": "larstvei",
         "repo": "ox-gfm",
-        "type": "github"
-      }
-    },
-    "ox-pandoc": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1745485728,
-        "narHash": "sha256-ApOjCgcf4aFXszwIgs+RbNVNqaMZ6wFv+aQn0H4MJbY=",
-        "owner": "emacsorphanage",
-        "repo": "ox-pandoc",
-        "rev": "5766c70b6db5a553829ccdcf52fcf3c6244e443d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "emacsorphanage",
-        "repo": "ox-pandoc",
-        "type": "github"
-      }
-    },
-    "parsebib": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1758538819,
-        "narHash": "sha256-Jut48x3dCmLne17C6+xJFIr4lO49a/SVHVcUmUMLH4M=",
-        "owner": "joostkremers",
-        "repo": "parsebib",
-        "rev": "4a9df6f1b4f37bbf4f8712eac99c8a25698f1c0e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "joostkremers",
-        "repo": "parsebib",
         "type": "github"
       }
     },
@@ -1992,19 +1880,6 @@
         "type": "github"
       }
     },
-    "queue": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1711878711,
-        "narHash": "sha256-l1a18KhqXRtir2NSDVEY4yWGoUl97Vo9CvD1T9Jpw/Q=",
-        "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/queue-0.2.tar"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://elpa.gnu.org/packages/queue-0.2.tar"
-      }
-    },
     "rainbow-delimiters": {
       "flake": false,
       "locked": {
@@ -2062,15 +1937,11 @@
         "async": "async",
         "auctex": "auctex",
         "avy": "avy",
-        "biblio": "biblio",
-        "biblio-core": "biblio-core",
-        "bibtex-completion": "bibtex-completion",
         "browser-hist": "browser-hist",
         "calibredb": "calibredb",
         "cape": "cape",
         "catppuccin-theme": "catppuccin-theme",
         "cdlatex": "cdlatex",
-        "citeproc": "citeproc",
         "closql": "closql",
         "compat": "compat",
         "cond-let": "cond-let",
@@ -2170,11 +2041,8 @@
         "org-msg": "org-msg",
         "org-nix-shell": "org-nix-shell",
         "org-noter": "org-noter",
-        "org-ref": "org-ref",
         "org-super-agenda": "org-super-agenda",
         "ox-gfm": "ox-gfm",
-        "ox-pandoc": "ox-pandoc",
-        "parsebib": "parsebib",
         "pdf-tools": "pdf-tools",
         "persist": "persist",
         "plantuml-mode": "plantuml-mode",
@@ -2182,7 +2050,6 @@
         "popon": "popon",
         "popup": "popup",
         "posframe": "posframe",
-        "queue": "queue",
         "rainbow-delimiters": "rainbow-delimiters",
         "repl-toggle": "repl-toggle",
         "request": "request",
@@ -2191,9 +2058,9 @@
         "setup": "setup",
         "shrink-path": "shrink-path",
         "smartparens": "smartparens",
-        "string-inflection": "string-inflection",
         "surround": "surround",
         "svg-lib": "svg-lib",
+        "synosaurus": "synosaurus",
         "tablist": "tablist",
         "taxy": "taxy",
         "taxy-magit-section": "taxy-magit-section",
@@ -2296,22 +2163,6 @@
         "type": "github"
       }
     },
-    "string-inflection": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1763116921,
-        "narHash": "sha256-kSvDB+IgdAZpmqd3SfdyFz8anqe6KOahQa/t9F1POGY=",
-        "owner": "akicho8",
-        "repo": "string-inflection",
-        "rev": "4a2f87d7b47f5efe702a78f8a40a98df36eeba13",
-        "type": "github"
-      },
-      "original": {
-        "owner": "akicho8",
-        "repo": "string-inflection",
-        "type": "github"
-      }
-    },
     "surround": {
       "flake": false,
       "locked": {
@@ -2341,6 +2192,22 @@
       "original": {
         "owner": "rougier",
         "repo": "svg-lib",
+        "type": "github"
+      }
+    },
+    "synosaurus": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1736801828,
+        "narHash": "sha256-vwhZhvVesnZwaHjzSF+WElOhgMlNjridUTlHtcVYc5A=",
+        "owner": "hpdeifel",
+        "repo": "synosaurus",
+        "rev": "690755ce88a50e65ab0441ce9aabe6341aae3964",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hpdeifel",
+        "repo": "synosaurus",
         "type": "github"
       }
     },

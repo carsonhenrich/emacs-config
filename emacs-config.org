@@ -2018,6 +2018,15 @@ server) but that will make offline search possible.
     (:bind-auto "d" #'dictionary-search)))
 #+end_src
 
+** Thesaurus -
+
+#+begin_src emacs-lisp
+(setup (:package synosaurus popup)
+  (:nixpkgs "wordnet")
+  (setopt synosaurus-choose-method 'popup
+		  synosaurus-backend #'synosaurus-backend-wordnet))
+#+end_src
+
 ** [[https://github.com/minad/tempel?tab=readme-ov-file][tempel]]
 #+begin_src emacs-lisp
   ;; Configure Tempel
