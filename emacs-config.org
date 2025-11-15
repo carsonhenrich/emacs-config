@@ -2023,6 +2023,11 @@ server) but that will make offline search possible.
 #+begin_src emacs-lisp
 (setup (:package synosaurus popup)
   (:nixpkgs "wordnet")
+  (define-keymap :keymap ch/search-prefix-map
+	"t" #'synosaurus-lookup
+	"C-t" #'synosaurus-choose-and-insert
+	"M-t" #'synosaurus-choose-and-replace
+	)
   (setopt synosaurus-choose-method 'popup
 		  synosaurus-backend #'synosaurus-backend-wordnet))
 #+end_src
