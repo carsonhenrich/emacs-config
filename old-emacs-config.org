@@ -1548,40 +1548,6 @@ I use [[https://www.passwordstore.org/][pass]] as my password manager, which com
 		   fabric-gpt.el--patterns-subdirectory "/data/patterns")
   )
 #+end_src
-***** [[https://github.com/natrys/whisper.el][whisper]]
-#+begin_src emacs-lisp
-(setup (:package whisper)
-  (:nixpkgs whisper-cpp cmake ffmpeg)
-  (:with-map ch/settings-prefix-map
-    (:bind-auto ">" whisper-run
-                "M->"   whisper-file))
-  
-  (:option whisper-install-directory cache-dir;; (f-dirname (executable-find "whisper-cli"))
-           whisper-model "base"
-           whisper-language "en"
-           whisper-translate nil
-           whisper-insert-text-at-point nil
-           whisper-quantize nil
-           whisper-install-whispercpp t
-           whisper-return-cursor-to-start t
-           whisper-language "en"
-           whisper-show-progress-in-mode-line t
-           whisper-use-threads (/ (num-processors) 2) ;; Allow use of half the number of cores I've got
-           ))
-#+end_src
-***** [[https://github.com/ywatanabe1989/emacs-whisper-live][whisper-live]]
-#+begin_src emacs-lisp
-(setup (:package whisper-live)
-  (:load-after whisper)
-  (:with-map ch/settings-prefix-map
-	(:bind-auto "C->" whisper-live-run))
-  
-  (:option whisper-live-clean-with-llm nil
-           whisper-live-anthropic-key (getenv "ANTHROPIC_API_KEY")
-           whisper-live-anthropic-engine "claude-3-5-haiku-20241022"
-           whisper-live-llm-prompt "Clean up the following raw text transcribed from audio. Fix minor errors to produce natural language output. As long as meaning is remained, you can revise as a English native speaker. Respond with only the corrected text and NEVER INCLUDE YOUR COMMENTS. Now, the raw transcription is as follows: \n" ; Optional: will precede the raw transcription to construct full prompt
-           ))
-#+end_src
 ***** [[https://github.com/milanglacier/minuet-ai.el][minuet]]
 #+begin_src emacs-lisp
 (setup (:package minuet)
