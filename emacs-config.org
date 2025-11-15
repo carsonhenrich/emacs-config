@@ -2982,6 +2982,21 @@ as follows:
   )
 #+end_src
 
+**** TODO [[https://github.com/jkitchin/org-ref][org-ref]] :ARCHIVE:
+:LOGBOOK:
+- Note taken on [2025-11-14 Fri 20:50] \\
+  Currently won't build
+:END:
+#+begin_src emacs-lisp
+(setup (:package org-ref)
+  (define-keymap :keymap org-mode-map
+	"C-c ]" #'org-ref-insert-link)
+  (add-to-list 'org-ref-default-bibliography calibredb-ref-default-bibliography)
+  (setopt calibredb-ref-default-bibliography "~/Desktop/catalog.bib"
+		  org-ref-get-pdf-filename-function 'org-ref-get-mendeley-filename)
+  )
+#+end_src
+
 * TODO Major Modes
 
 Configuration that applies exclusively to some type(s) of buffers.
