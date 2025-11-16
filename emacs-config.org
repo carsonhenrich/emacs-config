@@ -4029,8 +4029,9 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
       "The base template used by task templates"
       (concat "* TODO %a :MAIL:\n"
               ":PROPERTIES:\n"
-              ":FROM: %:from\n"
-              ":TO:   %:to\n"
+			  ":CREATED: %U"
+              ":FROM:    %:from\n"
+              ":TO:      %:to\n"
               ":END:"))
 
     (:with-hook org-store-link-functions
