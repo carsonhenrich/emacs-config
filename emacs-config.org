@@ -3604,6 +3604,17 @@ graph LR
     C --> D
 #+end_src
 
+*** CSV/TSV
+#+begin_src emacs-lisp
+(setup (:package csv-mode)
+  (:match-file "*.csv"
+			   "*.tsv")
+  (:org-babel-lang nil "csv" "tsv")
+  (:hook csv-align-mode
+		 csv-header-line)
+  )
+#+end_src
+
 *** Archives
 #+begin_src emacs-lisp
 (setup arc-mode

@@ -57,7 +57,7 @@
     cape = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/cape-2.2.tar";
+      url = "https://elpa.gnu.org/packages/cape-2.3.tar";
     };
     catppuccin-theme = {
       flake = false;
@@ -92,7 +92,7 @@
     consult = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/consult-2.9.tar";
+      url = "https://elpa.gnu.org/packages/consult-3.0.tar";
     };
     consult-eglot = {
       flake = false;
@@ -133,12 +133,17 @@
     corfu = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/corfu-2.4.tar";
+      url = "https://elpa.gnu.org/packages/corfu-2.5.tar";
     };
     corfu-terminal = {
       flake = false;
       type = "git";
       url = "https://codeberg.org/akib/emacs-corfu-terminal";
+    };
+    csv-mode = {
+      flake = false;
+      type = "tarball";
+      url = "https://elpa.gnu.org/packages/csv-mode-1.27.tar";
     };
     dape = {
       flake = false;
@@ -479,7 +484,7 @@
     marginalia = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/marginalia-2.4.tar";
+      url = "https://elpa.gnu.org/packages/marginalia-2.5.tar";
     };
     markdown-mode = {
       flake = false;
@@ -792,7 +797,7 @@
     tempel = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/tempel-1.7.tar";
+      url = "https://elpa.gnu.org/packages/tempel-1.8.tar";
     };
     tempel-collection = {
       flake = false;
@@ -833,7 +838,7 @@
     vertico = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/vertico-2.5.tar";
+      url = "https://elpa.gnu.org/packages/vertico-2.6.tar";
     };
     visual-fill-column = {
       flake = false;
