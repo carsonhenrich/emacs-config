@@ -4413,6 +4413,7 @@ repository]] for more information.
 					 :max_tokens 64
 					 :top_p 0.9)))
 
+
 (defvar ollama-minuet-options
   '(:name "Ollama"
 		  :end-point "http://localhost:11434/v1/completions"
@@ -4425,28 +4426,33 @@ repository]] for more information.
 		  :optional (:max_tokens 64)))
 
 (setup (:package minuet)
-  (:with-map global-map
-	(:bind-auto "M-<SPC>"   minuet-show-suggestion))
-  (:with-map ch/code-prefix-map
-    (:bind-auto "A"     minuet-auto-suggestion-mode
-				"z"     minuet-show-suggestion 
-				"M-z"   minuet-complete-with-minibuffer 
-				"C-M-z" minuet-configure-provider))
+  (define-keymap :keymap global-map
+	"M-<SPC>"   #'minuet-show-suggestion
+	)
+  (define-keymap :keymap ch/code-prefix-map
+     "A"     #'minuet-auto-suggestion-mode
+	 "z"     #'minuet-show-suggestion 
+	 "M-z"   #'minuet-complete-with-minibuffer 
+	 "C-M-z" #'minuet-configure-provider
+	 )
   (:with-map minuet-active-mode-map
-    ;; These keymaps activate only when a minuet suggestion is displayed in the current buffer
-    (:bind "M-p" minuet-previous-suggestion
-		   "M-n" minuet-next-suggestion
-		   "M-<SPC>" minuet-accept-suggestion
-		   "C-M-<SPC>" minuet-accept-suggestion-line
-		   "M-q" minuet-dismiss-suggestion))
+	(:bind
+     ;; These keymaps activate only when a minuet suggestion is displayed in the current buffer
+     "M-p" #'minuet-previous-suggestion
+	 "M-n" #'minuet-next-suggestion
+	 "M-<SPC>" #'minuet-accept-suggestion
+	 "C-M-<SPC>" #'minuet-accept-suggestion-line
+	 "M-q" #'minuet-dismiss-suggestion
+	 ))
+
+  
 
   ;; You can use M-x minuet-configure-provider to interactively configure provider and model
   (setopt minuet-provider 'openai-fim-compatible
-
 		  minuet-request-timeout 3
-		  minuet-auto-suggestion-throttle-delay 1.5 ;; Increase to reduce costs and avoid rate limits
-		  minuet-auto-suggestion-debounce-delay 0.6 ;; Increase to reduce costs and avoid rate limits
-
+		  ;; Increase to reduce costs and avoid rate limits
+		  minuet-auto-suggestion-throttle-delay 1.5 
+		  minuet-auto-suggestion-debounce-delay 0.6
 		  minuet-openai-fim-compatible-options openrouter-minuet-options
 		  minuet-openai-options
 		  '(:model "gpt-4.1-mini"
@@ -4482,8 +4488,8 @@ repository]] for more information.
           ;; of 512, serves as an good starting point to estimate your computing
           ;; power. Once you have a reliable estimate of your local computing power,
           ;; you should adjust the context window to a larger value.
-          minuet-context-window 512
-          minuet-n-completions 1 ; recommended for Local LLM for resource saving
+          minuet-context-window 4096
+          ;; minuet-n-completions 1 ;recommended for Local LLM for resource saving
 		  ))
 #+end_src
 
