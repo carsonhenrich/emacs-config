@@ -55,6 +55,12 @@ in
     path = inputs.nongnu-elpa.outPath + "/elpa-packages";
     exclude = getFromArchive;
   }
+  {
+    name = "jcs-elpa";
+    type = "melpa";
+    path = inputs.jcs-elpa.outPath + "/recipes";
+    exclude = getFromArchive;
+  }
 
   {
     name = "gnu-archive";

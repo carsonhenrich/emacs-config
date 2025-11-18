@@ -139,6 +139,22 @@
         "type": "github"
       }
     },
+    "jcs-elpa": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1763492694,
+        "narHash": "sha256-caXrWwuvHWApXSsnXU/X/nfaCdSVdhFK3KasCVoKpXg=",
+        "owner": "jcs-emacs",
+        "repo": "jcs-elpa",
+        "rev": "da091fec36ca6108673d75dc21ebd7a252bd7df1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jcs-emacs",
+        "repo": "jcs-elpa",
+        "type": "github"
+      }
+    },
     "melpa": {
       "flake": false,
       "locked": {
@@ -238,6 +254,7 @@
         "gnu-elpa": "gnu-elpa",
         "gnu-elpa-archive": "gnu-elpa-archive",
         "home-manager": "home-manager",
+        "jcs-elpa": "jcs-elpa",
         "melpa": "melpa",
         "nixpkgs": "nixpkgs",
         "nongnu-elpa": "nongnu-elpa",

@@ -529,7 +529,8 @@ from.
     "p" #'list-packages)
   (setopt package-archives '(("gnu"    . "https://elpa.gnu.org/packages/")
                              ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-                             ("melpa"  . "https://melpa.org/packages/")))
+                             ("melpa"  . "https://melpa.org/packages/")
+							 ("jcs-elpa" . "https://jcs-emacs.github.io/jcs-elpa/packages/")))
   )
 #+end_src
 ** User Interface
@@ -577,6 +578,15 @@ interaction with emacs.
     ;; Store customizations in a separate file
     (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
     (load custom-file t)))
+
+(setup (:package stripe-buffer))
+
+(defun toggle-hide-cursor ()
+  (interactive)
+  (setq-local cursor-type (not cursor-type)))
+
+(define-keymap :keymap ch/settings-prefix-map
+  "|" #'toggle-hide-cursor)
 #+end_src
 *** [[https://github.com/Wilfred/helpful][Helpful]]
 #+begin_src emacs-lisp
@@ -1637,6 +1647,7 @@ my file explorer is too good to give up.
 #+begin_src emacs-lisp
 (setup (:package dirvish)
   (:also-load dirvish-emerge dirvish-side dirvish-peek)
+  (:hook toggle-hide-cursor)
   ;; Dependencies https://github.com/alexluigit/dirvish/blob/main/docs/CUSTOMIZING.org#install-dependencies-for-an-enhanced-preview-experience
   (:nixpkgs "vips" "epub-thumbnailer" "ffmpegthumbnailer" "mediainfo" "imagemagick" "p7zip" "poppler")
   (define-keymap :keymap global-map "C-c f" #'dirvish-side)
@@ -1903,6 +1914,8 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 #+begin_src emacs-lisp
 (setup (:package elfeed)
   (:autoload elfeed)
+  (:with-mode elfeed-search-mode
+	(:hook toggle-hide-cursor))
   (:with-mode elfeed-show-mode
 	(:local-set writeroom-width 120)
      (:hook writeroom-mode
@@ -2367,7 +2380,9 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
     (:require org-protocol
               ol-man)
 	(:hook writeroom-mode
-		   ch/fix-org-block-background)
+		   ch/fix-org-block-background
+		   stripe-table-mode
+		   )
     (:autoload org-store-link org-agenda org-capture)
     (define-keymap :keymap global-map
        "C-c l" #'org-store-link
@@ -3462,7 +3477,8 @@ fn main(){
 **** Java
 #+begin_src emacs-lisp
 (setup java-mode
-  (:nixpkgs "jdk23" "jdt-language-server" )
+  (:nixpkgs "javaPackages.compiler.openjdk25"
+			"jdt-language-server" )
   (:org-babel-lang java "java")
   (:eglot-server "jdtls" :initializationOptions
                  (:bundles ["/PATH/TO/java-debug/com.microsoft.java.debug.plugin/target/com.microsoft.java.debug.plugin-VERSION.jar"])))
@@ -3687,13 +3703,18 @@ graph LR
 
 *** CSV/TSV
 #+begin_src emacs-lisp
-(setup (:package csv-mode)
+(setup (:package csv-mode
+				 rainbow-csv)
   (:match-file "*.csv"
 			   "*.tsv")
   (:org-babel-lang nil "csv" "tsv")
   (:hook csv-align-mode
-		 csv-header-line)
+		 csv-header-line
+		 rainbow-csv-mode
+		 stripe-listify-buffer
+		)
   )
+
 #+end_src
 
 *** Archives
@@ -3835,6 +3856,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
 
 (setup mu4e-headers
   (:unbind "C-<tab>")
+  (:hook toggle-hide-cursor)
   (:with-map mu4e-headers-mode-map
     (:bind "s" mu4e-search-edit
            "S" mu4e-search

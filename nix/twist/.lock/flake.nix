@@ -715,6 +715,12 @@
       repo = "posframe";
       type = "github";
     };
+    rainbow-csv = {
+      flake = false;
+      owner = "emacs-vs";
+      repo = "rainbow-csv";
+      type = "github";
+    };
     rainbow-delimiters = {
       flake = false;
       owner = "Fanael";
@@ -760,6 +766,12 @@
       flake = false;
       owner = "Fuco1";
       repo = "smartparens";
+      type = "github";
+    };
+    stripe-buffer = {
+      flake = false;
+      owner = "sabof";
+      repo = "stripe-buffer";
       type = "github";
     };
     svg-lib = {

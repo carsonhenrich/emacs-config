@@ -1909,6 +1909,22 @@
         "type": "github"
       }
     },
+    "rainbow-csv": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1762826336,
+        "narHash": "sha256-HptfiyMN7PvMnkx9AJ3gA165RHIYLInDhFwB79wA7QI=",
+        "owner": "emacs-vs",
+        "repo": "rainbow-csv",
+        "rev": "72b926888f902145b77d0a6cb3e0ff2bfe48b81c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emacs-vs",
+        "repo": "rainbow-csv",
+        "type": "github"
+      }
+    },
     "rainbow-delimiters": {
       "flake": false,
       "locked": {
@@ -2081,6 +2097,7 @@
         "popon": "popon",
         "popup": "popup",
         "posframe": "posframe",
+        "rainbow-csv": "rainbow-csv",
         "rainbow-delimiters": "rainbow-delimiters",
         "repl-toggle": "repl-toggle",
         "request": "request",
@@ -2089,6 +2106,7 @@
         "setup": "setup",
         "shrink-path": "shrink-path",
         "smartparens": "smartparens",
+        "stripe-buffer": "stripe-buffer",
         "svg-lib": "svg-lib",
         "synosaurus": "synosaurus",
         "tablist": "tablist",
@@ -2190,6 +2208,22 @@
       "original": {
         "owner": "Fuco1",
         "repo": "smartparens",
+        "type": "github"
+      }
+    },
+    "stripe-buffer": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1418051309,
+        "narHash": "sha256-XX0AlUZ2WZlMJjjaAGtu4YJbXQqVrebTapw1Lg6Uqjc=",
+        "owner": "sabof",
+        "repo": "stripe-buffer",
+        "rev": "c252080f55cb78c951b19ebab9687f6d00237baf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sabof",
+        "repo": "stripe-buffer",
         "type": "github"
       }
     },
