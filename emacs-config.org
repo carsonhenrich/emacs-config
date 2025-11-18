@@ -1720,11 +1720,6 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 [[Media Modes]] for supporting different document types.
 
 #+begin_src emacs-lisp
-(defun consult-rga-calibre (&optional initial)
-  (interactive "P")
-  (let* ((default-directory calibredb-root-dir))
-		 (consult-omni-ripgrep-all initial "Calibre Search: ")))
-
 (setup (:package calibredb)
   (:load-after org)
   (:with-map calibredb-search-mode-map
@@ -1733,16 +1728,25 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
     (:bind-auto "c" calibredb))
   (setopt calibredb-size-show t
           calibredb-format-nerd-icons t
+		  calibredb-fetch-covers "yes"
+		  calibredb-show-results t
+		  calibredb-preferred-format "epub"
+		  calibredb-favorite-keyword "*Favorite"
+		  calibredb-download-dir (or (getenv "XDG_DOWNLOAD_DIR") "~/Downloads")
+		  calibredb-opds-download-dir calibredb-download-dir
+		  calibredb-device-dir "/run/media/carsonhenrich/KOBOeReader/Calibre/"
           calibredb-root-dir "~/Documents/Calibre_Library"
           calibredb-db-dir (expand-file-name "metadata.db" calibredb-root-dir) ;; for folder driver metadata: it should be .metadata.calibre
           calibredb-search-page-max-rows 100
           calibredb-id-width 4
-          calibredb-format-width 0
-          calibredb-tag-width  30
+          calibredb-format-width 10
+          calibredb-tag-width  50
           calibredb-title-width  50
           calibredb-author-width 20
           calibredb-comment-width 0
           calibredb-date-width 10
+		  calibredb-consult-ripgrep-all-args
+		  "rga --null --line-buffered --color=never --max-columns=1000 --path-separator /\  --smart-case --no-heading --with-filename --line-number"
           calibredb-virtual-library-alist
           `(("School" ."Classes"))
           calibredb-library-alist
@@ -1766,11 +1770,59 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
   ;; (add-to-list 'org-ref-default-bibliography calibredb-ref-default-bibliography)
   ;; (setq org-ref-get-pdf-filename-function 'org-ref-get-mendeley-filename))
   )
+(defun calibredb-consult-group (cand transform)
+  (let ((parts (split-string cand "\0")))
+		(if transform (concat (cadr parts))
+		  (car parts))))
+  
+(defun calibredb-consult-ripgrep-all (&optional dir initial)
+  "Search with `rga` for files in DIR where the content matches a regexp.
+  The initial input is given by the INITIAL argument. See `consult-grep`
+  for more details.
+  PS: Currently only supports going to direct page with pdf"
+  (interactive "P")
+  (if (fboundp 'consult--grep)
+      (pcase-let* ((`(,prompt ,paths ,dir) (consult--directory-prompt "Search Calibredb: " (or dir calibredb-root-dir)))
+                   (default-directory dir)
+                   (builder (funcall #'calibredb-consult--ripgrep-all-make-builder paths))
+                   (consult-preview-key nil))
+        (consult--read
+         (consult--process-collection builder
+           (consult--grep-format builder)
+           :file-handler t) ;; allow tramp
+         :prompt prompt
+         :lookup (lambda (selected candidates &rest _)
+                   (let* ((result selected)
+						  (parts (split-string result "\0"))
+                          (file-name (car parts))
+						  (parts (split-string (cadr parts) ":"))
+                          (page (when (string-match "Page \\([0-9]+\\)" (nth 1 parts))
+                                  (match-string 1 (nth 1 parts)))))
+                     (find-file file-name)
+                     (when page
+                       (cond
+                        ((memq major-mode '(doc-view-mode pdf-view-mode))
+                         (if (eq major-mode 'doc-view-mode)
+                             (doc-view-goto-page (string-to-number page))
+                           (pdf-view-goto-page (string-to-number page))))
+                        (t ;; workaround, after find-file, the pdf is not yet opened, major-mode is still the old one
+                         (require 'eaf)
+                         (when-let* ((buffer (eaf-interleave--find-buffer (expand-file-name file-name))))
+                           (switch-to-buffer buffer)
+                           (eaf-interleave--display-buffer buffer)
+                           (eaf-interleave--pdf-viewer-goto-page (expand-file-name file-name) (string-to-number page))))))))
+         :state (consult--grep-state)
+         :initial initial
+         :require-match t
+         :category 'consult-grep
+         :group #'calibredb-consult-group
+         :history '(:input consult--grep-history)
+         :sort nil))))
 
 (setup calibredb-consult
   (:with-map ch/search-prefix-map
     (:bind-auto "c" calibredb-consult-read
-                "C-c" consult-rga-calibre)))
+                "C-c" calibredb-consult-ripgrep-all)))
 #+end_src
 *** Terminals
 :LOGBOOK:
@@ -1841,7 +1893,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
      emms-volume-mpv-method 'smart
      emms-show-format ": %s"
      emms-mode-line-format ": %s"
-     emms-source-file-default-directory (or (getenv "XDG-MUSIC-DIR") "~/Music")
+     emms-source-file-default-directory (or (getenv "XDG_MUSIC_DIR") "~/Music")
      (emms-mode-line-mode)
      )
   (setup (:package org-emms))
@@ -1920,7 +1972,6 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
       "C-c C-f" #'elfeed-tube-mpv-follow-mode
       "C-c C-w" #'elfeed-tube-mpv-where)))
 #+end_src
-
 * TODO Editing Tools
 ** TODO [[https://github.com/Fuco1/smartparens][smartparens]]
 :LOGBOOK:
@@ -2353,11 +2404,11 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
     
     (:with-map org-mode-map
       (:unbind "C-," "C-'")
-      (:bind "M-j" org-next-visible-heading
-             "M-k" org-previous-visible-heading
+      (:bind "M-n" org-next-visible-heading
+             "M-p" org-previous-visible-heading
              "C-c M-h" outline-up-heading
-             "C-c M-j" org-next-visible-heading
-             "C-c M-k" org-previous-visible-heading
+             "C-c M-n" org-next-visible-heading
+             "C-c M-p" org-previous-visible-heading
              "C-c C-a" org-attach
              "C-c C-q" org-set-tags-command
              "C-c C-z" org-add-note
@@ -2403,26 +2454,29 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
     (defvar-keymap org-mode-element-repeat-map
       :doc "Element Navigation"
       :repeat t
-      "^"   #'org-up-element
-      "_"   #'org-down-element
-      "C-^" #'org-up-element
-      "C-_" #'org-down-element)
+	  "<tab>" #'org-cycle
+	  "<backtab>" #'org-shifttab
+      "^"     #'org-up-element
+      "_"     #'org-down-element
+      "C-^"   #'org-up-element
+      "C-_"   #'org-down-element)
 
     (defvar-keymap org-mode-heading-repeat-map
       :doc "Header Navigation"
       :repeat t
+	  "<tab>" #'org-cycle
+	  "<backtab>" #'org-shifttab
       "u" #'outline-up-heading
       "n" #'org-next-visible-heading
-      "p" #'org-previous-visible-heading
-      "C-u" #'outline-up-heading
-      "C-n" #'org-next-visible-heading
-      "C-p" #'org-previous-visible-heading)
+      "p" #'org-previous-visible-heading)
 
     ;; Autosave org files as often as possible
     (:with-hook auto-save-hook (:hook org-save-all-org-buffers))
     (:with-hook org-after-refile-insert (:hook save-buffer))
     (:with-function org-save-all-org-buffers
       (:hook-into org-clock-in-hook org-clock-out-hook))
+
+	(:when-loaded (org-clock-persistence-insinuate))
 
 	;; Must have xdg-freedesktop-sounds installed system-wide
 	(setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga")
@@ -2442,7 +2496,7 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
             ;; Massively slows down preview 
             org-startup-with-latex-preview nil
             org-startup-with-inline-images nil
-            
+            org-clock-persist t
             org-startup-indented t
             org-startup-folded 'show2levels
             org-hide-emphasis-markers t
@@ -2918,6 +2972,33 @@ as follows:
     (:hook org-download-enable)))
 #+end_src
 
+**** Consult Capture
+#+begin_src emacs-lisp
+(defun consult-org-capture-target (scope)
+  "Choose a capture target interactively.
+This function returns a value suitable for use as the `target'
+entry of `org-capture-templates'.  SCOPE is as in `org-map-entries'."
+  (list 'function
+        (lambda ()
+          (set-buffer (save-window-excursion
+                        (consult-org-heading nil scope)
+                        (current-buffer))))))
+
+
+(add-to-list 'org-capture-templates
+             `("c" "Consult..."
+				entry ,(consult-org-capture-target 'agenda)
+                "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
+				:empty-lines 1
+			   :kill-buffer t))
+
+(defun consult-org-capture ()
+  (interactive)
+  (org-capture nil "c"))
+
+(define-keymap :keymap global-map
+  "C-c C" #'consult-org-capture)
+#+end_src
 
 **** [[https://github.com/mclear-tools/consult-notes][consult-notes]]
 
@@ -2954,22 +3035,22 @@ as follows:
   (:with-map  ch/notes-prefix-map
     (:bind-auto "s" org-noter))
   (:with-mode pdf-view-mode
-    (:bind "C-c C-n" #'org-noter
+    (:bind "C-c C-;" #'org-noter
            "C-c C-t" #'org-noter-create-skeleton
            "C-c C-i" #'org-noter-insert-note
            "C-c M-i" #'org-noter-insert-precise-note
            "C-c C-;" #'org-noter-sync-current-page-or-chapter
-           "C-c C-j" #'org-noter-sync-next-page-or-chapter
-           "C-c C-k" #'org-noter-sync-prev-page-or-chapter
+           "C-c C-n" #'org-noter-sync-next-page-or-chapter
+           "C-c C-p" #'org-noter-sync-prev-page-or-chapter
            "C-c C-q" #'org-noter-kill-session))
   (:with-map nov-mode-map
-    (:bind "C-c C-n" #'org-noter
+    (:bind "C-c C-;" #'org-noter
            "C-c C-t" #'org-noter-create-skeleton
            "C-c C-i" #'org-noter-insert-note
            "C-c M-i" #'org-noter-insert-precise-note
            "C-c C-;" #'org-noter-sync-current-page-or-chapter
-           "C-c C-j" #'org-noter-sync-next-page-or-chapter
-           "C-c C-k" #'org-noter-sync-prev-page-or-chapter
+           "C-c C-n" #'org-noter-sync-next-page-or-chapter
+           "C-c C-p" #'org-noter-sync-prev-page-or-chapter
            "C-c C-q" #'org-noter-kill-session))
   
   (:when-loaded
