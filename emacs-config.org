@@ -3477,7 +3477,7 @@ fn main(){
 **** Java
 #+begin_src emacs-lisp
 (setup java-mode
-  (:nixpkgs "javaPackages.compiler.openjdk25"
+  (:nixpkgs "temurin-bin"
 			"jdt-language-server" )
   (:org-babel-lang java "java")
   (:eglot-server "jdtls" :initializationOptions
