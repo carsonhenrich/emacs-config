@@ -1885,6 +1885,8 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
     (:nixpkgs "mpv"
               "exiftool")
     (emms-all)
+	(require 'emms-mpris)
+	(emms-mpris-enable)
     (emms-playing-time-mode 1)
     (add-to-list 'emms-player-list 'emms-player-mpv)
     (define-keymap :keymap ch/apps-prefix-map "p" #'emms)
