@@ -56,13 +56,6 @@ in
     exclude = getFromArchive;
   }
   {
-    name = "jcs-elpa";
-    type = "melpa";
-    path = inputs.jcs-elpa.outPath + "/recipes";
-    exclude = getFromArchive;
-  }
-
-  {
     name = "gnu-archive";
     type = "archive-contents";
     path = inputs.gnu-elpa-archive;

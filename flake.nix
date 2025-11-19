@@ -51,10 +51,6 @@
       url = "github:nix-community/emacs-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    jcs-elpa = {
-      url = "github:jcs-emacs/jcs-elpa";
-      flake = false;
-    };
   };
 
   outputs = { flake-parts, ... }@inputs: flake-parts.lib.mkFlake { inherit inputs; } {
