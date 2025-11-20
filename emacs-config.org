@@ -204,7 +204,7 @@ These macros will be used throughout the configuration for common patterns.
                   (or (autoload ',cmd ,(symbol-name (setup-get 'feature)) nil t)
                       #',cmd)))))
 
-;; Package macro for external elisp packages
+;; Package macro for external p packages
 (eval-when-compile
   (defsetup :package (package)
             "Fake installation of PACKAGE for twist-nix."
@@ -2495,7 +2495,8 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
 	(:when-loaded (org-clock-persistence-insinuate))
 
 	;; Must have xdg-freedesktop-sounds installed system-wide
-	(setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga")
+	(setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga"
+		  org-confirm-elisp-link-function nil)
     (setopt org-archive-location "./archive/%s_archive::"
             org-return-follows-link t
             org-insert-heading-respect-content nil
