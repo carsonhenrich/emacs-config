@@ -940,8 +940,8 @@ selecting of choices.
                 "h" consult-history
                 "s" consult-isearch-history
                 "n" consult-goto-line
-                "C-m" consult-mark
-                "m" consult-global-mark
+                "<RET>" consult-mark
+                "M-<RET>" consult-global-mark
                 "i" consult-imenu
                 "C-i" consult-imenu-multi
                 "u" consult-focus-lines
@@ -1061,7 +1061,10 @@ selecting of choices.
 
 ***** [[https://github.com/armindarvish/consult-mu][consult-mu]]
 #+begin_src emacs-lisp
-(setup (:package consult-mu))
+(setup (:package consult-mu)
+  (define-keymap :keymap ch/search-prefix-map
+    "m" #'consult-mu-async
+	))
 #+end_src
 
 ***** [[https://github.com/armindarvish/consult-gh][consult-gh]]
@@ -1415,6 +1418,7 @@ Packages and settings that improve my experience viewing and editing buffers.
 ;; Get rid of some distractions when it's time to lock in
 (setup (:package writeroom-mode
 		         visual-fill-column)
+  (:hook writeroom-toggle-mode-line) ;; Show header line by default
   (define-keymap :keymap  ch/settings-prefix-map
     "z" #'writeroom-mode)
   (:bind "s-?"   nil
@@ -1439,8 +1443,9 @@ Packages and settings that improve my experience viewing and editing buffers.
 								  markdown-mode
 								  )
           writeroom-maximize-window nil
-		        writeroom-width 84
+		  writeroom-width 84
 		  writeroom-global-effects nil
+		  
 		  )
   )
 #+end_src
@@ -2497,7 +2502,8 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
 	;; Must have xdg-freedesktop-sounds installed system-wide
 	(setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga"
 		  org-confirm-elisp-link-function nil)
-    (setopt org-archive-location "./archive/%s_archive::"
+
+(setopt org-archive-location "./archive/%s_archive::"
             org-return-follows-link t
             org-insert-heading-respect-content nil
             org-catch-invisible-edits 'show-and-error
@@ -3856,6 +3862,20 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
                      +mu4e-header-colorized-faces)))
     color))
 
+(defun ch/mu4e-toggle-include-related (&optional arg)
+  "Toggle whether or not to include related messages in
+`mu4e-headers-buffer' if exists"
+  (interactive)
+  (save-excursion
+	(let ((buffer (mu4e-get-headers-buffer))
+		  (arg (or arg (not mu4e-search-include-related))))
+	  (when buffer
+		(setq mu4e-search-include-related arg)
+		(mu4e-search-rerun))
+	  )
+	)
+  )
+
 (setup mu4e-headers
   (:unbind "C-<tab>")
   (:hook toggle-hide-cursor)
@@ -3864,6 +3884,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
            "S" mu4e-search
            ))
   (:bind "J" mu4e-search-maildir
+		 "i" ch/mu4e-toggle-include-related
          "U" mu4e-update-mail-and-index
          "I" mu4e-update-index
          "m" mu4e-headers-mark-for-something
@@ -3977,6 +3998,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
   (:with-map mu4e-view-mode-map
     (:bind "s" mu4e-search-edit
            "S" mu4e-search
+		   "i" ch/mu4e-toggle-include-related
            "RET" browse-url-at-point 
            "C-c C-o" browse-url-at-point 
            "J" mu4e-search-maildir
