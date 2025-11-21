@@ -1243,7 +1243,10 @@ CLOSED: [2025-09-27 Sat 23:41]
 
 
 (setup window
-  (setopt split-window-preferred-direction 'longest)
+  (setopt split-window-preferred-function #'split-window-sensibly
+		  split-height-threshold 120
+		  split-width-threshold 160
+		  )
   (define-keymap :keymap window-prefix-map
 	"-"    #'fit-window-to-buffer
 	"0"    #'delete-windows-on
@@ -1416,11 +1419,13 @@ Packages and settings that improve my experience viewing and editing buffers.
 **** Writeroom-mode
 #+begin_src emacs-lisp
 ;; Get rid of some distractions when it's time to lock in
+
 (setup (:package writeroom-mode
 		         visual-fill-column)
   (:hook writeroom-toggle-mode-line) ;; Show header line by default
   (define-keymap :keymap  ch/settings-prefix-map
     "z" #'writeroom-mode)
+  (:local-set split-width-threshold (if (derived-mode-p 'text-mode) (- writeroom-width 11) writeroom-width))
   (:bind "s-?"   nil
 		 "C-M-/" #'writeroom-toggle-mode-line
          "C-M--" #'writeroom-decrease-width
