@@ -2501,6 +2501,7 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
 
 	;; Must have xdg-freedesktop-sounds installed system-wide
 	(setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga"
+          org-latex-caption-above nil
 		  org-confirm-elisp-link-function nil)
 
 (setopt org-archive-location "./archive/%s_archive::"
