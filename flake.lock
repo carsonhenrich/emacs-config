@@ -55,6 +55,22 @@
         "type": "github"
       }
     },
+    "epkgs": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1763752040,
+        "narHash": "sha256-B9LkLfir1Bxp1+Dw9k2bV2iipL/dO485uBiNK8R7xb4=",
+        "owner": "emacsmirror",
+        "repo": "epkgs",
+        "rev": "bb56bdc9943aa13b651c718fc7b32c6060372c5d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emacsmirror",
+        "repo": "epkgs",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -105,18 +121,6 @@
         "owner": "elpa-mirrors",
         "repo": "elpa",
         "type": "github"
-      }
-    },
-    "gnu-elpa-archive": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-9yQNp7W+0JI809HmuVrFPD84zr58wObL1wvPbDk2us4=",
-        "type": "file",
-        "url": "https://elpa.gnu.org/packages/archive-contents"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://elpa.gnu.org/packages/archive-contents"
       }
     },
     "home-manager": {
@@ -203,18 +207,6 @@
         "type": "github"
       }
     },
-    "nongnu-elpa-archive": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-cUw+fw1JnFY+NU5BORtD923QAwLtcnqmtjdG7aLjR54=",
-        "type": "file",
-        "url": "https://elpa.nongnu.org/nongnu/archive-contents"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://elpa.nongnu.org/nongnu/archive-contents"
-      }
-    },
     "org-babel": {
       "locked": {
         "lastModified": 1731256202,
@@ -234,14 +226,13 @@
       "inputs": {
         "emacs": "emacs",
         "emacs-overlay": "emacs-overlay",
+        "epkgs": "epkgs",
         "flake-parts": "flake-parts",
         "gnu-elpa": "gnu-elpa",
-        "gnu-elpa-archive": "gnu-elpa-archive",
         "home-manager": "home-manager",
         "melpa": "melpa",
         "nixpkgs": "nixpkgs",
         "nongnu-elpa": "nongnu-elpa",
-        "nongnu-elpa-archive": "nongnu-elpa-archive",
         "org-babel": "org-babel",
         "systems": "systems",
         "twist": "twist"

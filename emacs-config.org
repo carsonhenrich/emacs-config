@@ -317,6 +317,7 @@ This section contains the minimal configuration needed for a functional Emacs se
 #+begin_src emacs-lisp
   ;;; init.el -*- lexical-binding: t; -*-
 (setup (:package gcmh)) ;; WARN Needed by early-init.el
+(setup (:package el-patch))
 #+end_src
 
 ** User Information
@@ -526,10 +527,12 @@ from.
 (setup package
   ;; In my opinion this is far more useful way to find a package
   (define-keymap :keymap help-map
-    "p" #'list-packages)
+    "p"   #'list-packages
+	"C-p" #'find-library)
   (setopt package-archives '(("gnu"    . "https://elpa.gnu.org/packages/")
                              ("nongnu" . "https://elpa.nongnu.org/nongnu/")
                              ("melpa"  . "https://melpa.org/packages/")))
+							 
   )
 #+end_src
 ** User Interface
@@ -567,6 +570,19 @@ interaction with emacs.
 		  )
   )
 
+(defcustom ch/display-buffer-stay-out-of-my-way
+  `((display-buffer-reuse-mode-window
+	 display-buffer-in-previous-window
+	 display-buffer-use-least-recent-window
+	 )
+	nil
+	)
+  
+  "A `display-buffer-alist' ACTION argument for when you unfortunately need
+to display a buffer"
+  )
+
+
 (setup tab-bar
   (setopt tab-bar-show nil
 		  tab-bar-new-tab-choice #'dashboard-open))
@@ -591,6 +607,7 @@ interaction with emacs.
 #+begin_src emacs-lisp
 (setup (:package helpful)
   (:require embark)
+  (:hook writeroom-mode)
   (:autoload 'helpful-symbol
              'helpful-callable
              'helpful-command
@@ -608,7 +625,10 @@ interaction with emacs.
     "<remap> <describe-command>"  #'helpful-command
     "<remap> <describe-key>"      #'helpful-key
     )
-  
+
+  (add-to-list 'display-buffer-alist
+               `((major-mode . helpful-mode) . ,ch/display-buffer-stay-out-of-my-way))
+
   (setopt counsel-describe-function-function #'helpful-callable
           counsel-describe-variable-function #'helpful-variable
           )
@@ -829,8 +849,17 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
 
 ;; Orderless - flexible completion style
 (setup (:package orderless)
-  (setopt completion-styles '(orderless)
-          completion-category-defaults nil
+  (defun orderless-fast-dispatch (word index total)
+  (and (= index 0) (= total 1) (length< word 4)
+       (cons 'orderless-literal-prefix word)))
+
+(:when-loaded
+  (orderless-define-completion-style orderless-fast
+	(orderless-style-dispatchers '(orderless-fast-dispatch))
+	(orderless-matching-styles '(orderless-literal orderless-regexp))))
+  (setopt completion-category-defaults nil
+		  completion-styles '(partial-completion orderless initials basic)
+		  completion-pcm-leading-wildcard t
           completion-category-overrides '((file (styles partial-completion)))))
 
 ;; Vertico - VERTical Interactive COmpletion in the minibuffer
@@ -1244,8 +1273,8 @@ CLOSED: [2025-09-27 Sat 23:41]
 
 (setup window
   (setopt split-window-preferred-function #'split-window-sensibly
-		  split-height-threshold 120
-		  split-width-threshold 160
+		  split-height-threshold 50
+		  split-width-threshold 120
 		  )
   (define-keymap :keymap window-prefix-map
 	"-"    #'fit-window-to-buffer
@@ -1425,7 +1454,8 @@ Packages and settings that improve my experience viewing and editing buffers.
   (:hook writeroom-toggle-mode-line) ;; Show header line by default
   (define-keymap :keymap  ch/settings-prefix-map
     "z" #'writeroom-mode)
-  (:local-set split-width-threshold (if (derived-mode-p 'text-mode) (- writeroom-width 11) writeroom-width))
+  (:local-set split-width-threshold
+			  (* writeroom-width .80))
   (:bind "s-?"   nil
 		 "C-M-/" #'writeroom-toggle-mode-line
          "C-M--" #'writeroom-decrease-width
@@ -1693,7 +1723,7 @@ my file explorer is too good to give up.
   (setopt dirvish-side-auto-close t
           dirvish-reuse-session t
           dirvish-peek-key 'any
-          dirvish-large-directory-threshold 20000
+          dirvish-large-directory-threshold 50000
           dirvish-subtree-state-style 'nerd
           dirvish-mode-line-format '(:left (sort symlink) :right (omit yank index))
           dirvish-attributes '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg)
@@ -2114,14 +2144,21 @@ server) but that will make offline search possible.
 				 tempel-collection)
   ;; Require trigger prefix before template name when completing.
   (setopt tempel-trigger-prefix "<")
+    ;; Setup completion at point
+  (defun tempel-setup-capf ()
+    ;; Add the Tempel Capf to `completion-at-point-functions'.  `tempel-expand'
+    ;; only triggers on exact matches. We add `tempel-expand' *before* the main
+    ;; programming mode Capf, such that it will be tried first.
+    (setq-local completion-at-point-functions
+                (cons #'tempel-expand completion-at-point-functions)))
+	(:with-function tempel-setup-capf
+	  (:hook-into conf-mode-hook
+				  text-mode-hook
+				  prog-mode-hook))
   (define-keymap :keymap global-map
   	"M-+" #'tempel-complete
     "M-*" #'tempel-insert)
-  
-  ;; Optionally make the Tempel templates available to Abbrev,
-  ;; either locally or globally. `expand-abbrev' is bound to C-x '.
-  ;; (global-tempel-abbrev-mode)
-  )
+   )
 #+end_src
 
 ** Code Tools
@@ -2240,28 +2277,29 @@ at point functions.
 
 #+begin_src emacs-lisp
 (defalias 'cape-default-capf
-  (cape-capf-super #'tempel-complete
-                   #'cape-history
-                   #'cape-file
-                   #'cape-elisp-block
-                   #'cape-dabbrev
-                   #'cape-keyword
-                   #'cape-dict
-                   ))
+  (cape-capf-super 'cape-history
+                   'cape-elisp-block
+                   'cape-keyword
+                         'cape-dict
+						 :with
+						 'cape-file
+                         'tempel-complete
+						 'cape-dabbrev
+						 ))
 
 (setup (:package cape)
   (define-keymap :keymap global-map
     "C-c <tab>" cape-prefix-map)
   (:require tempel)
   (:load-after corfu)
-  (:with-hook completion-at-point-functions
-    (:hook cape-default-capf))
+  (add-to-list 'completion-at-point-functions
+			   #'cape-default-capf)
   )
 #+end_src
 
 *** [[https://github.com/minad/corfu][corfu]]
 
-In-buffer completion with pop-ups
+In-buffer completion with pop-ups 
 
 #+begin_src emacs-lisp
 (defun corfu-separate-or-insert ()
@@ -2285,6 +2323,9 @@ In-buffer completion with pop-ups
   ;; (:hook-into prog-mode shell-mode eshell-mode)
   (:with-mode global-corfu-mode
     (:hook-into after-init-hook))
+        (:local-set completion-styles '(orderless-fast basic)
+                    completion-category-overrides nil
+                    completion-category-defaults nil)
   (:with-map  corfu-map
     (:bind "ESC" corfu-quit
            "SPC" corfu-separate-or-insert))
@@ -2294,6 +2335,7 @@ In-buffer completion with pop-ups
           text-mode-ispell-word-completion nil
           tab-always-indent 'complete
           ))
+
 #+end_src
 
 *** [[https://codeberg.org/akib/emacs-corfu-terminal][corfu-terminal]]
@@ -2342,15 +2384,14 @@ the
   (:with-mode eglot--managed-mode
     (:when-loaded
       (:local-set completion-at-point-functions (list (cape-capf-super
-                                                       #'tempel-complete
-                                                       #'cape-file
+													   
                                                        #'eglot-completion-at-point)))
       
       (:local-hook before-save-hook eglot-format)))
 
   (setopt completion-category-overrides (append completion-category-overrides
-												'((eglot (styles orderless))
-                                                  (eglot-capf (styles orderless)))))
+												'((eglot (styles orderless partial-completion))
+                                                  (eglot-capf (styles orderless partial-completion)))))
   
   ;; Enable cache busting, depending on if your server returns
   ;; sufficiently many candidates in the first place.
@@ -2583,7 +2624,34 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
 #+end_src
 
 *** Org Agenda
+
+Org agenda tab handling is forked from the workflow described here: [[https://christiantietze.de/posts/2022/12/updated-org-mode-agenda-display-buffer-alist/][Better
+org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
+
 #+begin_src emacs-lisp
+(defun ct/display-buffer-org-agenda-managed-p (buffer-name action)
+  "Determine whether BUFFER-NAME is an org-agenda managed buffer."
+  (with-current-buffer buffer-name
+    (and (derived-mode-p 'org-mode)
+         (member (buffer-file-name) (org-agenda-files)))))
+
+(add-to-list 'display-buffer-alist
+             `("\\*Org Agenda.*\\*"
+               (display-buffer-in-tab  ;; Make sure to use the "Org Files" tab
+                display-buffer-reuse-mode-window)
+               (ignore-current-tab . t)
+               (tab-name . "Org Files")
+               (window-width . ,writeroom-width)
+               (dedicated . side)  ;; Make the Agenda a dedicated side-window
+               (side . left)       ;; to the left so it always stays open.
+               (inhibit-same-window . nil)))
+(add-to-list 'display-buffer-alist
+             '(ct/display-buffer-org-agenda-managed-p
+               (display-buffer-reuse-mode-window  ;; Prioritize reuse of current window
+                display-buffer-in-tab)            ;; over switching to the Org tab.
+               (tab-name . "Org Files")))
+
+
 (defmacro ch/def-org-agenda-bulk-function (command &optional arglist docstring)
   "define a proxy for COMMAND that operates on org headlines for use in
   `org-agenda-bulk-custom-functions'"
@@ -2662,6 +2730,7 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
    org-priority-highest ?A
    org-priority-default ?C
    org-priority-lowest  ?E
+   org-agenda-restore-windows-after-quit t
 										; Log for everything and log it into a drawer
    org-log-refile 'time
    org-log-done 'time
@@ -4675,3 +4744,7 @@ This configuration draws inspiration from:
 - *SystemCrafters*: Excellent Emacs tutorials and videos
 
 #  LocalWords:  minibuffer keybinds
+
+# Local Variables:
+# writeroom-width: 120
+# End:

@@ -26,16 +26,6 @@
       repo = "emacs-aio";
       type = "github";
     };
-    async = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/async-1.9.9.tar";
-    };
-    auctex = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/auctex-14.1.0.tar";
-    };
     avy = {
       flake = false;
       owner = "abo-abo";
@@ -53,11 +43,6 @@
       owner = "chenyanming";
       repo = "calibredb.el";
       type = "github";
-    };
-    cape = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/cape-2.3.tar";
     };
     catppuccin-theme = {
       flake = false;
@@ -88,11 +73,6 @@
       owner = "tarsius";
       repo = "cond-let";
       type = "github";
-    };
-    consult = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/consult-3.0.tar";
     };
     consult-eglot = {
       flake = false;
@@ -130,11 +110,6 @@
       repo = "consult-omni";
       type = "github";
     };
-    corfu = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/corfu-2.5.tar";
-    };
     corfu-terminal = {
       flake = false;
       type = "git";
@@ -142,8 +117,9 @@
     };
     csv-mode = {
       flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/csv-mode-1.27.tar";
+      owner = "emacsmirror";
+      repo = "csv-mode";
+      type = "github";
     };
     dape = {
       flake = false;
@@ -169,21 +145,6 @@
       repo = "deflate";
       type = "github";
     };
-    denote = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/denote-4.1.1.tar";
-    };
-    denote-journal = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/denote-journal-0.2.1.tar";
-    };
-    denote-org = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/denote-org-0.2.0.tar";
-    };
     dirvish = {
       flake = false;
       owner = "alexluigit";
@@ -192,8 +153,9 @@
     };
     djvu = {
       flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/djvu-1.1.2.tar";
+      owner = "emacsmirror";
+      repo = "djvu";
+      type = "github";
     };
     dockerfile-mode = {
       flake = false;
@@ -211,6 +173,12 @@
       flake = false;
       owner = "kennethloeffler";
       repo = "eglot-luau";
+      type = "github";
+    };
+    el-patch = {
+      flake = false;
+      owner = "radian-software";
+      repo = "el-patch";
       type = "github";
     };
     eldoc-mouse = {
@@ -434,11 +402,6 @@
       repo = "inheritenv";
       type = "github";
     };
-    jinx = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/jinx-2.4.tar";
-    };
     just-mode = {
       flake = false;
       owner = "leon-barrett";
@@ -480,11 +443,6 @@
       owner = "magit";
       repo = "magit";
       type = "github";
-    };
-    marginalia = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/marginalia-2.5.tar";
     };
     markdown-mode = {
       flake = false;
@@ -635,11 +593,6 @@
       repo = "org-emms";
       type = "sourcehut";
     };
-    org-modern = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/org-modern-1.10.tar";
-    };
     org-modern-indent = {
       flake = false;
       owner = "jdtsmith";
@@ -682,21 +635,11 @@
       repo = "pdf-tools";
       type = "github";
     };
-    persist = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/persist-0.8.tar";
-    };
     plantuml-mode = {
       flake = false;
       owner = "skuro";
       repo = "plantuml-mode";
       type = "github";
-    };
-    plz = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/plz-0.9.1.tar";
     };
     popon = {
       flake = false;
@@ -806,11 +749,6 @@
       repo = "taxy.el";
       type = "github";
     };
-    tempel = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/tempel-1.8.tar";
-    };
     tempel-collection = {
       flake = false;
       owner = "Crandel";
@@ -846,11 +784,6 @@
       owner = "federicotdn";
       repo = "verb";
       type = "github";
-    };
-    vertico = {
-      flake = false;
-      type = "tarball";
-      url = "https://elpa.gnu.org/packages/vertico-2.6.tar";
     };
     visual-fill-column = {
       flake = false;

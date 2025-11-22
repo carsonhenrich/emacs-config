@@ -17,7 +17,9 @@ let
 in
 {
 
-  emms = overlayedFromNixpkgs "emms" { };
+  emms = overlayedFromNixpkgs "emms" {
+    inherit (prev.emms) src;
+  };
   auctex = overlayedFromNixpkgs "auctex" { };
 
   forge = prev.forge.overrideAttrs (o: {

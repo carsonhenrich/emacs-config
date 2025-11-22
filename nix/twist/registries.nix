@@ -31,15 +31,12 @@ in
     type = "melpa";
     path = ./recipes;
   }
-
-
   {
     name = "melpa";
     type = "melpa";
     path = inputs.melpa.outPath + "/recipes";
     exclude = getFromArchive;
   }
-
   {
     name = "gnu";
     type = "elpa";
@@ -48,7 +45,6 @@ in
     auto-sync-only = true;
     exclude = getFromArchive;
   }
-
   {
     name = "nongnu";
     type = "elpa";
@@ -56,19 +52,39 @@ in
     exclude = getFromArchive;
   }
   {
-    name = "gnu-archive";
-    type = "archive-contents";
-    path = inputs.gnu-elpa-archive;
-    base-url = "https://elpa.gnu.org/packages/";
+    name = "epkgs";
+    type = "gitmodules";
+    path = inputs.epkgs.outPath + "/.gitmodules";
+    exclude = getFromArchive;
   }
-
-
-
+  # {
+  #   name = "melpa-archive-mirror";
+  #   type = "archive-contents";
+  #   path = "${inputs.elpa-mirrors.outPath}/melpa/archive-contents";
+  #   base-url = "file:${inputs.elpa-mirrors.outPath}/melpa/";
+  # }
+  # {
+  #   name = "gnu-archive-mirror";
+  #   type = "archive-contents";
+  #   path = "${inputs.elpa-mirrors.outPath}/gnu/archive-contents";
+  #   base-url = "file:${inputs.elpa-mirrors.outPath}/gnu/";
+  # }
+  # {
+  #   name = "nongnu-archive-mirror";
+  #   type = "archive-contents";
+  #   path = "${inputs.elpa-mirrors.outPath}/gnu/archive-contents";
+  #   base-url = "file:${inputs.elpa-mirrors.outPath}/nongnu/";
+  # }
+  # I prefer not to use these inputs as there is no real way to lock them, even
+  # with a locked archive-contents you'll still need the actual files
   {
     name = "nongnu-archive";
-    type = "archive-contents";
-    path = inputs.nongnu-elpa-archive;
-    base-url = "https://elpa.nongnu.org/nongnu/";
+    type = "archive";
+    url = "https://elpa.nongnu.org/nongnu/";
   }
-
+  {
+    name = "gnu-archive";
+    type = "archive";
+    url = "https://elpa.gnu.org/packages/";
+  }
 ]

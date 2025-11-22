@@ -39,18 +39,27 @@
       url = "github:elpa-mirrors/nongnu";
       flake = false;
     };
-    gnu-elpa-archive = {
-      url = "file+https://elpa.gnu.org/packages/archive-contents";
-      flake = false;
-    };
-    nongnu-elpa-archive = {
-      url = "file+https://elpa.nongnu.org/nongnu/archive-contents";
+    # elpa-mirrors-melpa = {
+    #   url = "github:d12frosted/elpa-mirror/melpa/archive-contents";
+    #   flake = false;
+    # };
+    # elpa-mirrors-gnu = {
+    #   url = "github:d12frosted/elpa-mirror/gnu/archive-contents";
+    #   flake = false;
+    # };
+    # elpa-mirrors-nongnu = {
+    #   url = "github:d12frosted/elpa-mirror/nongnu/archive-contents";
+    #   flake = false;
+    # };
+    epkgs = {
+      url = "github:emacsmirror/epkgs";
       flake = false;
     };
     emacs-overlay = {
       url = "github:nix-community/emacs-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
   };
 
   outputs = { flake-parts, ... }@inputs: flake-parts.lib.mkFlake { inherit inputs; } {
