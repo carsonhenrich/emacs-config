@@ -2421,158 +2421,168 @@ the
 Comprehensive Org mode setup for note-taking, task management, and literate programming.
 *** Core Org Mode Setup
 #+begin_src emacs-lisp
-  ;; Org mode configuration
-(defun ch/fix-org-block-background ()
-  "Setup blocks to match the background"
-  (set-face-background 'org-block (face-background 'default))
-  (set-face-background 'org-block-begin-line (face-background 'default))
-  (set-face-background 'org-block-end-line (face-background 'default)))
+    ;; Org mode configuration
+  (defun ch/fix-org-block-background ()
+    "Setup blocks to match the background"
+    (set-face-background 'org-block (face-background 'default))
+    (set-face-background 'org-block-begin-line (face-background 'default))
+    (set-face-background 'org-block-end-line (face-background 'default)))
 
-  (setup (:package org)
-    (:require org-protocol
-              ol-man)
-	(:hook writeroom-mode
-		   ch/fix-org-block-background
-		   stripe-table-mode
-		   )
-    (:autoload org-store-link org-agenda org-capture)
-    (define-keymap :keymap global-map
-       "C-c l" #'org-store-link
-       "C-c a" #'org-agenda
-       "C-c c" #'org-capture)
-    (:when-loaded
-      (:prefix-map ch/org-insert-prefix-map "C-c C-r" org-mode-map
-                   ch/org-babel-prefix-map  "C-c C-v" org-mode-map))
-    (:with-map ch/org-insert-prefix-map
-      (:bind "x" org-dynamic-block-insert-dblock
-             "d" org-insert-drawer
-             "@" org-cite-insert
-             "<" org-insert-structure-template
-             "|" org-table-create-or-convert-from-region
-             "l" org-insert-link
-             "M-l" org-insert-last-stored-link
-             "C-M-l" org-insert-all-links))
-    
-    (:with-map ch/org-clock-prefix-map
-      (:bind-auto "e" org-clock-modify-effort-estimate
-                  "d" org-clock-display
-                  "j" org-clock-goto
-                  "k" org-clock-cancel
-                  "l" org-clock-in-last
-                  "i" org-clock-in
-                  "o" org-clock-out
-                  "r" org-resolve-clocks
-                  "C-t" org-timer-item
-                  "t" org-timer
-                  ";" org-timer-pause-or-continue
-                  "//" org-timer-set-timer
-                  "," org-timer-start
-                  "." org-timer-stop))
-    
-    (:with-map org-mode-map
-      (:unbind "C-," "C-'")
-      (:bind "M-n" org-next-visible-heading
-             "M-p" org-previous-visible-heading
-             "C-c M-h" outline-up-heading
-             "C-c M-n" org-next-visible-heading
-             "C-c M-p" org-previous-visible-heading
-             "C-c C-a" org-attach
-             "C-c C-q" org-set-tags-command
-             "C-c C-z" org-add-note
-             "C-c C-s" org-schedule
-             "C-c C-d" org-deadline
-             "C-c C-t" org-todo
-             "C-c C-;" org-id-get-create
-             "C-c C-x p" org-set-property
-             "C-c C-x C-d" org-decrypt-entry
-             "C-c C-x C-f" org-emphasize
-             "C-c C-x M-d" org-encrypt-entry
-             "C-c C-e" org-export-dispatch
-             "C-c ^" org-sort
-             "C-c ," org-priority
-             "C-c <" org-set-effort
-             "C-c ." org-time-stamp
-             "C-c C-." org-time-stamp-inactive
-             "C-c C-w" org-refile
-             "C-c C-M-w" org-refile-reverse))
-    
-    (defvar-keymap hl-todo-repeat-map
-      :repeat t
-      "n" #'hl-todo-next
-      "p" #'hl-todo-previous
-      "o" #'hl-todo-occur)
+    (setup (:package org
+  				   orglink
+  				   org-contrib)
+  	
+  	(global-orglink-mode)
+      (:require org-protocol
+  	      org-eldoc
+  	      ox-groff
+		        ol-bookmark
+  	      ol-elisp-symbol
+  	      ol-git-link
+                ol-man)
+	  
+  	(:hook writeroom-mode
+  		   ch/fix-org-block-background
+  		   stripe-table-mode
+  		   )
+      (:autoload org-store-link org-agenda org-capture)
+      (define-keymap :keymap global-map
+         "C-c l" #'org-store-link
+         "C-c a" #'org-agenda
+         "C-c c" #'org-capture)
+      (:when-loaded
+        (:prefix-map ch/org-insert-prefix-map "C-c C-r" org-mode-map
+                     ch/org-babel-prefix-map  "C-c C-v" org-mode-map))
+      (:with-map ch/org-insert-prefix-map
+        (:bind "x" org-dynamic-block-insert-dblock
+               "d" org-insert-drawer
+               "@" org-cite-insert
+               "<" org-insert-structure-template
+               "|" org-table-create-or-convert-from-region
+               "l" org-insert-link
+               "M-l" org-insert-last-stored-link
+               "C-M-l" org-insert-all-links))
+      
+      (:with-map ch/org-clock-prefix-map
+        (:bind-auto "e" org-clock-modify-effort-estimate
+                    "d" org-clock-display
+                    "j" org-clock-goto
+                    "k" org-clock-cancel
+                    "l" org-clock-in-last
+                    "i" org-clock-in
+                    "o" org-clock-out
+                    "r" org-resolve-clocks
+                    "C-t" org-timer-item
+                    "t" org-timer
+                    ";" org-timer-pause-or-continue
+                    "//" org-timer-set-timer
+                    "," org-timer-start
+                    "." org-timer-stop))
+      
+      (:with-map org-mode-map
+        (:unbind "C-," "C-'")
+        (:bind "M-n" org-next-visible-heading
+               "M-p" org-previous-visible-heading
+               "C-c M-h" outline-up-heading
+               "C-c M-n" org-next-visible-heading
+               "C-c M-p" org-previous-visible-heading
+               "C-c C-a" org-attach
+               "C-c C-q" org-set-tags-command
+               "C-c C-z" org-add-note
+               "C-c C-s" org-schedule
+               "C-c C-d" org-deadline
+               "C-c C-t" org-todo
+               "C-c C-;" org-id-get-create
+               "C-c C-x p" org-set-property
+               "C-c C-x C-d" org-decrypt-entry
+               "C-c C-x C-f" org-emphasize
+               "C-c C-x M-d" org-encrypt-entry
+               "C-c C-e" org-export-dispatch
+               "C-c ^" org-sort
+               "C-c ," org-priority
+               "C-c <" org-set-effort
+               "C-c ." org-time-stamp
+               "C-c C-." org-time-stamp-inactive
+               "C-c C-w" org-refile
+               "C-c C-M-w" org-refile-reverse))
+      
+      (defvar-keymap hl-todo-repeat-map
+        :repeat t
+        "n" #'hl-todo-next
+        "p" #'hl-todo-previous
+        "o" #'hl-todo-occur)
 
-    (defvar-keymap org-mode-block-repeat-map 
-      :doc "Block Navigation"
-      :repeat t
-      "b"   #'org-previous-block
-      "f"   #'org-next-block
-      "M-f" #'org-previous-block
-      "M-b" #'org-next-block)
+      (defvar-keymap org-mode-block-repeat-map 
+        :doc "Block Navigation"
+        :repeat t
+        "b"   #'org-previous-block
+        "f"   #'org-next-block
+        "M-f" #'org-previous-block
+        "M-b" #'org-next-block)
 
-    (defvar-keymap org-mode-link-repeat-map
-      :doc "link navigation"
-      :repeat t
-      "p" #'org-previous-link
-      "n" #'org-next-link
-      "C-p" #'org-previous-link
-      "C-n" #'org-next-link)
+      (defvar-keymap org-mode-link-repeat-map
+        :doc "link navigation"
+        :repeat t
+        "p" #'org-previous-link
+        "n" #'org-next-link
+        "C-p" #'org-previous-link
+        "C-n" #'org-next-link)
 
-    (defvar-keymap org-mode-element-repeat-map
-      :doc "Element Navigation"
-      :repeat t
-	  "<tab>" #'org-cycle
-	  "<backtab>" #'org-shifttab
-      "^"     #'org-up-element
-      "_"     #'org-down-element
-      "C-^"   #'org-up-element
-      "C-_"   #'org-down-element)
+      (defvar-keymap org-mode-element-repeat-map
+        :doc "Element Navigation"
+        :repeat t
+  	  "<tab>" #'org-cycle
+  	  "<backtab>" #'org-shifttab
+        "^"     #'org-up-element
+        "_"     #'org-down-element
+        "C-^"   #'org-up-element
+        "C-_"   #'org-down-element)
 
-    (defvar-keymap org-mode-heading-repeat-map
-      :doc "Header Navigation"
-      :repeat t
-	  "<tab>" #'org-cycle
-	  "<backtab>" #'org-shifttab
-      "u" #'outline-up-heading
-      "n" #'org-next-visible-heading
-      "p" #'org-previous-visible-heading)
+      (defvar-keymap org-mode-heading-repeat-map
+        :doc "Header Navigation"
+        :repeat t
+  	  "<tab>" #'org-cycle
+  	  "<backtab>" #'org-shifttab
+        "u" #'outline-up-heading
+        "n" #'org-next-visible-heading
+        "p" #'org-previous-visible-heading)
 
-    ;; Autosave org files as often as possible
-    (:with-hook auto-save-hook (:hook org-save-all-org-buffers))
-    (:with-hook org-after-refile-insert (:hook save-buffer))
-    (:with-function org-save-all-org-buffers
-      (:hook-into org-clock-in-hook org-clock-out-hook))
+      ;; Autosave org files as often as possible
+      (:with-hook auto-save-hook (:hook org-save-all-org-buffers))
+      (:with-hook org-after-refile-insert (:hook save-buffer))
+      (:with-function org-save-all-org-buffers
+        (:hook-into org-clock-in-hook org-clock-out-hook))
 
-	(:when-loaded (org-clock-persistence-insinuate))
+  	(:when-loaded (org-clock-persistence-insinuate))
 
-	;; Must have xdg-freedesktop-sounds installed system-wide
-	(setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga"
-          org-latex-caption-above nil
-		  org-confirm-elisp-link-function nil)
+  	;; Must have xdg-freedesktop-sounds installed system-wide
+  	(setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga"
+            org-latex-caption-above nil
+  		  org-confirm-elisp-link-function nil)
 
-(setopt org-archive-location "./archive/%s_archive::"
-            org-return-follows-link t
-            org-insert-heading-respect-content nil
-            org-catch-invisible-edits 'show-and-error
-            org-read-date-prefer-future nil
-            org-src-preserve-indentation t
-            org-enforce-todo-checkbox-dependencies t
-            org-enforce-todo-dependencies t
-            org-hide-leading-stars t
-            org-auto-align-tags t
-            org-tags-column 0
-            org-ellipsis "…"
-            org-cycle-inline-images-display t
-            ;; Massively slows down preview 
-            org-startup-with-latex-preview nil
-            org-startup-with-inline-images nil
-            org-clock-persist t
-            org-startup-indented t
-            org-startup-folded 'show2levels
-            org-hide-emphasis-markers t
-            org-pretty-entities t
-            org-pretty-entities-include-sub-superscripts nil
-            org-id-method 'ts))
+  (setopt org-archive-location "./archive/%s_archive::"
+              org-return-follows-link t
+              org-insert-heading-respect-content nil
+              org-catch-invisible-edits 'show-and-error
+              org-read-date-prefer-future nil
+              org-src-preserve-indentation t
+              org-enforce-todo-checkbox-dependencies t
+              org-enforce-todo-dependencies t
+              org-hide-leading-stars t
+              org-auto-align-tags t
+              org-tags-column 0
+              org-ellipsis "…"
+              org-cycle-inline-images-display t
+              ;; Massively slows down preview 
+              org-startup-with-latex-preview nil
+              org-startup-with-inline-images nil
+              org-clock-persist t
+              org-startup-indented t
+              org-startup-folded 'show2levels
+              org-hide-emphasis-markers t
+              org-pretty-entities t
+              org-pretty-entities-include-sub-superscripts nil
+              org-id-method 'ts))
 #+end_src
 
 *** Org Mode Appearance
@@ -3050,7 +3060,12 @@ as follows:
 	(:with-map org-mode-map
       (:bind-auto "C-c C-x n" denote-org-extract-org-subtree)))
 #+end_src
+****  [[https://github.com/kawabata/ox-pandoc][kawabata/ox-pandoc]]
 
+#+begin_src emacs-lisp
+(setup (:package ox-pandoc)
+  (:nixpkgs "pandoc"))
+#+end_src
 **** [[https://github.com/abo-abo/org-download][org-download]]
 #+begin_src emacs-lisp
 (setup (:package org-download)
@@ -3381,7 +3396,14 @@ console.log("Hello world")
   (:with-mode sql-mode (:org-babel-lang duckdb "duckdb"))
   )
 #+end_src  
-
+****  GraphQL
+[[https://github.com/davazp/graphql-mode][davazp/graphql-mode]]
+el
+#+begin_src emacs-lisp
+(setup (:package graphql-mode
+				 ob-graphql)
+  )
+#+end_src
 **** SQL
 #+begin_src emacs-lisp
 (setup sql-mode
@@ -3636,15 +3658,16 @@ fun main() {
 
 *** JSON
 #+begin_src emacs-lisp
-(setup js-json-mode
-  (:nixpkgs "vscode-langservers-extracted")
-  (:org-babel-lang nil "json" "lock")
+(setup json-ts-mode
+  (:package jq-mode)
+  (:nixpkgs "vscode-langservers-extracted"
+			"jq")
+  (:org-babel-lang jq "jq" "json" "lock")
   (:match-file "*.json"
 			   "flake.lock"
 			   "compser.lock")
+  (:bind "C-c C-j" #'jq-interactively)
   )
-
-(setup json-ts-mode (:mode-remap js-json-mode))
 #+end_src
 
 *** TOML
@@ -3657,9 +3680,13 @@ fun main() {
 *** YAML
 #+begin_src emacs-lisp
 (setup yaml-ts-mode
-  (:nixpkgs "yaml-language-server")
-
+  (:nixpkgs "yaml-language-server"
+			"yq")
+  (:local-set jq-interactive-command "yq"
+			  jq-interactive-font-lock-mode #'yaml-mode
+			  jq-interactive-default-options "--yaml-roundtrip")
   (:org-babel-lang nil "yaml" "yml" "eyaml" "eyml" "raml")
+  (:bind "C-c C-j" #'jq-interactively)
   (:match-file "*.eyaml"
 			   "*.yaml"
 			   "*.yml"

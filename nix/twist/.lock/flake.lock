@@ -678,15 +678,16 @@
       "locked": {
         "lastModified": 1760283031,
         "narHash": "sha256-aGw+fHeuqu45PpqnvmO2td6lGFfdqaUtgNBXF5eCm28=",
-        "ref": "refs/heads/master",
+        "owner": "emacsmirror",
+        "repo": "emms",
         "rev": "53db2bf1f0475c9404f56d67ab75edf1fdf18dfe",
-        "revCount": 1735,
-        "type": "git",
-        "url": "https://git.savannah.gnu.org/git/emms.git"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "https://git.savannah.gnu.org/git/emms.git"
+        "owner": "emacsmirror",
+        "ref": "master",
+        "repo": "emms",
+        "type": "github"
       }
     },
     "engrave-faces": {
@@ -945,6 +946,22 @@
         "type": "github"
       }
     },
+    "graphql-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1733469935,
+        "narHash": "sha256-LRgoDJu56M+Xco5sCsGrnC0tiWOJCwmE4soHCa2+7f0=",
+        "owner": "davazp",
+        "repo": "graphql-mode",
+        "rev": "ee49531935ede7a2c9597713e13a4c9d33ef2220",
+        "type": "github"
+      },
+      "original": {
+        "owner": "davazp",
+        "repo": "graphql-mode",
+        "type": "github"
+      }
+    },
     "graphviz-dot-mode": {
       "flake": false,
       "locked": {
@@ -1070,6 +1087,22 @@
       "original": {
         "owner": "purcell",
         "repo": "inheritenv",
+        "type": "github"
+      }
+    },
+    "jq-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759145271,
+        "narHash": "sha256-o6n1IJ2Q2NhfEReDbc7VoA44TqBl8zdib2w55eajHMU=",
+        "owner": "ljos",
+        "repo": "jq-mode",
+        "rev": "39acc77a63555b8556b8163be3d9b142d173c795",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ljos",
+        "repo": "jq-mode",
         "type": "github"
       }
     },
@@ -1441,6 +1474,22 @@
         "type": "github"
       }
     },
+    "ob-graphql": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1608650116,
+        "narHash": "sha256-/J3hV19ynkcaWJiBf4mp9mcRJcNX0MifXj3LtndTXh8=",
+        "owner": "jdormit",
+        "repo": "ob-graphql",
+        "rev": "7c35419f9eec5dc44967cbcfa13c7135b9a96bfc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jdormit",
+        "repo": "ob-graphql",
+        "type": "github"
+      }
+    },
     "ob-kotlin": {
       "flake": false,
       "locked": {
@@ -1552,6 +1601,22 @@
         "owner": "awth13",
         "repo": "org-appear",
         "type": "github"
+      }
+    },
+    "org-contrib": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1760193939,
+        "narHash": "sha256-He9XRAbo5uxqPwfIISkzq23ceeZ11zCM1BaKoeV1T9Y=",
+        "ref": "refs/heads/master",
+        "rev": "90e1d6bd6288615233dae273f0525a43a9d8779d",
+        "revCount": 2800,
+        "type": "git",
+        "url": "https://git.sr.ht/~bzg/org-contrib"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.sr.ht/~bzg/org-contrib"
       }
     },
     "org-download": {
@@ -1666,6 +1731,22 @@
         "type": "github"
       }
     },
+    "orglink": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1762030073,
+        "narHash": "sha256-gvLMsqBK/ZPd8Gk9G040HvX8fbOETj1K0lYmQvF1nq8=",
+        "owner": "tarsius",
+        "repo": "orglink",
+        "rev": "1f76298c90ee1c7f4b1c77ab2389f304ea75fc8b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tarsius",
+        "repo": "orglink",
+        "type": "github"
+      }
+    },
     "ox-gfm": {
       "flake": false,
       "locked": {
@@ -1679,6 +1760,22 @@
       "original": {
         "owner": "larstvei",
         "repo": "ox-gfm",
+        "type": "github"
+      }
+    },
+    "ox-pandoc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1745485728,
+        "narHash": "sha256-ApOjCgcf4aFXszwIgs+RbNVNqaMZ6wFv+aQn0H4MJbY=",
+        "owner": "emacsorphanage",
+        "repo": "ox-pandoc",
+        "rev": "5766c70b6db5a553829ccdcf52fcf3c6244e443d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emacsorphanage",
+        "repo": "ox-pandoc",
         "type": "github"
       }
     },
@@ -1887,6 +1984,7 @@
         "git-gutter": "git-gutter",
         "go-mode": "go-mode",
         "gptel": "gptel",
+        "graphql-mode": "graphql-mode",
         "graphviz-dot-mode": "graphviz-dot-mode",
         "haskell-mode": "haskell-mode",
         "helpful": "helpful",
@@ -1895,6 +1993,7 @@
         "ht": "ht",
         "htmlize": "htmlize",
         "inheritenv": "inheritenv",
+        "jq-mode": "jq-mode",
         "just-mode": "just-mode",
         "khalel": "khalel",
         "kotlin-mode": "kotlin-mode",
@@ -1918,6 +2017,7 @@
         "ob-browser": "ob-browser",
         "ob-duckdb": "ob-duckdb",
         "ob-go": "ob-go",
+        "ob-graphql": "ob-graphql",
         "ob-kotlin": "ob-kotlin",
         "ob-mermaid": "ob-mermaid",
         "ob-nix": "ob-nix",
@@ -1925,6 +2025,7 @@
         "orderless": "orderless",
         "org": "org",
         "org-appear": "org-appear",
+        "org-contrib": "org-contrib",
         "org-download": "org-download",
         "org-emms": "org-emms",
         "org-modern-indent": "org-modern-indent",
@@ -1932,7 +2033,9 @@
         "org-nix-shell": "org-nix-shell",
         "org-noter": "org-noter",
         "org-super-agenda": "org-super-agenda",
+        "orglink": "orglink",
         "ox-gfm": "ox-gfm",
+        "ox-pandoc": "ox-pandoc",
         "pdf-tools": "pdf-tools",
         "plantuml-mode": "plantuml-mode",
         "popon": "popon",

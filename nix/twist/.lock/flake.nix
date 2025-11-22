@@ -255,8 +255,10 @@
     };
     emms = {
       flake = false;
-      type = "git";
-      url = "https://git.savannah.gnu.org/git/emms.git";
+      owner = "emacsmirror";
+      ref = "master";
+      repo = "emms";
+      type = "github";
     };
     engrave-faces = {
       flake = false;
@@ -354,6 +356,12 @@
       repo = "gptel";
       type = "github";
     };
+    graphql-mode = {
+      flake = false;
+      owner = "davazp";
+      repo = "graphql-mode";
+      type = "github";
+    };
     graphviz-dot-mode = {
       flake = false;
       owner = "ppareit";
@@ -400,6 +408,12 @@
       flake = false;
       owner = "purcell";
       repo = "inheritenv";
+      type = "github";
+    };
+    jq-mode = {
+      flake = false;
+      owner = "ljos";
+      repo = "jq-mode";
       type = "github";
     };
     just-mode = {
@@ -539,6 +553,12 @@
       repo = "ob-go";
       type = "github";
     };
+    ob-graphql = {
+      flake = false;
+      owner = "jdormit";
+      repo = "ob-graphql";
+      type = "github";
+    };
     ob-kotlin = {
       flake = false;
       owner = "zweifisch";
@@ -580,6 +600,11 @@
       owner = "awth13";
       repo = "org-appear";
       type = "github";
+    };
+    org-contrib = {
+      flake = false;
+      type = "git";
+      url = "https://git.sr.ht/~bzg/org-contrib";
     };
     org-download = {
       flake = false;
@@ -623,10 +648,22 @@
       repo = "org-super-agenda";
       type = "github";
     };
+    orglink = {
+      flake = false;
+      owner = "tarsius";
+      repo = "orglink";
+      type = "github";
+    };
     ox-gfm = {
       flake = false;
       owner = "larstvei";
       repo = "ox-gfm";
+      type = "github";
+    };
+    ox-pandoc = {
+      flake = false;
+      owner = "emacsorphanage";
+      repo = "ox-pandoc";
       type = "github";
     };
     pdf-tools = {
