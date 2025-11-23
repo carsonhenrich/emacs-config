@@ -468,60 +468,61 @@ Packages and configuration which allows for better ergonomics of using and
 binding keymaps.
 
 #+begin_src emacs-lisp
-;; Organized keybinding structure maps under C-c.
-(setup keymaps
-  (define-keymap :keymap global-map
-    "C-x M-k" #'kmacro-keymap
-    "C-x C-n" #'scratch-buffer
-    "C-x C-k" (lambda () (interactive) (kill-buffer nil)))
+  ;; Organized keybinding structure maps under C-c.
+  (setup keymaps
+    (:require s)
+    (define-keymap :keymap global-map
+      "C-x M-k" #'kmacro-keymap
+      "C-x C-n" #'scratch-buffer
+      "C-x C-k" (lambda () (interactive) (kill-buffer nil)))
 
-  (dolist (entry
-		   '(("M-s"   ch/search-prefix-map     global-map)
-			 ("C-c n" ch/notes-prefix-map      global-map)
-			 ("C-c t" ch/org-clock-prefix-map  global-map)
-			 ("C-x 9" ch/activities-prefix-map global-map)
-			 ("C-c m" ch/settings-prefix-map   global-map)
-			 ("C-c o" ch/apps-prefix-map       global-map)
-			 ("C-c z" ch/code-prefix-map       global-map)
-			 )
-		   )
-	(let* ((key (car entry))
-		   (mapSym (cadr entry))
-		   (bindIn (caddr entry))
-		   (keySym (intern (car (s-slice-at "-map" (symbol-name mapSym)))))
-		   )
-	  
-	  (define-prefix-command mapSym)
-	  (eval
-	   `(defcustom ,keySym key
-		  (format "The prefix key for `%s'" (symbol-name mapSym))
-		  :type 'key
-		  :set (lambda (sym val)
-				 (when (boundp sym) (keymap-unset ,bindIn (symbol-value sym)))
-				 (keymap-set ,bindIn val ,mapSym)
-				 (set-default-toplevel-value sym val)
-				 )
-		  ))
-	  )
-	)
-  )
-;; Allow the repeating of keybinds without retyping the full sequence
-(setup repeat
-  (:hook-into after-init-hook))
+    (dolist (entry
+  		   '(("M-s"   ch/search-prefix-map     global-map)
+  			 ("C-c n" ch/notes-prefix-map      global-map)
+  			 ("C-c t" ch/org-clock-prefix-map  global-map)
+  			 ("C-x 9" ch/activities-prefix-map global-map)
+  			 ("C-c m" ch/settings-prefix-map   global-map)
+  			 ("C-c o" ch/apps-prefix-map       global-map)
+  			 ("C-c z" ch/code-prefix-map       global-map)
+  			 )
+  		   )
+  	(let* ((key (car entry))
+  		   (mapSym (cadr entry))
+  		   (bindIn (caddr entry))
+  		   (keySym (intern (car (s-slice-at "-map" (symbol-name mapSym)))))
+  		   )
+  	  
+  	  (define-prefix-command mapSym)
+  	  (eval
+  	   `(defcustom ,keySym key
+  		  (format "The prefix key for `%s'" (symbol-name mapSym))
+  		  :type 'key
+  		  :set (lambda (sym val)
+  				 (when (boundp sym) (keymap-unset ,bindIn (symbol-value sym)))
+  				 (keymap-set ,bindIn val ,mapSym)
+  				 (set-default-toplevel-value sym val)
+  				 )
+  		  ))
+  	  )
+  	)
+    )
+  ;; Allow the repeating of keybinds without retyping the full sequence
+  (setup repeat
+    (:hook-into after-init-hook))
 
-;; Which-key for keybinding hints
-(setup which-key
-  (:hook-into after-init-hook)
-  (define-keymap :keymap global-map
-    "C-h C-b" #'describe-bindings
-    "C-h b"   #'which-key-show-top-level)
-  (setopt which-key-idle-delay 0.3
-          which-key-min-display-lines 3
-          which-key-idle-secondary-delay 0.05
-          which-key-show-early-on-C-h t
-          which-key-pojpup-type 'minibuffer
-          which-key-add-column-padding 1)
-  )
+  ;; Which-key for keybinding hints
+  (setup which-key
+    (:hook-into after-init-hook)
+    (define-keymap :keymap global-map
+      "C-h C-b" #'describe-bindings
+      "C-h b"   #'which-key-show-top-level)
+    (setopt which-key-idle-delay 0.3
+            which-key-min-display-lines 3
+            which-key-idle-secondary-delay 0.05
+            which-key-show-early-on-C-h t
+            which-key-pojpup-type 'minibuffer
+            which-key-add-column-padding 1)
+    )
 #+end_src
 
 ** Package Management
