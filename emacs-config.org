@@ -732,62 +732,61 @@ CLOSED: [2025-09-22 Mon 00:59]
 Jump to any text visible on the screen, and optionally perform some action.
 
 #+begin_src emacs-lisp
-(setup (:package avy)
-  (:load-after emacs)
-  (:autoload avy-isearch
-             avy-goto-char-2
-             avy-pop-mark)
-  (define-keymap :keymap global-map
-    "C-'"   #'avy-goto-char-2
-	 ;; Does weird things for all other code blocks to have C-" here
-	(key-description '(67108898)) #'avy-pop-mark)
+  (setup (:package avy)
+    (:load-after emacs)
+    (:autoload avy-isearch
+               avy-goto-char-2
+               avy-pop-mark)
+    (define-keymap :keymap global-map
+      "C-'"   #'avy-goto-char-2
+  	(key-description '(67108898)) #'avy-pop-mark)
 
-  (define-keymap :keymap isearch-mode-map
-    "M-;" #'avy-isearch)
-  
-  (setopt avy-timeout-seconds 0.2
-          avy-all-windows t
-          avy-single-candidate-jump nil)
+    (define-keymap :keymap isearch-mode-map
+      "M-;" #'avy-isearch)
+    
+    (setopt avy-timeout-seconds 0.2
+            avy-all-windows t
+            avy-single-candidate-jump nil)
 
-  (:when-loaded
-    (setf (alist-get ?t avy-dispatch-alist) 'avy-action-teleport
-          (alist-get ?w avy-dispatch-alist) 'avy-action-copy
-          (alist-get ?y avy-dispatch-alist) 'avy-action-yank
-          (alist-get ?k avy-dispatch-alist) 'avy-action-kill-stay
-          (alist-get ?  avy-dispatch-alist) (defun avy-action-mark-to-char (pt)
-                                              (activate-mark)
-                                              (goto-char pt))
-          (alist-get ?K avy-dispatch-alist) (defun avy-action-kill-whole-line (pt)
-                                              (save-excursion
-                                                (goto-char pt)
-                                                (kill-whole-line))
-                                              (select-window
-                                               (cdr (ring-ref avy-ring 0)))
-                                              t)
-          (alist-get ?T avy-dispatch-alist) (defun avy-action-teleport-whole-line (pt)
-                                              (avy-action-kill-whole-line pt)
-                                              (save-excursion (yank)) t)
-          (alist-get ?W avy-dispatch-alist) (defun avy-action-copy-whole-line (pt)
-                                              (save-excursion
-                                                (goto-char pt)
-                                                (cl-destructuring-bind (start . end)
-                                                    (bounds-of-thing-at-point 'line)
-                                                  (copy-region-as-kill start end)))
-                                              (select-window
-                                               (cdr (ring-ref avy-ring 0)))
-                                              t)
-          (alist-get ?Y avy-dispatch-alist) (defun avy-action-yank-whole-line (pt)
-                                              (avy-action-copy-whole-line pt)
-                                              (save-excursion (yank))
-                                              t)
-          (alist-get ?, avy-dispatch-alist) (defun avy-action-embark (pt)
-                                              (unwind-protect
-                                                  (save-excursion
-                                                    (goto-char pt)
-                                                    (embark-act))
+    (:when-loaded
+      (setf (alist-get ?t avy-dispatch-alist) 'avy-action-teleport
+            (alist-get ?w avy-dispatch-alist) 'avy-action-copy
+            (alist-get ?y avy-dispatch-alist) 'avy-action-yank
+            (alist-get ?k avy-dispatch-alist) 'avy-action-kill-stay
+            (alist-get ?  avy-dispatch-alist) (defun avy-action-mark-to-char (pt)
+                                                (activate-mark)
+                                                (goto-char pt))
+            (alist-get ?K avy-dispatch-alist) (defun avy-action-kill-whole-line (pt)
+                                                (save-excursion
+                                                  (goto-char pt)
+                                                  (kill-whole-line))
                                                 (select-window
-                                                 (cdr (ring-ref avy-ring 0))))
-                                              t))))
+                                                 (cdr (ring-ref avy-ring 0)))
+                                                t)
+            (alist-get ?T avy-dispatch-alist) (defun avy-action-teleport-whole-line (pt)
+                                                (avy-action-kill-whole-line pt)
+                                                (save-excursion (yank)) t)
+            (alist-get ?W avy-dispatch-alist) (defun avy-action-copy-whole-line (pt)
+                                                (save-excursion
+                                                  (goto-char pt)
+                                                  (cl-destructuring-bind (start . end)
+                                                      (bounds-of-thing-at-point 'line)
+                                                    (copy-region-as-kill start end)))
+                                                (select-window
+                                                 (cdr (ring-ref avy-ring 0)))
+                                                t)
+            (alist-get ?Y avy-dispatch-alist) (defun avy-action-yank-whole-line (pt)
+                                                (avy-action-copy-whole-line pt)
+                                                (save-excursion (yank))
+                                                t)
+            (alist-get ?, avy-dispatch-alist) (defun avy-action-embark (pt)
+                                                (unwind-protect
+                                                    (save-excursion
+                                                      (goto-char pt)
+                                                      (embark-act))
+                                                  (select-window
+                                                   (cdr (ring-ref avy-ring 0))))
+                                                t))))
           #+end_src
 
 *** [[https://github.com/abo-abo/ace-window][ace-window]]
@@ -2365,43 +2364,44 @@ the most conditional completions."
 In-buffer completion with pop-ups 
 
 #+begin_src emacs-lisp
-(defun corfu-separate-or-insert ()
-  "Command which acts first as a separator and but if inserted twice will insert"
-  (interactive)
-  (if current-prefix-arg
-      ;;we suppose that we want leave the word like that, so do a space
-      (progn (corfu-quit) (insert " "))
-    (if (and (= (char-before) corfu-separator)
-             (or
-              ;; check if space, return or nothing after
-              (not (char-after))
-              (= (char-after) ?\s)
-              (= (char-after) ?\n)))
-        (progn
-          (corfu-insert)
-          (insert " "))
-      (corfu-insert-separator))))
+  (defun corfu-separate-or-insert ()
+    "Command which acts first as a separator and but if inserted twice will insert"
+    (interactive)
+    (if current-prefix-arg
+        ;;we suppose that we want leave the word like that, so do a space
+        (progn (corfu-quit) (insert " "))
+      (if (and (= (char-before) corfu-separator)
+               (or
+                ;; check if space, return or nothing after
+                (not (char-after))
+                (= (char-after) ?\s)
+                (= (char-after) ?\n)))
+          (progn
+            (corfu-insert)
+            (insert " "))
+        (corfu-insert-separator))))
 
-(setup (:package corfu)
-  ;; (:hook-into prog-mode shell-mode eshell-mode)
-  (:with-mode global-corfu-mode
-    (:hook-into after-init-hook)
-	(:hook corfu-popupinfo-mode))
-        (:local-set completion-styles '(orderless-fast basic)
-                    completion-category-overrides nil
-                    completion-category-defaults nil)
-  (:with-map  corfu-map
-    (:bind "ESC" corfu-quit
-           "SPC" corfu-separate-or-insert
-		   "C-o" corfu-popupinfo-toggle))
-  (keymap-set ch/code)
-  (setopt corfu-cycle t
-          corfu-separator 32 ;; SPC as separator
-          ;; Disable Ispell completion function. As an alternative try `cape-dict'.
-          text-mode-ispell-word-completion nil
-		  corfu-popupinfo-delay '(0.5 . 0.2)
-          tab-always-indent 'complete
-          ))
+  (setup (:package corfu)
+    ;; (:hook-into prog-mode shell-mode eshell-mode)
+    (:with-mode global-corfu-mode
+      (:hook-into after-init-hook)
+  	(:hook corfu-popupinfo-mode))
+          (:local-set completion-styles '(orderless-fast basic)
+                      completion-category-overrides nil
+                      completion-category-defaults nil)
+    (:with-map  corfu-map
+      (:bind "ESC" corfu-quit
+             "SPC" corfu-separate-or-insert
+             "C-o" corfu-popupinfo-toggle))
+    (keymap-set ch/code-prefix-map "<TAB>" (lambda () (interactive) (setopt corfu-auto (not corfu-auto))))
+    (setopt corfu-cycle t
+  		  corfu-auto t
+            corfu-separator 32 ;; SPC as separator
+            ;; Disable Ispell completion function. As an alternative try `cape-dict'.
+            text-mode-ispell-word-completion nil
+  		  corfu-popupinfo-delay '(0.5 . 0.2)
+            tab-always-indent 'complete
+            ))
 
 #+end_src
 
