@@ -475,23 +475,36 @@ binding keymaps.
     "C-x C-n" #'scratch-buffer
     "C-x C-k" (lambda () (interactive) (kill-buffer nil)))
 
-  (define-keymap :keymap global-map
-    "M-s"   (define-prefix-command 'ch/search-prefix-map)  
-    "C-c n" (define-prefix-command 'ch/notes-prefix-map)
-	"C-c t" (define-prefix-command 'ch/org-clock-prefix-map)
-    "C-x 9" (define-prefix-command 'ch/activities-prefix-map) 
-    "C-c v" (define-prefix-command 'ch/vc-prefix-map)      
-    "C-c m" (define-prefix-command 'ch/settings-prefix-map)
-    "C-c o" (define-prefix-command 'ch/apps-prefix-map)    
-    "C-c z" (define-prefix-command 'ch/code-prefix-map))
-
-  (define-keymap :keymap ch/notes-prefix-map 
-    "d" (define-prefix-command 'ch/notes-daily-prefix-map)
-    "q" (define-prefix-command 'ch/notes-query-prefix-map)
-    )
-  
+  (dolist (entry
+		   '(("M-s"   ch/search-prefix-map     global-map)
+			 ("C-c n" ch/notes-prefix-map      global-map)
+			 ("C-c t" ch/org-clock-prefix-map  global-map)
+			 ("C-x 9" ch/activities-prefix-map global-map)
+			 ("C-c m" ch/settings-prefix-map   global-map)
+			 ("C-c o" ch/apps-prefix-map       global-map)
+			 ("C-c z" ch/code-prefix-map       global-map)
+			 )
+		   )
+	(let* ((key (car entry))
+		   (mapSym (cadr entry))
+		   (bindIn (caddr entry))
+		   (keySym (intern (car (s-slice-at "-map" (symbol-name mapSym)))))
+		   )
+	  
+	  (define-prefix-command mapSym)
+	  (eval
+	   `(defcustom ,keySym key
+		  (format "The prefix key for `%s'" (symbol-name mapSym))
+		  :type 'key
+		  :set (lambda (sym val)
+				 (when (boundp sym) (keymap-unset ,bindIn (symbol-value sym)))
+				 (keymap-set ,bindIn val ,mapSym)
+				 (set-default-toplevel-value sym val)
+				 )
+		  ))
+	  )
+	)
   )
-
 ;; Allow the repeating of keybinds without retyping the full sequence
 (setup repeat
   (:hook-into after-init-hook))
