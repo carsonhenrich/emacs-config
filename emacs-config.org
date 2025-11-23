@@ -947,7 +947,6 @@ selecting of choices.
               flymake
               consult-info)
   (define-keymap :keymap global-map
-  	"C-c A" #'consult-org-agenda
   	"C-M-s" #'consult-line-multi
   	"M-#" #'consult-register-load
   	"M-'" #'consult-register-store
@@ -981,7 +980,7 @@ selecting of choices.
                 "r" consult-recent-file
                 "h" consult-history
                 "s" consult-isearch-history
-                "n" consult-goto-line
+                "#" consult-goto-line
                 "<RET>" consult-mark
                 "M-<RET>" consult-global-mark
                 "i" consult-imenu
@@ -2444,8 +2443,10 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
     (setup (:package org
   				   orglink
   				   org-contrib)
-  	
+
+  	(setopt orglink-activate-in-modes '(prog-mode conf-mode text-mode))
   	(global-orglink-mode)
+	        
       (:require org-protocol
   	      org-eldoc
   	      ox-groff
@@ -2974,6 +2975,19 @@ as follows:
 - I must have constant access to add new notes/tasks and reference old ones
 
 #+begin_src emacs-lisp
+(defcustom ch/denote-in-note-keys
+  (-mapcat (lambda (entry) (cons (concat ch/notes-prefix " " (car entry))(cdr entry)))
+		   '(("R" #'denote-rename-file-using-front-matter)
+		     ("i" #'denote-link-or-create)
+			 ("M-j" #'denote-journal-link-or-create)
+		     ("I" #'denote-add-links)
+		     ("q" #'denote-query-filenames-link)
+		     ("Q" #'denote-query-contents-link)
+		     ("l" #'denote-find-link)
+		     ("b" #'denote-find-backlink)
+		     ))
+  "Keys to be bound while in a denote-compatible major mode"
+  )
 ;; denote for note-taking
 (setup (:package denote)
   ;; Remember that the website version of this manual shows the latest
@@ -2989,32 +3003,33 @@ as follows:
   (:with-mode denote-dired-mode-in-directories
     (:hook-into dired-mode-hook))
 
-  (:with-map ch/notes-prefix-map
-    (:bind-auto "n" denote
-                "r" denote-rename-file
-                "R" denote-rename-file-using-front-matter
-                "i" denote-link-or-create
-                "I" denote-add-links
-                "q" denote-query-filenames-link
-                "Q" denote-query-contents-link
-                "l" denote-find-link
-                "b" denote-find-backlink
-                "d" denote-dired
-                "g" denote-grep))
+  (define-keymap :keymap ch/notes-prefix-map
+    "n" #'denote
+    "r" #'denote-rename-file)
   
   (:with-map dired-mode-map
-    (:bind-auto "C-c C-d C-i" denote-dired-link-marked-notes
-                "C-c C-d C-r" denote-dired-rename-files
-                "C-c C-d C-k" denote-dired-rename-marked-files-with-keywords
-                "C-c C-d C-R" denote-dired-rename-marked-files-using-front-matter))
-  (:when-loaded (denote-rename-buffer-mode 1)
-                ;; Date is a field used by exports, I would not like to
-                ;; interfere with such a
-				(add-to-list 'denote-file-types
-							 (cons 'org (plist-put (alist-get 'org denote-file-types) :date-key-regexp "^#\\+created\\s-*:")))
-				)
-  
-  
+	(:bind-auto "C-c C-d C-i" denote-dired-link-marked-notes
+				"C-c C-d C-r" denote-dired-rename-files
+				"C-c C-d C-k" denote-dired-rename-marked-files-with-keywords
+				"C-c C-d C-R" denote-dired-rename-marked-files-using-front-matter))
+  (:when-loaded
+	(mapcar
+	 (lambda (type)
+	   (let* ((extension (plist-get (cdr type) :extension))
+			  (mode (cdr (-first (lambda (entry) (s-match (car entry) extension)) auto-mode-alist)))
+			  (map (symbol-value (intern (concat (symbol-name mode) "-map"))))
+			  )
+		 (eval `(define-keymap :keymap map ,@ch/denote-in-note-keys))
+		 )) denote-file-types)
+	
+	(denote-rename-buffer-mode 1)
+	;; Date is a field used by exports, I would not like to
+	;; interfere with such a
+	(add-to-list 'denote-file-types
+				 (cons 'org (plist-put (alist-get 'org denote-file-types) :date-key-regexp "^#\\+created\\s-*:")))
+	)
+
+
   (setopt denote-directory (expand-file-name "notes" org-directory)
           ;; Pick dates, where relevant, with Org's advanced interface:
 		  denote-date-prompt-use-org-read-date t
@@ -3039,45 +3054,52 @@ as follows:
 		  denote-save-buffers t)
   )
 
-  ;; TODO Investigate denote-explore
-  ;; https://lucidmanager.org/productivity/denote-explore/ Provides facilities for
-  ;; accessing random notes, visualizing notes, cleaning things up, and looking at
-  ;; stats
 
-  ;; TODO Investigate worthiness of denote-templates, I kinda like not having
-  ;; templates to overcomplicate
-  (setup (:package denote-journal)
-	(:with-map ch/notes-prefix-map
-      (:bind-auto "j" denote-journal-new-or-existing-entry
-				  "M-j" denote-journal-link-or-create-entry)
-      (:bind "C-j" calendar))
-	(:with-hook calendar-mode-hook (:hook denote-journal-calendar-mode))
-	(setopt  denote-journal-directory (expand-file-name "journal" denote-directory)
-			 org-agenda-files (cons denote-journal-directory org-agenda-files)
-			 denote-journal-keyword "journal"
-			 denote-journal-interval 'daily
-			 denote-journal-title-format 'day-date-month-year)
-	(:require org-capture)
-	(setopt org-capture-templates (append org-capture-templates
-                                          '(("j" "Journal" entry
-											 (file denote-journal-path-to-new-or-existing-entry)
-											 "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
-											 :kill-buffer t
-											 :empty-lines 1)
-											("w" "Web" entry
-											 (file denote-journal-path-to-new-or-existing-entry)
-											 "* %:annotation%?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
-											 ))))
-	)
-  (setup (:package denote-org)
-	(:with-map org-mode-map
-      (:bind-auto "C-c C-x n" denote-org-extract-org-subtree)))
+
+;; TODO Investigate denote-explore
+;; https://lucidmanager.org/productivity/denote-explore/ Provides facilities for
+;; accessing random notes, visualizing notes, cleaning things up, and looking at
+;; stats
+
+;; TODO Investigate worthiness of denote-templates, I kinda like not having
+;; templates to overcomplicate
+(setup (:package denote-journal)
+  (:with-map ch/notes-prefix-map
+    (:bind-auto "j" denote-journal-new-or-existing-entry)
+    (:bind "C-j" calendar))
+  (keymap-unset denote-journal-calendar-mode-map "F" 'remove)
+  (:with-hook calendar-mode-hook (:hook denote-journal-calendar-mode))
+  (setopt  denote-journal-directory (expand-file-name "journal" denote-directory)
+		   org-agenda-files (cons denote-journal-directory org-agenda-files)
+		   denote-journal-keyword "journal"
+		   denote-journal-interval 'daily
+		   denote-journal-title-format 'day-date-month-year)
+  (:require org-capture)
+  (setopt org-capture-templates (append org-capture-templates
+                                        `(("j" "Journal" entry
+										   (file denote-journal-path-to-new-or-existing-entry)
+										   "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
+										   :kill-buffer t
+										   :empty-lines 1)
+										  ("w" "Web" entry
+										   (file denote-journal-path-to-new-or-existing-entry)
+										   ,(concat "* %:annotation%?"
+												   "\n:PROPERTIES:"
+												   "\n:CREATED: %U"
+												   "\n:END:"
+												   "\n\n"
+												   "%(unless (string-empty-p \"%i\") \"#+begin_quote\n%i\n#+end_quote\n\n\")"
+										   )))))
+  )
+(setup (:package denote-org)
+  (:with-map org-mode-map
+    (:bind-auto "C-c C-x n" denote-org-extract-org-subtree)))
 #+end_src
 ****  [[https://github.com/kawabata/ox-pandoc][kawabata/ox-pandoc]]
-
 #+begin_src emacs-lisp
 (setup (:package ox-pandoc)
-  (:nixpkgs "pandoc"))
+  (:nixpkgs "pandoc")
+  (:load-after org))
 #+end_src
 **** [[https://github.com/abo-abo/org-download][org-download]]
 #+begin_src emacs-lisp
@@ -3098,32 +3120,33 @@ as follows:
     (:hook org-download-enable)))
 #+end_src
 
-**** Consult Capture
+**** consult-org
 #+begin_src emacs-lisp
-(defun consult-org-capture-target (scope)
+(defmacro consult-org-capture-target (match scope)
   "Choose a capture target interactively.
-This function returns a value suitable for use as the `target'
-entry of `org-capture-templates'.  SCOPE is as in `org-map-entries'."
-  (list 'function
-        (lambda ()
-          (set-buffer (save-window-excursion
-                        (consult-org-heading nil scope)
-                        (current-buffer))))))
-
+This function returns a value suitable for use as the `target' entry of
+`org-capture-templates'.  MATCH and SCOPE are as in `org-map-entries'
+and determine which entries are offered."
+  `(list 'function
+		 (lambda ()
+		   (set-buffer (save-window-excursion
+						 (consult-org-heading ,match ,scope)
+						 (current-buffer))))))
+(defcustom ch/consult-org-agenda-match "-calendar"
+  "MATCH arg to pass to consult-org-heading when looking for agenda items")
 
 (add-to-list 'org-capture-templates
-             `("c" "Consult..."
-				entry ,(consult-org-capture-target 'agenda)
+             `("a" "Agenda"
+			   entry ,(consult-org-capture-target ch/consult-org-agenda-match 'agenda)
                 "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
 				:empty-lines 1
 			   :kill-buffer t))
 
-(defun consult-org-capture ()
-  (interactive)
-  (org-capture nil "c"))
-
-(define-keymap :keymap global-map
-  "C-c C" #'consult-org-capture)
+(setup consult-org
+  (define-keymap :keymap org-mode-map
+	"M-s o" #'consult-org-heading)
+  (define-keymap :keymap ch/search-prefix-map
+	"a" (lambda () (interactive) (consult-org-agenda ch/consult-org-agenda-match))))
 #+end_src
 
 **** [[https://github.com/mclear-tools/consult-notes][consult-notes]]
@@ -3145,11 +3168,13 @@ entry of `org-capture-templates'.  SCOPE is as in `org-map-entries'."
 (setf (alist-get consult-notes-category embark-exporters-alist) #'embark-export-dired)
 
 (setup (:package consult-notes)
-  (:with-map ch/notes-prefix-map
-    (:bind "f" consult-notes
-           "g" consult-notes-search-in-all-notes))
+  (:with-map ch/search-prefix-map
+    (:bind "n" consult-notes
+           "C-n" consult-notes-search-in-all-notes))
   (when (locate-library "denote")
     (consult-notes-denote-mode))
+  (setopt consult-notes-use-rg t)
+
   ;; search only for denote files in denote dir
   (setq consult-notes-denote-files-function (lambda () (denote-directory-files nil t t))))
 #+end_src
@@ -4427,53 +4452,56 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
 #+end_src
 
 ** TODO Calendar Integration :@calendar:
-
+ [[https://github.com/abstern/khalel][abstern/khalel]] 
 #+begin_src emacs-lisp
-;; khal calendar integration
-(defcustom ch/khalel-ignored-calendars-regexp ""
-  "Regex used to match against calendars in `ch/khalel-import-all', will not import matching calendars"
-  :type 'regexp)
 (setup (:package khalel)
-  (:with-map ch/notes-prefix-map
-    (:bind-auto "c" ch/khalel-import-all))
-  (setopt khalel-calendar "personal"
+  (:load-after org)
+  (:autoload khalel-run-vdirsyncer)
+      (:when-loaded
+		(khalel-run-vdirsyncer))
+      (keymap-set ch/notes-prefix-map "c" #'khalel-run-vdirsyncer)
+  (setopt khalel-default-calendar "carson03henrich@gmail.com"
+		  khalel-default-alarm "1h, 1d"
+		  khalel-run-vdirsyncer-after-capture t
+		  khalel-import-events-after-capture t
+		  khalel-import-events-after-khal-edit t
+		  khalel-import-events-after-vdirsyncer t
+		  khalel-import-org-file (expand-file-name "calendar.org" calendar-directory)
           khalel-import-org-file-confirm-overwrite nil
-          ch/khalel-ignored-calendars-regexp (rx  (or "WAWU Events" (seq bos "TWITCH -" (* anychar) eos)))
-          org-agenda-files (cons org-calendar-directory org-agenda-files)
+          org-agenda-files (cons khalel-import-org-file org-agenda-files)
+		  khalel-import-format
+		  (concat
+		   "* {title} {cancelled} :{calendar}:\n"
+		   ":PROPERTIES:"
+		   "\n:CALENDAR: {calendar}"
+		   "\n:LOCATION: {location}"
+		   "\n:CATEGORIES: {categories}"
+		   "\n:ID: {uid}"
+		   "\n:END:"
+		   "\n- When: <{start-date-long} {start-time}>--<{end-date-long} {end-time}>"
+		   "\n- Where: {location}"
+		   "\n- Description: {description}"
+		   "\n- URL: {url}"
+		   "\n- Organizer: {organizer}"
+		   "\n"
+		   "\n[[elisp:(khalel-edit-calendar-event)][Edit this event]]    [[elisp:(progn (khalel-run-vdirsyncer) (khalel-import-events))][Sync and update all]]"
+		   "\n"
+		   )
+		  khalel-import-org-file-header
+		   (concat
+			"#+title: Calendar"
+			"\n#+created: " (format-time-string (org-time-stamp-format 't 'inactive) (current-time))
+			"\n#+filetags: :calendar:"
+			"\n#+columns: %ITEM %TIMESTAMP %LOCATION %CALENDAR"
+			"\n\n"
+			"*NOTE*: this file has been generated by =khalel= and /any changes to this\n document will be lost on the next import/!\n"
+			"Instead,use =khalel-edit-calendar-event= or =khal edit= to edit the\n underlying calendar entries, then re-import them here.\n"
+			"\n"
+			"[[elisp:(khalel-import-events)][Import from Khal]]\n"
+			"[[elisp:(khalel-run-vdirsyncer)][Sync Khal with Remote Calendars]]\n")
 		  )
-  
-  (:when-loaded
-	(defun ch/khalel-import-all ()
-	  "Import all calendars configured in khal"
-	  (interactive)
-	  (khalel-refresh-khal-calendar-list)
-	  (shell-command (s-concat khalel-vdirsyncer-command " " "sync"))
-	  (let ((khalel--khal-calendar-list (-remove (lambda (cal) (string-match-p ch/khalel-ignored-calendars-regexp cal)) khalel--khal-calendar-list)))
-		(dolist-with-progress-reporter (cal khalel--khal-calendar-list) "Importing Events"
-		  (ch/khalel-import-single-calendar cal))))
-	
-	(defun ch/khalel-import-single-calendar (calendar)
-	  "Import only one calendar's events via `khalel-import-events`."
-	  (interactive)
-	  (let* ((current-prefix-arg '(4))
-			 (filename (concat calendar ".calendar.org"))
-			 (khalel-default-calendar calendar)
-			 (khalel-import-org-file-header (ch/org-calendar-header))
-			 (khalel-import-org-file (expand-file-name filename org-calendar-directory)))
-		(call-interactively #'khalel-import-events)))
-	
-	(defun ch/org-calendar-header ()
-	  (let ((slug (if khalel-default-calendar khalel-default-calendar "calendar")))
-		(concat
-		 "#+title :" (s-titleize slug)
-		 "\n#+filetags: :calendar:" slug ":"
-		 "\n#+columns: %ITEM %TIMESTAMP %LOCATION %CALENDAR"
-		 "\n\n"
-		 "*NOTE*: this file has been generated by =khalel= and /any changes to this\n document will be lost on the next import/!\n"
-		 "Instead,use =khalel-edit-calendar-event= or =khal edit= to edit the\n underlying calendar entries, then re-import them here.\n"
-		 "\n"
-		 "[[elisp:(khalel-import-events)][Import from Khal]]\n"
-		 "[[elisp:(khalel-run-vdirsyncer)][Sync Khal with Remote Calendars]]\n"))))
+
+  (khalel-add-capture-template)
   )
 #+end_src
 
@@ -4592,7 +4620,7 @@ MCP client for Emacs that enables LLM integration with external tools and servic
 	 ("github" . (:command "docker"
 						   :args
 						   ,(c-concat-separated
-							 `("run" "-i" "--rm" "-e" ,(get-secret "GH_MCP_API_KEY") "ghcr.io/github/github-mcp-server")
+							 `("run" "-i" "--rm" "-e" ,(get-secret "GH_MCP_API_KEY" :env "GH_MCP_API_KEY") "ghcr.io/github/github-mcp-server")
 							 " ")
 						   ))
      ("elisp-dev" . (:command "sh" :args
