@@ -2786,6 +2786,7 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
    org-outline-path-complete-in-steps nil
    org-agenda-start-day nil
    org-agenda-follow-indirect t
+   org-agenda-start-with-log-mode t
    org-priority-highest ?A
    org-priority-default ?C
    org-priority-lowest  ?E
