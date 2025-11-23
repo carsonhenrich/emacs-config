@@ -79,9 +79,9 @@
   },
   "denote": {
     "archive": {
-      "narHash": "sha256-72eEgyJIS67pe8MpmGQpg4cLRMIyLFzVGCjjxTJscwk=",
+      "narHash": "sha256-7DWZ1cCj2poKZxr0J59mhkD13LNiTNrBAvPyViLalT0=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/denote-4.1.1.tar"
+      "url": "https://elpa.gnu.org/packages/denote-4.1.2.tar"
     },
     "inventory": {
       "type": "archive",
@@ -90,7 +90,7 @@
     "packageRequires": {
       "emacs": "28.1"
     },
-    "version": "4.1.1"
+    "version": "4.1.2"
   },
   "denote-journal": {
     "archive": {

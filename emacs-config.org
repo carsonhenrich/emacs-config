@@ -1283,29 +1283,10 @@ CLOSED: [2025-09-27 Sat 23:41]
   (unless (one-window-p 't)
     (display-buffer-same-window buffer alist)))
 
-(defun split-window-sensiblier
-		(&optional window)
-      (setq window (or window (selected-window)))
-      (or (and (window-splittable-p window t)
-               ;; Split window horizontally.
-               (split-window window nil (if split-window-right 'left  'right)))
-          (and (window-splittable-p window)
-               ;; Split window vertically.
-               (split-window window nil (if split-window-below 'above 'below)))
-          (and (eq window (frame-root-window (window-frame window)))
-               (not (window-minibuffer-p window))
-               ;; If WINDOW is the only window on its frame and is not the
-               ;; minibuffer window, try to split it horizontally disregarding the
-               ;; value of `split-width-threshold'.
-               (let ((split-width-threshold 0))
-				 (when (window-splittable-p window t)
-                   (split-window window nil (if split-window-right
-												'left
-                                              'right)))))))
+
 
 (setup window
-  (setopt split-window-preferred-function #'split-window-sensiblier
-		  split-height-threshold 50
+  (setopt split-height-threshold 60
 		  split-width-threshold 160
 		  )
   (define-keymap :keymap window-prefix-map
@@ -1506,8 +1487,6 @@ Packages and settings that improve my experience viewing and editing buffers.
   (:hook writeroom-toggle-mode-line) ;; Show header line by default
   (define-keymap :keymap  ch/settings-prefix-map
     "z" #'writeroom-mode)
-  (:local-set split-width-threshold
-			  (* writeroom-width .80))
   (:bind "s-?"   nil
 		 "C-M-/" #'writeroom-toggle-mode-line
          "C-M--" #'writeroom-decrease-width
@@ -1532,7 +1511,7 @@ Packages and settings that improve my experience viewing and editing buffers.
           writeroom-maximize-window nil
 		  writeroom-width 84
 		  writeroom-global-effects nil
-		  
+		  visual-fill-column-enable-sensible-window-split t
 		  )
   )
 #+end_src
@@ -2793,6 +2772,7 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
   (:hook +org-habit-resize-graph-h
          writeroom-mode
 		 mixed-pitch-mode
+		 org-agenda-follow-mode
 		)
 
   (setopt
@@ -2805,6 +2785,7 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
    org-refile-use-outline-path 'file
    org-outline-path-complete-in-steps nil
    org-agenda-start-day nil
+   org-agenda-follow-indirect t
    org-priority-highest ?A
    org-priority-default ?C
    org-priority-lowest  ?E
