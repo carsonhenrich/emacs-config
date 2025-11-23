@@ -314,6 +314,9 @@ Essential Emacs settings for better behavior and performance.
 This section contains the minimal configuration needed for a functional Emacs setup.
 
 ** Init.el Header
+[[elisp:(consult-gh "radian-software/el-patch")]]
+[[elisp:(consult-gh "gcmh")]]
+
 #+begin_src emacs-lisp
   ;;; init.el -*- lexical-binding: t; -*-
 (setup (:package gcmh)) ;; WARN Needed by early-init.el
@@ -1056,9 +1059,9 @@ selecting of choices.
           consult-omni-dict-default-predicate-lead "define"
 										;consult-omni-openai-api-key (lambda () (get-secret "OPENAI_API_KEY"))
           consult-omni-brave-autosuggest-api-key
-		  (lambda () (get-secret "BRAVE_AUTOSUGGEST_API_KEY" :env-var BRAVE_AUTOSUGGEST_API_KEY))
+		  (lambda () (get-secret "BRAVE_AUTOSUGGEST_API_KEY"))
           consult-omni-brave-api-key
-		  (lambda () (get-secret "BRAVE_SEARCH_API_KEY" :env-var BRAVE_SEARCH_API_KEY))
+		  (lambda () (get-secret "BRAVE_SEARCH_API_KEY"))
           consult-omni-embark-video-default-player  #'mpv-play-url
           consult-omni-open-with-prompt "  "
           ;; consult-omni-gptel-backend ch/gptel-ollama-backend
@@ -1617,7 +1620,7 @@ Secure credential management using freedesktop secret service.
   ;; Authsource configuration for secure credential management
   (setup auth-source
     (setopt auth-sources '("~/.authinfo" "~/.authinfo.gpg" "~/.netrc")
-            auth-source-cache-expiry nil
+            auth-source-cache-expiry 300 ;; Five minutes of cacheing 
             auth-source-debug t
             auth-source-secrets-save-function 'auth-source-secrets-save))
 #+end_src
@@ -4556,9 +4559,9 @@ Configuration for LLM backends (OpenRouter and Ollama).
 
 #+begin_src emacs-lisp
 ;; API Keys setup - get from authsource and set environment variables
-(get-secret "ANTHROPIC_API_KEY" :env-var "ANTHROPIC_API_KEY")
-(get-secret "OPENAI_API_KEY" :env-var "OPENAI_API_KEY")
-(get-secret "OPENROUTER_API_KEY" :env-var "OPENROUTER_API_KEY")
+(get-secret "ANTHROPIC_API_KEY")
+(get-secret "OPENAI_API_KEY")
+(get-secret "OPENROUTER_API_KEY")
 
 ;; Utility function to fetch available OpenRouter models
 (defun fetch-openrouter-models ()
@@ -4593,7 +4596,7 @@ Configuration for LLM backends (OpenRouter and Ollama).
     :host "openrouter.ai"
     :endpoint "/api/v1/chat/completions"
     :stream t
-    :key (get-secret "OPENROUTER_API_KEY" :env-var "OPENROUTER_API_KEY")
+    :key (get-secret "OPENROUTER_API_KEY")
     :models (mapcar 'cdr (fetch-openrouter-models))))
 (defvar ch/gptel-ollama-backend
   (gptel-make-ollama "Ollama"
@@ -4835,7 +4838,7 @@ repository]] for more information.
     ">" #'whisper-live-run)
   
   (:option whisper-live-clean-with-llm nil
-           whisper-live-anthropic-key (get-secret "ANTHROPIC_API_KEY" :env-var "ANTHROPIC_API_KEY")
+           whisper-live-anthropic-key (get-secret "ANTHROPIC_API_KEY")
            whisper-live-anthropic-engine "claude-3-5-haiku-20241022"
            whisper-live-llm-prompt "Clean up the following raw text transcribed from audio. Fix minor errors to produce natural language output. As long as meaning is remained, you can revise as a English native speaker. Respond with only the corrected text and NEVER INCLUDE YOUR COMMENTS. Now, the raw transcription is as follows: \n" ; Optional: will precede the raw transcription to construct full prompt
            ))
