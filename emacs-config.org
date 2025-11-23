@@ -546,7 +546,7 @@ from.
   (setopt package-archives '(("gnu"    . "https://elpa.gnu.org/packages/")
                              ("nongnu" . "https://elpa.nongnu.org/nongnu/")
                              ("melpa"  . "https://melpa.org/packages/")))
-							 
+
   )
 #+end_src
 ** User Interface
@@ -739,8 +739,9 @@ Jump to any text visible on the screen, and optionally perform some action.
              avy-pop-mark)
   (define-keymap :keymap global-map
     "C-'"   #'avy-goto-char-2
-    "C-\"" #'avy-pop-mark)
-  
+	 ;; Does weird things for all other code blocks to have C-" here
+	(key-description '(67108898)) #'avy-pop-mark)
+
   (define-keymap :keymap isearch-mode-map
     "M-;" #'avy-isearch)
   
@@ -1287,7 +1288,7 @@ CLOSED: [2025-09-27 Sat 23:41]
 (setup window
   (setopt split-window-preferred-function #'split-window-sensibly
 		  split-height-threshold 50
-		  split-width-threshold 120
+		  split-width-threshold 160
 		  )
   (define-keymap :keymap window-prefix-map
 	"-"    #'fit-window-to-buffer
@@ -1310,59 +1311,93 @@ CLOSED: [2025-09-27 Sat 23:41]
 	"}" #'enlarge-window-horizontally
 	"{" #'shrink-window-horizontally
 	)
-  )
+  (:when-loaded
+;; Fix annoying vertical window splitting.
+;; https://lists.gnu.org/archive/html/help-gnu-emacs/2015-08/msg00339.html
 
-(setup (:package transpose-frame)
-  (define-keymap :keymap window-prefix-map
-    "t"         #'transpose-frame
-    "v"         #'flip-frame
-    "h"         #'flop-frame
-    "r"         #'rotate-frame
-    "R"         #'rotate-frame-clockwise)
+	(defcustom split-window-right t
+      "If non-nil, horizontal splits produce new windows to the right."
+      :group 'windows
+      :type 'boolean)
+	
+	(defcustom split-window-below t
+      "If non-nil, vertical splits produce new windows below."
+      :group 'windows
+      :type 'boolean)
+	
+	(fmakunbound #'split-window-sensibly)
 
-  (defvar-keymap window-layout-repeat-map
-    :parent window-prefix-map
-    :doc "Mirror, Rotate, and Transpose Windows"
-    :repeat t
-  	"t"         #'transpose-frame
-    "v"         #'flip-frame
-    "h"         #'flop-frame
-    "r"         #'rotate-frame
-    "R"         #'rotate-frame-clockwise
-    )
-  )
+	(defun split-window-sensibly
+		(&optional window)
+      (setq window (or window (selected-window)))
+      (or (and (window-splittable-p window t)
+               ;; Split window horizontally.
+               (split-window window nil (if split-window-right 'left  'right)))
+          (and (window-splittable-p window)
+               ;; Split window vertically.
+               (split-window window nil (if split-window-below 'above 'below)))
+          (and (eq window (frame-root-window (window-frame window)))
+               (not (window-minibuffer-p window))
+               ;; If WINDOW is the only window on its frame and is not the
+               ;; minibuffer window, try to split it horizontally disregarding the
+               ;; value of `split-width-threshold'.
+               (let ((split-width-threshold 0))
+				 (when (window-splittable-p window t)
+                   (split-window window nil (if split-window-right
+												'left
+                                              'right)))))))))
 
-(setup winner
-  (:hook-into after-init-hook)
-  (defvar-keymap winner-repeat-map
-    :parent window-prefix-map
-    :doc "Undo and Redo Changes in Window Layout"
-    :repeat t
-    "C-<left>"  #'winner-undo
-    "C-<right>" #'winner-redo
-    "<left>"  #'winner-undo
-    "<right>" #'winner-redo
-    )
-  )
+  (setup (:package transpose-frame)
+	(define-keymap :keymap window-prefix-map
+      "t"         #'transpose-frame
+      "v"         #'flip-frame
+      "h"         #'flop-frame
+      "r"         #'rotate-frame
+      "R"         #'rotate-frame-clockwise)
 
-(setup (:package activities)
-  (activities-mode)
-  (activities-tabs-mode)
-  (setopt activities-bookmark-store t)
-  ;; Prevent `edebug' default bindings from interfering.
-  (define-keymap :keymap ch/activities-prefix-map
-	"n" #'activities-new
-	"d" #'activities-define
-	"r" #'activities-resume
-	"s" #'activities-suspend
-	"k" #'activities-kill
-	"C-k" #'activities-discard
-	"RET" #'activities-switch
-	"b" #'activities-switch-buffer
-	"v" #'activities-revert
-	"l" #'activities-list
+	(defvar-keymap window-layout-repeat-map
+      :parent window-prefix-map
+      :doc "Mirror, Rotate, and Transpose Windows"
+      :repeat t
+  	  "t"         #'transpose-frame
+      "v"         #'flip-frame
+      "h"         #'flop-frame
+      "r"         #'rotate-frame
+      "R"         #'rotate-frame-clockwise
+      )
 	)
-  )
+
+  (setup winner
+	(:hook-into after-init-hook)
+	(defvar-keymap winner-repeat-map
+      :parent window-prefix-map
+      :doc "Undo and Redo Changes in Window Layout"
+      :repeat t
+      "C-<left>"  #'winner-undo
+      "C-<right>" #'winner-redo
+      "<left>"  #'winner-undo
+      "<right>" #'winner-redo
+      )
+	)
+
+  (setup (:package activities)
+	(activities-mode)
+	(activities-tabs-mode)
+	(setopt activities-bookmark-store t)
+	;; Prevent `edebug' default bindings from interfering.
+	(define-keymap :keymap ch/activities-prefix-map
+	  "n" #'activities-new
+	  "d" #'activities-define
+	  "r" #'activities-resume
+	  "s" #'activities-suspend
+	  "k" #'activities-kill
+	  "C-k" #'activities-discard
+	  "RET" #'activities-switch
+	  "b" #'activities-switch-buffer
+	  "v" #'activities-revert
+	  "l" #'activities-list
+	  )
+	)
 #+end_src
 
 ** Look and Feel
@@ -1403,15 +1438,21 @@ Clean, minimal modeline that displays in the minibuffer, inspired by akirak's ap
 (setup (:package doom-modeline)
   (:hook-into after-init-hook)
   (display-time-mode 1)
+  (display-battery-mode 1)
+  (column-number-mode 1)
   (doom-modeline-mode 1)
+  
   (setopt display-time-format "%Y-%m-%d %H:%M"
           doom-modeline-height 15
           doom-modeline-irc t
           doom-modeline-irc-buffers t
           doom-modeline-project-name t
           doom-modeline-enable-word-count t
-          ))
-          #+end_src
+		  doom-modeline-buffer-encoding nil
+		  doom-modeline-continuous-word-count-modes nil
+          )
+  )
+#+end_src
 
 *** Theme
 
@@ -1467,8 +1508,6 @@ Packages and settings that improve my experience viewing and editing buffers.
   (:hook writeroom-toggle-mode-line) ;; Show header line by default
   (define-keymap :keymap  ch/settings-prefix-map
     "z" #'writeroom-mode)
-  (:local-set split-width-threshold
-			  (* writeroom-width .80))
   (:bind "s-?"   nil
 		 "C-M-/" #'writeroom-toggle-mode-line
          "C-M--" #'writeroom-decrease-width
@@ -2155,23 +2194,17 @@ server) but that will make offline search possible.
 ;; Configure Tempel
 (setup (:package tempel
 				 tempel-collection)
-  ;; Require trigger prefix before template name when completing.
-  (setopt tempel-trigger-prefix "<")
-    ;; Setup completion at point
-  (defun tempel-setup-capf ()
-    ;; Add the Tempel Capf to `completion-at-point-functions'.  `tempel-expand'
-    ;; only triggers on exact matches. We add `tempel-expand' *before* the main
-    ;; programming mode Capf, such that it will be tried first.
-    (setq-local completion-at-point-functions
-                (cons #'tempel-expand completion-at-point-functions)))
-	(:with-function tempel-setup-capf
-	  (:hook-into conf-mode-hook
-				  text-mode-hook
-				  prog-mode-hook))
+  ;; Setup completion at point
+  (:with-feature corfu
+    (:when-loaded
+      (setopt corfu-auto-trigger (concat "<" corfu-auto-trigger)
+			  ch/early-capfs (cons (cape-capf-trigger #'tempel-complete ?<)
+								   ch/early-capfs))))
+
   (define-keymap :keymap global-map
-  	"M-+" #'tempel-complete
-    "M-*" #'tempel-insert)
-   )
+	"M-+" #'tempel-complete
+	"M-*" #'tempel-insert)
+  )
 #+end_src
 
 ** Code Tools
@@ -2289,24 +2322,41 @@ Backends for completion at point are provided by cape in the form of completion
 at point functions.
 
 #+begin_src emacs-lisp
-(defalias 'cape-default-capf
-  (cape-capf-super 'cape-history
-                   'cape-elisp-block
-                   'cape-keyword
-                         'cape-dict
-						 :with
-						 'cape-file
-                         'tempel-complete
-						 'cape-dabbrev
-						 ))
+(defcustom ch/early-capfs
+  (list cape-file
+		cape-elisp-block
+		cape-history)
+    "List of `completion-at-point-functions' which will be added in
+`ch/setup-capfs', these will run before anything else, so they should be
+the most conditional completions."
+  :type '(list function))
+(defcustom ch/default-capfs 
+  '((cape-capf-super 
+	 cape-keyword
+	 cape-dict
+	 :with
+	 cape-dabbrev))
+"A list of `completion-at-point-functions' which will be added in `ch/setup-capfs'."
+  :type '(list function)
+  )
 
 (setup (:package cape)
   (define-keymap :keymap global-map
     "C-c <tab>" cape-prefix-map)
   (:require tempel)
   (:load-after corfu)
-  (add-to-list 'completion-at-point-functions
-			   #'cape-default-capf)
+  
+  (defun ch/setup-capfs ()
+	(setq completion-at-point-functions (-concat ch/early-capfs ch/default-capfs completion-at-point-functions))
+	)
+
+  (setopt cape-dict-file (getenv "WORDLIST")
+		  cape-file-directory-must-exist nil
+		  cape-file-directory (lambda () default-directory)
+		  corfu-auto-trigger "/"
+		  cape-file-prefix '("file:" "/" "./" "~/"))
+  (:with-function ch/setup-capfs
+	(:hook-into prog-mode conf-mode text-mode))
   )
 #+end_src
 
@@ -2335,17 +2385,21 @@ In-buffer completion with pop-ups
 (setup (:package corfu)
   ;; (:hook-into prog-mode shell-mode eshell-mode)
   (:with-mode global-corfu-mode
-    (:hook-into after-init-hook))
+    (:hook-into after-init-hook)
+	(:hook corfu-popupinfo-mode))
         (:local-set completion-styles '(orderless-fast basic)
                     completion-category-overrides nil
                     completion-category-defaults nil)
   (:with-map  corfu-map
     (:bind "ESC" corfu-quit
-           "SPC" corfu-separate-or-insert))
+           "SPC" corfu-separate-or-insert
+		   "C-o" corfu-popupinfo-toggle))
+  (keymap-set ch/code)
   (setopt corfu-cycle t
           corfu-separator 32 ;; SPC as separator
           ;; Disable Ispell completion function. As an alternative try `cape-dict'.
           text-mode-ispell-word-completion nil
+		  corfu-popupinfo-delay '(0.5 . 0.2)
           tab-always-indent 'complete
           ))
 
@@ -2395,12 +2449,9 @@ the
                 "C-d" eglot-find-implementation))
 
   (:with-mode eglot--managed-mode
-    (:when-loaded
-      (:local-set completion-at-point-functions (list (cape-capf-super
-													   
-                                                       #'eglot-completion-at-point)))
-      
-      (:local-hook before-save-hook eglot-format)))
+    (:local-set ch/default-capfs (cons #'eglot-completion-at-point ch/default-capfs))
+	(:hook ch/setup-capfs)
+    (:local-hook before-save-hook eglot-format))
 
   (setopt completion-category-overrides (append completion-category-overrides
 												'((eglot (styles orderless partial-completion))
@@ -2740,6 +2791,7 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
 	"C-c a" #'org-agenda)
   (:hook +org-habit-resize-graph-h
          writeroom-mode
+		 mixed-pitch-mode
 		)
 
   (setopt
@@ -2765,8 +2817,8 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
    org-log-note-clock-out nil
    org-log-into-drawer t
    org-agenda-tags-column 0
-   org-agenda-files (list org-directory)
-   org-agenda-window-setup 'other-window
+   org-agenda-files (cl-pushnew org-directory org-agenda-files)
+   org-agenda-window-setup 'only-window
    org-agenda-skip-unavailable-files t
    org-agenda-inhibit-startup t
    ;; TODO This feels to organized for my note taking
@@ -2808,7 +2860,7 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
                             ("FINAL" . org-done)
                             ))
   (:when-loaded (setopt org-modules
-						(cons 'org-habit org-modules))))
+						(cl-pushnew 'org-habit org-modules))))
 #+end_src
 
 **** org-super-agenda
@@ -3071,7 +3123,7 @@ as follows:
   (keymap-unset denote-journal-calendar-mode-map "F" 'remove)
   (:with-hook calendar-mode-hook (:hook denote-journal-calendar-mode))
   (setopt  denote-journal-directory (expand-file-name "journal" denote-directory)
-		   org-agenda-files (cons denote-journal-directory org-agenda-files)
+		   org-agenda-files (cl-pushnew denote-journal-directory org-agenda-files)
 		   denote-journal-keyword "journal"
 		   denote-journal-interval 'daily
 		   denote-journal-title-format 'day-date-month-year)
@@ -4350,10 +4402,10 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
 	;; should be (option (string :tag Replace by template)) in the def but
 	;; whatever.
 	(setq org-capture-templates-contexts
-			(cons `("m" ((in-mode . ,(rx bos "mu4e-" (or "view" "headers") "-mode" eos))))
+			(cl-pushnew `("m" ((in-mode . ,(rx bos "mu4e-" (or "view" "headers") "-mode" eos))))
 				  org-capture-templates-contexts))
     (setopt org-capture-templates
-			(cons `("m" "Mail" entry (file denote-journal-path-to-new-or-existing-entry)
+			(cl-pushnew `("m" "Mail" entry (file denote-journal-path-to-new-or-existing-entry)
 					,(ch/org-capture-template-email))
 				  org-capture-templates)
 			)
@@ -4469,7 +4521,7 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
 		  khalel-import-events-after-vdirsyncer t
 		  khalel-import-org-file (expand-file-name "calendar.org" calendar-directory)
           khalel-import-org-file-confirm-overwrite nil
-          org-agenda-files (cons khalel-import-org-file org-agenda-files)
+          org-agenda-files (cl-pushnew khalel-import-org-file org-agenda-files)
 		  khalel-import-format
 		  (concat
 		   "* {title} {cancelled} :{calendar}:\n"
