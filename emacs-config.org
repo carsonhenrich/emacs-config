@@ -2323,26 +2323,26 @@ at point functions.
 
 #+begin_src emacs-lisp
 (defcustom ch/early-capfs
-  (list cape-file
-		cape-elisp-block
-		cape-history)
+  (list #'cape-file
+	#'cape-elisp-block
+	#'cape-history)
     "List of `completion-at-point-functions' which will be added in
 `ch/setup-capfs', these will run before anything else, so they should be
 the most conditional completions."
   :type '(list function))
 (defcustom ch/default-capfs 
   '((cape-capf-super 
-	 cape-keyword
-	 cape-dict
+	 #'cape-keyword
+	 #'cape-dict
 	 :with
-	 cape-dabbrev))
+	 #'cape-dabbrev))
 "A list of `completion-at-point-functions' which will be added in `ch/setup-capfs'."
   :type '(list function)
   )
 
 (setup (:package cape)
   (define-keymap :keymap global-map
-    "C-c <tab>" cape-prefix-map)
+    "C-c <tab>" #'cape-prefix-map)
   (:require tempel)
   (:load-after corfu)
   
