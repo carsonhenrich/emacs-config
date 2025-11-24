@@ -3354,6 +3354,42 @@ and determine which entries are offered."
   )
 #+end_src
 
+**** Go to file line org-protocol
+
+#+begin_src emacs-lisp
+;; Source: https://emacs.stackexchange.com/questions/52085/have-an-org-protocol-that-opens-a-file-and-moves-point-to-it/52088#52088
+(defvar org-protocol-open-file-at-line nil
+  "A property list used by `org-protocol-server-visit-hook-fun'.")
+
+(defun org-protocol-server-visit-hook-fun ()
+  "Jump to line number detected by `org-protocol-open-file'.
+Transferred from `org-protocol-open-file' via variable `org-protocol-open-file-at-line'."
+  (let ((file (plist-get org-protocol-open-file-at-line :file))
+    (line (1- (string-to-number (or (plist-get org-protocol-open-file-at-line :line) "1")))))
+    (when (file-equal-p file (buffer-file-name))
+      (unless (plist-get org-protocol-open-file-at-line :read-only)
+    (read-only-mode -1))
+      (goto-char (point-min)) ;; should actually already be there...
+      (forward-line line))))
+
+(add-hook 'server-visit-hook #'org-protocol-server-visit-hook-fun)
+
+(defun org-protocol-open-file (pars)
+  "Act as org-protocol-protocol-alist function with PARS as args.
+Handle links like: org-protocol://open-file?file=/foo/ss/subdir/foo.js&line=132"
+  (let ((file (plist-get pars :file)))
+    (setq org-protocol-open-file-at-line pars)
+    (and (file-exists-p file)
+     file)))
+
+(eval-after-load 'org-protocol
+  (lambda ()
+    (add-to-list 'org-protocol-protocol-alist
+         '("open-file"
+           :protocol "open-file"
+           :function org-protocol-open-file))))
+#+end_src
+
 * TODO Major Modes
 
 Configuration that applies exclusively to some type(s) of buffers.
