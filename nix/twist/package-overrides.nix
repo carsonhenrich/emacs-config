@@ -90,6 +90,11 @@ in
     ];
   });
 
+  magit-delta = prev.magit-delta.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with final; [
+      dash
+    ]);
+  });
 
   vterm = prev.vterm.overrideAttrs (o: {
     nativeBuildInputs = with pkgs; [
