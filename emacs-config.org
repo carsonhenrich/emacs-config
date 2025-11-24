@@ -2248,7 +2248,7 @@ server) but that will make offline search possible.
   (:with-feature corfu
     (:when-loaded
       (setopt corfu-auto-trigger (concat "<" corfu-auto-trigger)
-			  ch/early-capfs (cons (cape-capf-trigger #'tempel-complete ?<)
+			  ch/early-capfs (cons (cape-capf-trigger 'tempel-complete ?<)
 								   ch/early-capfs))))
 
   (define-keymap :keymap global-map
@@ -2436,7 +2436,7 @@ In-buffer completion with pop-ups
         (corfu-insert-separator))))
 
   (setup (:package corfu)
-    ;; (:hook-into prog-mode shell-mode eshell-mode)
+	(:require orderless)
     (:with-mode global-corfu-mode
       (:hook-into after-init-hook)
   	(:hook corfu-popupinfo-mode))
@@ -2873,7 +2873,7 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
    org-outline-path-complete-in-steps nil
    org-agenda-start-day nil
    org-agenda-follow-indirect t
-   org-agenda-start-with-log-mode t
+   org-agenda-start-with-log-mode '(closed clock)
    org-priority-highest ?A
    org-priority-default ?C
    org-priority-lowest  ?E
