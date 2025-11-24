@@ -1120,7 +1120,7 @@ selecting of choices.
   (:require consult-gh-transient
             consult-gh-embark
             consult-gh-forge)
-  (keymap-set ch/search-prefix-map "v" consult-gh)
+  (keymap-set ch/search-prefix-map "v" #'consult-gh)
   (consult-gh-embark-mode +1)
   (consult-gh-forge-mode +1))
 #+end_src
@@ -2371,7 +2371,6 @@ at point functions.
 #+begin_src emacs-lisp
 (defcustom ch/early-capfs
   (list
-   #'cape-file
    #'cape-elisp-block
    #'cape-history)
     "List of `completion-at-point-functions' which will be added in
@@ -2384,7 +2383,9 @@ the most conditional completions."
 	 'cape-keyword
 	 'cape-dict
 	 :with
-	 'cape-dabbrev))
+	 'cape-dabbrev)
+   #'cape-file
+   )
 "A list of `completion-at-point-functions' which will be added in `ch/setup-capfs'."
   :type '(list function)
   )
@@ -2398,12 +2399,12 @@ the most conditional completions."
   (defun ch/setup-capfs ()
 	(setq completion-at-point-functions (-concat ch/early-capfs ch/default-capfs completion-at-point-functions))
 	)
-
+  
   (setopt cape-dict-file (getenv "WORDLIST")
 		  cape-file-directory-must-exist nil
 		  cape-file-directory (lambda () default-directory)
-		  corfu-auto-trigger "/"
-		  cape-file-prefix '("file:" "/" "./" "~/"))
+		  corfu-auto-trigger ""
+		  cape-file-prefix '("file:"))
   (:with-function ch/setup-capfs
 	(:hook-into prog-mode conf-mode text-mode))
   )
@@ -2573,6 +2574,12 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
          "C-c l" #'org-store-link
          "C-c a" #'org-agenda
          "C-c c" #'org-capture)
+	  (:require corfu cape)
+      (:local-set
+	   corfu-auto-trigger (concat "\\" corfu-auto-trigger)
+	   ch/early-capfs (append ch/early-capfs
+							  (list (cape-capf-trigger #'cape-tex ?\)))))
+   
       (:when-loaded
         (:prefix-map ch/org-insert-prefix-map "C-c C-r" org-mode-map
                      ch/org-babel-prefix-map  "C-c C-v" org-mode-map))
