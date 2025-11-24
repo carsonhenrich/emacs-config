@@ -866,6 +866,7 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
 
 ;; Orderless - flexible completion style
 (setup (:package orderless)
+  (:hook-into after-init-hook)
   (defun orderless-fast-dispatch (word index total)
   (and (= index 0) (= total 1) (length< word 4)
        (cons 'orderless-literal-prefix word)))
@@ -1119,6 +1120,7 @@ selecting of choices.
   (:require consult-gh-transient
             consult-gh-embark
             consult-gh-forge)
+  (keymap-set ch/search-prefix-map "v" consult-gh)
   (consult-gh-embark-mode +1)
   (consult-gh-forge-mode +1))
 #+end_src
