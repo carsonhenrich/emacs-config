@@ -866,7 +866,6 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
 
 ;; Orderless - flexible completion style
 (setup (:package orderless)
-  (:hook-into after-init-hook)
   (defun orderless-fast-dispatch (word index total)
   (and (= index 0) (= total 1) (length< word 4)
        (cons 'orderless-literal-prefix word)))
@@ -2379,7 +2378,7 @@ at point functions.
     "List of `completion-at-point-functions' which will be added in
 `ch/setup-capfs', these will run before anything else, so they should be
 the most conditional completions."
-  :type '(list function))
+  )
 (defcustom ch/default-capfs 
   (list
    (cape-capf-super 
@@ -2390,7 +2389,6 @@ the most conditional completions."
    #'cape-file
    )
 "A list of `completion-at-point-functions' which will be added in `ch/setup-capfs'."
-  :type '(list function)
   )
 
 (setup (:package cape)
@@ -2578,11 +2576,9 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
          "C-c a" #'org-agenda
          "C-c c" #'org-capture)
 	  (:require corfu cape)
-      (:local-set
-	   corfu-auto-trigger (concat "\\" corfu-auto-trigger)
-	   ch/early-capfs (append ch/early-capfs
-							  (list (cape-capf-trigger #'cape-tex ?\)))))
-   
+	  (:local-set
+	   completion-at-point-functions (cons #'cape-tex completion-at-point-functions))
+	  
       (:when-loaded
         (:prefix-map ch/org-insert-prefix-map "C-c C-r" org-mode-map
                      ch/org-babel-prefix-map  "C-c C-v" org-mode-map))
