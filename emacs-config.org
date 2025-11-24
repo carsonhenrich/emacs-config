@@ -2451,9 +2451,12 @@ In-buffer completion with pop-ups
             corfu-auto t
 			corfu-auto-delay 0.4
             corfu-separator 32 ;; SPC as separator
+			 ;; With space as separator these can get annoying at 'seperator
+			corfu-quit-at-boundary t
+			corfu-quit-no-match t
             ;; Disable Ispell completion function. As an alternative try `cape-dict'.
             text-mode-ispell-word-completion nil
-  		  corfu-popupinfo-delay '(0.5 . 0.2)
+  	  corfu-popupinfo-delay '(0.5 . 0.2)
             tab-always-indent 'complete
             ))
 
