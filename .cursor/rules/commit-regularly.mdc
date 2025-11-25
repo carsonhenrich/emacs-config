@@ -1,7 +1,0 @@
----
-description: When working in a git-repository always ensure that the commit history is clean
-globs:
-alwaysApply: true
----
-
-Any time that you are working in a git repository ensure you are always thinking of changes in terms of commits, breaking them up like you would commits and even making 'WIP' commits if you suspect that you will make later changes to the same end. Also if you are starting on a new series of changes ensure that you create a new branch.
