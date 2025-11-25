@@ -1712,28 +1712,11 @@ Truly a joy to use - I wouldn't be the Git wizard I can be without it.
 #+begin_src emacs-lisp
 (setup (:package magit-delta)
   (:hook-into magit-mode-hook)
-  (setopt magit-delta-delta-args
-		  '("--max-line-distance" "0.6" "--true-color" "always" "--color-only"))
+  (setopt magit-delta-default-dark-theme "catppuccin_mocha"
+		   magit-delta-default-light-theme "solarized_light"
+		   magit-delta-delta-args
+		   '("--max-line-distance" "0.6" "--true-color" "always" "--color-only"))
   )
-
-(with-eval-after-load 'magit-delta
-    (set-face-attribute 'magit-diff-added-highlight nil
-              :background "#006000")
-    (set-face-attribute 'magit-diff-added nil
-              :background "#002800")
-    (set-face-attribute 'magit-diff-removed-highlight nil
-              :background "#ffe0e0")
-    (set-face-attribute 'magit-diff-removed nil
-              :background "#ffe0e0"))
-
-(add-hook 'magit-delta-mode-hook
-            (lambda ()
-              (setq face-remapping-alist
-                    (seq-difference face-remapping-alist
-                                    '((magit-diff-removed . default)
-                                      (magit-diff-removed-highlight . default)
-                                      (magit-diff-added . default)
-                                      (magit-diff-added-highlight . default))))))
 #+end_src
 
 *** [[https://github.com/magit/forge][forge]]
