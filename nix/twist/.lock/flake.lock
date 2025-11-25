@@ -930,6 +930,22 @@
         "type": "github"
       }
     },
+    "golden-ratio": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1694543157,
+        "narHash": "sha256-kc5KYeh9WanFpWf4JHDxfXgSIiKMw8ofZaBLA4cqwyg=",
+        "owner": "roman",
+        "repo": "golden-ratio.el",
+        "rev": "375c9f287dfad68829582c1e0a67d0c18119dab9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "roman",
+        "repo": "golden-ratio.el",
+        "type": "github"
+      }
+    },
     "gptel": {
       "flake": false,
       "locked": {
@@ -1999,6 +2015,7 @@
         "ghub": "ghub",
         "git-gutter": "git-gutter",
         "go-mode": "go-mode",
+        "golden-ratio": "golden-ratio",
         "gptel": "gptel",
         "graphql-mode": "graphql-mode",
         "graphviz-dot-mode": "graphviz-dot-mode",

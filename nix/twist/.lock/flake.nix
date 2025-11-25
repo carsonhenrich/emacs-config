@@ -350,6 +350,12 @@
       repo = "go-mode.el";
       type = "github";
     };
+    golden-ratio = {
+      flake = false;
+      owner = "roman";
+      repo = "golden-ratio.el";
+      type = "github";
+    };
     gptel = {
       flake = false;
       owner = "karthink";
