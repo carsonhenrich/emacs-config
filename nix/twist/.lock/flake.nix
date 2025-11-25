@@ -458,12 +458,6 @@
       repo = "magit";
       type = "github";
     };
-    magit-delta = {
-      flake = false;
-      owner = "dandavison";
-      repo = "magit-delta";
-      type = "github";
-    };
     magit-section = {
       flake = false;
       owner = "magit";
@@ -868,12 +862,6 @@
       flake = false;
       owner = "joostkremers";
       repo = "writeroom-mode";
-      type = "github";
-    };
-    xterm-color = {
-      flake = false;
-      owner = "atomontage";
-      repo = "xterm-color";
       type = "github";
     };
     yafolding = {

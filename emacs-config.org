@@ -1689,6 +1689,23 @@ Truly a joy to use - I wouldn't be the Git wizard I can be without it.
     "M-v" #'magit-status
     )
   )
+(setup smerge-mode
+  (defvar-keymap smerge-repeat-map
+    :repeat ((:exit smerge-ediff))
+	"E"    #'smerge-ediff
+	"C"    #'smerge-combine-with-next
+	"R"    #'smerge-refine
+	"RET"  #'smerge-keep-current
+	"a"    #'smerge-keep-all
+	"b"    #'smerge-keep-base
+	"l"    #'smerge-keep-lower
+	"m"    #'smerge-keep-upper
+	"n"    #'smerge-next
+	"o"    #'smerge-keep-lower
+	"p"    #'smerge-prev
+	"r"    #'smerge-resolve
+	"u"    #'smerge-keep-upper
+  ))
 #+end_src
 *** TODO magit-delta :ARCHIVE:
 :LOGBOOK:
@@ -4031,7 +4048,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
   
   (define-keymap :keymap  ch/apps-prefix-map
     "m"   #'mu4e
-	"C-m" #'mu4e-compose-new)
+	"M" #'mu4e-compose-new)
 
   (:with-mode mu4e-main-mode
 	(:hook writeroom-mode))
