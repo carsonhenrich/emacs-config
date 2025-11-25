@@ -803,7 +803,6 @@ Jump to any text visible on the screen, and optionally perform some action.
 (setup (:package ace-window
 				 transpose-frame)
   (define-keymap :keymap global-map "C-M-'" #'ace-window)
-
   (setopt aw-dispatch-always t
           aw-keys '(?a ?s ?d ?f ?g ?h ?j ?l ?\;)
 		  aw-dispatch-alist '((?0 aw-delete-window "Delete Window")
@@ -1321,6 +1320,7 @@ CLOSED: [2025-09-27 Sat 23:41]
   )
 (setup (:package golden-ratio)
   (:hook-into after-init)
+  (keymap-set window-prefix-map "g" #'golden-ratio)
   (setopt golden-ratio-auto-scale t))
 
   (setup (:package transpose-frame)
@@ -2731,20 +2731,20 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
          (member (buffer-file-name) (org-agenda-files)))))
 
 (add-to-list 'display-buffer-alist
-             `("\\*Org Agenda.*\\*"
+             `("\\*Org Agenda.*\\a*"
                (display-buffer-in-tab  ;; Make sure to use the "Org Files" tab
-                display-buffer-reuse-mode-window)
-               (ignore-current-tab . t)
-               (tab-name . "Org Files")
-               (window-width . ,writeroom-width)
-               (dedicated . side)  ;; Make the Agenda a dedicated side-window
-               (side . left)       ;; to the left so it always stays open.
-               (inhibit-same-window . nil)))
+                display-buffer-reuse-mode-window
+				((ignore-current-tab . t)
+				 (tab-name . "Org Files")
+				 (window-width . ,writeroom-width)
+				 (dedicated . side)  ;; Make the Agenda a dedicated side-window
+				 (side . left)       ;; to the left so it always stays open.
+				 (inhibit-same-window . nil)))))
 (add-to-list 'display-buffer-alist
              '(ct/display-buffer-org-agenda-managed-p
                (display-buffer-reuse-mode-window  ;; Prioritize reuse of current window
-                display-buffer-in-tab)            ;; over switching to the Org tab.
-               (tab-name . "Org Files")))
+                display-buffer-in-tab            ;; over switching to the Org tab.
+				((tab-name . "Org Files")))))
 
 
 (defmacro ch/def-org-agenda-bulk-function (command &optional arglist docstring)
@@ -4025,8 +4025,10 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
 
   ;; Setup to deal with cal invites
   (:require mu4e-icalendar)
+  (add-hook 'emacs-startup-hook (lambda ()
+								  (unless (mu4e-running-p)
+									(save-excursion (mu4e)))))
   (:when-loaded (mu4e-icalendar-setup))
-  
   (define-keymap :keymap  ch/apps-prefix-map
     "m"   #'mu4e
 	"M" #'mu4e-compose-new)
@@ -4571,9 +4573,11 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
 (setup (:package khalel)
   (:load-after org)
   (:autoload khalel-run-vdirsyncer)
-      (:when-loaded
-		(khalel-run-vdirsyncer))
-      (keymap-set ch/notes-prefix-map "c" #'khalel-run-vdirsyncer)
+  (keymap-set ch/notes-prefix-map "c" #'khalel-run-vdirsyncer)
+  (:when-loaded
+	(khalel-run-vdirsyncer)
+	(defvar khalel-idle-timer (run-with-idle-timer 300 t #'khalel-run-vdirsyncer)
+	  "Timer which will run vdirsyncer and import events when Emacs is idle for 5 minutes or longer"))
   (setopt khalel-default-calendar "carson03henrich@gmail.com"
 		  khalel-default-alarm "1h, 1d"
 		  khalel-run-vdirsyncer-after-capture t
