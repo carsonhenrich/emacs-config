@@ -2933,6 +2933,7 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
                 :time-grid t
 				:tag "calendar"
 				)
+		 (:discard (:todo "DONE" :todo "KILL"))
 		 (:name "Important"
                 :priority "A"
                 :priority "B")
