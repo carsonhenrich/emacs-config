@@ -1677,21 +1677,49 @@ Truly a joy to use - I wouldn't be the Git wizard I can be without it.
 
 
 #+begin_src emacs-lisp
-  (setup (:package magit transient magit-delta) ;; NOTE Requires newer version of transient
-    (:nixpkgs git)
-    (:autoload magit-status
-               magit-dispatch
-               magit-file-dispatch)
-    (define-keymap :keymap ch/apps-prefix-map "v" #'magit-status)
-    (define-keymap :keymap ch/code-prefix-map
-      "v"   #'magit-file-dispatch
-      "C-v" #'magit-dispatch
-      "M-v" #'magit-status
-      )
-    (:when-loaded
-      (magit-delta-mode +1)
-      (setq magit-delta-delta-args '("--24-bit-color" "always" "--features" "magit-delta" "--color-only")))
+(setup (:package magit transient) ;; NOTE Requires newer version of transient
+  (:nixpkgs git)
+  (:autoload magit-status
+             magit-dispatch
+             magit-file-dispatch)
+  (define-keymap :keymap ch/apps-prefix-map "v" #'magit-status)
+  (define-keymap :keymap ch/code-prefix-map
+    "v"   #'magit-file-dispatch
+    "C-v" #'magit-dispatch
+    "M-v" #'magit-status
     )
+  )
+#+end_src
+*** TODO magit-delta :ARCHIVE:
+:LOGBOOK:
+- Note taken on [2025-11-24 Mon 18:06] \\
+  Currently breaks committing
+:END:
+#+begin_src emacs-lisp
+(setup (:package magit-delta)
+  (:hook-into magit-mode-hook)
+  (setopt magit-delta-delta-args
+		  '("--max-line-distance" "0.6" "--true-color" "always" "--color-only"))
+  )
+
+(with-eval-after-load 'magit-delta
+    (set-face-attribute 'magit-diff-added-highlight nil
+              :background "#006000")
+    (set-face-attribute 'magit-diff-added nil
+              :background "#002800")
+    (set-face-attribute 'magit-diff-removed-highlight nil
+              :background "#ffe0e0")
+    (set-face-attribute 'magit-diff-removed nil
+              :background "#ffe0e0"))
+
+(add-hook 'magit-delta-mode-hook
+            (lambda ()
+              (setq face-remapping-alist
+                    (seq-difference face-remapping-alist
+                                    '((magit-diff-removed . default)
+                                      (magit-diff-removed-highlight . default)
+                                      (magit-diff-added . default)
+                                      (magit-diff-added-highlight . default))))))
 #+end_src
 
 *** [[https://github.com/magit/forge][forge]]
