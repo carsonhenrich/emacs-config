@@ -2926,7 +2926,7 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
        (org-deadline-warning-days 7)
        (org-agenda-span 'day)
        (org-super-agenda-groups
-        '((:name "Today"
+        '((:name ""
                 :time-grid t
 				:tag "calendar"
 				)
