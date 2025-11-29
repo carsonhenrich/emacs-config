@@ -1098,9 +1098,29 @@ selecting of choices.
 ***** [[https://github.com/armindarvish/consult-mu][consult-mu]]
 #+begin_src emacs-lisp
 (setup (:package consult-mu)
+  (:require consult-mu-embark
+			consult-mu-compose
+			consult-mu-compose-embark
+			consult-mu-contacts
+			consult-mu-contacts-embark)
+  (setopt consult-mu-default-command 'consult-mu-async
+		  consult-mu-saved-searches-async (mapcar (lambda (entry) (plist-get entry :query))
+												  mu4e-bookmarks)
+		  consult-mu-saved-searches-dynamic (mapcar (lambda (entry) (plist-get entry :query))
+													mu4e-bookmarks)
+          consult-mu-mark-previewed-as-read nil
+		  consult-mu-mark-preview-key "C-o"
+		  consult-mu-compose-preview-key "C-M-o"
+		  consult-mu-action #'consult-mu--view-action
+		  consult-mu-embark-attach-file-key "C-a"
+		  consult-mu-contacts-ignore-list '("^.*no.*reply.*")
+		  consult-mu-contacts-ignore-case-fold-search t)
+  (consult-mu-compose-embark-bind-attach-file-key)
+  ;; choose if you want to use dired for attaching files (choice of 'always, 'in-dired, or nil)
   (define-keymap :keymap ch/search-prefix-map
-    "m" #'consult-mu-async
-	))
+    "m" #'consult-mu
+	"M" #'consult-mu-contacts)
+  )
 #+end_src
 
 ***** [[https://github.com/armindarvish/consult-gh][consult-gh]]
@@ -1815,8 +1835,9 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
   (:load-after org)
   (:with-map calibredb-search-mode-map
     (:bind "f" calibredb-add-format))
-  (:with-map ch/apps-prefix-map
-    (:bind-auto "c" calibredb))
+  (keymap-set dired-mode-map "C-c C-c" #'calibredb-dired-add)
+  (keymap-set ch/apps-prefix-map "c" #'calibredb)
+  (keymap-set embark-file-map "C-c" #'calibredb-add)
   (setopt calibredb-size-show t
           calibredb-format-nerd-icons t
 		  calibredb-fetch-covers "yes"
@@ -4069,14 +4090,13 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
           mu4e-attachment-dir "~/Desktop"
           mu4e-completing-read-function #'completing-read
           mu4e-use-fancy-chars t
-          mu4e-confirm-quit nil
-
+          mu4e-confirm-quit t
+		  mu4e-split-view 'single-window
           message-kill-buffer-on-exit t
           message-citation-line-format "%N @ %Y-%m-%d %H:%M :\n"
           message-citation-line-function #'message-insert-formatted-citation-line
           message-mail-user-agent 'mu4e-user-agent
           mail-user-agent 'mu4e-user-agent
-
           mu4e-update-interval 300
           mu4e-hide-index-messages t ;; Hide minibuffer spam
           mu4e-index-cleanup t
@@ -4604,6 +4624,8 @@ mode, edited from emacs, and capture of new events.
 	  "Timer which will run vdirsyncer and import events when Emacs is idle for 5 minutes or longer"))
   (setopt khalel-default-calendar "carson03henrich@gmail.com"
 		  khalel-default-alarm "1h, 1d"
+		  khalel-import-start-date "-60d"
+		  khalel-import-end-date "+180d"
 		  khalel-run-vdirsyncer-after-capture t
 		  khalel-import-events-after-capture t
 		  khalel-import-events-after-khal-edit t
