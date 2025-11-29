@@ -1095,34 +1095,6 @@ selecting of choices.
   (consult-eglot-embark-mode))
 #+end_src
 
-***** [[https://github.com/armindarvish/consult-mu][consult-mu]]
-#+begin_src emacs-lisp
-(setup (:package consult-mu)
-  (:require consult-mu-embark
-			consult-mu-compose
-			consult-mu-compose-embark
-			consult-mu-contacts
-			consult-mu-contacts-embark)
-  (setopt consult-mu-default-command 'consult-mu-async
-		  consult-mu-saved-searches-async (mapcar (lambda (entry) (plist-get entry :query))
-												  mu4e-bookmarks)
-		  consult-mu-saved-searches-dynamic (mapcar (lambda (entry) (plist-get entry :query))
-													mu4e-bookmarks)
-          consult-mu-mark-previewed-as-read nil
-		  consult-mu-mark-preview-key "C-o"
-		  consult-mu-compose-preview-key "C-M-o"
-		  consult-mu-action #'consult-mu--view-action
-		  consult-mu-embark-attach-file-key "C-a"
-		  consult-mu-contacts-ignore-list '("^.*no.*reply.*")
-		  consult-mu-contacts-ignore-case-fold-search t)
-  (consult-mu-compose-embark-bind-attach-file-key)
-  ;; choose if you want to use dired for attaching files (choice of 'always, 'in-dired, or nil)
-  (define-keymap :keymap ch/search-prefix-map
-    "m" #'consult-mu
-	"M" #'consult-mu-contacts)
-  )
-#+end_src
-
 ***** [[https://github.com/armindarvish/consult-gh][consult-gh]]
 #+begin_src emacs-lisp
 (setup (:package consult-gh)
@@ -2366,7 +2338,7 @@ Argument E should be the event that triggered this action."
   (:with-mode hs-minor-mode
 	(:hook-into prog-mode
 				conf-mode))
-  (keymap-define :keymap ch/code-prefix-map
+  (define-keymap :keymap ch/code-prefix-map
 				 "t"   #'hs-toggle-hiding
 				 "C-t" #'ch/hs-toggle-all
 				 "M-t" #'hs-hide-level)
@@ -4035,7 +4007,7 @@ Configuration for my primary workstation including email, calendar, and financia
 Various clients for different communications protocols, I have plans to bridge
 several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/news.r.html][bitlbee]].
 
-*** TODO IRC Client - [[info:erc][ERC]]
+*** IRC Client - [[info:erc][ERC]]
 #+begin_src emacs-lisp
 (setup erc
   (:require doom-modeline)
@@ -4539,6 +4511,39 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
           org-msg-convert-citation t
           org-msg-signature "Cheers,\n\n#+begin_signature\n--\n*Carson Henrich*\n#+end_signature\n"
           )
+  )
+#+end_src
+
+**** [[https://github.com/armindarvish/consult-mu][consult-mu]]
+:LOGBOOK:
+- Refiled on [2025-11-28 Fri 18:25]
+:END:
+#+begin_src emacs-lisp
+(setup (:package consult-mu)
+  (:require consult-mu-embark
+			consult-mu-compose
+			consult-mu-compose-embark
+			consult-mu-contacts
+			consult-mu-contacts-embark)
+  (setopt consult-mu-default-command 'consult-mu-async
+		  consult-mu-group-by :date
+		  consult-mu-contacts-group-by :name
+		  consult-mu-saved-searches-async (mapcar (lambda (entry) (plist-get entry :query))
+												  mu4e-bookmarks)
+		  consult-mu-saved-searches-dynamic (mapcar (lambda (entry) (plist-get entry :query))
+													mu4e-bookmarks)
+          consult-mu-mark-previewed-as-read nil
+		  consult-mu-mark-preview-key "C-o"
+		  consult-mu-compose-preview-key "C-M-o"
+		  consult-mu-action #'consult-mu--view-action
+		  consult-mu-embark-attach-file-key "C-a"
+		  consult-mu-contacts-ignore-list '("^.*no.*reply.*")
+		  consult-mu-contacts-ignore-case-fold-search t)
+  (consult-mu-compose-embark-bind-attach-file-key)
+  ;; choose if you want to use dired for attaching files (choice of 'always, 'in-dired, or nil)
+  (define-keymap :keymap ch/search-prefix-map
+    "m" #'consult-mu
+	"M" #'consult-mu-contacts)
   )
 #+end_src
 
