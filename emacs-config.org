@@ -2645,6 +2645,10 @@ programming.
     "n" #'org-next-visible-heading
     "p" #'org-previous-visible-heading)
 
+  (defcustom ch/org-agenda-habit-file (expand-file-name "habits.org" org-directory)
+    "The file in which habits should be stored"
+    :type 'file)
+
   ;; Autosave org files as often as possible
   (:with-hook auto-save-hook (:hook org-save-all-org-buffers))
   (:with-hook org-after-refile-insert (:hook save-buffer))
@@ -2680,7 +2684,21 @@ programming.
           org-hide-emphasis-markers t
           org-pretty-entities t
           org-pretty-entities-include-sub-superscripts nil
-          org-id-method 'ts))
+          org-id-method 'ts
+          org-capture-templates
+          (cl-pushnew `("h" "Habit" entry (file ,ch/org-agenda-habit-file)
+                        ,(concat "* TODO %?"
+                                 "\nSCHEDULED: %(concat \"<\" (format-time-string (org-time-stamp-format org-time-was-given 'no-brackets) (org-read-date nil 't nil \"Enter the First Occurance\" (current-time))) \" %^{Specify Repeater|+1w|+1w|++1w|.+1w}\" \">\")"
+                                 "\n:PROPERTIES:"
+                                 "\n:CREATED: %U"
+                                 "\n:STYLE: habit"
+                                 "\n:END:"
+                                 "\n%i\n")
+						:kill-buffer t
+						:empty-lines 1)
+					  org-capture-templates)
+		  )
+  )
 #+end_src
 
 *** Org Mode Appearance
@@ -2833,6 +2851,10 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
            '((?Q org-agenda-set-property)
              (?R ch/org-agenda-mark-as-reviewed-bulk)
              (?P org-set-property-bulk)))
+   org-agenda-skip-deadline-if-done t
+   org-agenda-skip-scheduled-repeats-after-deadline t
+   org-agenda-skip-deadline-prewarning-if-scheduled 'pre-scheduled
+   org-agenda-skip-scheduled-delay-if-deadline 'post-deadline
    org-habit-show-habits-only-for-today t
    org-refile-use-outline-path 'file
    org-outline-path-complete-in-steps nil
@@ -4424,7 +4446,7 @@ placed before the buffer is transitioned to ~OrgMsg~ otherwise they do not run
   (add-hook 'mu4e-compose-mode-hook 'ch/mu4e-set-reply-sender -10))
 #+end_src
 
-***** TODO Capture Emails to Agenda
+***** Capture Emails to Agenda
 Function for correctly storing a link to an email courtesy of [[https://stackoverflow.com/questions/17254967/using-org-capture-templates-with-mu4e][emacs - Using org-capture-templates with mu4e - Stack Overflow]]
 
 #+begin_src emacs-lisp
@@ -4627,7 +4649,7 @@ mode, edited from emacs, and capture of new events.
     (defvar khalel-idle-timer (run-with-idle-timer 300 t #'khalel-run-vdirsyncer)
       "Timer which will run vdirsyncer and import events when Emacs is idle for 5 minutes or longer"))
   (setopt khalel-default-calendar "carson03henrich@gmail.com"
-          khalel-default-alarm "1h, 1d"
+          khalel-default-alarm "1h"
           khalel-import-start-date "-60d"
           khalel-import-end-date "+180d"
           khalel-run-vdirsyncer-after-capture t
@@ -4655,7 +4677,7 @@ mode, edited from emacs, and capture of new events.
            "\n[[elisp:(khalel-edit-calendar-event)][Edit this event]]    [[elisp:(progn (khalel-run-vdirsyncer) (khalel-import-events))][Sync and update all]]"
            "\n"
            )
-          khalel-import-org-file-header
+		  khalel-import-org-file-header
           (concat
            "#+title: Calendar"
            "\n#+created: " (format-time-string (org-time-stamp-format 't 'inactive) (current-time))
@@ -4668,8 +4690,32 @@ mode, edited from emacs, and capture of new events.
            "[[elisp:(khalel-import-events)][Import from Khal]]\n"
            "[[elisp:(khalel-run-vdirsyncer)][Sync Khal with Remote Calendars]]\n")
           )
+  (add-to-list 'org-capture-templates
+               `(,khalel-capture-key
+				 "Calendar Event"
+				 entry
+				 (function khalel--make-temp-file)
+                 ,(concat "* %?"
+                          "\nSCHEDULED: %^{Start}T--%^{End}T"
+                          "\n:PROPERTIES:"
+						  "\n:CREATED: %U"
+						  "\n:CALENDAR: %(khalel--ask-for-calendar)"
+                          "\n:END:"
+						  "\n%i\n"
+						  "%^{CATEGORY|event|event|meeting|appointment|chore|entertainment}p"
+						  "%^{LOCATION}p"
+						  "%^{APPT_WARNTIME|" khalel-default-alarm "|30m|1h|1d|1w}p"
+						  )
+			   :kill-buffer t
+			   :empty-lines 1)
+			   )
+  (add-hook 'org-capture-before-finalize-hook
+            #'khalel--capture-finalize-calendar-export)
+  
+  ;; do not store the ids in `org-id-locations-file'
+  (advice-add 'org-id-add-location
+              :around #'khalel--ignore-khal-captures-in-org-id-locations-file-a)
 
-  (khalel-add-capture-template)
   )
 #+end_src
 
