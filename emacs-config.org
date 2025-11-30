@@ -4696,15 +4696,18 @@ mode, edited from emacs, and capture of new events.
 				 entry
 				 (function khalel--make-temp-file)
                  ,(concat "* %?"
-                          "\nSCHEDULED: %^{Start}T--%^{End}T"
+                          "\nSCHEDULED: %(let* ((start (org-read-date t t nil \"Start\" (current-time)))
+                                                (end (org-read-date t t nil \"End\" (time-add start 3600)))
+                                                (format (org-time-stamp-format t)))
+                                                (concat (format-time-string format start) \"--\" (format-time-string format end)))"
                           "\n:PROPERTIES:"
 						  "\n:CREATED: %U"
 						  "\n:CALENDAR: %(khalel--ask-for-calendar)"
                           "\n:END:"
 						  "\n%i\n"
-						  "%^{CATEGORY|event|event|meeting|appointment|chore|entertainment}p"
+						  "%^{CATEGORY|event}p"
 						  "%^{LOCATION}p"
-						  "%^{APPT_WARNTIME|" khalel-default-alarm "|30m|1h|1d|1w}p"
+						  "%^{APPT_WARNTIME|" khalel-default-alarm "}p"
 						  )
 			   :kill-buffer t
 			   :empty-lines 1)
