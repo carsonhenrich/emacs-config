@@ -2108,18 +2108,18 @@ all without ever needing to log in.
           hl-todo-highlight-punctuation ":"
           hl-todo-wrap-movement t
           hl-todo-keyword-faces
-          `(("TODO" . ,(catppuccin-color 'blue))
-            ("NEXT" . ,(catppuccin-color 'teal))
-            ("HOLD" . ,(catppuccin-color 'lavender))
-            ("REVIEW" . ,(catppuccin-color 'sapphire))
-            ("DONE" . ,(catppuccin-color 'green))
-            ("FAIL" . ,(catppuccin-color 'red))
-            ("PASS" . ,(catppuccin-color 'green))
-            ("NOTE" . ,(catppuccin-color 'mauve))
-            ("HACK" . ,(catppuccin-color 'maroon))
-            ("WARN" . ,(catppuccin-color 'peach))
-            ("XXXX*" . ,(catppuccin-color 'red))))
-  
+           `(("TODO" .   ,(catppuccin-color 'blue))
+			 ("NEXT" .   ,(catppuccin-color 'teal))
+			 ("HOLD" .   ,(catppuccin-color 'lavender))
+			 ("REVIEW" . ,(catppuccin-color 'sapphire))
+			 ("DONE" .   ,(catppuccin-color 'green))
+			 ("FAIL" .   ,(catppuccin-color 'red))
+			 ("PASS" .   ,(catppuccin-color 'green))
+			 ("NOTE" .   ,(catppuccin-color 'mauve))
+			 ("HACK" .   ,(catppuccin-color 'maroon))
+			 ("WARN" .   ,(catppuccin-color 'peach))
+			 ("XXXX*" .  ,(catppuccin-color 'red))))
+            
   (with-eval-after-load 'magit
     (add-hook 'magit-log-wash-summary-hook
               #'hl-todo-search-and-highlight t)
@@ -2718,6 +2718,9 @@ programming.
 ;; Org modern - modern org mode appearance
 (setup (:package org-modern)
   (:hook-into org-mode)
+  (:with-function org-modern-agenda
+	(:hook-into org-agenda-finalize-hook))
+  
   (setopt org-modern-hide-stars nil
           org-modern-star 'fold
           org-modern-table nil
@@ -2727,20 +2730,18 @@ programming.
             (?* . "•")
             (?+ . "‣"))
           org-modern-priority
-          (quote ((?A . " ")
-                  (?B . " ")
-                  (?C . " ")
-                  (?D . " ")
-                  (?E . " ")))
+          '((?A . " ")
+			(?B . " ")
+			(?C . " ")
+			(?D . " ")
+			(?E . " "))
           org-modern-todo-faces
-          (quote (("TODO" :background "tangerine" :foreground "white")
-                  ("NEXT" :background "maroon" :foreground "white")
-                  ("HOLD" :background "white" :foreground "orange")
-                  ("DONE" :background "black" :foreground "green")
-                  ("KILL" :background "black" :foreground "red")
-                  ("DRAFT" :background "tangerine" :foreground "white")
-                  ("REVIEW" :background "white" :foreground "orange")
-                  ("" :background "black" :foreground "green")))))
+          `(("TODO"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'sapphire))
+            ("NEXT"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'teal))
+            ("HOLD"   :background ,(catppuccin-color 'surface2) :foreground ,(catppuccin-color 'lavender))
+            ("DONE"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'green))
+            ("KILL"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'red))
+            )))
 
 ;; Org modern indent - pretty code blocks in org-indent-mode
 (setup (:package org-modern-indent)
@@ -2814,24 +2815,6 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
   (org-set-property "STATUS"  "reviewed")
   (org-set-property "REVIEWED" (format-time-string (org-time-stamp-format t t))))
 
-(defvar +org-habit-graph-padding 10)
-(defvar +org-habit-min-width 30)
-(defvar +org-habit-graph-window-ratio 0.1)
-(defun +org-habit-resize-graph-h ()
-  "Right align and resize the consistency graphs based on `+org-habit-graph-window-ratio'"
-  (when (featurep 'org-habit)
-    (let* ((total-days (float (+ org-habit-preceding-days org-habit-following-days)))
-           (preceding-days-ratio (/ org-habit-preceding-days total-days))
-           (graph-width (floor (* (window-width) +org-habit-graph-window-ratio)))
-           (preceding-days (floor (* graph-width preceding-days-ratio)))
-           (following-days (- graph-width preceding-days))
-           (graph-column (- (window-width) (+ preceding-days following-days)))
-           (graph-column-adjusted (if (> graph-column +org-habit-min-width)
-                                      (- graph-column +org-habit-graph-padding)
-                                    nil)))
-      (setq-local org-habit-preceding-days preceding-days)
-      (setq-local org-habit-following-days following-days)
-      (setq-local org-habit-graph-column graph-column-adjusted))))
 (ch/def-org-agenda-bulk-function ch/org-agenda-mark-as-reviewed ())
 (ch/def-org-agenda-bulk-function org-set-property (property value))
 (setup org-agenda
@@ -2918,6 +2901,59 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
                             ))
   (:when-loaded (setopt org-modules
                         (cl-pushnew 'org-habit org-modules))))
+#+end_src
+
+**** org-habit
+#+begin_src emacs-lisp
+(set-face-attribute 'org-habit-alert-face nil
+					:background (catppuccin-color 'peach)
+					:foreground (catppuccin-color 'base))
+(set-face-attribute 'org-habit-alert-future-face nil
+					:background (catppuccin-color 'peach)
+					:foreground (catppuccin-color 'base))
+(set-face-attribute 'org-habit-clear-face nil
+					:background (catppuccin-color 'surface0)
+					:foreground (catppuccin-color 'base))
+(set-face-attribute 'org-habit-clear-future-face nil
+					:background (catppuccin-color 'surface0)
+					:foreground (catppuccin-color 'base))
+(set-face-attribute 'org-habit-overdue-face nil
+					:background (catppuccin-color 'red)
+					:foreground (catppuccin-color 'base))
+(set-face-attribute 'org-habit-overdue-future-face nil
+					:background (catppuccin-color 'red)
+					:foreground (catppuccin-color 'base))
+(set-face-attribute 'org-habit-ready-face nil
+					:background (catppuccin-color 'green)
+					:foreground (catppuccin-color 'base))
+(set-face-attribute 'org-habit-ready-future-face nil
+					:background (catppuccin-color 'teal)
+					:foreground (catppuccin-color 'base))
+
+(defvar +org-habit-graph-padding 2)
+(defvar +org-habit-min-width 30)
+(defvar +org-habit-graph-window-ratio 0.25)
+(defun +org-habit-resize-graph-h ()
+  "Right align and resize the consistency graphs based on `+org-habit-graph-window-ratio'"
+  (when (featurep 'org-habit)
+    (let* ((total-days (float (+ org-habit-preceding-days org-habit-following-days)))
+		   (preceding-days-ratio (/ org-habit-preceding-days total-days))
+		   (graph-width (floor (* (window-width) +org-habit-graph-window-ratio)))
+		   (preceding-days (floor (* graph-width preceding-days-ratio)))
+		   (following-days (- graph-width preceding-days))
+		   (graph-column (- (window-width) (+ preceding-days following-days)))
+		   (graph-column-adjusted (if (> graph-column +org-habit-min-width)
+									  (- graph-column +org-habit-graph-padding)
+                                    nil)))
+	  (setq-local org-habit-preceding-days preceding-days)
+	  (setq-local org-habit-following-days following-days)
+	  (setq-local org-habit-graph-column graph-column-adjusted))))
+
+(setup org-habit
+  (setopt org-habit-today-glyph ?!
+		  org-habit-completed-glyph ?+
+		  )
+  )
 #+end_src
 
 **** org-super-agenda
