@@ -2896,9 +2896,6 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
                             ("NEXT" . org-warning)
                             ("DONE" . org-done)
                             ("KILL" . org-archived)
-                            ("DRAFT" . org-todo)
-                            ("REVIEW" . org-scheduled)
-                            ("FINAL" . org-done)
                             ))
   (:when-loaded (setopt org-modules
                         (cl-pushnew 'org-habit org-modules))))
@@ -3001,11 +2998,7 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
       alltodo
       ""
       ((org-super-agenda-groups
-        '((:name "Today"
-                 :category "daily"
-                 :scheduled today
-                 :deadline today)
-          (:discard (:habit t :todo "DONE" :todo "KILL" ))
+        '((:discard (:habit t :todo "DONE" :todo "KILL" :tag "habit" :scheduled t :deadline t))
           (:name "Important"
                  :priority "A"
                  :priority "B")
