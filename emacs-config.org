@@ -3273,7 +3273,7 @@ and determine which entries are offered."
            (set-buffer (save-window-excursion
                          (consult-org-heading ,match ,scope)
                          (current-buffer))))))
-(defcustom ch/consult-org-agenda-match ""
+(defcustom ch/consult-org-agenda-match nil
   "MATCH arg to pass to consult-org-heading when looking for agenda items")
 
 (add-to-list 'org-capture-templates
