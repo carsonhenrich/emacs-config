@@ -47,9 +47,9 @@
   },
   "consult": {
     "archive": {
-      "narHash": "sha256-31mFqXO6BoClxImsh8Pxd3Fk2Sm0jAD0NXl7ZAlgQLA=",
+      "narHash": "sha256-dda+8oUkZEJlfsujPBjf5IuRrC3dqUsjxhAKsmDwuGA=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/consult-3.0.tar"
+      "url": "https://elpa.gnu.org/packages/consult-3.1.tar"
     },
     "inventory": {
       "type": "archive",
@@ -59,7 +59,7 @@
       "compat": "30",
       "emacs": "29.1"
     },
-    "version": "3.0"
+    "version": "3.1"
   },
   "corfu": {
     "archive": {
@@ -79,9 +79,9 @@
   },
   "denote": {
     "archive": {
-      "narHash": "sha256-7DWZ1cCj2poKZxr0J59mhkD13LNiTNrBAvPyViLalT0=",
+      "narHash": "sha256-FKRVkNrP6ZgqiMI9fECdmL3UkDeoPC4EjPbR8xQOQdk=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/denote-4.1.2.tar"
+      "url": "https://elpa.gnu.org/packages/denote-4.1.3.tar"
     },
     "inventory": {
       "type": "archive",
@@ -90,13 +90,29 @@
     "packageRequires": {
       "emacs": "28.1"
     },
-    "version": "4.1.2"
+    "version": "4.1.3"
   },
   "denote-journal": {
     "archive": {
-      "narHash": "sha256-OESInlaz8q8B3zjZIu/KfOL1TGjlR3olZvL79nGyltY=",
+      "narHash": "sha256-38+br8PHg97Z8cZ5jRlggD8oxFRi6pvaw02ty0MRyPI=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/denote-journal-0.2.1.tar"
+      "url": "https://elpa.gnu.org/packages/denote-journal-0.2.2.tar"
+    },
+    "inventory": {
+      "type": "archive",
+      "url": "https://elpa.gnu.org/packages/"
+    },
+    "packageRequires": {
+      "denote": "4.0.0",
+      "emacs": "28.1"
+    },
+    "version": "0.2.2"
+  },
+  "denote-org": {
+    "archive": {
+      "narHash": "sha256-HW7iy7zKZOFx/YGVD3u8ShEG5H3KUmePeetiL05e6dw=",
+      "type": "tarball",
+      "url": "https://elpa.gnu.org/packages/denote-org-0.2.1.tar"
     },
     "inventory": {
       "type": "archive",
@@ -108,27 +124,11 @@
     },
     "version": "0.2.1"
   },
-  "denote-org": {
-    "archive": {
-      "narHash": "sha256-3Up8ZzApPn355kD4kNDFnReGBW2ueq5MvTuGrRfNxWU=",
-      "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/denote-org-0.2.0.tar"
-    },
-    "inventory": {
-      "type": "archive",
-      "url": "https://elpa.gnu.org/packages/"
-    },
-    "packageRequires": {
-      "denote": "4.0.0",
-      "emacs": "28.1"
-    },
-    "version": "0.2.0"
-  },
   "jinx": {
     "archive": {
-      "narHash": "sha256-HkfxoQJIkjk+UIcqQHIkRq35OQbDS0fbYHMv6r0AKxo=",
+      "narHash": "sha256-Fyhz8JATW64+N1VDyegCzQTTk1EIpIKaCajqBlbsVPc=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/jinx-2.4.tar"
+      "url": "https://elpa.gnu.org/packages/jinx-2.5.tar"
     },
     "inventory": {
       "type": "archive",
@@ -138,7 +138,7 @@
       "compat": "30",
       "emacs": "29.1"
     },
-    "version": "2.4"
+    "version": "2.5"
   },
   "marginalia": {
     "archive": {
@@ -206,9 +206,9 @@
   },
   "tempel": {
     "archive": {
-      "narHash": "sha256-u6s3MVjathaqyeIQd+/OPLKcfvSoKYvNGoflqmoeK5U=",
+      "narHash": "sha256-YDjLXilOGwFZJkKqijdw89WI13S/F9e/cyKzjuu+31s=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/tempel-1.8.tar"
+      "url": "https://elpa.gnu.org/packages/tempel-1.9.tar"
     },
     "inventory": {
       "type": "archive",
@@ -218,7 +218,7 @@
       "compat": "30",
       "emacs": "29.1"
     },
-    "version": "1.8"
+    "version": "1.9"
   },
   "vertico": {
     "archive": {

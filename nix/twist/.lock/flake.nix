@@ -876,12 +876,6 @@
       repo = "xterm-color";
       type = "github";
     };
-    yafolding = {
-      flake = false;
-      owner = "emacsorphanage";
-      repo = "yafolding";
-      type = "github";
-    };
     yaml = {
       flake = false;
       owner = "zkry";

@@ -2103,7 +2103,6 @@
         "with-editor": "with-editor",
         "writeroom-mode": "writeroom-mode",
         "xterm-color": "xterm-color",
-        "yafolding": "yafolding",
         "yaml": "yaml",
         "yequake": "yequake"
       }
@@ -2492,22 +2491,6 @@
       "original": {
         "owner": "atomontage",
         "repo": "xterm-color",
-        "type": "github"
-      }
-    },
-    "yafolding": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1748813582,
-        "narHash": "sha256-a7biCo5Rh4FLqgwuqpDFJJtuSuwvTfxqhj7rZfheQCA=",
-        "owner": "emacsorphanage",
-        "repo": "yafolding",
-        "rev": "77d36147a07d82a558788b180e4f0a983a3ed906",
-        "type": "github"
-      },
-      "original": {
-        "owner": "emacsorphanage",
-        "repo": "yafolding",
         "type": "github"
       }
     },

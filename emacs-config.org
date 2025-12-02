@@ -2522,6 +2522,7 @@ programming.
                  orglink
                  org-contrib)    
   (:require org-protocol
+			org-capture
             org-eldoc
             ox-groff
             ox-extra
@@ -2686,17 +2687,17 @@ programming.
           org-pretty-entities-include-sub-superscripts nil
           org-id-method 'ts
           org-capture-templates
-          (cl-pushnew `("h" "Habit" entry (file ,ch/org-agenda-habit-file)
-                        ,(concat "* TODO %?"
-                                 "\nSCHEDULED: %(concat \"<\" (format-time-string (org-time-stamp-format org-time-was-given 'no-brackets) (org-read-date nil 't nil \"Enter the First Occurance\" (current-time))) \" %^{Specify Repeater|+1w|+1w|++1w|.+1w}\" \">\")"
-                                 "\n:PROPERTIES:"
-                                 "\n:CREATED: %U"
-                                 "\n:STYLE: habit"
-                                 "\n:END:"
-                                 "\n%i\n")
-						:kill-buffer t
-						:empty-lines 1)
-					  org-capture-templates)
+          (cons `("h" "Habit" entry (file ,ch/org-agenda-habit-file)
+                  ,(concat "* TODO %?"
+                           "\nSCHEDULED: %(concat \"<\" (format-time-string (org-time-stamp-format org-time-was-given 'no-brackets) (org-read-date nil 't nil \"Enter the First Occurance\" (current-time))) \" %^{Specify Repeater|+1w|+1w|++1w|.+1w}\" \">\")"
+                           "\n:PROPERTIES:"
+                           "\n:CREATED: %U"
+                           "\n:STYLE: habit"
+                           "\n:END:"
+                           "\n%i\n")
+				  :kill-buffer t
+				  :empty-lines 1)
+				org-capture-templates)
 		  )
   )
 #+end_src
@@ -3215,7 +3216,7 @@ as follows:
            denote-journal-keyword "journal"
            denote-journal-interval 'daily
            denote-journal-title-format 'day-date-month-year)
-  (:require org-capture)
+  (:require org)
   (setopt org-capture-templates (append org-capture-templates
                                         `(("j" "Journal" entry
                                            (file denote-journal-path-to-new-or-existing-entry)
@@ -3276,14 +3277,15 @@ and determine which entries are offered."
 (defcustom ch/consult-org-agenda-match nil
   "MATCH arg to pass to consult-org-heading when looking for agenda items")
 
-(add-to-list 'org-capture-templates
-             `("a" "Agenda"
-               entry ,(consult-org-capture-target ch/consult-org-agenda-match 'agenda)
-               "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
-               :empty-lines 1
-               :kill-buffer t))
-
 (setup consult-org
+  (:require org)
+  (setopt  org-capture-templates
+		   (cons `("a" "Agenda"
+				   entry ,(consult-org-capture-target ch/consult-org-agenda-match 'agenda)
+				   "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
+				   :empty-lines 1
+				   :kill-buffer t)
+				 org-capture-templates))
   (define-keymap :keymap org-mode-map
     "M-s o" #'consult-org-heading)
   (define-keymap :keymap ch/search-prefix-map
@@ -4528,11 +4530,12 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
     ;; it also warns on the example in the docs so who knows, seems like it
     ;; should be (option (string :tag Replace by template)) in the def but
     ;; whatever.
+	(:require org)
     (setq org-capture-templates-contexts
-          (cl-pushnew `("m" ((in-mode . ,(rx bos "mu4e-" (or "view" "headers") "-mode" eos))))
+          (cons `("m" ((in-mode . ,(rx bos "mu4e-" (or "view" "headers") "-mode" eos))))
                       org-capture-templates-contexts))
     (setopt org-capture-templates
-            (cl-pushnew `("m" "Mail" entry (file denote-journal-path-to-new-or-existing-entry)
+            (cons `("m" "Mail" entry (file denote-journal-path-to-new-or-existing-entry)
                           ,(ch/org-capture-template-email))
                         org-capture-templates)
             )
@@ -4672,6 +4675,7 @@ mode, edited from emacs, and capture of new events.
  #+begin_src emacs-lisp
 (setup (:package khalel)
   (:load-after org)
+  (:require org)
   (:autoload khalel-run-vdirsyncer)
   (keymap-set ch/notes-prefix-map "c" #'khalel-run-vdirsyncer)
   (:when-loaded
@@ -4719,9 +4723,9 @@ mode, edited from emacs, and capture of new events.
            "\n"
            "[[elisp:(khalel-import-events)][Import from Khal]]\n"
            "[[elisp:(khalel-run-vdirsyncer)][Sync Khal with Remote Calendars]]\n")
-          )
-  (add-to-list 'org-capture-templates
-               `(,khalel-capture-key
+		  
+		  org-capture-templates
+		  (cons `(,khalel-capture-key
 				 "Calendar Event"
 				 entry
 				 (function khalel--make-temp-file)
@@ -4741,7 +4745,9 @@ mode, edited from emacs, and capture of new events.
 						  )
 			   :kill-buffer t
 			   :empty-lines 1)
-			   )
+				org-capture-templates)
+          )
+  
   (add-hook 'org-capture-before-finalize-hook
             #'khalel--capture-finalize-calendar-export)
   
