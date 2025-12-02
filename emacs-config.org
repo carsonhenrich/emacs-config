@@ -2689,7 +2689,11 @@ programming.
           org-capture-templates
           (cons `("h" "Habit" entry (file ,ch/org-agenda-habit-file)
                   ,(concat "* TODO %?"
-                           "\nSCHEDULED: %(concat \"<\" (format-time-string (org-time-stamp-format org-time-was-given 'no-brackets) (org-read-date nil 't nil \"Enter the First Occurance\" (current-time))) \" %^{Specify Repeater|+1w|+1w|++1w|.+1w}\" \">\")"
+                           "\nSCHEDULED: %(let* ((start (org-read-date nil 't nil \"Enter the First Occurence\" (current-time)))
+                                                (format (org-time-stamp-format (and (boundp 'org-time-was-given) org-time-was-given) 'no-brackets))
+                                                (repeater \"%^{Specify Repeater|+1w|+1w|++1w|.+1w}\")
+                                                )
+                                               (concat \"<\" (format-time-string format start) \" \" repeater \">\"))"
                            "\n:PROPERTIES:"
                            "\n:CREATED: %U"
                            "\n:STYLE: habit"
