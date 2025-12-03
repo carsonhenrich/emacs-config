@@ -4899,7 +4899,11 @@ Simple yet powerful LLM client for Emacs, allowing interaction with LLMs anywher
   (define-keymap :keymap ch/code-prefix-map
     "M-g" #'fabric-gpt.el-send)
   
-  (setopt fabric-gpt.el-root (expand-file-name user-emacs-directory "fabric-gpt/"))
+  (setq fabric-gpt.el-root user-emacs-directory
+		fabric-gpt.el--remote-url "https://github.com/danielmiessler/Fabric"
+		fabric-gpt.el--patterns-path "Fabric/data/patterns"
+		fabric-gpt.el--patterns-subdirectory "data/patterns"
+		)
   (:when-loaded (fabric-gpt.el-sync-patterns))
   )
 #+end_src
