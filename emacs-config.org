@@ -2822,11 +2822,51 @@ org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
 
 (ch/def-org-agenda-bulk-function ch/org-agenda-mark-as-reviewed ())
 (ch/def-org-agenda-bulk-function org-set-property (property value))
+
+(defun org-agenda-refile-copy (&optional goto rfloc no-update)
+  "Refile the item at point, while preserving the refiled subtree.
+
+When called with `\\[universal-argument] \\[universal-argument]', \
+go to the location of the last
+refiled item.
+
+When called with `\\[universal-argument] \\[universal-argument] \
+\\[universal-argument]' prefix or when GOTO is 0, clear
+the refile cache.
+
+RFLOC can be a refile location obtained in a different way.
+
+When NO-UPDATE is non-nil, don't redo the agenda buffer."
+  (interactive "P")
+  (cond
+   ((member goto '(0 (64)))
+    (org-refile-cache-clear))
+   ((equal goto '(16))
+    (org-refile-goto-last-stored))
+   (t
+    (let* ((buffer-orig (buffer-name))
+		   (marker (or (org-get-at-bol 'org-hd-marker)
+					   (org-agenda-error)))
+		   (buffer (marker-buffer marker))
+		   ;; (pos (marker-position marker))
+		   (rfloc (or rfloc
+					  (org-refile-get-location
+					   (if goto "Goto" "Refile to") buffer
+					   org-refile-allow-creating-parent-nodes))))
+      (with-current-buffer buffer
+		(org-with-wide-buffer
+		 (goto-char marker)
+		 (let ((org-agenda-buffer-name buffer-orig))
+		   (org-remove-subtree-entries-from-agenda))
+		 (let ((org-refile-keep t))
+		   (org-refile goto buffer rfloc "Copy")))))
+    (unless no-update (org-agenda-redo)))))
+
 (setup org-agenda
   (:load-after org)
   (:also-load denote)
-  (define-keymap :keymap global-map
-    "C-c a" #'org-agenda)
+  (keymap-set global-map "C-c a" #'org-agenda)
+  (keymap-set org-agenda-mode-map "C-c M-w" #'org-agenda-refile-copy)
   (:hook +org-habit-resize-graph-h
          writeroom-mode
          mixed-pitch-mode
