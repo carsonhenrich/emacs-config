@@ -4786,9 +4786,7 @@ mode, edited from emacs, and capture of new events.
 						  "%^{CATEGORY|event}p"
 						  "%^{LOCATION}p"
 						  "%^{APPT_WARNTIME|" khalel-default-alarm "}p"
-						  )
-			   :kill-buffer t
-			   :empty-lines 1)
+						  ))
 				org-capture-templates)
           )
   
