@@ -110,6 +110,12 @@
       repo = "consult-omni";
       type = "github";
     };
+    consult-org-clock = {
+      flake = false;
+      owner = "overideal";
+      repo = "consult-org-clock";
+      type = "github";
+    };
     corfu-terminal = {
       flake = false;
       type = "git";

@@ -289,6 +289,22 @@
         "type": "github"
       }
     },
+    "consult-org-clock": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1714982085,
+        "narHash": "sha256-gFkntmoXnTA/dE8MNcrNyLcIc+OscXBcWJmWFzyMTTc=",
+        "owner": "overideal",
+        "repo": "consult-org-clock",
+        "rev": "1b281caaba3c016be301b166ddf7868d3d1e1c8a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "overideal",
+        "repo": "consult-org-clock",
+        "type": "github"
+      }
+    },
     "corfu-terminal": {
       "flake": false,
       "locked": {
@@ -1975,6 +1991,7 @@
         "consult-mu": "consult-mu",
         "consult-notes": "consult-notes",
         "consult-omni": "consult-omni",
+        "consult-org-clock": "consult-org-clock",
         "corfu-terminal": "corfu-terminal",
         "csv-mode": "csv-mode",
         "dape": "dape",
