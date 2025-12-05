@@ -1590,7 +1590,7 @@ Secure credential management using freedesktop secret service.
           auth-source-debug t
           auth-source-secrets-save-function 'auth-source-secrets-save))
 #+end_src
-** Applications
+* Applications
 
 Basic utilities that enhance the Emacs experience.
 
@@ -1611,7 +1611,7 @@ Basic utilities that enhance the Emacs experience.
           )
   )
 #+end_src
-*** Popup OS Level Windows - [[elisp:(consult-gh "alphapapa/yequake")][yequake]]
+** Popup OS Level Windows - [[elisp:(consult-gh "alphapapa/yequake")][yequake]]
 
 Popup Emacs windows
 
@@ -1642,7 +1642,7 @@ Popup Emacs windows
   )
 #+end_src
 
-*** Git Interface - [[info:magit][magit]]
+** Git Interface - [[info:magit][magit]]
 
 The one true Git porcelain!
 Truly a joy to use - I wouldn't be the Git wizard I can be without it.
@@ -1680,7 +1680,7 @@ Truly a joy to use - I wouldn't be the Git wizard I can be without it.
     ))
 #+end_src
 
-**** [[elisp:(consult-gh "dandavison/magit-delta")][magit-delta]]
+*** [[elisp:(consult-gh "dandavison/magit-delta")][magit-delta]]
 
 Allows using [[https://dandavison.github.io/delta/][delta]] for diffs in magit, allowing syntax highlighting and
 simplified display. 
@@ -1695,7 +1695,7 @@ simplified display.
   )
 #+end_src
 
-*** Git Remotes Interaction - [[elisp:(consult-gh "magit/forge")][forge]]
+** Git Remotes Interaction - [[elisp:(consult-gh "magit/forge")][forge]]
 
 Allows you to pull and push issues and PRs from remotes all within magit.
 
@@ -1709,7 +1709,7 @@ Allows you to pull and push issues and PRs from remotes all within magit.
   )
 #+end_src
 
-*** Enhanced Dired - [[elisp:(consult-gh "alexluigit/dirvish")][Dirvish]]
+** Enhanced Dired - [[elisp:(consult-gh "alexluigit/dirvish")][Dirvish]]
 
 Improved dired, this one is definitely a quality of life package but having used
 this package the ability to preview many different filetypes and fully replace
@@ -1796,7 +1796,7 @@ my file explorer is too good to give up.
   )
 #+end_src
 
-*** Calibre Interface - [[elisp:(consult-gh "henyanming/calibredb.el")][calibredb.el]] :@docs:
+** Calibre Interface - [[elisp:(consult-gh "henyanming/calibredb.el")][calibredb.el]] :@docs:
 
 Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 [[Media Modes]] for supporting different document types.
@@ -1907,11 +1907,11 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
     (:bind-auto "c" calibredb-consult-read
                 "C-c" calibredb-consult-ripgrep-all)))
 #+end_src
-*** Terminals
+** Terminals
 :LOGBOOK:
 - Refiled on [2025-10-07 Tue 13:00]
 :END:
-**** Interactive Terminal Emulator in Emacs - [[elisp:(consult-gh "akermu/emacs-libvterm")][Vterm]]
+*** Interactive Terminal Emulator in Emacs - [[elisp:(consult-gh "akermu/emacs-libvterm")][Vterm]]
 #+begin_src emacs-lisp
 (setup (:package vterm)
   (:with-map ch/apps-prefix-map
@@ -1920,7 +1920,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
     (:bind "<remap> <display-local-help>" #'man)))
 #+end_src
 
-**** Interactive Elisp Shell - [[info:eshell][Eshell]]
+*** Interactive Elisp Shell - [[info:eshell][Eshell]]
 #+begin_src emacs-lisp
 (setup eshell
   (:autoload eshell)
@@ -1931,7 +1931,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
       "<remap> <display-local-help>" #'man)))
 #+end_src
 
-*** Emacs Calculator - [[info:calc][Calc]]
+** Emacs Calculator - [[info:calc][Calc]]
 #+begin_src emacs-lisp
 (setup calc
   (setopt calc-make-windows-dedicated t)
@@ -1940,7 +1940,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
     "C-=" #'calc))
 #+end_src
 
-*** Emacs Multimedia System - [[https://www.gnu.org/software/emms/][Emms]]
+** Emacs Multimedia System - [[https://www.gnu.org/software/emms/][Emms]]
 #+begin_src emacs-lisp
 (defun my-emms-track-desc (track)
   (cond
@@ -1982,7 +1982,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
   )
 (setup (:package org-emms))
 #+end_src
-*** RSS - [[https://github.com/skeeto/elfeed][elfeed]]
+** RSS - [[https://github.com/skeeto/elfeed][elfeed]]
 
 An interface for downloading, searching, and accessing media from RSS/Atom feeds
 in emacs. 
@@ -2000,7 +2000,7 @@ in emacs.
   (define-keymap :keymap ch/apps-prefix-map "n" #'elfeed)) ;; N for News
 #+end_src
 
-**** [[https://github.com/remyhonig/elfeed-org][elfeed-org]]
+*** [[https://github.com/remyhonig/elfeed-org][elfeed-org]]
 
 Use an org files defined in [[help:rmh-elfeed-org-files][rmh-elfeed-org-files]] to create the list of RSS feeds
 that elfeed will download.
@@ -2027,7 +2027,7 @@ that elfeed will download.
   )
 #+end_src
 
-**** [[https://github.com/karthink/elfeed-tube?tab=readme-ov-file#step-i-add-youtube-subscriptions-to-elfeed][elfeed-tube]]
+*** [[https://github.com/karthink/elfeed-tube?tab=readme-ov-file#step-i-add-youtube-subscriptions-to-elfeed][elfeed-tube]]
 
 Allow the download of YouTube videos and subscription to channels and playlists,
 all without ever needing to log in.
@@ -2060,7 +2060,7 @@ all without ever needing to log in.
       "C-c C-f" #'elfeed-tube-mpv-follow-mode
       "C-c C-w" #'elfeed-tube-mpv-where)))
 #+end_src
-**** TODO [[https://github.com/sp1ff/elfeed-score][elfeed-score]]
+*** TODO [[https://github.com/sp1ff/elfeed-score][elfeed-score]]
 
 #+begin_src emacs-lisp
 (setup (:package elfeed-score)
@@ -2134,6 +2134,7 @@ Flymake provides a framework for a variety of checks to run and expose errors.
 #+begin_src emacs-lisp
 (setup flymake
   (:hook-into prog-mode text-mode)
+  (:local-hook eldoc-documentation-functions #'flymake-eldoc-function)
   (:with-map ch/code-prefix-map
     (:bind-auto "e" flymake-show-project-diagnostics
                 "M-n" flymake-goto-next-error
@@ -2490,12 +2491,17 @@ the
           eglot-confirm-server-edits nil
           eglot-sync-connect nil))
 
-(setup (:package eldoc-mouse)
-  (:autoload #'eldoc-mouse-pop-doc-at-cursor)
-  (:hook-into eglot-managed-mode-hook)
+(setup eldoc
+  (setopt eldoc-echo-area-prefer-doc-buffer 'maybe
+		  eldoc-documentation-function 'eldoc-documentation-compose-eagerly
+		  ))
+
+(setup (:package eldoc-box)
+  (:with-mode eldoc-hover-mode
+	(:hook-into eldoc-mode))
   (define-keymap :keymap global-map
-    "C-`" #'eldoc-mouse-pop-doc-at-cursor)
-  )
+    "C-`" #'eldoc-box-help-at-point)
+  (setopt eldoc-box-only-multi-line 't))
 
 (setup jsonrpc
   ;; (setopt jsonrpc-event-hook nil)
