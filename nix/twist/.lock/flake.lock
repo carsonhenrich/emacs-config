@@ -497,19 +497,19 @@
         "type": "github"
       }
     },
-    "eldoc-mouse": {
+    "eldoc-box": {
       "flake": false,
       "locked": {
-        "lastModified": 1762650743,
-        "narHash": "sha256-GmwKuOBr3HbIZDYsxZpVtxZvE6Jj2hJsIlrVjeWQ7f8=",
-        "owner": "huangfeiyu",
-        "repo": "eldoc-mouse",
-        "rev": "682f6cacee34a99c204c3aab0a17488de68a4427",
+        "lastModified": 1762902398,
+        "narHash": "sha256-/weJajn4RB7vINWNK/W244whA+mxiZaXFC8OCqNE0Qo=",
+        "owner": "casouri",
+        "repo": "eldoc-box",
+        "rev": "84bff3a1da2db9e5451e06241642b6f7216f09f8",
         "type": "github"
       },
       "original": {
-        "owner": "huangfeiyu",
-        "repo": "eldoc-mouse",
+        "owner": "casouri",
+        "repo": "eldoc-box",
         "type": "github"
       }
     },
@@ -850,6 +850,22 @@
         "type": "github"
       }
     },
+    "focus": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1741719338,
+        "narHash": "sha256-W7DX4FxbENCMJdaor8HVsje1MD68AI5vZX07mUbkDyY=",
+        "owner": "larstvei",
+        "repo": "Focus",
+        "rev": "a58e29e70948512dbcdbb24745e3fb0a59984925",
+        "type": "github"
+      },
+      "original": {
+        "owner": "larstvei",
+        "repo": "Focus",
+        "type": "github"
+      }
+    },
     "forge": {
       "flake": false,
       "locked": {
@@ -1183,6 +1199,22 @@
       "original": {
         "owner": "Emacs-Kotlin-Mode-Maintainers",
         "repo": "kotlin-mode",
+        "type": "github"
+      }
+    },
+    "language-detection": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1479944923,
+        "narHash": "sha256-6t4CwZQPPepmq+p2lZ1ZMOE+uZLvTpRGevDAFlGNE10=",
+        "owner": "andreasjansson",
+        "repo": "language-detection.el",
+        "rev": "54a6ecf55304fba7d215ef38a4ec96daff2f35a4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "andreasjansson",
+        "repo": "language-detection.el",
         "type": "github"
       }
     },
@@ -1891,22 +1923,6 @@
         "type": "github"
       }
     },
-    "posframe": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1739236257,
-        "narHash": "sha256-E03a24j9WvJJZpyjJ0nyciYQuBiZEwL0W+5hPuqUhes=",
-        "owner": "tumashu",
-        "repo": "posframe",
-        "rev": "12f540c9ad5da09673b2bca1132b41f94c134e82",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tumashu",
-        "repo": "posframe",
-        "type": "github"
-      }
-    },
     "rainbow-csv": {
       "flake": false,
       "locked": {
@@ -2004,7 +2020,7 @@
         "doom-modeline": "doom-modeline",
         "eglot-luau": "eglot-luau",
         "el-patch": "el-patch",
-        "eldoc-mouse": "eldoc-mouse",
+        "eldoc-box": "eldoc-box",
         "elfeed": "elfeed",
         "elfeed-org": "elfeed-org",
         "elfeed-score": "elfeed-score",
@@ -2026,6 +2042,7 @@
         "flymake-easy": "flymake-easy",
         "flymake-haskell-multi": "flymake-haskell-multi",
         "flymake-hledger": "flymake-hledger",
+        "focus": "focus",
         "forge": "forge",
         "fullframe": "fullframe",
         "gcmh": "gcmh",
@@ -2047,6 +2064,7 @@
         "just-mode": "just-mode",
         "khalel": "khalel",
         "kotlin-mode": "kotlin-mode",
+        "language-detection": "language-detection",
         "llama": "llama",
         "lua-mode": "lua-mode",
         "magit": "magit",
@@ -2091,7 +2109,6 @@
         "plantuml-mode": "plantuml-mode",
         "popon": "popon",
         "popup": "popup",
-        "posframe": "posframe",
         "rainbow-csv": "rainbow-csv",
         "rainbow-delimiters": "rainbow-delimiters",
         "repl-toggle": "repl-toggle",
@@ -2099,6 +2116,8 @@
         "rust-mode": "rust-mode",
         "s": "s",
         "setup": "setup",
+        "shr-tag-pre-highlight": "shr-tag-pre-highlight",
+        "shrface": "shrface",
         "shrink-path": "shrink-path",
         "smartparens": "smartparens",
         "stripe-buffer": "stripe-buffer",
@@ -2170,6 +2189,38 @@
       "original": {
         "type": "git",
         "url": "https://codeberg.org/pkal/setup.el"
+      }
+    },
+    "shr-tag-pre-highlight": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1746112152,
+        "narHash": "sha256-n4HmUlc2DZ4OgkiVxkC/u9eYqODdAzwhEvEpGz0H0jA=",
+        "owner": "xuchunyang",
+        "repo": "shr-tag-pre-highlight.el",
+        "rev": "02a93d48f030d71eba460bd09d091baedcad6626",
+        "type": "github"
+      },
+      "original": {
+        "owner": "xuchunyang",
+        "repo": "shr-tag-pre-highlight.el",
+        "type": "github"
+      }
+    },
+    "shrface": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1758621507,
+        "narHash": "sha256-vtnb1kV0s1xRUbOdTvE42kvn7tTZhPhsbroodkr2eqI=",
+        "owner": "chenyanming",
+        "repo": "shrface",
+        "rev": "6d5b730c09cbbb070abadab1b2039677b74e3c62",
+        "type": "github"
+      },
+      "original": {
+        "owner": "chenyanming",
+        "repo": "shrface",
+        "type": "github"
       }
     },
     "shrink-path": {

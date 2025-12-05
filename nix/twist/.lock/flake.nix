@@ -187,10 +187,10 @@
       repo = "el-patch";
       type = "github";
     };
-    eldoc-mouse = {
+    eldoc-box = {
       flake = false;
-      owner = "huangfeiyu";
-      repo = "eldoc-mouse";
+      owner = "casouri";
+      repo = "eldoc-box";
       type = "github";
     };
     elfeed = {
@@ -320,6 +320,12 @@
       repo = "flymake-hledger";
       type = "github";
     };
+    focus = {
+      flake = false;
+      owner = "larstvei";
+      repo = "Focus";
+      type = "github";
+    };
     forge = {
       flake = false;
       owner = "magit";
@@ -444,6 +450,12 @@
       flake = false;
       owner = "Emacs-Kotlin-Mode-Maintainers";
       repo = "kotlin-mode";
+      type = "github";
+    };
+    language-detection = {
+      flake = false;
+      owner = "andreasjansson";
+      repo = "language-detection.el";
       type = "github";
     };
     llama = {
@@ -707,12 +719,6 @@
       repo = "popup-el";
       type = "github";
     };
-    posframe = {
-      flake = false;
-      owner = "tumashu";
-      repo = "posframe";
-      type = "github";
-    };
     rainbow-csv = {
       flake = false;
       owner = "emacs-vs";
@@ -753,6 +759,18 @@
       flake = false;
       type = "git";
       url = "https://codeberg.org/pkal/setup.el";
+    };
+    shr-tag-pre-highlight = {
+      flake = false;
+      owner = "xuchunyang";
+      repo = "shr-tag-pre-highlight.el";
+      type = "github";
+    };
+    shrface = {
+      flake = false;
+      owner = "chenyanming";
+      repo = "shrface";
+      type = "github";
     };
     shrink-path = {
       flake = false;
