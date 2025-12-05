@@ -622,6 +622,12 @@ to display a buffer"
 
 (define-keymap :keymap ch/settings-prefix-map
   "|" #'toggle-hide-cursor)
+
+(setup (:package focus)
+  (define-keymap :keymap ch/settings-prefix-map
+				 "f" #'focus-mode
+				 "F" #'focus-read-only-mode
+			  ))
 #+end_src
 
 *** Enhanced Help Interface - [[https://github.com/Wilfred/helpful][Helpful]]
@@ -651,9 +657,6 @@ to display a buffer"
   (add-to-list 'display-buffer-alist
                `((major-mode . helpful-mode) . ,ch/display-buffer-stay-out-of-my-way))
 
-  (setopt counsel-describe-function-function #'helpful-callable
-          counsel-describe-variable-function #'helpful-variable
-          )
   )
 #+end_src
 
@@ -1994,8 +1997,9 @@ in emacs.
     (:hook toggle-hide-cursor))
   (:with-mode elfeed-show-mode
     (:local-set writeroom-width 120)
-    (:hook writeroom-mode
-           toggle-word-wrap))
+	    (:hook toggle-word-wrap))
+  (add-hook 'elfeed-show-mode-hook #'writeroom-mode 100) ;; Make sure it comes after the set width
+
   
   (define-keymap :keymap ch/apps-prefix-map "n" #'elfeed)) ;; N for News
 #+end_src
@@ -2497,7 +2501,7 @@ the
 		  ))
 
 (setup (:package eldoc-box)
-  (:with-mode eldoc-hover-mode
+  (:with-mode eldoc-box-hover-mode
 	(:hook-into eldoc-mode))
   (define-keymap :keymap global-map
     "C-`" #'eldoc-box-help-at-point)
@@ -3385,7 +3389,40 @@ and determine which entries are offered."
   (setq consult-notes-denote-files-function (lambda () (denote-directory-files nil t t))))
 #+end_src
 
-**** [[https://github.com/org-noter/org-noter][org-noter]]
+**** SHRFACE - Render Simple HTML Rederer (SHR) as Org Mode instead
+#+begin_src emacs-lisp
+(setup (:package shrface)
+  (:also-load shr-tag-pre-highlight)
+  (:hook-into elfeed-show-mode-hook
+			  mu4e-view-mode
+			  eww-mode-hook
+			  wallabag-entry-mode-hook
+			  )
+  (add-hook 'outline-view-change-hook 'shrface-outline-visibility-changed)
+  
+  (:bind "C-o" #'shrface-outline-cycle
+		 "C-S-o" #'shrface-outline-cycle-buffer
+		 "C-t" #'shrface-toggle-bullets
+		 "C-n" #'shrface-next-headline
+		 "C-p" #'shrface-previous-headline
+		 "M-l" #'shrface-links-consult
+		 "C-M-o" #'shrface-headline-consult)
+
+;; I don't want your website's colors I want my colorscheme
+(setq shr-color-visible-luminance-min 80)
+(setq shr-color-visible-distance-min 5)
+(setq shr-use-colors nil)
+(advice-add #'shr-colorize-region :around (defun shr-no-colourise-region (&rest ignore)))
+)
+
+(setup (:package shr-tag-pre-highlight)
+  (:load-after shr)
+  (add-to-list 'shr-external-rendering-functions
+               '(pre . shr-tag-pre-highlight))
+  )
+
+#+end_src
+**** Annotations - [[https://github.com/org-noter/org-noter][org-noter]]
 #+begin_src emacs-lisp
 (setup (:package org-noter)
   (:load-after nov pdf-tools)
@@ -4641,14 +4678,7 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
     
     (org-add-link-type "mu4e" 'org-mu4e-open)))
 #+end_src
-***** mm-decode
-#+begin_src emacs-lisp
-(setup mm-decode
-  (:when-loaded
-    (setopt mm-discouraged-alternatives
-            (append mm-discouraged-alternatives
-                    '("text/richtext" "text/html")))))
-#+end_src
+
 ***** org-msg
 #+begin_src emacs-lisp
 (setup (:package org-msg)
@@ -5115,7 +5145,6 @@ repository]] for more information.
           ;; minuet-n-completions 1 ;recommended for Local LLM for resource saving
           ))
 #+end_src
-
 
 
 ** [[https://github.com/natrys/whisper.el][whisper]]
