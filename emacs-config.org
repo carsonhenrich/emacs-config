@@ -4451,26 +4451,62 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
 
 ***** mu4e-bookmarks
 #+begin_src emacs-lisp
+(defcustom ch/mu4e-article-senders '("werehere@mail.beehiiv.com"
+									 "discourse@discourse.nixos.org"
+									 )
+  "Email Senders which ALWAYS indicate an article email")
+(defcustom ch/mu4e-alert-senders '(
+								   "CARFAX@carcare.no-reply.carfax.com"
+								   "digital-ocean@wawu-union.org"
+								   "calendar-notification@google.com"
+								   "drive-shares-dm-noreply@google.com"
+								   "notif*"
+								   "alert*"
+								   )
+  "Email Senders which ALWAYS indicate an alert email")
+(defcustom ch/mu4e-employment-senders '("EnerSysDP2-jobnotification@noreply12.jobs2web.com"
+										"donotreply@match.indeed.com"
+										"info@wayup.com"
+										)
+  "Email Senders which ALWAYS indicate a employment email")
+(defcustom ch/mu4e-transaction-senders '("support@privacy.com"
+										 "CustomerService@cngc.com"
+										 "no-reply@amazon.com"
+										 "servicing.info@lendkey.com"
+										 "donotreply@appfolio.com"
+										 "SoFi@o.sofi.org"
+										 )
+  "Email Senders which ALWAYS indicate a transaction email")
 (setup mu4e-bookmarks
   (:when-loaded
-    (mu4e 't) ;; NOTE Need to startup the mu4e process 
+    (mu4e 't) ;; NOTE Need to startup the mu4e process
+	(cl-flet ((from-any (addresses) (mapconcat (lambda (x) (concat "from:" x)) addresses " or ")))
     (setopt mu4e-bookmarks
             `((:key ?u
                     :name "Unread messages"
                     :query ,(concat "flag:unread AND "
-                                    "NOT flag:trashed AND "
                                     "NOT maildir:/Trash$/ AND "
                                     "NOT maildir:/Junk$/")
                     :favorite t
                     )
-              (:key ?a :name "Actionable"       :query "label:actionable")
+			                (:key ?a :name "Actionable"       :query "label:actionable")
               (:key ?* :name "All Mail"         :query "")
               (:key ?t :name "Today's messages" :query "date:today..now")
               (:key ?w :name "Last 7 days"      :query "date:7d..now")
               (:key ?f :name "Flagged messages" :query "flag:flagged")
-              (:key ?s :name "Sent"             :query
-                    (lambda () (mapconcat (lambda (x) (concat "from:" x)) (mu4e-personal-addresses) " or "))
-                    )))))
+			  (:key ?! :name "Alerts"           :query ,(concat "not maildir:/Trash$/ and (label:alert or (from:no* and from:reply*)" (if ch/mu4e-alert-senders
+																				  (concat " or " (from-any ch/mu4e-alert-senders)) nil) ")"))
+			  (:key ?E :name "Employment"       :query ,(concat "not maildir:/Trash$/ and (label:employment" (if ch/mu4e-employment-senders
+																					  (concat " or " (from-any ch/mu4e-employment-senders)) nil) ")"))
+			  (:key ?a :name "Articles"         :query ,(concat "not maildir:/Trash$/ and (label:article" (if ch/mu4e-article-senders
+																					(concat " or " (from-any ch/mu4e-article-senders)) nil) ")"))
+			  (:key ?$ :name "Transactions"     :query ,(concat "not maildir:/Trash$/ and (label:transaction or subject:receipt or subject:order" (if ch/mu4e-transaction-senders
+																						(concat " or " (from-any ch/mu4e-transaction-senders)) nil) ")"))
+              (:key ?s :name "Sent"             :query ,(from-any (mu4e-personal-addresses)))
+			  )
+			)
+	)
+	))
 #+end_src
 ***** mu4e-compose
 #+begin_center
