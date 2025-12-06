@@ -1563,7 +1563,7 @@ Secure credential management using freedesktop secret service.
       )))
 
 ;; Helper function to get secrets from environment or authsource
-(defun get-secret (title &optional &key env-var fallback)
+(defun get-secret (title &optional &key attr env-var fallback)
   "Get secret from environment variable or authsource for the given title (if secrets are set up),
   If ENV-VAR is provided, check that environment variable first, then auth-source.
   If FALLBACK is provided, use it when secret is not found."
@@ -1578,6 +1578,17 @@ Secure credential management using freedesktop secret service.
         (when env-var
           (setenv env-var secret)))
       (or secret fallback))))
+
+(defun get-secret-attr (title attr &optional &key fallback)
+  "Get attribute from secrets-service for the given title (if secrets are set up),
+  If FALLBACK is provided, use it when ATTR is not found."
+  (when (setup-secrets) 
+    (let ((secret (let ((auth-info (auth-source-search :Title title :max 1)))
+                    (if secrets-enabled
+                        (secrets-get-attribute "Secrets" title attr)
+                      (message "No Attribute %s found for %s in authsource" attr title)
+                      nil))))
+	  (or secret fallback))))
 
 (setup secrets
   (:load-after auth-source)
