@@ -21,11 +21,11 @@
     "emacs": {
       "flake": false,
       "locked": {
-        "lastModified": 1764626442,
-        "narHash": "sha256-7DBr63F9VrrClpF7JKf0htzoSNH3a32KdNmB49A5i88=",
+        "lastModified": 1765179612,
+        "narHash": "sha256-+erx4ayAET3DlITOEnzrHiO+s0m+ISQMOCWObvS7lwo=",
         "owner": "emacs-mirror",
         "repo": "emacs",
-        "rev": "b0a0127880e01d8b35468269ac03fad45c900b61",
+        "rev": "24297f6d9a2fb3bf464f25bdf80c85b13aa04a36",
         "type": "github"
       },
       "original": {
@@ -42,11 +42,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1764606427,
-        "narHash": "sha256-SCszJCJ333PbvmDs1CHwF59tqNccswIlB2XM+zXqM7E=",
+        "lastModified": 1765157428,
+        "narHash": "sha256-Us2QfsTAfObFrCaq/Bsm2DVH0O3OqDGKSc7xM9j+UkY=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "8f07a44e11a723fe880706e20e230b83c00afd1c",
+        "rev": "177c3ecbb0539bbb6241781bf006150027445f0c",
         "type": "github"
       },
       "original": {
@@ -58,11 +58,11 @@
     "epkgs": {
       "flake": false,
       "locked": {
-        "lastModified": 1764451620,
-        "narHash": "sha256-xK6wTab0nk7BMPN6yqu0fFgHa7hW5XyfwKnIV9Eum5o=",
+        "lastModified": 1765148623,
+        "narHash": "sha256-aDgIzSCT5iY0cKDI3JBrt3DBB3znRHt2mY0+51ve+tY=",
         "owner": "emacsmirror",
         "repo": "epkgs",
-        "rev": "8a2dba0d5f1b17e5daa584df891221ebfa55b2fe",
+        "rev": "88e3a59f66b13d2c69d8ae1bf4445fffb11e6473",
         "type": "github"
       },
       "original": {
@@ -110,11 +110,11 @@
     "gnu-elpa": {
       "flake": false,
       "locked": {
-        "lastModified": 1760200209,
-        "narHash": "sha256-Cx4W8whZRpGcoU0p2T1yirug8FRaKR8WcMopjPmlrrA=",
+        "lastModified": 1765018035,
+        "narHash": "sha256-qEkKN4KlvFCOXgLSb1JnHxrEh5Plc6rkUTwM9Ldt9BM=",
         "owner": "elpa-mirrors",
         "repo": "elpa",
-        "rev": "95b0fc13c5b21306efb70c45442f0883bc401d4f",
+        "rev": "38919c57854227ba2a8c334ea028ddf1b0508fb4",
         "type": "github"
       },
       "original": {
@@ -130,11 +130,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1764636297,
-        "narHash": "sha256-S41K55kw+hWgDfgKmZ9/fMZ3F0BQDMvqFfE120fMHeE=",
+        "lastModified": 1765172714,
+        "narHash": "sha256-/cjofqGxSWpRj2XJM+Bd5VUgWDkBWSxxO//HE+zOHMY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "ff067cfc619fdf6f82d50344e7d19ff2323f0827",
+        "rev": "a7887340779d5e70ef68012f3823568ee59eaa30",
         "type": "github"
       },
       "original": {
@@ -146,11 +146,11 @@
     "melpa": {
       "flake": false,
       "locked": {
-        "lastModified": 1764451304,
-        "narHash": "sha256-0h6LyOEoLsC1AJ6e+ieAXp2Na8WUz5BwSamEYZTGfsk=",
+        "lastModified": 1765123912,
+        "narHash": "sha256-1i1GM8x3gFiCl1EZbsVt+vwaDwmBMi1vrXwANfMIsQQ=",
         "owner": "melpa",
         "repo": "melpa",
-        "rev": "424e2bd3cbf6932f60400911483a6664342719c0",
+        "rev": "83bfae0e6c0de8435359368192f7a73723197a77",
         "type": "github"
       },
       "original": {
@@ -161,11 +161,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1764611609,
-        "narHash": "sha256-yU9BNcP0oadUKupw0UKmO9BKDOVIg9NStdJosEbXf8U=",
+        "lastModified": 1764947035,
+        "narHash": "sha256-EYHSjVM4Ox4lvCXUMiKKs2vETUSL5mx+J2FfutM7T9w=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "8c29968b3a942f2903f90797f9623737c215737c",
+        "rev": "a672be65651c80d3f592a89b3945466584a22069",
         "type": "github"
       },
       "original": {
@@ -177,11 +177,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1764560356,
-        "narHash": "sha256-M5aFEFPppI4UhdOxwdmceJ9bDJC4T6C6CzCK1E2FZyo=",
+        "lastModified": 1764939437,
+        "narHash": "sha256-4TLFHUwXraw9Df5mXC/vCrJgb50CRr3CzUzF0Mn3CII=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "6c8f0cca84510cc79e09ea99a299c9bc17d03cb6",
+        "rev": "00d2457e2f608b4be6fe8b470b0a36816324b0ae",
         "type": "github"
       },
       "original": {
