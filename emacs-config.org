@@ -2008,7 +2008,7 @@ in emacs.
     (:hook toggle-hide-cursor))
   (:with-mode elfeed-show-mode
     (:local-set writeroom-width 120)
-	    (:hook toggle-word-wrap))
+	(:hook toggle-word-wrap))
   (add-hook 'elfeed-show-mode-hook #'writeroom-mode 100) ;; Make sure it comes after the set width
 
   
@@ -4220,6 +4220,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
            "J" mu4e-search-maildir
            "I" mu4e-update-index))
   (setopt doom-modeline-mu4e t
+		  mu4e-search-results-limit -1
           mu4e-mu-binary (executable-find "mu")
           mu4e-get-mail-command (concat (executable-find "mbsync") " -a")
           mu4e-notification-support t
@@ -4426,8 +4427,9 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
     (goto-char (point-min))))
 
 (setup mu4e-view
-  (:hook writeroom-mode
-         toggle-word-wrap)
+  (:hook toggle-word-wrap)
+  (add-hook 'mu4e-view-mode-hook #'writeroom-mode 100) ;; Make sure it comes after the set width
+  (:local-set writeroom-width 120)
   (:with-map mu4e-view-mode-map
     (:bind "s" mu4e-search-edit
            "S" mu4e-search
