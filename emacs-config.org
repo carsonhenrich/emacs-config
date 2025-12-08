@@ -3485,7 +3485,7 @@ and determine which entries are offered."
   )
 #+end_src
 
-**** Go to file line org-protocol
+**** Go to file line org-protocol :ARCHIVE:
 
 #+begin_src emacs-lisp
 ;; Source: https://emacs.stackexchange.com/questions/52085/have-an-org-protocol-that-opens-a-file-and-moves-point-to-it/52088#52088

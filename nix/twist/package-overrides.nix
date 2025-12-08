@@ -90,12 +90,6 @@ in
     ];
   });
 
-  magit-delta = prev.magit-delta.overrideAttrs (o: {
-    buildInputs = o.buildInputs ++ (with final; [
-      dash
-    ]);
-  });
-
   vterm = prev.vterm.overrideAttrs (o: {
     nativeBuildInputs = with pkgs; [
       cmake
@@ -115,6 +109,13 @@ in
       rm -rf {CMake*,build,*.c,*.h,Makefile,*.cmake}
     '';
   });
+
+  magit-delta = prev.magit-delta.overrideAttrs (o: {
+    buildInputs = o.buildInputs ++ (with final; [
+      dash
+    ]);
+  });
+
 
   # === === === Requires Mu4e === === === 
   mu4e-query-fragments = prev.mu4e-query-fragments.overrideAttrs (o: {
