@@ -1776,8 +1776,8 @@ my file explorer is too good to give up.
   (:hook toggle-hide-cursor)
   ;; Dependencies https://github.com/alexluigit/dirvish/blob/main/docs/CUSTOMIZING.org#install-dependencies-for-an-enhanced-preview-experience
   (:nixpkgs "vips" "epub-thumbnailer" "ffmpegthumbnailer" "mediainfo" "imagemagick" "p7zip" "poppler")
-  (define-keymap :keymap global-map "C-c f" #'dirvish-side)
-  (define-keymap :keymap ch/apps-prefix-map "f" #'dirvish)
+  (define-keymap :keymap ch/apps-prefix-map "f"   #'dirvish-side)
+  (define-keymap :keymap ch/apps-prefix-map "C-f" #'dirvish)
   (:bind ;; Dirvish inherits `dired-mode-map'
    "TAB"     #'dirvish-subtree-toggle
    "M-n"     #'dired-next-dirline
@@ -1818,16 +1818,16 @@ my file explorer is too good to give up.
                                    (format "  %s " (nerd-icons-codicon "nf-cod-home"))
                                    (format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
                                    (format " %s " (nerd-icons-faicon "nf-fa-angle_right")))
-          ;; TODO Emerge mode isn't working for some reason
-          dirvish-emerge-groups '(("Recent files"  (predicate .  recent-files-today))
-                                  ("Directories"   (predicate .  directories))
-                                  ("Symlinks"   (predicate .  symlinks))
-                                  ("Plaintext"     (extenstions "md" "txt" "org"))
-                                  ("Documents"     (extensions "pdf" "tex" "bib" "epub"))
-                                  ("Video"         (extensions "mp4" "mkv" "webm"))
-                                  ("Pictures"      (extensions "jpg" "png" "svg" "gif"))
-                                  ("Audio"         (extensions "mp3" "flac" "wav" "ape" "aac"))
-                                  ("Archives"      (extensions "gz" "rar" "zip")))
+          dirvish-emerge-groups '(("Recent files" (predicate .  recent-files-today))
+                                  ("Directories"  (predicate .  directories))
+                                  ("Symlinks"     (predicate .  symlinks))
+                                  ("Plaintext"    (extensions "md" "txt" "org"))
+                                  ("Documents"    (extensions "pdf" "tex" "bib" "epub"))
+                                  ("Video"        (extensions "mp4" "mkv" "webm"))
+                                  ("Pictures"     (extensions "jpg" "png" "svg" "gif"))
+                                  ("Audio"        (extensions "mp3" "flac" "wav" "ape" "aac"))
+                                  ("Archives"     (extensions "gz" "rar" "zip"))
+								  )
           dirvish-quick-access-entries
           (mapcar (lambda (item) (list (nth 0 item) (expand-file-name (nth 1 item)) (nth 2 item)))
                   '(("h" "~/"                "Home")
