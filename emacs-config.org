@@ -381,7 +381,7 @@ Found [[https://www.emacswiki.org/emacs/IndirectBuffers#:~:text=Indirect%20Regio
     for mode name to choose for the indirect buffer interactively.
     Otherwise, use the value of said variable as argument to a funcall."
   (interactive "r")
-  (let ((buffer-name (generate-new-buffer-name "*indirect*"))
+  (let ((buffer-name (generate-new-buffer-name (format "%s-*indirect*" (buffer-name))))
         (mode
          (if (not indirect-mode-name)
              (setq indirect-mode-name
@@ -514,6 +514,8 @@ binding keymaps.
 (setup keymaps
   (:require s)
   (define-keymap :keymap global-map
+	"C-x C-|" #'align
+	"C-x M-|" #'align-regexp
     "C-x M-k" #'kmacro-keymap
     "C-x C-n" #'scratch-buffer
     "C-x C-k" (lambda () (interactive) (kill-buffer nil)))
