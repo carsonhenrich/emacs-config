@@ -2418,7 +2418,8 @@ In-buffer completion with pop-ups
   (:require orderless)
   (:with-mode global-corfu-mode
     (:hook-into after-init-hook)
-    (:hook corfu-popupinfo-mode))
+    (:hook corfu-popupinfo-mode
+	       corfu--minibuffer-on))
   (:local-set completion-styles '(orderless-fast basic)
               completion-category-overrides nil
               completion-category-defaults nil)
