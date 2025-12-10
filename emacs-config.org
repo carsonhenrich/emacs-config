@@ -1103,7 +1103,7 @@ selecting of choices.
           consult-omni-default-browse-function #'browse-url
           consult-omni-alternate-browse-function #'eww-browse-url
           consult-omni-default-autosuggest-command #'consult-omni-brave-autosuggest
-          consult-omni-ripgrep-all-args (cons "--max-count 10" consult-omni-ripgrep-all-args)
+          consult-omni-ripgrep-all-args (append consult-omni-ripgrep-all-args '("--max-count=10" "--max-columns-preview"))
           consult-omni-multi-sources '("calc"
                                        "File"
                                        "Buffer"
@@ -1884,7 +1884,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
           calibredb-comment-width 0
           calibredb-date-width 10
           calibredb-consult-ripgrep-all-args
-          "rga --null --line-buffered --color=never --max-columns=1000 --path-separator /\  --smart-case --no-heading --with-filename --line-number"
+          "rga --null --line-buffered --color=never --max-columns=1000 --max-columns-preview --path-separator /\  --smart-case --no-heading --with-filename --line-number"
           calibredb-virtual-library-alist
           `(("School" ."Classes"))
           calibredb-library-alist
