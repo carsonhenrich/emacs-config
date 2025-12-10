@@ -1743,10 +1743,10 @@ simplified display.
 #+begin_src emacs-lisp
 (setup (:package magit-delta)
   (:hook-into magit-mode-hook)
-  (setopt magit-delta-default-dark-theme "catppuccin_mocha"
-          magit-delta-default-light-theme "solarized_light"
+  (setopt magit-delta-default-dark-theme "Catppuccin Mocha"
+          magit-delta-default-light-theme "Catppuccin Latte"
           magit-delta-delta-args
-          '("--max-line-distance" "0.6" "--true-color" "always" "--color-only"))
+		  '("--max-line-distance" "0.6" "--true-color" "always" "--color-only"))
   )
 #+end_src
 
