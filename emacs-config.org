@@ -2009,8 +2009,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 
 (setup (:package emms mpv)
   (:autoload emms)
-  (:nixpkgs "mpv"
-            "exiftool")
+  (:nixpkgs "exiftool")
   (emms-all)
   (require 'emms-mpris)
   (emms-mpris-enable)
@@ -2106,15 +2105,15 @@ all without ever needing to log in.
       "<remap> <save-buffer>" #'elfeed-tube-save)))
 
 (setup (:package elfeed-tube-mpv mpv)
-  (:when-loaded
-    (define-keymap :keymap elfeed-search-mode-map
-      "P" #'elfeed-tube-mpv)
-    (define-keymap
-      :keymap elfeed-show-mode-map
-      "RET" #'elfeed-tube-mpv
-      "<mouse-1>" #'elfeed-tube-mpv
-      "C-c C-f" #'elfeed-tube-mpv-follow-mode
-      "C-c C-w" #'elfeed-tube-mpv-where)))
+  (setopt elfeed-tube-mpv-options '("--cache=yes" "--force-window=yes" "--player-operation-mode=pseudo-gui"))
+  (define-keymap :keymap elfeed-search-mode-map
+    "P" #'elfeed-tube-mpv)
+  (define-keymap
+    :keymap elfeed-show-mode-map
+    "RET" #'elfeed-tube-mpv
+    "<mouse-1>" #'elfeed-tube-mpv
+    "C-c C-f" #'elfeed-tube-mpv-follow-mode
+    "C-c C-w" #'elfeed-tube-mpv-where))
 #+end_src
 *** TODO [[https://github.com/sp1ff/elfeed-score][elfeed-score]]
 
