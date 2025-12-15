@@ -442,6 +442,37 @@ Courtesy of [[https://emacs.stackexchange.com/a/69939/49141][This stackexchange 
   (ansi-color-apply-on-region 1 (buffer-size)))
 #+end_src
 
+*** Find Unbound Keys
+[[https://emacs.stackexchange.com/a/15114/49141][Source]]
+#+begin_src emacs-lisp
+(require 's)
+(defun list-known-bindings (key)
+  (interactive "kList known bindings for key: ")
+  (with-current-buffer (get-buffer-create "*known bindings*")
+    (erase-buffer)
+    (mapatoms (lambda (sym)
+                (when (or (eq sym 'global-map)
+                          (and (boundp sym)
+                               (symbol-value sym)
+                               (s-ends-with-p "-mode-map" (symbol-name sym))
+                               (keymapp (symbol-value sym))))
+                  (let ((binding (lookup-key (symbol-value sym) key t)))
+                    (when (and binding
+                               (not (numberp binding)))
+                      (insert (format "%-40s `%s'\n"
+                                      (format "`%s'" sym)
+                                      (if (keymapp binding)
+                                          "KEYMAP"
+                                        binding))))))))
+    (sort-lines nil (point-min) (point-max))
+    (goto-char (point-min))
+    (insert
+     (format "Known bindings for key: %s\n\n" (key-description key))
+     (format "%-40s %s" "Map" "Binding\n")
+     (s-repeat 40 "-") " " (s-repeat 30 "-") "\n") 
+    (display-buffer (current-buffer))))
+#+end_src
+
 ** Directory Configuration
 
 Standard directory setup using XDG environment variables.
@@ -586,15 +617,9 @@ from.
 
 #+begin_src emacs-lisp
 (setup package
-  ;; In my opinion this is far more useful way to find a package
-  (define-keymap :keymap help-map
-    "p"   #'list-packages
-    "C-p" #'find-library)
   (setopt package-archives '(("gnu"    . "https://elpa.gnu.org/packages/")
                              ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-                             ("melpa"  . "https://melpa.org/packages/")))
-
-  )
+                             ("melpa"  . "https://melpa.org/packages/"))))
 #+end_src
 ** User Interface
 
@@ -677,28 +702,35 @@ to display a buffer"
 (setup (:package helpful)
   (:require embark)
   (:hook writeroom-mode)
-  (:autoload 'helpful-symbol
-             'helpful-callable
-             'helpful-command
-             'helpful-variable
-             )
-  
   (define-keymap :keymap embark-symbol-map   "h" #'helpful-symbol)
   (define-keymap :keymap embark-function-map "h" #'helpful-callable)
   (define-keymap :keymap embark-variable-map "h" #'helpful-variable)
   (define-keymap :keymap embark-command-map  "h" #'helpful-command)
-  (define-keymap :keymap global-map
-    "<remap> <describe-function>" #'helpful-callable ;; I usually mean callable rather than function, why even exclude macros
-    "<remap> <describe-symbol>"   #'helpful-symbol
-    "<remap> <describe-variable>" #'helpful-variable
-    "<remap> <describe-command>"  #'helpful-command
-    "<remap> <describe-key>"      #'helpful-key
+  (define-keymap :keymap help-map
+	"C-f" #'apropos-function ;; Includes Macros and Commands
+	"C-l" #'apropos-library
+	"C-o" #'apropos
+	"C-v" #'apropos-variable
+	"C-x" #'apropos-command
+	"C-p" #'list-packages
+	"d"   #'apropos-documentation
+	"p"   #'describe-package
+	"u"   #'apropos-user-option
+    "f"   #'helpful-callable
+    "k"   #'helpful-key
+    "l"   #'find-library
+    "o"   #'helpful-symbol
+    "v"   #'helpful-variable
+    "x"   #'helpful-command
     )
 
   (add-to-list 'display-buffer-alist
                `((major-mode . helpful-mode) . ,ch/display-buffer-stay-out-of-my-way))
 
   )
+
+(add-to-list 'display-buffer-alist
+               `((major-mode . Man-mode) . ,ch/display-buffer-stay-out-of-my-way))
 #+end_src
 
 *** Execute Actions on Various Entities - [[info:embark][Embark]]
@@ -751,7 +783,12 @@ targets."
   (setopt embark-indicators
           '(embark-which-key-indicator
             embark-highlight-indicator
-            embark-isearch-highlight-indicator))
+            embark-isearch-highlight-indicator)
+		  embark-become-keymaps '(embark-become-help-map
+								  embark-become-file+buffer-map
+								  embark-become-shell-command-map
+								  embark-become-match-map)
+		  )
   
   (:when-loaded
     ;; Add Embark to the mouse context menu. Also enable `context-menu-mode'.
@@ -762,7 +799,75 @@ targets."
                  '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
                    nil
                    (window-parameters (mode-line-format . none))))
-    )
+	
+	(:require helpful
+			  consult)
+
+	(defvar-keymap embark-become-help-map
+	  :doc "Keymap for Embark help actions."
+	  :parent embark-meta-map
+	  "C-f" #'apropos-function ;; Includes Macros and Commands
+	  "C-l" #'apropos-library
+	  "C-o" #'apropos
+	  "C-v" #'apropos-variable
+	  "C-x" #'apropos-command
+	  "C-p" #'list-packages
+	  "d"   #'apropos-documentation
+	  "p"   #'describe-package
+	  "u"   #'apropos-user-option
+      "f"   #'helpful-callable
+      "k"   #'helpful-key
+      "l"   #'find-library
+      "o"   #'helpful-symbol
+      "v"   #'helpful-variable
+      "x"   #'helpful-command
+	  "i" #'consult-info
+	  "m" #'consult-man
+	  "M-x" #'execute-extended-command
+	  )
+	
+	(defvar-keymap embark-become-match-map
+	  :doc "Embark become keymap for search."
+	  :parent embark-meta-map
+	  "M-i"  #'consult-imenu-multi
+	  "M-l"  #'consult-line-multi
+	  "g"    #'consult-ripgrep
+	  "i"    #'consult-imenu
+	  "l"    #'consult-line
+	  "o"    #'consult-outline
+	  "m"    #'consult-mu
+	  "c"    #'calibredb-consult-ripgrep-all
+	  "u"    #'consult-focus-lines
+	  "M-u"  #'consult-keep-lines
+	  "M-o"  #'occur
+	  )
+
+	(defvar-keymap embark-become-file+buffer-map
+	  :doc "Embark become keymap for files and buffers."
+	  :parent embark-meta-map
+	  "f" #'find-file
+	  "M-f" #'consult-fd
+	  "4 f" #'find-file-other-window
+	  "c" #'calibredb-consult-read
+	  "m" #'consult-mu
+	  "M-m" #'consult-mu
+	  "r" #'consult-recent-file
+	  "b" #'consult-buffer
+	  "M-b" #'consult-bookmarks
+	  "4 b" #'switch-to-buffer-other-window
+	  "v" #'magit-status)
+
+	(defvar-keymap embark-become-shell-command-map
+	  :doc "Embark become keymap for shell commands."
+	  :parent embark-meta-map
+	  "!" #'shell-command
+	  "&" #'async-shell-command
+	  "|" #'shell-command-on-region
+	  "c" #'comint-run
+	  ":" #'eval-expression
+	  "e" #'eshell
+	  "t" #'vterm)
+	)
   )
 
 ;; Embark-consult integration
@@ -974,6 +1079,8 @@ completing read, allowing for interactive and performant, narrowing and
 selecting of choices.
 
 #+begin_src emacs-lisp
+(setup isearch
+  (keymap-set isearch-mode-map "C-\\" #'isearch-toggle-regexp))									;
 (setup (:package consult)
   (:also-load consult-autoloads
               consult-kmacro
@@ -986,7 +1093,6 @@ selecting of choices.
               flymake
               consult-info)
   (define-keymap :keymap global-map
-    "C-M-s" #'consult-line-multi
     "M-#" #'consult-register-load
     "M-'" #'consult-register-store
     "C-M-#" #'consult-register
@@ -1009,50 +1115,123 @@ selecting of choices.
   (:with-map help-map
     (:bind "i" consult-info
            "C-m" consult-man))
-  (:with-map ch/search-prefix-map
-    (:bind-auto "x" consult-mode-command
-                "k" consult-kmacro
-                "e" consult-flymake
-                "C-e" consult-compile-error
-                "v" consult-git-grep
-                "o" consult-outline
-                "r" consult-recent-file
-                "h" consult-history
-                "s" consult-isearch-history
-                "#" consult-goto-line
-                "<RET>" consult-mark
-                "M-<RET>" consult-global-mark
-                "i" consult-imenu
-                "C-i" consult-imenu-multi
-                "u" consult-focus-lines
-                "C-u" consult-keep-lines
-                "l" consult-line
-                "C-l" consult-line-multi
-                "g" consult-ripgrep
-                "C-g" consult-grep
-                "f" consult-fd
-                "C-f" consult-find
-                "b" consult-buffer
-                "C-b" consult-bookmark))
+  (define-keymap :keymap ch/search-prefix-map
+	"x"       #'consult-mode-command
+	"k"       #'consult-kmacro
+	"e"       #'consult-flymake
+	"M-e"     #'consult-compile-error
+	"v"       #'consult-git-grep
+	"o"       #'consult-outline
+	"M-o"     #'occur
+	"r"       #'consult-recent-file
+	"h"       #'consult-history
+	"s"       #'consult-isearch-history
+	"#"       #'consult-goto-line
+	"<RET>"   #'consult-mark
+	"M-<RET>" #'consult-global-mark
+	"i"       #'consult-imenu
+	"M-i"     #'consult-imenu-multi
+	"u"       #'consult-focus-lines
+	"M-u"     #'consult-keep-lines
+	"l"       #'consult-line
+	"M-l"     #'consult-line-multi
+	"g"       #'consult-ripgrep
+	"M-g"     #'consult-grep
+	"f"       #'consult-fd
+	"M-f"     #'consult-find
+	"b"       #'consult-buffer
+	"M-b"     #'consult-bookmark) 
   (:with-map isearch-mode-map
-    (:bind-auto "M-e" consult-isearch-history))
+	(:bind-auto "M-e" consult-isearch-history))
   (:with-mode consult-preview-at-point-mode
-    (:hook-into completion-list-mode-hook))
+	(:hook-into completion-list-mode-hook))
   (:advice register-preview :override consult-register-window)
   (:when-loaded
-    (consult-customize
-     consult-theme
-     consult-ripgrep consult-git-grep consult-grep
-     consult-bookmark consult-recent-file consult-xref
-     consult--source-bookmark consult--source-recent-file
-     consult--source-project-recent-file
-     :preview-key '(:debounce 0.2 any))
-    (consult-customize consult--source-recent-file :hidden t)
-    (setopt consult-narrow-key "M-o"))
+	(consult-customize
+	 consult-theme
+	 consult-ripgrep consult-git-grep consult-grep
+	 consult-bookmark consult-recent-file consult-xref
+	 consult--source-bookmark consult--source-recent-file
+	 consult--source-project-recent-file
+	 :preview-key '(:debounce 0.2 any))
+	(consult-customize consult--source-recent-file :hidden t)
+	(setopt consult-narrow-key "M-o"))
   )
 #+end_src
 
 ***** Consult-Omni
+#+begin_src emacs-lisp
+;; Custom consult-omni-multis
+
+(defmacro ch/consult-omni-defmulti (sym sources)
+  "Define a custom multi-source consult omni interactive command"
+  (let* ((str (symbol-name sym))
+		 (str-sources (concat str "-sources"))
+		 (sym-sources (intern str-sources))
+		 )
+	`(progn
+	   (defcustom ,sym-sources ,sources
+		 ,(format "Sources to be used with `%s'" str)
+		 )
+	   
+	   (defun ,sym (&optional initial prompt sources no-callback &rest args)
+		 ,(format "Custom interactive consult-omni
+
+This is similar to `consult-omni-multi', but runs the search on
+web sources defined in `%s'.
+See `consult-omni-multi' for more details.
+" str-sources)
+		 (interactive "P")
+		 (let ((prompt (or prompt (concat "[" (propertize ,str 'face 'consult-omni-prompt-face) "]" " Search:  ")))
+			   (sources (or sources ,sym-sources)))
+		   (consult-omni-multi initial prompt sources no-callback args)))
+	   )
+	)
+  )
+
+(ch/consult-omni-defmulti consult-omni-system '("locate"
+												"ripgrep-all"
+												"Apps"
+												"Process"
+												"man"
+												))
+
+(ch/consult-omni-defmulti consult-omni-emacs '("calc"
+											   "consult buffer sources"
+											   "buffers text search"
+											   "Projects"
+											   ))
+
+;; The goal here is to investigate or discover, using only local resources
+(ch/consult-omni-defmulti consult-omni-local '("Browser History"
+											   "Dictionary"
+											   "elfeed"
+											   "mu4e"
+											   "Notes Search"
+											   "Org Agenda"
+											   ))
+
+;; The goal here is to investigate or discover, allowing non-local resources
+(ch/consult-omni-defmulti consult-omni-remote (append
+											   consult-omni-local-sources
+											   '("Brave"
+												"Brave AutoSuggest"
+												"Wikipedia"
+												"StackOverflow"
+												"Invidious"
+												"GitHub"
+												)))
+
+;; The goal here is explicit research
+(ch/consult-omni-defmulti consult-omni-scholar '("Notes Search"
+												 "Scopus"
+												 "PubMed"
+												 "OpenAlex"
+												 "doiorg"
+												 ))
+#+end_src
+
+
 #+begin_src emacs-lisp
 (setup (:package consult-omni mpv)
   (:load-after consult)
@@ -1071,62 +1250,92 @@ selecting of choices.
   (define-keymap :keymap embark-file-map
     "X" #'consult-omni-open-with-app)
 
-  (setq consult-omni-dict-number-of-lines 5)
-  (setopt consult-omni-default-interactive-command #'consult-omni-multi
-          consult-omni-default-preview-function #'eww-browse-url
-          consult-omni-show-preview t
-          consult-omni-default-count 10
-          consult-omni-url-use-queue nil
-          consult-omni-url-queue-timeout 60
-          consult-omni-dynamic-input-debounce 0.8
-          consult-omni-dynamic-input-throttle 1.8
-          consult-omni-dynamic-input-throttle 1.6
-          consult-omni-apps-open-command-args "uwsm app --"
-          consult-omni-projects-vc-backend 'magit
-          consult-omni-default-search-engine "Brave"
-          consult-omni-dict-search-interface 'nil
-          consult-omni-dict-short-definition-wordcount 100
-          consult-omni-projects-default-projects-folder project-directory
-          ;; consult-omni-elfeed-default-filter
-          ;; consult-omni-google-customsearch-key ""
-          ;; consult-omni-google-customsearch-cx (lambda () (ch/get-secret "Brave Autosuggest API"))
-          consult-omni-dict-default-predicate-lead "define"
-                                        ;consult-omni-openai-api-key (lambda () (get-secret "OPENAI_API_KEY"))
-          consult-omni-brave-autosuggest-api-key
-          (lambda () (get-secret "BRAVE_AUTOSUGGEST_API_KEY"))
-          consult-omni-brave-api-key
-          (lambda () (get-secret "BRAVE_SEARCH_API_KEY"))
-          consult-omni-embark-video-default-player  #'mpv-play-url
-          consult-omni-open-with-prompt "  "
-          ;; consult-omni-gptel-backend ch/gptel-ollama-backend
-          consult-omni-gptel-model "deepseek-r1"
-          consult-omni-default-browse-function #'browse-url
-          consult-omni-alternate-browse-function #'eww-browse-url
-          consult-omni-default-autosuggest-command #'consult-omni-brave-autosuggest
-          consult-omni-ripgrep-all-args (append consult-omni-ripgrep-all-args '("--max-count=10" "--max-columns-preview"))
-          consult-omni-multi-sources '("calc"
-                                       "File"
-                                       "Buffer"
-                                       "Projects"
-                                       "Bookmark"
-                                       "man"
-                                       ;;"Apps"
-                                       ;;"gptel"
-                                       "Brave AutoSuggest"
-                                       "Brave"
-                                       ;; "Google"
-                                       "Org Agenda"
-                                       "ripgrep-all"
-                                       "buffers text search"
-                                       "elfeed"
-                                       "mu4e"
-                                       "GitHub"
-                                       "Wikipedia"
-                                       "Dictionary"
-                                       "Invidious"
-                                       ))
+  (setq 
+   consult-omni-dict-external-dictionary-url (concat "https://dict.org/bin/Dict?"
+													 (url-build-query-string `((Form "Dict2")
+																			   (Database "*")
+																			   (Strategy ,consult-omni-dict-default-strategy)
+																			   (Query))
+																			 nil
+																			 t)
+													 "%s")
+   )
+
+  (setopt ch/search-web-handler #'consult-omni-remote
+		  ;; consult-omni-gptel-backend ch/gptel-ollama-backend
+		  consult-omni-process-backend "proced"
+		  consult-omni--notes-new-func #'consult-omni--notes-new-create-denote
+		  consult-omni-alternate-browse-function #'eww-browse-url
+		  consult-omni-apps-open-command-args "uwsm app --"
+		  consult-omni-brave-api-key (lambda () (get-secret "BRAVE_AUTOSUGGEST_API_KEY"))
+		  consult-omni-brave-autosuggest-api-key (lambda () (get-secret "BRAVE_SEARCH_API_KEY"))
+		  consult-omni-default-autosuggest-command #'consult-omni-brave-autosuggest
+		  consult-omni-default-browse-function #'browse-url
+		  consult-omni-default-count 5
+		  consult-omni-default-preview-function #'eww-browse-url
+		  consult-omni-default-search-engine "Brave"
+		  consult-omni-default-interactive-command #'consult-omni-multi
+
+		  consult-omni-dict-use-single-buffer t
+		  consult-omni-dict-number-of-lines 1
+		  consult-omni-dict-predicate #'always
+		  consult-omni-dict-default-strategy dictionary-default-strategy
+		  consult-omni-dict-search-interface dictionary-search-interface
+		  consult-omni-dict-server dictionary-server
+		  
+		  consult-omni-dynamic-input-debounce 0.8
+		  consult-omni-dynamic-input-throttle 1.6
+		  consult-omni-dynamic-input-throttle 1.8
+		  consult-omni-embark-default-term #'vterm
+		  consult-omni-embark-video-default-player  #'mpv-play-url
+		  consult-omni-gptel-model "OpenRouter:tngtech/deepseek-r1t2-chimera:free"
+		  consult-omni-notes-files (flatten-list (list (denote-directories))) ;; guarantees a list
+		  consult-omni-open-with-prompt "  "
+		  consult-omni-projects-default-projects-folder project-directory
+		  consult-omni-projects-vc-backend 'magit
+		  consult-omni-ripgrep-all-args (append consult-omni-ripgrep-all-args '("--max-count=10" "--max-columns-preview"))
+		  consult-omni-show-preview t
+		  consult-omni-url-queue-timeout 60
+		  consult-omni-url-use-queue nil
+          ;; Consult omni shouldn't require internet access by default
+		  consult-omni-multi-sources (append 
+									  consult-omni-system-sources
+									  consult-omni-emacs-sources
+									  consult-omni-local-sources
+									  ))
+
+  
+  ;; "Google AutoSuggest"
+  ;; "Google"
+  ;; "DuckDuckGo API"
+
+  ;; "ChatGPT"
+  ;; "Bing"
+
+  (defvar-keymap embark-become-consult-omni-map
+	:doc "Embark become keymap for shell commands."
+	:parent embark-meta-map
+	"SPC" #'consult-omni-multi
+	"C-l" #'consult-omni-local
+	"C-r" #'consult-omni-remote
+	"C-s" #'consult-omni-scholar
+	"C-e" #'consult-omni-emacs
+	"g" #'consult-omni-gptel
+	"h" #'consult-omni-github
+	"w" #'consult-omni-wikipedia
+	"y" #'consult-omni-invidious
+	"e" #'consult-omni-elfeed
+	"m" #'consult-omni-mu4e	
+	"o" #'consult-omni-org-agenda
+	"n" #'consult-omni-notes-search
+	"s" #'consult-omni-buffers-text-search
+	"H" #'consult-omni-browser-history
+	)
+  
+  (add-to-list 'embark-become-keymaps embark-become-consult-omni-map)
   )
 #+end_src
+
 ***** [[https://github.com/mohkale/consult-eglot][consult-eglot]]
 #+begin_src emacs-lisp
 (setup (:package consult-eglot)
@@ -1445,6 +1654,8 @@ Clean, minimal modeline with mannnnny features.
           doom-modeline-continuous-word-count-modes nil
           )
   )
+(setup (:package anzu)
+  (global-anzu-mode +1))
 #+end_src
 
 *** Theme - [[elisp:(consult-gh "catppuccin/emacs")][Catppuccin]]
@@ -1960,7 +2171,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 (setup calibredb-consult
   (:with-map ch/search-prefix-map
     (:bind-auto "c" calibredb-consult-read
-                "C-c" calibredb-consult-ripgrep-all)))
+                "M-c" calibredb-consult-ripgrep-all)))
 #+end_src
 ** Terminals
 :LOGBOOK:
@@ -2007,7 +2218,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
    (t
     (emms-track-simple-description track))))
 
-(setup (:package emms mpv)
+(setup (:package emms)
   (:autoload emms)
   (:nixpkgs "exiftool")
   (emms-all)
@@ -2036,6 +2247,96 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
   )
 (setup (:package org-emms))
 #+end_src
+
+*** TODO [[https://github.com/emacsmirror/empv][EMPV]]
+#+begin_src emacs-lisp
+(setup (:package empv)
+   (bind-key "C-x m" empv-map)
+ )
+#+end_src
+
+*** TODO [[https://github.com/lorniu/mpvi][MPVi]]
+#+begin_src emacs-lisp
+(setup (:package mpvi)
+ )
+#+end_src
+
+** Emacs Web Wowser - [[info:eww][Eww]]
+#+begin_src emacs-lisp
+;; [[https://sachachua.com/blog/2025/07/emacs-open-urls-or-search-the-web-plus-browse-url-handlers/][Source]]
+(defcustom ch/search-web-handler "https://duckduckgo.com/html/?q="
+  "How to search. Could be a string that accepts the search query at the end (URL-encoded)
+or a function that accepts the text (unencoded)."
+  :type '(choice (string :tag "Prefix URL to search engine.")
+                 (function :tag "Handler function.")))
+
+(defun ch/open-url-or-search-web (&optional text-or-url)
+  (interactive (list (if (region-active-p)
+                         (buffer-substring (region-beginning) (region-end))
+                       (or
+                        (and (derived-mode-p 'org-mode)
+                             (let ((elem (org-element-context)))
+                               (and (eq (org-element-type elem) 'link)
+                                    (buffer-substring-no-properties
+                                     (org-element-begin elem)
+                                     (org-element-end elem)))))
+                        (thing-at-point 'url)
+                        (thing-at-point 'email)
+                        (thing-at-point 'filename)
+                        (thing-at-point 'word)))))
+    (catch 'done
+      (let (links)
+        (with-temp-buffer
+          (insert text-or-url)
+          (org-mode)
+          (goto-char (point-min))
+          ;; We add all the links to a list first because following them may change the point
+          (while (re-search-forward org-any-link-re nil t)
+            (cl-pushnew (match-string-no-properties 0) links))
+          (when links
+            (dolist (link links)
+              (org-link-open-from-string link))
+            (throw 'done links))
+          ;; Try emails
+          (while (re-search-forward thing-at-point-email-regexp nil t)
+            (cl-pushnew (match-string-no-properties 0) links))
+          (when links
+            (compose-mail (string-join links ", "))
+            (throw 'done links)))
+        ;; Open filename if specified, or do a web search
+        (cond
+         ((ffap-guesser) (find-file-at-point))
+         ((functionp ch/search-web-handler)
+          (funcall ch/search-web-handler text-or-url))
+         ((stringp ch/search-web-handler)
+          (browse-url (concat ch/search-web-handler (url-hexify-string text-or-url))))))))
+
+(keymap-global-set "C-," #'ch/open-url-or-search-web)
+
+(defun ch/eww-rename-buffer ()
+    (when (eq major-mode 'eww-mode)
+      (when-let ((string (or (plist-get eww-data :title)
+                             (plist-get eww-data :url))))
+        (format "*%s - %s*" (or (nerd-icons-mdicon "nf-md-web") "eww") string))))
+
+(setup eww
+  (keymap-set ch/apps-prefix-map "b" #'browse-url)
+  (setopt eww-search-prefix "https://duckduckgo.com/html/?q="
+		  eww-auto-rename-buffer 'ch/eww-rename-buffer))
+#+end_src
+*** Simple HTML Renderer - [[elisp:(find-library "shr")][shr.el]]
+#+begin_src emacs-lisp
+(setup shr
+  ;; I don't want your website's colors I want my colorscheme
+  (setq shr-color-visible-luminance-min 80
+		shr-color-visible-distance-min 5
+		shr-use-colors nil)
+  (advice-add #'shr-colorize-region :around
+			  (defun shr-no-colourise-region (&rest ignore)))
+  )
+#+end_src
+
+
 ** RSS - [[https://github.com/skeeto/elfeed][elfeed]]
 
 An interface for downloading, searching, and accessing media from RSS/Atom feeds
@@ -2320,6 +2621,8 @@ server) but that will make offline search possible.
 
 #+begin_src emacs-lisp
 (setup dictionary
+  (setopt dictionary-server nil
+		  dictionary-default-strategy "re") ;; Try local first
   (:with-map ch/search-prefix-map
     (:bind-auto "d" #'dictionary-search)))
 #+end_src
@@ -2331,8 +2634,8 @@ server) but that will make offline search possible.
   (:nixpkgs "wordnet")
   (define-keymap :keymap ch/search-prefix-map
     "t" #'synosaurus-lookup
-    "C-t" #'synosaurus-choose-and-insert
-    "M-t" #'synosaurus-choose-and-replace
+    "M-t" #'synosaurus-choose-and-insert
+    "C-t" #'synosaurus-choose-and-replace
     )
   (setopt synosaurus-choose-method 'popup
           synosaurus-backend #'synosaurus-backend-wordnet))
@@ -2684,7 +2987,7 @@ programming.
                  orglink
                  org-contrib)    
   (:require org-protocol
-			org-capture
+            org-capture
             org-eldoc
             ox-groff
             ox-extra
@@ -2836,6 +3139,7 @@ programming.
           org-hide-leading-stars t
           org-auto-align-tags t
           org-tags-column 0
+          org-tags-sort-function 'org-string<
           org-ellipsis "…"
           org-cycle-inline-images-display t
           ;; Massively slows down preview 
@@ -2847,24 +3151,24 @@ programming.
           org-hide-emphasis-markers t
           org-pretty-entities t
           org-pretty-entities-include-sub-superscripts nil
-          org-id-method 'ts
-          org-capture-templates
-          (cons `("h" "Habit" entry (file ,ch/org-agenda-habit-file)
-                  ,(concat "* TODO %?"
-                           "\nSCHEDULED: %(let* ((start (org-read-date nil 't nil \"Enter the First Occurence\" (current-time)))
+          org-id-method 'ts)
+  org-capture-templates
+  (append `("h" "Habit" entry (file ,ch/org-agenda-habit-file)
+          ,(concat "* TODO %?"
+                   "\nSCHEDULED: %(let* ((start (org-read-date nil 't nil \"Enter the First Occurence\" (current-time)))
                                                 (format (org-time-stamp-format (and (boundp 'org-time-was-given) org-time-was-given) 'no-brackets))
                                                 (repeater \"%^{Specify Repeater|+1w|+1w|++1w|.+1w}\")
                                                 )
                                                (concat \"<\" (format-time-string format start) \" \" repeater \">\"))"
-                           "\n:PROPERTIES:"
-                           "\n:CREATED: %U"
-                           "\n:STYLE: habit"
-                           "\n:END:"
-                           "\n%i\n")
-				  :kill-buffer t
-				  :empty-lines 1)
-				org-capture-templates)
-		  )
+                   "\n:PROPERTIES:"
+                   "\n:CREATED: %U"
+                   "\n:STYLE: habit"
+                   "\n:END:"
+                   "\n%i\n")
+          :kill-buffer t
+          :empty-lines 1)
+        org-capture-templates)
+  
   )
 #+end_src
 
@@ -3532,7 +3836,7 @@ and determine which entries are offered."
 (setup (:package consult-notes)
   (:with-map ch/search-prefix-map
     (:bind "n" consult-notes
-           "C-n" consult-notes-search-in-all-notes))
+           "M-n" consult-notes-search-in-all-notes))
   (when (locate-library "denote")
     (consult-notes-denote-mode))
   (setopt consult-notes-use-rg t)
@@ -3541,39 +3845,6 @@ and determine which entries are offered."
   (setq consult-notes-denote-files-function (lambda () (denote-directory-files nil t t))))
 #+end_src
 
-**** SHRFACE - Render Simple HTML Rederer (SHR) as Org Mode instead
-#+begin_src emacs-lisp
-(setup (:package shrface)
-  (:also-load shr-tag-pre-highlight)
-  (:hook-into elfeed-show-mode-hook
-			  mu4e-view-mode
-			  eww-mode-hook
-			  wallabag-entry-mode-hook
-			  )
-  (add-hook 'outline-view-change-hook 'shrface-outline-visibility-changed)
-  
-  (:bind "C-o" #'shrface-outline-cycle
-		 "C-S-o" #'shrface-outline-cycle-buffer
-		 "C-t" #'shrface-toggle-bullets
-		 "C-n" #'shrface-next-headline
-		 "C-p" #'shrface-previous-headline
-		 "M-l" #'shrface-links-consult
-		 "C-M-o" #'shrface-headline-consult)
-
-;; I don't want your website's colors I want my colorscheme
-(setq shr-color-visible-luminance-min 80)
-(setq shr-color-visible-distance-min 5)
-(setq shr-use-colors nil)
-(advice-add #'shr-colorize-region :around (defun shr-no-colourise-region (&rest ignore)))
-)
-
-(setup (:package shr-tag-pre-highlight)
-  (:load-after shr)
-  (add-to-list 'shr-external-rendering-functions
-               '(pre . shr-tag-pre-highlight))
-  )
-
-#+end_src
 **** Annotations - [[https://github.com/org-noter/org-noter][org-noter]]
 #+begin_src emacs-lisp
 (setup (:package org-noter)
@@ -4291,7 +4562,7 @@ graph LR
   (:hook csv-align-mode
          csv-header-line
          rainbow-csv-mode
-         stripe-listify-buffer
+         stripe-buffer-mode
          )
   )
 
@@ -4350,7 +4621,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
   (:when-loaded (mu4e-icalendar-setup))
   (define-keymap :keymap  ch/apps-prefix-map
     "m"   #'mu4e
-    "M" #'mu4e-compose-new)
+    "C-m" #'mu4e-compose-new)
 
   (:with-mode mu4e-main-mode
     (:hook writeroom-mode))
@@ -4879,7 +5150,7 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
   ;; choose if you want to use dired for attaching files (choice of 'always, 'in-dired, or nil)
   (define-keymap :keymap ch/search-prefix-map
     "m" #'consult-mu
-    "M" #'consult-mu-contacts)
+    "M-m" #'consult-mu-contacts)
   )
 #+end_src
 
