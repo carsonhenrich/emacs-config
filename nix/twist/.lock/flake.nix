@@ -26,6 +26,12 @@
       repo = "emacs-aio";
       type = "github";
     };
+    anzu = {
+      flake = false;
+      owner = "emacsorphanage";
+      repo = "anzu";
+      type = "github";
+    };
     avy = {
       flake = false;
       owner = "abo-abo";
@@ -90,6 +96,36 @@
       flake = false;
       owner = "armindarvish";
       repo = "consult-gh";
+      type = "github";
+    };
+    consult-gh-embark = {
+      flake = false;
+      owner = "armindarvish";
+      repo = "consult-gh";
+      type = "github";
+    };
+    consult-gh-forge = {
+      flake = false;
+      owner = "armindarvish";
+      repo = "consult-gh";
+      type = "github";
+    };
+    consult-gh-nerd-icons = {
+      flake = false;
+      owner = "armindarvish";
+      repo = "consult-gh";
+      type = "github";
+    };
+    consult-gh-with-pr-review = {
+      flake = false;
+      owner = "armindarvish";
+      repo = "consult-gh";
+      type = "github";
+    };
+    consult-jq = {
+      flake = false;
+      owner = "bigbuger";
+      repo = "consult-jq";
       type = "github";
     };
     consult-mu = {
@@ -264,6 +300,12 @@
       owner = "emacsmirror";
       ref = "master";
       repo = "emms";
+      type = "github";
+    };
+    empv = {
+      flake = false;
+      owner = "isamert";
+      repo = "empv.el";
       type = "github";
     };
     engrave-faces = {
@@ -452,12 +494,6 @@
       repo = "kotlin-mode";
       type = "github";
     };
-    language-detection = {
-      flake = false;
-      owner = "andreasjansson";
-      repo = "language-detection.el";
-      type = "github";
-    };
     llama = {
       flake = false;
       owner = "tarsius";
@@ -528,6 +564,12 @@
       flake = false;
       owner = "kljohann";
       repo = "mpv.el";
+      type = "github";
+    };
+    mpvi = {
+      flake = false;
+      owner = "lorniu";
+      repo = "mpvi";
       type = "github";
     };
     mu4e = {
@@ -719,6 +761,12 @@
       repo = "popup-el";
       type = "github";
     };
+    pr-review = {
+      flake = false;
+      owner = "blahgeek";
+      repo = "emacs-pr-review";
+      type = "github";
+    };
     rainbow-csv = {
       flake = false;
       owner = "emacs-vs";
@@ -759,18 +807,6 @@
       flake = false;
       type = "git";
       url = "https://codeberg.org/pkal/setup.el";
-    };
-    shr-tag-pre-highlight = {
-      flake = false;
-      owner = "xuchunyang";
-      repo = "shr-tag-pre-highlight.el";
-      type = "github";
-    };
-    shrface = {
-      flake = false;
-      owner = "chenyanming";
-      repo = "shrface";
-      type = "github";
     };
     shrink-path = {
       flake = false;

@@ -5,7 +5,7 @@
 final: prev:
 let
   # HACK Listen I don't love this way of doing it either but it works
-  overlayedFromNixpkgs =
+  overlaidFromNixpkgs =
     pkgName:
     extraOverrides:
     pkgs.emacsPackages.${pkgName}.overrideAttrs (o: extraOverrides // {
@@ -17,10 +17,10 @@ let
 in
 {
 
-  emms = overlayedFromNixpkgs "emms" {
+  emms = overlaidFromNixpkgs "emms" {
     inherit (prev.emms) src;
   };
-  auctex = overlayedFromNixpkgs "auctex" { };
+  auctex = overlaidFromNixpkgs "auctex" { };
 
   forge = prev.forge.overrideAttrs (o: {
     buildInputs = o.buildInputs ++ (with pkgs; [ git ]);
@@ -66,29 +66,37 @@ in
     }
   );
 
-  consult-gh = prev.consult-gh.overrideAttrs (o: {
-    buildInputs = o.buildInputs ++ (with final; [
-      llama
-      embark-consult
-      nerd-icons
-      cond-let
-      forge
-      magit
-      magit-section
-      with-editor
-      closql
-      emacsql
-      yaml
-      ghub
-      treepy
-      embark
-      transient
-    ]);
+  # consult-gh = prev.consult-gh.overrideAttrs (o: {
+  #   buildInputs = o.buildInputs ++ (with final; [
+  #     llama
+  #     embark-consult
+  #     nerd-icons
+  #     cond-let
+  #     forge
+  #     pr-review
+  #     magit
+  #     magit-section
+  #     with-editor
+  #     closql
+  #     emacsql
+  #     yaml
+  #     ghub
+  #     treepy
+  #     embark
+  #     transient
+  #   ]);
+  #   nativeBuildInputs = with pkgs; [
+  #     git
+  #     gh
+  #   ];
+  # });
+
+  consult-gh-forge = prev.consult-gh-forge.overrideAttrs (o: {
     nativeBuildInputs = with pkgs; [
       git
-      gh
     ];
   });
+
 
   vterm = prev.vterm.overrideAttrs (o: {
     nativeBuildInputs = with pkgs; [

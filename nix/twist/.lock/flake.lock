@@ -65,6 +65,22 @@
         "type": "github"
       }
     },
+    "anzu": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1727576643,
+        "narHash": "sha256-xnBSzfxcrLIprMVtj2HYgEZIdWIVM0An5XS55G4ueOU=",
+        "owner": "emacsorphanage",
+        "repo": "anzu",
+        "rev": "21cb5ab2295614372cb9f1a21429381e49a6255f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emacsorphanage",
+        "repo": "anzu",
+        "type": "github"
+      }
+    },
     "avy": {
       "flake": false,
       "locked": {
@@ -238,6 +254,86 @@
       "original": {
         "owner": "armindarvish",
         "repo": "consult-gh",
+        "type": "github"
+      }
+    },
+    "consult-gh-embark": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759503424,
+        "narHash": "sha256-UMMhbs0d+zM6R8voy8hM5jKD48qgYjaL7+i9SLztnrk=",
+        "owner": "armindarvish",
+        "repo": "consult-gh",
+        "rev": "f078379a50ebace30252447ad4b4b7c4514b7f95",
+        "type": "github"
+      },
+      "original": {
+        "owner": "armindarvish",
+        "repo": "consult-gh",
+        "type": "github"
+      }
+    },
+    "consult-gh-forge": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759503424,
+        "narHash": "sha256-UMMhbs0d+zM6R8voy8hM5jKD48qgYjaL7+i9SLztnrk=",
+        "owner": "armindarvish",
+        "repo": "consult-gh",
+        "rev": "f078379a50ebace30252447ad4b4b7c4514b7f95",
+        "type": "github"
+      },
+      "original": {
+        "owner": "armindarvish",
+        "repo": "consult-gh",
+        "type": "github"
+      }
+    },
+    "consult-gh-nerd-icons": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759503424,
+        "narHash": "sha256-UMMhbs0d+zM6R8voy8hM5jKD48qgYjaL7+i9SLztnrk=",
+        "owner": "armindarvish",
+        "repo": "consult-gh",
+        "rev": "f078379a50ebace30252447ad4b4b7c4514b7f95",
+        "type": "github"
+      },
+      "original": {
+        "owner": "armindarvish",
+        "repo": "consult-gh",
+        "type": "github"
+      }
+    },
+    "consult-gh-with-pr-review": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759503424,
+        "narHash": "sha256-UMMhbs0d+zM6R8voy8hM5jKD48qgYjaL7+i9SLztnrk=",
+        "owner": "armindarvish",
+        "repo": "consult-gh",
+        "rev": "f078379a50ebace30252447ad4b4b7c4514b7f95",
+        "type": "github"
+      },
+      "original": {
+        "owner": "armindarvish",
+        "repo": "consult-gh",
+        "type": "github"
+      }
+    },
+    "consult-jq": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1764823176,
+        "narHash": "sha256-MUeENPFJkddJ3tG17oW3nft5OLCknY0Sw7BWAYsr3NM=",
+        "owner": "bigbuger",
+        "repo": "consult-jq",
+        "rev": "a9633309ecd3ae7a3542215281e177a7a972a9c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bigbuger",
+        "repo": "consult-jq",
         "type": "github"
       }
     },
@@ -703,6 +799,22 @@
         "owner": "emacsmirror",
         "ref": "master",
         "repo": "emms",
+        "type": "github"
+      }
+    },
+    "empv": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1765708374,
+        "narHash": "sha256-zOqa0uwNFLhMKCyrA6SI0JUvjcdvTyUAV6Oz6Ex+BXQ=",
+        "owner": "isamert",
+        "repo": "empv.el",
+        "rev": "7ef178763d3d3044fd030368d66e15a0bbeed160",
+        "type": "github"
+      },
+      "original": {
+        "owner": "isamert",
+        "repo": "empv.el",
         "type": "github"
       }
     },
@@ -1202,22 +1314,6 @@
         "type": "github"
       }
     },
-    "language-detection": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1479944923,
-        "narHash": "sha256-6t4CwZQPPepmq+p2lZ1ZMOE+uZLvTpRGevDAFlGNE10=",
-        "owner": "andreasjansson",
-        "repo": "language-detection.el",
-        "rev": "54a6ecf55304fba7d215ef38a4ec96daff2f35a4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "andreasjansson",
-        "repo": "language-detection.el",
-        "type": "github"
-      }
-    },
     "llama": {
       "flake": false,
       "locked": {
@@ -1407,6 +1503,22 @@
       "original": {
         "owner": "kljohann",
         "repo": "mpv.el",
+        "type": "github"
+      }
+    },
+    "mpvi": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1756630418,
+        "narHash": "sha256-kkA09ud6w/saeAMcvtIB3lDOJJz3gWCZz12OwLJGits=",
+        "owner": "lorniu",
+        "repo": "mpvi",
+        "rev": "79a7bd0559b38b289e5463331a9f25336453f3aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lorniu",
+        "repo": "mpvi",
         "type": "github"
       }
     },
@@ -1923,6 +2035,22 @@
         "type": "github"
       }
     },
+    "pr-review": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1760629230,
+        "narHash": "sha256-rivL+qUIFSacNV9XBGY5XWNgif6bG6r8bcGqFAbkSUQ=",
+        "owner": "blahgeek",
+        "repo": "emacs-pr-review",
+        "rev": "d893429168b87003a99bf567932dce57fdac93fa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "blahgeek",
+        "repo": "emacs-pr-review",
+        "type": "github"
+      }
+    },
     "rainbow-csv": {
       "flake": false,
       "locked": {
@@ -1993,6 +2121,7 @@
         "activities": "activities",
         "aidermacs": "aidermacs",
         "aio": "aio",
+        "anzu": "anzu",
         "avy": "avy",
         "browser-hist": "browser-hist",
         "calibredb": "calibredb",
@@ -2004,6 +2133,11 @@
         "consult-eglot": "consult-eglot",
         "consult-eglot-embark": "consult-eglot-embark",
         "consult-gh": "consult-gh",
+        "consult-gh-embark": "consult-gh-embark",
+        "consult-gh-forge": "consult-gh-forge",
+        "consult-gh-nerd-icons": "consult-gh-nerd-icons",
+        "consult-gh-with-pr-review": "consult-gh-with-pr-review",
+        "consult-jq": "consult-jq",
         "consult-mu": "consult-mu",
         "consult-notes": "consult-notes",
         "consult-omni": "consult-omni",
@@ -2033,6 +2167,7 @@
         "embark-consult": "embark-consult",
         "ement": "ement",
         "emms": "emms",
+        "empv": "empv",
         "engrave-faces": "engrave-faces",
         "envrc": "envrc",
         "esxml": "esxml",
@@ -2064,7 +2199,6 @@
         "just-mode": "just-mode",
         "khalel": "khalel",
         "kotlin-mode": "kotlin-mode",
-        "language-detection": "language-detection",
         "llama": "llama",
         "lua-mode": "lua-mode",
         "magit": "magit",
@@ -2077,6 +2211,7 @@
         "minuet": "minuet",
         "mixed-pitch": "mixed-pitch",
         "mpv": "mpv",
+        "mpvi": "mpvi",
         "mu4e": "mu4e",
         "mu4e-query-fragments": "mu4e-query-fragments",
         "nerd-icons": "nerd-icons",
@@ -2109,6 +2244,7 @@
         "plantuml-mode": "plantuml-mode",
         "popon": "popon",
         "popup": "popup",
+        "pr-review": "pr-review",
         "rainbow-csv": "rainbow-csv",
         "rainbow-delimiters": "rainbow-delimiters",
         "repl-toggle": "repl-toggle",
@@ -2116,8 +2252,6 @@
         "rust-mode": "rust-mode",
         "s": "s",
         "setup": "setup",
-        "shr-tag-pre-highlight": "shr-tag-pre-highlight",
-        "shrface": "shrface",
         "shrink-path": "shrink-path",
         "smartparens": "smartparens",
         "stripe-buffer": "stripe-buffer",
@@ -2189,38 +2323,6 @@
       "original": {
         "type": "git",
         "url": "https://codeberg.org/pkal/setup.el"
-      }
-    },
-    "shr-tag-pre-highlight": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1746112152,
-        "narHash": "sha256-n4HmUlc2DZ4OgkiVxkC/u9eYqODdAzwhEvEpGz0H0jA=",
-        "owner": "xuchunyang",
-        "repo": "shr-tag-pre-highlight.el",
-        "rev": "02a93d48f030d71eba460bd09d091baedcad6626",
-        "type": "github"
-      },
-      "original": {
-        "owner": "xuchunyang",
-        "repo": "shr-tag-pre-highlight.el",
-        "type": "github"
-      }
-    },
-    "shrface": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1758621507,
-        "narHash": "sha256-vtnb1kV0s1xRUbOdTvE42kvn7tTZhPhsbroodkr2eqI=",
-        "owner": "chenyanming",
-        "repo": "shrface",
-        "rev": "6d5b730c09cbbb070abadab1b2039677b74e3c62",
-        "type": "github"
-      },
-      "original": {
-        "owner": "chenyanming",
-        "repo": "shrface",
-        "type": "github"
       }
     },
     "shrink-path": {

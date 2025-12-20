@@ -61,7 +61,11 @@
               diff = true;
               format = "brief";
               locale = "en-us";
-              ignored-words = [ ];
+              ignored-words = [
+                "calibre"
+                "proced"
+                "gud"
+              ];
               configuration = ''
                     '';
               exclude = ''

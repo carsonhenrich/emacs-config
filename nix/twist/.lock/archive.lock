@@ -142,9 +142,9 @@
   },
   "marginalia": {
     "archive": {
-      "narHash": "sha256-dE1KuCYbHvf+kTuPPNNwCW0K+EFD1+2NbA/lqCaGJ48=",
+      "narHash": "sha256-uP6qLri+5Hv3sXdSYU7ZTPfujWFlx7mHT67dgzlBFJ4=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/marginalia-2.5.tar"
+      "url": "https://elpa.gnu.org/packages/marginalia-2.6.tar"
     },
     "inventory": {
       "type": "archive",
@@ -154,13 +154,13 @@
       "compat": "30",
       "emacs": "29.1"
     },
-    "version": "2.5"
+    "version": "2.6"
   },
   "org-modern": {
     "archive": {
-      "narHash": "sha256-FAzAdbjM4KEXwGvo+O59+BXvMgCekhNJQ12xybz7ILY=",
+      "narHash": "sha256-hBbqBbEyLv7tEK1i57aROAvk4UaHWBJYngQ5MQNdZsU=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/org-modern-1.10.tar"
+      "url": "https://elpa.gnu.org/packages/org-modern-1.11.tar"
     },
     "inventory": {
       "type": "archive",
@@ -171,7 +171,7 @@
       "emacs": "29.1",
       "org": "9.6"
     },
-    "version": "1.10"
+    "version": "1.11"
   },
   "persist": {
     "archive": {

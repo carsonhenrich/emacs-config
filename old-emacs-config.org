@@ -1033,7 +1033,7 @@ where you keep the emacs session open and connect to it from clients as needed.
 #+end_src
 
 **** fns.c
-Defines some common subrountines.
+Defines some common subroutines.
 #+begin_src emacs-lisp
 (setup fns.c
   (:option use-short-answers t))
@@ -2473,7 +2473,7 @@ Major modes that are directly related to some ty
     (:nixpkgs "texlab"))
 #+end_src
 ***** ox-latex
-Configure for exporting to LaTeX including the themeing of fonts and src blocks
+Configure for exporting to LaTeX including the theming of fonts and src blocks
 #+begin_src emacs-lisp
   (setup ox-latex
     (:option org-latex-prefer-user-labels t
