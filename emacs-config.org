@@ -5105,32 +5105,13 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
 
 ***** mu4e-bookmarks
 #+begin_src emacs-lisp
-(defcustom ch/mu4e-article-senders '("werehere@mail.beehiiv.com"
-                                     "discourse@discourse.nixos.org"
-                                     )
+(defcustom ch/mu4e-article-senders '()
   "Email Senders which ALWAYS indicate an article email")
-(defcustom ch/mu4e-alert-senders '(
-                                   "CARFAX@carcare.no-reply.carfax.com"
-                                   "digital-ocean@wawu-union.org"
-                                   "calendar-notification@google.com"
-                                   "drive-shares-dm-noreply@google.com"
-								   "noreply*"
-                                   "notif*"
-                                   "alert*"
-                                   )
+(defcustom ch/mu4e-alert-senders '()
   "Email Senders which ALWAYS indicate an alert email")
-(defcustom ch/mu4e-employment-senders '("EnerSysDP2-jobnotification@noreply12.jobs2web.com"
-                                        "donotreply@match.indeed.com"
-                                        "info@wayup.com"
-                                        )
+(defcustom ch/mu4e-employment-senders '()
   "Email Senders which ALWAYS indicate a employment email")
-(defcustom ch/mu4e-transaction-senders '("support@privacy.com"
-                                         "CustomerService@cngc.com"
-                                         "no-reply@amazon.com"
-                                         "servicing.info@lendkey.com"
-                                         "donotreply@appfolio.com"
-                                         "SoFi@o.sofi.org"
-                                         )
+(defcustom ch/mu4e-transaction-senders '()
   "Email Senders which ALWAYS indicate a transaction email")
 (setup mu4e-bookmarks
   (:when-loaded
@@ -5159,9 +5140,34 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
                                                                                                                                                         (concat " or " (from-any ch/mu4e-transaction-senders)) nil) ")"))
 				(:key ?s :name "Sent"             :query ,(from-any (mu4e-personal-addresses)))
                 )
-              )
-      )
-    ))
+			  ch/mu4e-article-senders '("werehere@mail.beehiiv.com"
+										"discourse@discourse.nixos.org"
+										)
+			  ch/mu4e-alert-senders '("CARFAX@carcare.no-reply.carfax.com"
+									  "digital-ocean@wawu-union.org"
+									  "calendar-notification@google.com"
+									  "drive-shares-dm-noreply@google.com"
+									  "noreply*"
+									  "notif*"
+									  "alert*"
+									  )
+			  ch/mu4e-employment-senders '("EnerSysDP2-jobnotification@noreply12.jobs2web.com"
+										   "donotreply@match.indeed.com"
+										   "messages-noreply@linkedin.com"
+										   "info@wayup.com"
+										   )
+
+			  ch/mu4e-transaction-senders '("support@privacy.com"
+											"CustomerService@cngc.com"
+											"no-reply@amazon.com"
+											"venmo@venmo.com"
+											"servicing.info@lendkey.com"
+											"donotreply@appfolio.com"
+											"SoFi@o.sofi.org"
+											)
+			  )
+	  )
+	))
 #+end_src
 ***** mu4e-compose
 #+begin_center
