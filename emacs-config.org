@@ -2098,33 +2098,33 @@ my file explorer is too good to give up.
   (:nixpkgs "vips" "epub-thumbnailer" "ffmpegthumbnailer" "mediainfo" "imagemagick" "p7zip" "poppler")
   (bind-keys
    :map ch/apps-prefix-map
-   ("f"   . #'dirvish-side)
-   ("C-f" . #'dirvish)
+   ("f"   . dirvish-side)
+   ("C-f" . dirvish)
    )
   (:when-loaded
 	(bind-keys
 	 :map dirvish-mode-map
-	 ("TAB"     . #'dirvish-subtree-toggle)
-	 ("M-n"     . #'dired-next-dirline)
-	 ("I"       . #'dired-insert-subdir)
-	 ("K"       . #'dired-kill-subdir)
-	 ("M-p"     . #'dired-prev-dirline)
-	 ("b"       . #'dired-up-directory)
-	 ("M-f"     . #'dirvish-history-go-forward)
-	 ("M-b"     . #'dirvish-history-go-backward)
-	 ("C-c ^"   . #'dirvish-quicksort)
-	 ("C-c C-w" . #'wdired-change-to-wdired-mode)
-	 ("C-c C-b" . #'dirvish-quick-access)
-	 ("C-c C-r" . #'dirvish-mark-menu)
-	 ("C-c C-e" . #'dirvish-emerge-menu)
-	 ("C-c C-f" . #'dirvish-file-info-menu)
-	 ("C-c C-t" . #'dirvish-layout-switch)
-	 ("C-c C-y" . #'dirvish-yank-menu)
-	 ("C-c C-n" . #'dirvish-narrow)
-	 ("C-c C-v" . #'dirvish-vc-menu)
-	 ("C-c C-l" . #'dirvish-ls-switches-menu)
-	 ("C-c C-s" . #'dirvish-setup-menu)
-	 ("C-c C-j" . #'dirvish-fd-jump)
+	 ("TAB"     . dirvish-subtree-toggle)
+	 ("M-n"     . dired-next-dirline)
+	 ("I"       . dired-insert-subdir)
+	 ("K"       . dired-kill-subdir)
+	 ("M-p"     . dired-prev-dirline)
+	 ("b"       . dired-up-directory)
+	 ("M-f"     . dirvish-history-go-forward)
+	 ("M-b"     . dirvish-history-go-backward)
+	 ("C-c ^"   . dirvish-quicksort)
+	 ("C-c C-w" . wdired-change-to-wdired-mode)
+	 ("C-c C-b" . dirvish-quick-access)
+	 ("C-c C-r" . dirvish-mark-menu)
+	 ("C-c C-e" . dirvish-emerge-menu)
+	 ("C-c C-f" . dirvish-file-info-menu)
+	 ("C-c C-t" . dirvish-layout-switch)
+	 ("C-c C-y" . dirvish-yank-menu)
+	 ("C-c C-n" . dirvish-narrow)
+	 ("C-c C-v" . dirvish-vc-menu)
+	 ("C-c C-l" . dirvish-ls-switches-menu)
+	 ("C-c C-s" . dirvish-setup-menu)
+	 ("C-c C-j" . dirvish-fd-jump)
 	 ))
 
 	(dirvish-override-dired-mode)
@@ -2362,7 +2362,35 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
   (bind-keys :map ch/apps-prefix-map ("p" . emms))
 
   (add-to-list 'emms-player-list 'emms-player-mpv)
-  (setq emms-info-functions (list #'emms-info-exiftool))
+  (setq emms-info-functions (list #'emms-info-exiftool)
+		emms-player-base-format-list '("ogg"
+									   "mp3"
+									   "wav"
+									   "mpg"
+									   "mpeg"
+									   "wmv"
+									   "wma"
+									   "mov"
+									   "avi"
+									   "divx"
+									   "ogm"
+									   "ogv"
+									   "asf"
+									   "mkv"
+									   "rm"
+									   "rmvb"
+									   "mp4"
+									   "flac"
+									   "vob"
+									   "m4a"
+									   "m4b"
+									   "ape"
+									   "flv"
+									   "webm"
+									   "aif"
+									   "opus"
+									   "spc")
+		)
   (setopt
    emms-track-description-function 'my-emms-track-desc
    emms-mode-line-length-limit 20
@@ -3143,6 +3171,7 @@ programming.
 (setup (:package org
                  orglink
                  org-contrib)
+  (add-hook 'after-init-hook #'orglink-mode)
   (:require org-protocol
             org-capture
             org-eldoc

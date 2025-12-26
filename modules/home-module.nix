@@ -120,6 +120,7 @@ in
       terminal = false;
       icon = "emacs";
       mimeType = [ "x-scheme-handler/org-protocol" ];
+      noDisplay = true;
     };
 
     home.file.${cfg.directory + "/java-debug-plugin.jar"} =
