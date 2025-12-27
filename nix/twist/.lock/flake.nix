@@ -615,7 +615,7 @@
     };
     ob-duckdb = {
       flake = false;
-      owner = "smurp";
+      owner = "gggion";
       repo = "ob-duckdb";
       type = "github";
     };
@@ -907,8 +907,8 @@
     };
     whisper = {
       flake = false;
-      owner = "natrys";
-      repo = "whisper.el";
+      owner = "emacselements";
+      repo = "whisper";
       type = "github";
     };
     whisper-live = {

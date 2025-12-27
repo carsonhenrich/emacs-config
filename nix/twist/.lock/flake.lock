@@ -1637,15 +1637,15 @@
     "ob-duckdb": {
       "flake": false,
       "locked": {
-        "lastModified": 1707088349,
-        "narHash": "sha256-dZWHFNIPeU1vcbIuZLRdEv6uQi6U/OmWYRmps75Ol5k=",
-        "owner": "smurp",
+        "lastModified": 1766435750,
+        "narHash": "sha256-7A711IJavzSUoCOQqaoFpSshvrUT6T7wIGkDXxGigWI=",
+        "owner": "gggion",
         "repo": "ob-duckdb",
-        "rev": "3fd1123e7552a97d676be8aebd22dfbe8c6cfd0e",
+        "rev": "560507c85db252a01396e73b2cf719b5720e6bc1",
         "type": "github"
       },
       "original": {
-        "owner": "smurp",
+        "owner": "gggion",
         "repo": "ob-duckdb",
         "type": "github"
       }
@@ -2586,16 +2586,16 @@
     "whisper": {
       "flake": false,
       "locked": {
-        "lastModified": 1755356579,
-        "narHash": "sha256-Rc86beXwR/B/hrhzqw3GC/OYreRPqmQI7hZ8KJLS4jg=",
-        "owner": "natrys",
-        "repo": "whisper.el",
-        "rev": "6198ce3d9bff0555cf098a77b78d6c2d79baf4f9",
+        "lastModified": 1766116091,
+        "narHash": "sha256-xnRR0+U++Q/3egG2bkogsjD9NK06yhvmrjA38N/ZdnI=",
+        "owner": "emacselements",
+        "repo": "whisper",
+        "rev": "3481b56c99dc0a2831c4c1f94e1144d96c1fa527",
         "type": "github"
       },
       "original": {
-        "owner": "natrys",
-        "repo": "whisper.el",
+        "owner": "emacselements",
+        "repo": "whisper",
         "type": "github"
       }
     },

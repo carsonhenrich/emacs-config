@@ -3170,8 +3170,8 @@ programming.
 
 (setup (:package org
                  orglink
-                 org-contrib)
-  (add-hook 'after-init-hook #'orglink-mode)
+                 org-contrib
+				 )
   (:require org-protocol
             org-capture
             org-eldoc
@@ -3179,14 +3179,17 @@ programming.
             ox-extra
             ol-bookmark
             ol-elisp-symbol
-            ol-man)
-
+            ol-man
+			)
   (:hook writeroom-mode
          ch/fix-org-block-background
          stripe-table-mode
          )
-  (:autoload org-store-link org-agenda org-capture)
-
+  (:autoload org-store-link
+			 org-agenda
+			 org-capture
+			 )
+  (add-hook 'after-init-hook #'orglink-mode)
   (bind-keys
    ("C-c l"       . org-store-link)
    ("C-c C-l"     . org-insert-link)
