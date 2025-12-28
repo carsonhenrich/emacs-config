@@ -36,7 +36,10 @@ in
       treeSitterLoadPath = lib.pipe
         pkgs.tree-sitter-grammars
         [
-          (lib.filterAttrs (name: _: name != "recurseForDerivations"))
+          (lib.filterAttrs (name: _: ! builtins.elem name [
+            "recurseForDerivations"
+            "tree-sitter-razor"
+          ]))
           lib.attrValues
           (map (drv: {
             # Some grammars don't contain "tree-sitter-" as the prefix,

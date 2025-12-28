@@ -63,9 +63,9 @@
   },
   "corfu": {
     "archive": {
-      "narHash": "sha256-ssT3yG1V04VCkP40EagX62Nn+6xlPRcq5f5OIZq0I24=",
+      "narHash": "sha256-nuMigTMoMu6OeWZcOi62aGMbha7Fb3Oq24hEkayhsKQ=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/corfu-2.6.tar"
+      "url": "https://elpa.gnu.org/packages/corfu-2.7.tar"
     },
     "inventory": {
       "type": "archive",
@@ -75,7 +75,7 @@
       "compat": "30",
       "emacs": "29.1"
     },
-    "version": "2.6"
+    "version": "2.7"
   },
   "denote": {
     "archive": {

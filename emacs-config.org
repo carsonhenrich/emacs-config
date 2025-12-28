@@ -2419,7 +2419,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 *** TODO [[https://github.com/emacsmirror/empv][EMPV]]
 #+begin_src emacs-lisp
 (setup (:package empv)
-  (bind-keys ("C-x m" . empv-map))
+  (bind-key "C-x m" empv-map)
   )
 #+end_src
 
@@ -4425,7 +4425,15 @@ putStrLn "Hello, World!"
 (setup (:package nix-mode)
   (:nixpkgs "nil" "nixpkgs-fmt")
   (:match-file "*.nix")
-  (:eglot-server "nil" :initializationOptions (:formatting (:command ["nixpkgs-fmt"])))
+  (:eglot-server "nixd"
+				 :initializationOptions
+				 (:formatting (:command ["nixpkgs-fmt"]))
+				 (:options
+				  (:nixos (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.<name>.options"))
+				  (:home-manager (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.<name>.options.home-manager.users.type.getSubOptions []"))
+				  )
+				 ;;(:diagnostic (:suppress ["sema-extra-with"]))
+				 )
   (:mode-repl nix-repl)
   (:org-babel-lang nix "nix")
   )
