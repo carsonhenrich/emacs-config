@@ -464,6 +464,12 @@
       repo = "htmlize";
       type = "github";
     };
+    hydra = {
+      flake = false;
+      owner = "abo-abo";
+      repo = "hydra";
+      type = "github";
+    };
     inheritenv = {
       flake = false;
       owner = "purcell";
@@ -504,6 +510,12 @@
       flake = false;
       owner = "immerrr";
       repo = "lua-mode";
+      type = "github";
+    };
+    lv = {
+      flake = false;
+      owner = "abo-abo";
+      repo = "hydra";
       type = "github";
     };
     magit = {

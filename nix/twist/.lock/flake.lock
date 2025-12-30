@@ -1234,6 +1234,22 @@
         "type": "github"
       }
     },
+    "hydra": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1742129692,
+        "narHash": "sha256-OtGbTkC3j4jFlcbopvHhRoUJlDjnIsO4eeDYgngNntY=",
+        "owner": "abo-abo",
+        "repo": "hydra",
+        "rev": "59a2a45a35027948476d1d7751b0f0215b1e61aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "abo-abo",
+        "repo": "hydra",
+        "type": "github"
+      }
+    },
     "inheritenv": {
       "flake": false,
       "locked": {
@@ -1343,6 +1359,22 @@
       "original": {
         "owner": "immerrr",
         "repo": "lua-mode",
+        "type": "github"
+      }
+    },
+    "lv": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1742129692,
+        "narHash": "sha256-OtGbTkC3j4jFlcbopvHhRoUJlDjnIsO4eeDYgngNntY=",
+        "owner": "abo-abo",
+        "repo": "hydra",
+        "rev": "59a2a45a35027948476d1d7751b0f0215b1e61aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "abo-abo",
+        "repo": "hydra",
         "type": "github"
       }
     },
@@ -2194,6 +2226,7 @@
         "hledger-mode": "hledger-mode",
         "ht": "ht",
         "htmlize": "htmlize",
+        "hydra": "hydra",
         "inheritenv": "inheritenv",
         "jq-mode": "jq-mode",
         "just-mode": "just-mode",
@@ -2201,6 +2234,7 @@
         "kotlin-mode": "kotlin-mode",
         "llama": "llama",
         "lua-mode": "lua-mode",
+        "lv": "lv",
         "magit": "magit",
         "magit-delta": "magit-delta",
         "magit-section": "magit-section",

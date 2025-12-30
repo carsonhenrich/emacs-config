@@ -686,6 +686,7 @@ binding keymaps.
           which-key-popup-type 'side-window
           which-key-add-column-padding 1)
   )
+(setup (:package hydra))
 #+end_src
 
 ** Package Management
@@ -2362,35 +2363,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
   (bind-keys :map ch/apps-prefix-map ("p" . emms))
 
   (add-to-list 'emms-player-list 'emms-player-mpv)
-  (setq emms-info-functions (list #'emms-info-exiftool)
-		emms-player-base-format-list '("ogg"
-									   "mp3"
-									   "wav"
-									   "mpg"
-									   "mpeg"
-									   "wmv"
-									   "wma"
-									   "mov"
-									   "avi"
-									   "divx"
-									   "ogm"
-									   "ogv"
-									   "asf"
-									   "mkv"
-									   "rm"
-									   "rmvb"
-									   "mp4"
-									   "flac"
-									   "vob"
-									   "m4a"
-									   "m4b"
-									   "ape"
-									   "flv"
-									   "webm"
-									   "aif"
-									   "opus"
-									   "spc")
-		)
+  (setq emms-info-functions (list #'emms-info-exiftool))
   (setopt
    emms-track-description-function 'my-emms-track-desc
    emms-mode-line-length-limit 20
@@ -2407,12 +2380,42 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
    emms-mode-line-format ": %s"
    emms-source-file-default-directory (or (getenv "XDG_MUSIC_DIR") "~/Music")
    )
-  
+
   (:when-loaded
 	(emms-mode-line-mode)
-    (emms-all)
-    (emms-playing-time-mode 1)
-    )
+	(emms-all)
+	(emms-playing-time-mode 1)
+	(setq emms-player-base-format-list '("ogg"
+									 "mp3"
+									 "wav"
+									 "mpg"
+									 "mpeg"
+									 "wmv"
+									 "wma"
+									 "mov"
+									 "avi"
+									 "divx"
+									 "ogm"
+									 "ogv"
+									 "asf"
+									 "mkv"
+									 "rm"
+									 "rmvb"
+									 "mp4"
+									 "flac"
+									 "vob"
+									 "m4a"
+									 "m4b"
+									 "ape"
+									 "flv"
+									 "webm"
+									 "aif"
+									 "opus"
+									 "spc"))
+	(emms-player-set emms-player-mpv 'regex
+					 (apply #'emms-player-simple-regexp emms-player-base-format-list))
+	)
+
   )
 #+end_src
 
@@ -2420,6 +2423,20 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
 #+begin_src emacs-lisp
 (setup (:package empv)
   (bind-key "C-x m" empv-map)
+  (require 'hydra)
+  (bind-key "C-x M" #'empv-hydra/body)
+  (setopt empv-inv1idious-instance "" ;; XXX: All instances I know off are using Anubis
+          empv-socket-file "/tmp/mpvsocket"
+          empv-radio-channels
+          '(("SomaFM - Groove Salad" . "http://www.somafm.com/groovesalad.pls")
+            ("SomaFM - Drone Zone" . "http://www.somafm.com/dronezone.pls")
+            ("SomaFM - Sonic Universe" . "https://somafm.com/sonicuniverse.pls")
+            ("SomaFM - Metal" . "https://somafm.com/metal.pls")
+            ("SomaFM - Vaporwaves" . "https://somafm.com/vaporwaves.pls")
+            )
+          )
+  (:when-loaded
+    (with-eval-after-load 'embark (empv-embark-initialize-extra-actions)))
   )
 #+end_src
 
