@@ -142,9 +142,9 @@
   },
   "marginalia": {
     "archive": {
-      "narHash": "sha256-uP6qLri+5Hv3sXdSYU7ZTPfujWFlx7mHT67dgzlBFJ4=",
+      "narHash": "sha256-1g/OyyocenywBMqzvwRUv4YwpdSOzuYmXzKHIxKW7VA=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/marginalia-2.6.tar"
+      "url": "https://elpa.gnu.org/packages/marginalia-2.7.tar"
     },
     "inventory": {
       "type": "archive",
@@ -154,7 +154,7 @@
       "compat": "30",
       "emacs": "29.1"
     },
-    "version": "2.6"
+    "version": "2.7"
   },
   "org-modern": {
     "archive": {

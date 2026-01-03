@@ -4446,8 +4446,8 @@ putStrLn "Hello, World!"
 				 :initializationOptions
 				 (:formatting (:command ["nixpkgs-fmt"]))
 				 (:options
-				  (:nixos (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.<name>.options"))
-				  (:home-manager (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.<name>.options.home-manager.users.type.getSubOptions []"))
+				  (:nixos (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.numidium.options"))
+				  (:home-manager (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.numidium.options.home-manager.users.type.getSubOptions []"))
 				  )
 				 ;;(:diagnostic (:suppress ["sema-extra-with"]))
 				 )
@@ -5446,7 +5446,7 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
    )
 
   (:when-loaded
-    (setopt hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/journals/default.journal"))
+    (setopt hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/all.journal"))
             ;; TODO hledger-email-secrets-file (expand-file-name "secrets.el" emacs-assets-directory)
             hledger-show-expanded-report nil
             ))
