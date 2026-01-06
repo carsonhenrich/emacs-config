@@ -4463,6 +4463,18 @@ putStrLn "Hello, World!"
 ;; Allow running code blocks with a nix shell enabled
 (setup (:package org-nix-shell)
   (:hook-into org-mode))
+
+(setup (:package nix3)
+  (bind-keys :map nix-mode-map
+			 ("C-c C-f" . nix3-flake-show)
+			 ("C-c C-." . nix3-transient)
+			 )
+  )
+
+(setup (:package magit-nix3)
+  (:load-after magit-status)
+  (magit-nix3-flake-mode t)
+  )
 #+end_src
 
 #+begin_src nix
