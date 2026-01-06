@@ -35,7 +35,7 @@ in
     };
   };
 
-  perSystem = { lib, system, emacs-config, config, ... }:
+  perSystem = { lib, system, config, ... }:
     let
       pkgs = import inputs.nixpkgs {
         inherit system overlays;
@@ -51,7 +51,6 @@ in
       };
 
       packages = rec {
-        inherit emacs-config;
         emacs = getEmacsFromPkgs pkgs;
 
         initEl-base = pkgs.writeText "init.el" (filterReadme [

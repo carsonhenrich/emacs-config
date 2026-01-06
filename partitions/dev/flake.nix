@@ -4,7 +4,8 @@
 
 {
   inputs = {
-    devenv.url = "github:cachix/devenv";
+    git-hooks-nix.url = "github:cachix/git-hooks.nix";
+    devshell.url = "github:numtide/devshell";
   };
 
   outputs = _: { };

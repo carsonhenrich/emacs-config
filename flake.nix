@@ -73,16 +73,17 @@
 
 
     partitions = {
-      devenv = {
-        extraInputsFlake = ./partitions/devenv;
+      dev = {
+        extraInputsFlake = ./partitions/dev;
         module = {
-          imports = [ ./partitions/devenv/flake-module.nix ];
+          imports = [ ./partitions/dev/flake-module.nix ];
         };
       };
     };
 
     partitionedAttrs = {
-      devShells = "devenv";
+      devShells = "dev";
+      checks = "dev";
     };
   };
 }
