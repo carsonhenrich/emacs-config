@@ -4465,9 +4465,8 @@ putStrLn "Hello, World!"
   (:hook-into org-mode))
 
 (setup (:package nix3)
-  (bind-keys :map nix-mode-map
-			 ("C-c C-f" . nix3-flake-show)
-			 ("C-c C-." . nix3-transient)
+  (bind-keys :map ch/code-prefix-map
+			 ("n" . nix3-transient)
 			 )
   )
 
