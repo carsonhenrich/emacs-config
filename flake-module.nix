@@ -11,7 +11,6 @@ let
   getEmacsFromPkgs = pkgs: pkgs.emacs-pgtk;
 
   overlays = with inputs; [
-    (import ./overlays/hledger-compat)
     emacs-overlay.overlays.default
     org-babel.overlays.default
     (final: prev: {

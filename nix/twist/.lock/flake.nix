@@ -500,12 +500,6 @@
       repo = "kotlin-mode";
       type = "github";
     };
-    ledger-mode = {
-      flake = false;
-      owner = "ledger";
-      repo = "ledger-mode";
-      type = "github";
-    };
     llama = {
       flake = false;
       owner = "tarsius";
