@@ -4398,7 +4398,6 @@ el
   (:org-babel-lang haskell "haskell" "hs")
   (:eglot-server "haskell-language-server-wrapper" "--lsp" )
   (:match-file "*.hs"))
-(setup haskell-ts-mode (:mode-remap haskell-mode))
 
 (setup (:package flymake-haskell-multi)
   (:nixpkgs "hlint")
@@ -5440,49 +5439,30 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
   (hledger-backward-entry)
   (hledger-pulse-momentary-current-entry))
 
-(setup (:package hledger-mode)
-  (:nixpkgs hledger)
-  ;; (:nixpkgs "hledger-language-server")
-  ;; (:eglot-server "hledger-language-server")
-  (:match-file "*.journal"
-               "*.hledger"
-               "*.ledger")
-  (bind-keys
-   :map ch/apps-prefix-map
-   ("h" . hledger-run-command)
-   :map hledger-mode-map
-   ("C-c e" . hledger-jentry)
-   ("M-p" . hledger-prev-entry)
-   ("M-n" . hledger-next-entry)
-   )
-
-  (:when-loaded
-    (setopt hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/all.journal"))
-            ;; TODO hledger-email-secrets-file (expand-file-name "secrets.el" emacs-assets-directory)
-            hledger-show-expanded-report nil
-            ))
-  (:hook (lambda ()
-           (make-local-variable 'completion-at-point-functions)
-           (add-to-list 'completion-at-point-functions 'hledger-completion-at-point)))
-
-  (:with-mode hledger-view-mode
-    (:hook
-     (lambda ()
-       (run-with-timer 1 nil
-                       (lambda ()
-                         (when (equal hledger-last-run-command
-                                      "balancesheet")
-                           ;; TODO highlight frequently changing accounts
-                           (highlight-regexp "^.*\\(savings\\|cash\\).*$")
-                           (highlight-regexp "^.*credit-card.*$"
-                                             'hledger-warning-face))))))))
-
 (setup (:package flymake-hledger)
   (:with-function flymake-hledger-enable
     (:hook-into hledger-mode-hook))
   (:when-loaded
     (dolist (check '("ordereddates" "payees" "recentassertions" "tags"))
       (add-to-list 'flymake-hledger-checks check))))
+
+(setup (:package ledger-mode)
+  (:nixpkgs hledger-compat)
+  (setopt ledger-binary-path "hledger-compat"
+		  ledger-mode-should-check-version nil
+		  ledger-report-auto-width nil
+		  ledger-report-links-in-register nil
+		  ledger-report-native-highlighting-arguments '("--color=always")
+		  )
+  (:match-file "*.journal"
+               "*.hledger"
+               "*.ledger")
+  (add-hook 'ledger-mode-hook
+            (lambda ()
+              (setq-local tab-always-indent 'complete)
+              (setq-local completion-cycle-threshold t)
+              (setq-local ledger-complete-in-steps t)))
+  )
 #+end_src
 
 ** Calendar Integration - [[elisp:(consult-gh "abstern/khalel")][Khalel]] :@calendar:

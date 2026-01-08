@@ -1330,6 +1330,22 @@
         "type": "github"
       }
     },
+    "ledger-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1766895353,
+        "narHash": "sha256-18VHt7WEP8P5/0z3myKyvM4EQVuw04kd+nOIz1YbVwI=",
+        "owner": "ledger",
+        "repo": "ledger-mode",
+        "rev": "9ab399186fad220f59f3c1bbbcaddabf49ed9de8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ledger",
+        "repo": "ledger-mode",
+        "type": "github"
+      }
+    },
     "llama": {
       "flake": false,
       "locked": {
@@ -2280,6 +2296,7 @@
         "just-mode": "just-mode",
         "khalel": "khalel",
         "kotlin-mode": "kotlin-mode",
+        "ledger-mode": "ledger-mode",
         "llama": "llama",
         "lua-mode": "lua-mode",
         "lv": "lv",
