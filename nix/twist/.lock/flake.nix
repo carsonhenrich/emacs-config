@@ -235,6 +235,12 @@
       repo = "elfeed";
       type = "github";
     };
+    elfeed-goodies = {
+      flake = false;
+      owner = "jeetelongname";
+      repo = "elfeed-goodies";
+      type = "github";
+    };
     elfeed-org = {
       flake = false;
       owner = "remyhonig";
@@ -498,6 +504,12 @@
       flake = false;
       owner = "Emacs-Kotlin-Mode-Maintainers";
       repo = "kotlin-mode";
+      type = "github";
+    };
+    link-hint = {
+      flake = false;
+      owner = "noctuid";
+      repo = "link-hint.el";
       type = "github";
     };
     llama = {
@@ -783,6 +795,18 @@
       flake = false;
       owner = "auto-complete";
       repo = "popup-el";
+      type = "github";
+    };
+    popwin = {
+      flake = false;
+      owner = "emacsorphanage";
+      repo = "popwin";
+      type = "github";
+    };
+    powerline = {
+      flake = false;
+      owner = "milkypostman";
+      repo = "powerline";
       type = "github";
     };
     pr-review = {

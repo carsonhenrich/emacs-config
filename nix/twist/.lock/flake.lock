@@ -625,6 +625,22 @@
         "type": "github"
       }
     },
+    "elfeed-goodies": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1664805994,
+        "narHash": "sha256-1KzPz5aI670KIyq55vPSRZ2JqWnuvwgxGMSpKjrm95A=",
+        "owner": "jeetelongname",
+        "repo": "elfeed-goodies",
+        "rev": "544ef42ead011d960a0ad1c1d34df5d222461a6b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jeetelongname",
+        "repo": "elfeed-goodies",
+        "type": "github"
+      }
+    },
     "elfeed-org": {
       "flake": false,
       "locked": {
@@ -1327,6 +1343,22 @@
       "original": {
         "owner": "Emacs-Kotlin-Mode-Maintainers",
         "repo": "kotlin-mode",
+        "type": "github"
+      }
+    },
+    "link-hint": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1757552227,
+        "narHash": "sha256-FrWXo7R39qdiHa+Z2CFvqm6NBuG6YWXsYE/j7wjPP+w=",
+        "owner": "noctuid",
+        "repo": "link-hint.el",
+        "rev": "8fda5dcb9caff5a3c49d22b82e570ac9e29af7dd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctuid",
+        "repo": "link-hint.el",
         "type": "github"
       }
     },
@@ -2099,6 +2131,38 @@
         "type": "github"
       }
     },
+    "popwin": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767463240,
+        "narHash": "sha256-s7ozY8Hsy3KlADk6KNDu95FKQ4nzBgxfmo0fJ8qNF18=",
+        "owner": "emacsorphanage",
+        "repo": "popwin",
+        "rev": "f7a39759180fa88f3890c3c5f35379ab086e04fa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emacsorphanage",
+        "repo": "popwin",
+        "type": "github"
+      }
+    },
+    "powerline": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1668110182,
+        "narHash": "sha256-a6LbnwmzUy43BLTjYW4DapK0sQSI38g6nsuPjd4tNkw=",
+        "owner": "milkypostman",
+        "repo": "powerline",
+        "rev": "c35c35bdf5ce2d992882c1f06f0f078058870d4a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "milkypostman",
+        "repo": "powerline",
+        "type": "github"
+      }
+    },
     "pr-review": {
       "flake": false,
       "locked": {
@@ -2236,6 +2300,7 @@
         "el-patch": "el-patch",
         "eldoc-box": "eldoc-box",
         "elfeed": "elfeed",
+        "elfeed-goodies": "elfeed-goodies",
         "elfeed-org": "elfeed-org",
         "elfeed-score": "elfeed-score",
         "elfeed-tube": "elfeed-tube",
@@ -2280,6 +2345,7 @@
         "just-mode": "just-mode",
         "khalel": "khalel",
         "kotlin-mode": "kotlin-mode",
+        "link-hint": "link-hint",
         "llama": "llama",
         "lua-mode": "lua-mode",
         "lv": "lv",
@@ -2328,6 +2394,8 @@
         "plantuml-mode": "plantuml-mode",
         "popon": "popon",
         "popup": "popup",
+        "popwin": "popwin",
+        "powerline": "powerline",
         "pr-review": "pr-review",
         "promise": "promise",
         "rainbow-csv": "rainbow-csv",

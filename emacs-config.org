@@ -1764,7 +1764,7 @@ I'm a catppuccin girly til the day I die.
 #+begin_src emacs-lisp
 ;; Basic theme configuration
 (defun ch/catppuccin-flavor-cycle ()
-  "Cycle through the flavors of catppuccin"
+  "Cycle through the flavors of catppuccin."
   (interactive)
   (setopt catppuccin-flavor
           (car (nth (mod ( + 1 (-find-index #'(lambda (x) (equal (car x) catppuccin-flavor)) catppuccin-flavor-alist))
@@ -2539,6 +2539,9 @@ in emacs.
 
 
   (bind-keys :map ch/apps-prefix-map ("n" . elfeed))) ;; N for News
+(setup (:package elfeed-goodies)
+  (:load-after elfeed)
+  (elfeed-goodies/setup))
 #+end_src
 
 *** [[https://github.com/remyhonig/elfeed-org][elfeed-org]]
@@ -3308,7 +3311,8 @@ programming.
   (:with-function org-save-all-org-buffers
     (:hook-into org-clock-in-hook org-clock-out-hook))
 
-  (:when-loaded (org-clock-persistence-insinuate))
+  (:when-loaded (org-clock-persistence-insinuate)
+				(ox-extras-activate '(latex-header-blocks ignore-headlines)))
 
   ;; Must have xdg-freedesktop-sounds installed system-wide
   (setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga"
@@ -4981,8 +4985,8 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
    :map mu4e-headers-mode-map
    ("s" . mu4e-search-edit)
    ("S" . mu4e-search)
-   :map mu4e-headers-mode-map
    ("J" . mu4e-search-maildir)
+   ("C-c C-v" . ch/mu4e-view-split-cycle)
    ("i" . ch/mu4e-toggle-include-related)
    ("U" . mu4e-update-mail-and-index)
    ("I" . mu4e-update-index)
@@ -5084,11 +5088,14 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
 
 ***** mu4e-view
 #+begin_src emacs-lisp
-(defun ch/render-html-message ()
-  (let ((dom (libxml-parse-html-region (point-min) (point-max))))
-    (erase-buffer)
-    (shr-insert-document dom)
-    (goto-char (point-min))))
+(defun ch/mu4e-view-split-cycle ()
+  "Cycle through the `mu4e-split-view' options."
+  (interactive)
+  (setq mu4e-split-view (pcase mu4e-split-view
+						  ('single-window 'vertical)
+						  ('vertical 'horizontal)
+						  ('horizontal 'single-window))))
+  
 
 (setup mu4e-view
   (add-hook 'mu4e-view-mode-hook #'toggle-word-wrap)
@@ -5101,6 +5108,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
    ("i" . ch/mu4e-toggle-include-related)
    ("RET" . browse-url-at-point )
    ("C-c C-o" . browse-url-at-point )
+   ("C-c C-v" . ch/mu4e-view-split-cycle)
    ("J" . mu4e-search-maildir)
    ("U" . mu4e-update-mail-and-index)
    ("I" . mu4e-update-index)
@@ -5439,8 +5447,27 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
   (hledger-backward-entry)
   (hledger-pulse-momentary-current-entry))
 
+(defun hledger-popup-balance-at-point ( &rest args )
+  "Create docstring of account at point, use in `eldoc-documentation-fuctions'.
+
+Does not use the arguments ARGS."
+  (interactive)
+  (if-let ((account (thing-at-point 'hledger-account)))
+      (hledger-shell-command-to-string
+	   (format " balance -N %s " account))
+    ))
+
+(defun hledger-insert-currency-string-postfix ()
+  "Insert the amount for a transaction in hledger."
+  (beginning-of-line)
+  (re-search-forward hledger-whitespace-account-regex)
+  (insert (concat "   " hledger-currency-string))
+  (re-search-backward (concat " " hledger-currency-string))
+  )
+
 (setup (:package hledger-mode)
   (:nixpkgs hledger)
+  (:hook hl-todo-mode)
   ;; (:nixpkgs "hledger-language-server")
   ;; (:eglot-server "hledger-language-server")
   (:match-file "*.journal"
@@ -5451,30 +5478,37 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
    ("h" . hledger-run-command)
    :map hledger-mode-map
    ("C-c e" . hledger-jentry)
+   ("C->"   . hledger-increment-entry-date)
+   ("C-<"   . hledger-decrement-entry-date)
    ("M-p" . hledger-prev-entry)
    ("M-n" . hledger-next-entry)
+   ("C-`" . eldoc-box-help-at-point)
    )
+  (:local-hook eldoc-documentation-functions #'hledger-popup-balance-at-point)
 
   (:when-loaded
-    (setopt hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/all.journal"))
-            ;; TODO hledger-email-secrets-file (expand-file-name "secrets.el" emacs-assets-directory)
-            hledger-show-expanded-report nil
-            ))
+	(fset 'hledger-insert-rupee
+		  #'hledger-insert-currency-string-postfix)
+	(setopt hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/all.journal"))
+			;; TODO hledger-email-secrets-file (expand-file-name "secrets.el" emacs-assets-directory)
+			hledger-show-expanded-report nil
+			hledger-currency-string "USD"
+			))
   (:hook (lambda ()
            (make-local-variable 'completion-at-point-functions)
            (add-to-list 'completion-at-point-functions 'hledger-completion-at-point)))
 
   (:with-mode hledger-view-mode
-    (:hook
-     (lambda ()
+	(:hook
+	 (lambda ()
        (run-with-timer 1 nil
                        (lambda ()
-                         (when (equal hledger-last-run-command
+						 (when (equal hledger-last-run-command
                                       "balancesheet")
                            ;; TODO highlight frequently changing accounts
                            (highlight-regexp "^.*\\(savings\\|cash\\).*$")
                            (highlight-regexp "^.*credit-card.*$"
-                                             'hledger-warning-face))))))))
+											 'hledger-warning-face))))))))
 
 (setup (:package flymake-hledger)
   (:with-function flymake-hledger-enable
