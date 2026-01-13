@@ -2536,11 +2536,17 @@ in emacs.
     (:local-set writeroom-width 120)
     (:hook toggle-word-wrap))
   (add-hook 'elfeed-show-mode-hook #'writeroom-mode 100) ;; Make sure it comes after the set width
-
-
   (bind-keys :map ch/apps-prefix-map ("n" . elfeed))) ;; N for News
 (setup (:package elfeed-goodies)
   (:load-after elfeed)
+  (bind-keys
+   :map elfeed-show-mode-map
+   ("l" . elfeed-goodies/toggle-logs)
+   ("'" . elfeed-goodies/show-link-hint)
+   :map elfeed-search-mode-map
+   ("l" . elfeed-goodies/toggle-logs)
+   ("g" . elfeed-update)
+   )
   (elfeed-goodies/setup))
 #+end_src
 
@@ -2587,9 +2593,11 @@ all without ever needing to log in.
     (elfeed-tube-setup)
     (bind-keys
      :map elfeed-show-mode-map
+	 ("f" . elfeed-tube-fill-feeds)
      ("F" . elfeed-tube-fetch)
      ("<remap> <save-buffer>" . elfeed-tube-save)
      :map elfeed-search-mode-map
+	 ("f" . elfeed-tube-fill-feeds)
      ("F" . elfeed-tube-fetch)
      ("<remap> <save-buffer>" . elfeed-tube-save)
      )))
