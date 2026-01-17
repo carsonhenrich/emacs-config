@@ -1362,22 +1362,6 @@
         "type": "github"
       }
     },
-    "listenbrainz": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1685950678,
-        "narHash": "sha256-x/shDrMMo0MxOXeCeqzb79ZpJrdL9OhfmcKUvIgVQkU=",
-        "owner": "zzkt",
-        "repo": "metabrainz",
-        "rev": "74f79b27e08ec405dd6c3331a9bf96a0e744d792",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zzkt",
-        "repo": "metabrainz",
-        "type": "github"
-      }
-    },
     "llama": {
       "flake": false,
       "locked": {
@@ -2362,7 +2346,6 @@
         "khalel": "khalel",
         "kotlin-mode": "kotlin-mode",
         "link-hint": "link-hint",
-        "listenbrainz": "listenbrainz",
         "llama": "llama",
         "lua-mode": "lua-mode",
         "lv": "lv",

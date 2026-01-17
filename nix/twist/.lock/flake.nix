@@ -512,12 +512,6 @@
       repo = "link-hint.el";
       type = "github";
     };
-    listenbrainz = {
-      flake = false;
-      owner = "zzkt";
-      repo = "metabrainz";
-      type = "github";
-    };
     llama = {
       flake = false;
       owner = "tarsius";

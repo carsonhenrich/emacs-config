@@ -2419,51 +2419,6 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
   )
 #+end_src
 
-** TODO EMMS ListenBrainz
-#+begin_src emacs-lisp
-(defun tumblesocks-api-process-response (&optional service)
-  "Process Tumblr's response in the current buffer,
-returning JSON or signaling an error for other requests."
-  (decode-coding-region (point-min) (point-max) 'utf-8-dos)
-  ;; the following copied from url.el
-  (goto-char (point-min))
-  (skip-chars-forward " \t\n")        ; Skip any blank crap
-  (skip-chars-forward "HTTP/")        ; Skip HTTP Version
-  (skip-chars-forward "[0-9].")
-  (let ((pointpos (point))
-        (code (read (current-buffer))))
-    (cond
-     ((= code 100) ;; Gotta clean up the buffer and try again
-      (search-forward-regexp "^$" nil t)
-      (delete-region (point-min) (point))
-      (tumblesocks-api-process-response))
-     ((not (and (<= 200 code) (<= code 299)))
-      (if (= code 401)
-		  (setq tumblesocks-token
-				(delq (assoc service tumblesocks-token) tumblesocks-token)))
-      (error (buffer-substring pointpos
-                               (line-end-position))))
-     (t
-      (search-forward-regexp "^$" nil t)
-      ;; body
-      (let* ((json-response (buffer-substring (1+ (point)) (point-max)))
-             (json-object-type 'plist)
-             (json-array-type 'list)
-             (json-false nil))
-        ;; (plist-get (json-read-from-string json-response)
-        ;;            :response)
-		(json-parse-string json-response)
-		)))))
-
-(setup (:package listenbrainz)
-  (:load-after emms)
-  (require 'emms-listenbrainz-scrobbler)
-  (setopt listenbrainz-api-token (get-secret "LISTENBRAINZ_API_KEY")
-		  emms-listenbrainz-scrobbler-token (get-secret "LISTENBRAINZ_API_KEY")
-		  )
-  )
-#+end_src
-
 *** TODO [[https://github.com/emacsmirror/empv][EMPV]]
 #+begin_src emacs-lisp
 (setup (:package empv)
