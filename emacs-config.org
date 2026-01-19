@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
+onsult# SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #+title: Emacs Configuration
 #+author: Carson Henrich (carsonhenrich)
@@ -1252,10 +1252,10 @@ selecting of choices.
      consult-theme
      consult-ripgrep consult-git-grep consult-grep
      consult-bookmark consult-recent-file consult-xref
-     consult--source-bookmark consult--source-recent-file
-     consult--source-project-recent-file
+     consult-source-bookmark consult-source-recent-file
+     consult-source-project-recent-file
      :preview-key '(:debounce 0.2 any))
-    (consult-customize consult--source-recent-file :hidden t)
+    (consult-customize consult-source-recent-file :hidden t)
     (setopt consult-narrow-key "M-o"))
   )
 #+end_src
