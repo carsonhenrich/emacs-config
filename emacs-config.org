@@ -5122,6 +5122,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
    ("I" . mu4e-update-index)
    ("m" . mu4e-view-mark-for-something)
    ("M" . mu4e-view-mark-for-move)
+   ("'" . link-hint-open-link)
    ("X" . mu4e-mark-resolve-deferred-marks)
    )
   (setopt mu4e-view-auto-mark-as-read t)
