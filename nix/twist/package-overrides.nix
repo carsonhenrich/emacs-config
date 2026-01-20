@@ -146,6 +146,12 @@ in
   });
 
   consult-omni = prev.consult-omni.overrideAttrs (o: {
+    src = pkgs.fetchFromGitHub {
+      owner = "carsonhenrich";
+      repo = "consult-omni";
+      rev = "90b92e732c0abc32cdc41a24d4fc511b60c9bb54";
+      sha256 = "sha256-uCiponj7H2UzHISPcMyCao/Ii5rTvGXYasKskShXsXw=";
+    };
     buildInputs = o.buildInputs ++ (with final; [
       embark-consult
       consult-mu
@@ -158,6 +164,7 @@ in
       markdown-mode
       ox-gfm
       embark
+      s
     ]);
   });
 
