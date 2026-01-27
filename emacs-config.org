@@ -3197,7 +3197,6 @@ programming.
   (set-face-background 'org-block-end-line (face-background 'default)))
 
 (setup (:package org
-                 orglink
                  org-contrib
 				 )
   (:require org-protocol
@@ -3217,7 +3216,6 @@ programming.
 			 org-agenda
 			 org-capture
 			 )
-  (add-hook 'after-init-hook #'orglink-mode)
   (bind-keys
    ("C-c l"       . org-store-link)
    ("C-c C-l"     . org-insert-link)
@@ -4900,7 +4898,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
           mu4e-mu-binary (executable-find "mu")
           mu4e-get-mail-command (concat (executable-find "mbsync") " -a")
           mu4e-notification-support t
-          mu4e-attachment-dir "~/Desktop"
+          mu4e-attachment-dir "~/Downloads"
           mu4e-completing-read-function #'completing-read
           mu4e-use-fancy-chars t
           mu4e-confirm-quit t
@@ -5088,9 +5086,13 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
             (:labels . 10)
             (:from-or-to . 25)
             (:short-maildir . 30)
-            (:subject)))
-
-  (add-to-list 'mu4e-headers-actions '("view in browser" . mu4e-action-view-in-browser))
+            (:subject))
+		  mu4e-headers-actions (append '(("view in browser" . mu4e-action-view-in-browser)
+									   ("save attachment" . mu4e-view-save-attachments))
+									   mu4e-headers-actions 
+									   )
+		  mu4e-view-actions mu4e-headers-actions
+		  )
   )
 #+end_src
 
@@ -5396,6 +5398,35 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
           org-msg-signature "Cheers,\n\n#+begin_signature\n--\n*Carson Henrich*\n#+end_signature\n"
           )
   )
+#+end_src
+
+***** Open EML Files
+
+Source: [[https://emacs.stackexchange.com/questions/63932/how-to-open-eml-files-with-mu4e][gnus - How to open .eml files with mu4e? - Emacs Stack Exchange]]
+
+#+begin_src emacs-lisp
+(defun view-eml-as-gnus-group (file)
+  "Open Gnus and create a Gnus group from EML FILE if 
+it does not already exist."
+    (let* ((file-name (file-name-nondirectory file))
+                 (group-name (car (cl-member file-name gnus-group-list :test 'string-suffix-p))))
+        (gnus)
+        (if group-name
+                (progn
+                    (message "Group '%s' already exists." group-name)
+                    (gnus-group-jump-to-group group-name))  ;; Enter the existing group
+            (progn
+                (gnus-group-make-doc-group file nil)  ;; Create the group
+                ))))
+
+(define-derived-mode eml-mode fundamental-mode "EML"
+    "Major mode for editing .eml files."
+    (local-set-key (kbd "C-c C-c") 'view-eml-buffer-file-in-gnus))
+(add-to-list 'auto-mode-alist '("\\.eml\\'" . eml-mode))
+(defun view-eml-buffer-file-in-gnus ()
+    "View EML buffer file in Gnus."
+    (interactive)
+    (view-eml-as-gnus-group (buffer-file-name)))
 #+end_src
 
 **** [[https://github.com/armindarvish/consult-mu][consult-mu]]

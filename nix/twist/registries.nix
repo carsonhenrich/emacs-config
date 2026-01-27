@@ -31,6 +31,28 @@ in
     type = "melpa";
     path = ./recipes;
   }
+  # {
+  #   name = "melpa-mirror";
+  #   type = "elpa";
+  #   path = inputs.elpa-mirrors.outPath + "/melpa/elpa-packages.eld";
+  #   core-src = emacsPackage.src;
+  #   exclude = getFromArchive;
+  # }
+  # {
+  #   name = "nongnu-mirror";
+  #   type = "elpa";
+  #   path = inputs.elpa-mirrors.outPath + "/nongnu/elpa-packages.eld";
+  #   core-src = emacsPackage.src;
+  #   exclude = getFromArchive;
+
+  # }
+  # {
+  #   name = "gnu-mirror";
+  #   type = "elpa";
+  #   path = inputs.gnu-elpa.outPath + "/gnu/elpa-packages.eld";
+  #   core-src = emacsPackage.src;
+  #   exclude = getFromArchive;
+  # }
   {
     name = "melpa";
     type = "melpa";

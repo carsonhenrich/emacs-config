@@ -20,13 +20,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Emacs Things
+
     twist.url = "github:emacs-twist/twist.nix";
     org-babel.url = "github:emacs-twist/org-babel";
     emacs = {
       url = "github:emacs-mirror/emacs";
       flake = false;
     };
+    elpa-mirrors = {
+      url = "git+https://github.com/d12frosted/elpa-mirror?shallow=1&ref=master";
+      flake = false;
+    };
+
     melpa = {
       url = "github:melpa/melpa";
       flake = false;

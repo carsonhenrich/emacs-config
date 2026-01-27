@@ -18,6 +18,24 @@
         "type": "github"
       }
     },
+    "elpa-mirrors": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1763771625,
+        "narHash": "sha256-SiYcoHJlbfzeZoKAoDQ7OGuitw8UXhclTd6OFkxvZcY=",
+        "ref": "master",
+        "rev": "f36896542635bc9076e065fead08cebe4fc6ab3e",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/d12frosted/elpa-mirror"
+      },
+      "original": {
+        "ref": "master",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/d12frosted/elpa-mirror"
+      }
+    },
     "emacs": {
       "flake": false,
       "locked": {
@@ -224,6 +242,7 @@
     },
     "root": {
       "inputs": {
+        "elpa-mirrors": "elpa-mirrors",
         "emacs": "emacs",
         "emacs-overlay": "emacs-overlay",
         "epkgs": "epkgs",
