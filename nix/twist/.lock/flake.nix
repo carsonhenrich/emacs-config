@@ -277,6 +277,12 @@
       repo = "elisp-refs";
       type = "github";
     };
+    emacs-everywhere = {
+      flake = false;
+      owner = "tecosaur";
+      repo = "emacs-everywhere";
+      type = "github";
+    };
     emacsql = {
       flake = false;
       owner = "magit";

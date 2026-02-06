@@ -2029,7 +2029,41 @@ Popup Emacs windows
                              ))))
   )
 #+end_src
+** Use Emacs to Edit Text Not in Emacs - [[elisp:(consult-gh "tecosaur/emacs-everywhere")][emacs-everywhere]]
 
+#+begin_src emacs-lisp
+(setup (:package emacs-everywhere)
+  ;; [[https://github.com/tecosaur/emacs-everywhere/wiki/Custom-app-info-functions-for-less-common-compositors#hyprland][Custom app info functions for less common compositors · tecosaur/emacs-everywhere Wiki]]
+  (:when-loaded
+    (defun emacs-everywhere--app-info-linux-hyprland ()
+      "Return information on the current active window, on a Linux Hyprland session."
+      (require 'emacs-everywhere)
+      (require 'json)
+      (let* ((json-string (emacs-everywhere--call "hyprctl" "-j" "activewindow"))
+             (json-object (json-read-from-string json-string))
+             (window-id (cdr (assoc 'address json-object)))
+             (app-name (cdr (assoc 'class json-object)))
+             (window-title (cdr (assoc 'title json-object)))
+             (window-geometry (list (aref (cdr (assoc 'at json-object)) 0)
+                                    (aref (cdr (assoc 'at json-object)) 1)
+                                    (aref (cdr (assoc 'size json-object)) 0)
+                                    (aref (cdr (assoc 'size json-object)) 1))))
+        (make-emacs-everywhere-app
+         :id window-id
+         :class app-name
+         :title window-title
+         :geometry window-geometry)
+        )
+      )
+    
+    (setq emacs-everywhere-system-configs (cons
+                                           `((wayland . Hyprland)
+                                             :info-function ,#'emacs-everywhere--app-info-linux-hyprland
+                                             :focus-command ("hyprctl" "dispatch" "focuswindow" "address:%w"))
+                                           emacs-everywhere-system-configs)
+          ))
+  )
+#+end_src
 ** Git Interface - [[info:magit][magit]]
 
 The one true Git porcelain!

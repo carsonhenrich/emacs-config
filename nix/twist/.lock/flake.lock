@@ -737,6 +737,22 @@
         "type": "github"
       }
     },
+    "emacs-everywhere": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1761670882,
+        "narHash": "sha256-r5JyI75tWD0pJ+i+cRTCCKq/gzX0Bc6819ijo4EOqY8=",
+        "owner": "tecosaur",
+        "repo": "emacs-everywhere",
+        "rev": "09a6a64dd07a712aad8ef1d0b99c086f025540d3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tecosaur",
+        "repo": "emacs-everywhere",
+        "type": "github"
+      }
+    },
     "emacsql": {
       "flake": false,
       "locked": {
@@ -2307,6 +2323,7 @@
         "elfeed-tube-mpv": "elfeed-tube-mpv",
         "elisp-dev-mcp": "elisp-dev-mcp",
         "elisp-refs": "elisp-refs",
+        "emacs-everywhere": "emacs-everywhere",
         "emacsql": "emacsql",
         "embark": "embark",
         "embark-consult": "embark-consult",
