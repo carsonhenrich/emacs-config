@@ -5500,7 +5500,12 @@ it does not already exist."
     (t :inverse-video t))
   "Face for warning"
   :group 'hledger)
-
+(defvar hledger-whitespace-amount-regex
+  (format "\\s-*%s"
+          (format "\\<%s\\s-*[-]?[0-9]+\\(\\.[0-9]+\\)?\\>"
+                  (regexp-quote hledger-currency-string)))
+  "Regular expression for whitespace followed by amount."
+  )
 (defun hledger-next-entry ()
   "Move to next entry and pulse."
   (interactive)
@@ -5555,10 +5560,22 @@ Does not use the arguments ARGS."
   (:when-loaded
     (fset 'hledger-insert-rupee
           #'hledger-insert-currency-string-postfix)
-	(setopt hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/all.journal"))
+    (setq hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/all.journal"))
           ;; TODO hledger-email-secrets-file (expand-file-name "secrets.el" emacs-assets-directory)
           hledger-show-expanded-report nil
           hledger-currency-string "USD"
+          hledger-birth-year "2003"
+          hledger-show-expanded-report t
+          hledger-must-update-accounts t
+          hledger-daily-report-accounts  "expenses"
+          hledger-top-expense-account    "expenses"
+          hledger-top-income-account     "income"
+          hledger-top-asset-account      "assets"
+          hledger-ratios-debt-accounts   "liabilities"
+          hledger-ratios-assets-accounts "assets"
+          hledger-ratios-income-accounts "income"
+          hledger-ratios-liquid-asset-accounts  "assets:banks assets:cash"
+          hledger-ratios-essential-expense-accounts "expenses:home expenses:auto expenses:personal:health"
           ))
   (:hook (lambda ()
            (make-local-variable 'completion-at-point-functions)
