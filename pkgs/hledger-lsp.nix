@@ -1,0 +1,27 @@
+{ buildGoModule
+, fetchFromGitHub
+, lib
+}:
+let
+  pname = "hledger-lsp";
+  version = "0.2.4";
+  owner = "juev";
+  repo = "hledger-lsp";
+in
+buildGoModule {
+  inherit pname version;
+  src = fetchFromGitHub {
+    inherit owner repo;
+    rev = "v${version}";
+    sha256 = "sha256-PZSP9bLcOIHgsBo3wnh5k4Irx2YOxDfrO/UVJ/nzagw=";
+  };
+  vendorHash = "sha256-Oo/8LCX6svcH/0vCowzOiAhlif9LJfNrU3OgNiZDupo=";
+
+
+  meta = with lib; {
+    homepage = "https://github.com/${owner}/${repo}";
+    description = "Language Server Protocol (LSP) implementation for hledger journal files";
+    mainProgram = "hledger-lsp";
+    license = licenses.mit;
+  };
+}
