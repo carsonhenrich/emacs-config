@@ -222,15 +222,15 @@ These macros will be used throughout the configuration for common patterns.
                  (push (cons ',(setup-get 'mode) ',repl-fn)
                        rtog/mode-repl-alist))
                (add-hook ',(setup-get 'hook) #'repl-toggle-mode)
-			   )
-			))
+               )
+            ))
 (eval-when-compile
   (defsetup :mode-remap (mode)
             "Associate the current mode as a replacement for major mode MODE in `major-mode-remap-alist'"
             :repeatable t
             :indent 1
             `(add-to-list 'major-mode-remap-alist (cons ',mode ',(setup-get 'mode)))
-			))
+            ))
 
 (eval-when-compile
   (defsetup :org-babel-lang (identifier &rest block-strings)
@@ -244,9 +244,9 @@ These macros will be used throughout the configuration for common patterns.
                  (mapcar (lambda (string) (add-to-list 'org-src-lang-modes (cons string (intern (replace-regexp-in-string (rx "-mode" eos) "" (symbol-name ',(setup-get 'mode)))))))
                          ',block-strings
                          )
-				 )
-			   )
-			))
+                 )
+               )
+            ))
 #+end_src
 
 *** TODO Create New Unified Configuration Interface
@@ -262,14 +262,14 @@ These macros will be used throughout the configuration for common patterns.
   the following):
 
   #+begin_src emacs-lisp :tangle no
-  (setup (:package abc)
-    (:settings (abc-enable 't)
-                         (abc-command "the-alphabet")
-                         (abc-args "")
-                         (:features ('zyx)
-                                                (abc-args :append "--reverse"))
-                         )
-)
+(setup (:package abc)
+  (:settings (abc-enable 't)
+             (abc-command "the-alphabet")
+             (abc-args "")
+             (:features ('zyx)
+                        (abc-args :append "--reverse"))
+             )
+  )
   #+end_src
 
   The issue is I see this being relevant all over the place ie.:
@@ -460,7 +460,6 @@ point reaches the beginning or end of the buffer, stop there."
     (when (= orig-point (point))
       (move-beginning-of-line 1))))
 
-
 (bind-keys ("C-a" . sensible-move-beginning-of-line))
 #+end_src
 
@@ -499,6 +498,7 @@ Otherwise, use the value of said variable as argument to a funcall."
     (narrow-to-region start end)
     (goto-char (point-min))
     (shrink-window-if-larger-than-buffer)))
+
 ;; Follows the binding of `org-tree-to-indirect-buffer'
 (bind-keys ("C-c C-x b" . indirect-region))
 #+end_src
@@ -815,10 +815,9 @@ interaction with emacs.
   (add-to-list 'display-buffer-alist
                `((major-mode . helpful-mode) . ,ch/display-buffer-stay-out-of-my-way))
 
+  (add-to-list 'display-buffer-alist
+               `((major-mode . Man-mode) . ,ch/display-buffer-stay-out-of-my-way))
   )
-
-(add-to-list 'display-buffer-alist
-             `((major-mode . Man-mode) . ,ch/display-buffer-stay-out-of-my-way))
 #+end_src
 
 *** Execute Actions on Various Entities - [[info:embark][Embark]]
@@ -945,7 +944,7 @@ targets."
       "M-b" #'consult-bookmarks
       "4 b" #'switch-to-buffer-other-window
       "v"   #'magit-status
-	  )
+      )
 
     (defvar-keymap embark-become-shell-command-map
       :doc "Embark become keymap for shell commands."
@@ -957,7 +956,7 @@ targets."
       ":" #'eval-expression
       "e" #'eshell
       "t" #'vterm
-	  )
+      )
     )
   )
 
@@ -1164,7 +1163,9 @@ A Package allowing Annotations for Minibuffer Candidates "in the margin"
     ;; Add custom annotators
     (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'command marginalia-annotators))
     (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'function marginalia-annotators))
-    (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'symbol marginalia-annotators))))
+    (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'symbol marginalia-annotators))
+    )
+  )
 #+end_src
 
 **** Consult
@@ -1256,7 +1257,8 @@ selecting of choices.
      consult-source-project-recent-file
      :preview-key '(:debounce 0.2 any))
     (consult-customize consult-source-recent-file :hidden t)
-    (setopt consult-narrow-key "M-o"))
+    (setopt consult-narrow-key "M-o")
+    )
   )
 #+end_src
 
@@ -1447,7 +1449,8 @@ See `consult-omni-multi' for more details.
 
 (setup (:package consult-eglot-embark)
   (:load-after embark consult-eglot)
-  (consult-eglot-embark-mode))
+  (consult-eglot-embark-mode)
+  )
 #+end_src
 
 ***** [[https://github.com/armindarvish/consult-gh][consult-gh]]
@@ -1457,7 +1460,7 @@ See `consult-omni-multi' for more details.
                  consult-gh-forge
                  consult-gh-nerd-icons
                  consult-gh-with-pr-review
-				 )
+                 )
   (:load-after consult)
   (bind-keys :map ch/search-prefix-map ("v" . consult-gh))
   (consult-gh-embark-mode +1)
@@ -1469,7 +1472,8 @@ See `consult-omni-multi' for more details.
 #+begin_src emacs-lisp
 (setup (:package browser-hist)
   (:require embark)
-  (setq browser-hist-default-browser 'firefox))
+  (setq browser-hist-default-browser 'firefox)
+  )
 #+end_src
 
 ** TODO Files and Buffers
@@ -1481,53 +1485,67 @@ See `consult-omni-multi' for more details.
   (:with-mode global-auto-revert-mode
     (:hook-into after-init-hook))
   (setopt global-auto-revert-non-file-buffers t
-          auto-revert-avoid-polling t))
+          auto-revert-avoid-polling t)
+  )
 
 ;; Buffer configuration
 (setup buffer.c
   (setopt tab-width 4
-          fill-column 80))
+          fill-column 80)
+  )
 
 ;; Interactive Buffer list
 (setup ibuffer
-  (bind-keys ("<remap> <list-buffers>" . ibuffer-other-window)))
+  (bind-keys ("<remap> <list-buffers>" . ibuffer-other-window))
+  )
 
 ;; Lock Files to prevent outside editing
 (setup filelock.c
   (setopt create-lockfiles nil ;; No lockfiles
-          ))
+          )
+  )
 
 ;; Low-level setup of filesystem access
 (setup fileio.c
-  (setopt delete-by-moving-to-trash t))
+  (setopt delete-by-moving-to-trash t)
+  )
 
 ;; Defines Emacs filesystem functions
 (setup files
   (setopt large-file-warning-threshold 50000000
           make-backup-files  nil ;; No backups, that's what version control is for
           confirm-kill-emacs #'yes-or-no-p ;; Confirm on kill emacs
-          safe-local-variable-values '((buffer-read-only . 1))))
+          safe-local-variable-values '((buffer-read-only . 1))
+          )
+  )
 
 ;; Save history, last location in a file, and recent files
 (setup savehist
   (setopt savehist-additional-variables '(search-ring regexp-search-ring))
   (:when-loaded
-    (savehist-mode 1)))
+    (savehist-mode 1))
+  )
 
 (setup saveplace
   (:with-mode save-place-mode
-    (:hook-into after-init-hook)))
+    (:hook-into after-init-hook))
+  )
 
 (setup recentf
   (:hook-into after-init-hook)
   (setopt recentf-max-saved-items 500
           recentf-auto-cleanup 'never
           ;; Exclude the matching directories from recentf
-          recentf-exclude
-          (list
-           (concat "^" (regexp-opt (list "/nix/store"
-                                         (substring (abbreviate-file-name user-emacs-directory) 0 -1))
-                                   :group)))))
+          recentf-exclude `(,(concat
+                              "^"
+                              (regexp-opt
+                               `("/nix/store"
+                                 ,(substring (abbreviate-file-name user-emacs-directory) 0 -1)
+                                 )
+
+                               :group)))
+          )
+  )
 #+end_src
 
 ** [[info:emacs#Projects][Projects]]
@@ -1816,15 +1834,15 @@ Packages and settings that improve my experience viewing and editing buffers.
   (add-hook 'writeroom-mode-hook #'writeroom-toggle-mode-line)
   
   (:when-loaded
-	(bind-keys
-	 :map writeroom-mode-map
+    (bind-keys
+     :map writeroom-mode-map
      ("s-?"   . nil)
-	 ("C-M-/" . writeroom-toggle-mode-line)
-	 ("C-M--" . writeroom-decrease-width)
-	 ("C-M-=" . writeroom-increase-width)
-	 ("C-M-+" . writeroom-increase-width)
-	 ("C-M-0" . writeroom-adjust-width)
-	 ))
+     ("C-M-/" . writeroom-toggle-mode-line)
+     ("C-M--" . writeroom-decrease-width)
+     ("C-M-=" . writeroom-increase-width)
+     ("C-M-+" . writeroom-increase-width)
+     ("C-M-0" . writeroom-adjust-width)
+     ))
   
   (bind-keys
    :map ch/settings-prefix-map
@@ -1916,8 +1934,8 @@ Secure credential management using freedesktop secret service.
       (secrets-unlock-collection "Secrets")
       (setq auth-sources (cons "secrets:Secrets" auth-sources))
       (message "Secrets have been configured")
-	  )
-	  )
+      )
+    )
   )
 
 ;; Helper function to get secrets from environment or authsource
@@ -2103,78 +2121,78 @@ my file explorer is too good to give up.
    ("C-f" . dirvish)
    )
   (:when-loaded
-	(bind-keys
-	 :map dirvish-mode-map
-	 ("TAB"     . dirvish-subtree-toggle)
-	 ("M-n"     . dired-next-dirline)
-	 ("I"       . dired-insert-subdir)
-	 ("K"       . dired-kill-subdir)
-	 ("M-p"     . dired-prev-dirline)
-	 ("b"       . dired-up-directory)
-	 ("M-f"     . dirvish-history-go-forward)
-	 ("M-b"     . dirvish-history-go-backward)
-	 ("C-c ^"   . dirvish-quicksort)
-	 ("C-c C-w" . wdired-change-to-wdired-mode)
-	 ("C-c C-b" . dirvish-quick-access)
-	 ("C-c C-r" . dirvish-mark-menu)
-	 ("C-c C-e" . dirvish-emerge-menu)
-	 ("C-c C-f" . dirvish-file-info-menu)
-	 ("C-c C-t" . dirvish-layout-switch)
-	 ("C-c C-y" . dirvish-yank-menu)
-	 ("C-c C-n" . dirvish-narrow)
-	 ("C-c C-v" . dirvish-vc-menu)
-	 ("C-c C-l" . dirvish-ls-switches-menu)
-	 ("C-c C-s" . dirvish-setup-menu)
-	 ("C-c C-j" . dirvish-fd-jump)
-	 ))
+    (bind-keys
+     :map dirvish-mode-map
+     ("TAB"     . dirvish-subtree-toggle)
+     ("M-n"     . dired-next-dirline)
+     ("I"       . dired-insert-subdir)
+     ("K"       . dired-kill-subdir)
+     ("M-p"     . dired-prev-dirline)
+     ("b"       . dired-up-directory)
+     ("M-f"     . dirvish-history-go-forward)
+     ("M-b"     . dirvish-history-go-backward)
+     ("C-c ^"   . dirvish-quicksort)
+     ("C-c C-w" . wdired-change-to-wdired-mode)
+     ("C-c C-b" . dirvish-quick-access)
+     ("C-c C-r" . dirvish-mark-menu)
+     ("C-c C-e" . dirvish-emerge-menu)
+     ("C-c C-f" . dirvish-file-info-menu)
+     ("C-c C-t" . dirvish-layout-switch)
+     ("C-c C-y" . dirvish-yank-menu)
+     ("C-c C-n" . dirvish-narrow)
+     ("C-c C-v" . dirvish-vc-menu)
+     ("C-c C-l" . dirvish-ls-switches-menu)
+     ("C-c C-s" . dirvish-setup-menu)
+     ("C-c C-j" . dirvish-fd-jump)
+     ))
 
-	(dirvish-override-dired-mode)
-	(dirvish-peek-mode)
-	(dirvish-side-follow-mode)
+  (dirvish-override-dired-mode)
+  (dirvish-peek-mode)
+  (dirvish-side-follow-mode)
 
 
-	(setopt dirvish-side-auto-close t
-			dirvish-reuse-session t
-			dirvish-peek-key 'any
-			dirvish-large-directory-threshold 50000
-			dirvish-subtree-state-style 'nerd
+  (setopt dirvish-side-auto-close t
+          dirvish-reuse-session t
+          dirvish-peek-key 'any
+          dirvish-large-directory-threshold 50000
+          dirvish-subtree-state-style 'nerd
 
-			dirvish-mode-line-format '(:left (sort symlink) :right (omit yank index))
-			dirvish-attributes '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg)
-			dirvish-path-separators (list
-									 (format "  %s " (nerd-icons-codicon "nf-cod-home"))
-									 (format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
-									 (format " %s " (nerd-icons-faicon "nf-fa-angle_right")))
-			dirvish-emerge-groups '(("Directories"  (predicate .  directories))
-									("Symlinks"     (predicate .  symlinks))
-									("Plaintext"    (extensions "md" "txt" "org"))
-									("Documents"    (extensions "pdf" "tex" "bib" "epub"))
-									("Video"        (extensions "mp4" "mkv" "webm"))
-									("Pictures"     (extensions "jpg" "png" "svg" "gif"))
-									("Audio"        (extensions "mp3" "flac" "wav" "ape" "aac"))
-									("Archives"     (extensions "gz" "rar" "zip"))
-									)
-			dirvish-quick-access-entries
-			(mapcar (lambda (item) (list (nth 0 item) (expand-file-name (nth 1 item)) (nth 2 item)))
-					'(("h" "~/"                "Home")
-                      ("H" "~/.config/hive"    "Hive")
-                      ("o" "~/org"             "Org")
-                      ("d" "~/Downloads/"      "Downloads")
-                      ("D" "~/Desktop/"        "Desktop"))))
+          dirvish-mode-line-format '(:left (sort symlink) :right (omit yank index))
+          dirvish-attributes '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg)
+          dirvish-path-separators (list
+                                   (format "  %s " (nerd-icons-codicon "nf-cod-home"))
+                                   (format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
+                                   (format " %s " (nerd-icons-faicon "nf-fa-angle_right")))
+          dirvish-emerge-groups '(("Directories"  (predicate .  directories))
+                                  ("Symlinks"     (predicate .  symlinks))
+                                  ("Plaintext"    (extensions "md" "txt" "org"))
+                                  ("Documents"    (extensions "pdf" "tex" "bib" "epub"))
+                                  ("Video"        (extensions "mp4" "mkv" "webm"))
+                                  ("Pictures"     (extensions "jpg" "png" "svg" "gif"))
+                                  ("Audio"        (extensions "mp3" "flac" "wav" "ape" "aac"))
+                                  ("Archives"     (extensions "gz" "rar" "zip"))
+                                  )
+          dirvish-quick-access-entries
+          (mapcar (lambda (item) (list (nth 0 item) (expand-file-name (nth 1 item)) (nth 2 item)))
+                  '(("h" "~/"                "Home")
+                    ("H" "~/.config/hive"    "Hive")
+                    ("o" "~/org"             "Org")
+                    ("d" "~/Downloads/"      "Downloads")
+                    ("D" "~/Desktop/"        "Desktop"))))
 
-	(:with-mode dirvish-emerge-mode
-      (:hook-into dirvish-setup-hook))
+  (:with-mode dirvish-emerge-mode
+    (:hook-into dirvish-setup-hook))
 
-	(:when-loaded
-      (dirvish-define-preview eza (file)
-		"Use `eza' to generate directory preview."
-		:require ("eza") ; tell Dirvish to check if we have the executable
-		(when (file-directory-p file) ; we only interest in directories here
-          `(shell . ("eza" "-al" "--color=always" "--icons=always"
-					 "--group-directories-first" ,file))))
+  (:when-loaded
+    (dirvish-define-preview eza (file)
+      "Use `eza' to generate directory preview."
+      :require ("eza") ; tell Dirvish to check if we have the executable
+      (when (file-directory-p file) ; we only interest in directories here
+        `(shell . ("eza" "-al" "--color=always" "--icons=always"
+                   "--group-directories-first" ,file))))
 
-      (push 'eza dirvish-preview-dispatchers))
-	)
+    (push 'eza dirvish-preview-dispatchers))
+  )
 #+end_src
 
 ** Calibre Interface - [[elisp:(consult-gh "henyanming/calibredb.el")][calibredb.el]] :@docs:
@@ -2307,11 +2325,11 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
    ("t" . vterm)
    )
   (:when-loaded
-	(bind-keys
-	 :map vterm-mode-map
-	 ("<remap> <display-local-help>" .man)
-	 )
-	)
+    (bind-keys
+     :map vterm-mode-map
+     ("<remap> <display-local-help>" .man)
+     )
+    )
   )
 #+end_src
 
@@ -2323,12 +2341,12 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
    ("e" . eshell)
    )
   (:when-loaded
-	(require 'esh-mode)
-	(bind-keys
-	 :map eshell-mode-map
-	 ("<remap> <display-local-help>" . man)
-	 )
-	)
+    (require 'esh-mode)
+    (bind-keys
+     :map eshell-mode-map
+     ("<remap> <display-local-help>" . man)
+     )
+    )
   )
 #+end_src
 
@@ -2382,39 +2400,39 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
    )
 
   (:when-loaded
-	(emms-mode-line-mode)
-	(emms-all)
-	(emms-playing-time-mode 1)
-	(setq emms-player-base-format-list '("ogg"
-									 "mp3"
-									 "wav"
-									 "mpg"
-									 "mpeg"
-									 "wmv"
-									 "wma"
-									 "mov"
-									 "avi"
-									 "divx"
-									 "ogm"
-									 "ogv"
-									 "asf"
-									 "mkv"
-									 "rm"
-									 "rmvb"
-									 "mp4"
-									 "flac"
-									 "vob"
-									 "m4a"
-									 "m4b"
-									 "ape"
-									 "flv"
-									 "webm"
-									 "aif"
-									 "opus"
-									 "spc"))
-	(emms-player-set emms-player-mpv 'regex
-					 (apply #'emms-player-simple-regexp emms-player-base-format-list))
-	)
+    (emms-mode-line-mode)
+    (emms-all)
+    (emms-playing-time-mode 1)
+    (setq emms-player-base-format-list '("ogg"
+                                         "mp3"
+                                         "wav"
+                                         "mpg"
+                                         "mpeg"
+                                         "wmv"
+                                         "wma"
+                                         "mov"
+                                         "avi"
+                                         "divx"
+                                         "ogm"
+                                         "ogv"
+                                         "asf"
+                                         "mkv"
+                                         "rm"
+                                         "rmvb"
+                                         "mp4"
+                                         "flac"
+                                         "vob"
+                                         "m4a"
+                                         "m4b"
+                                         "ape"
+                                         "flv"
+                                         "webm"
+                                         "aif"
+                                         "opus"
+                                         "spc"))
+    (emms-player-set emms-player-mpv 'regex
+                     (apply #'emms-player-simple-regexp emms-player-base-format-list))
+    )
 
   )
 #+end_src
@@ -2593,11 +2611,11 @@ all without ever needing to log in.
     (elfeed-tube-setup)
     (bind-keys
      :map elfeed-show-mode-map
-	 ("f" . elfeed-tube-fill-feeds)
+     ("f" . elfeed-tube-fill-feeds)
      ("F" . elfeed-tube-fetch)
      ("<remap> <save-buffer>" . elfeed-tube-save)
      :map elfeed-search-mode-map
-	 ("f" . elfeed-tube-fill-feeds)
+     ("f" . elfeed-tube-fill-feeds)
      ("F" . elfeed-tube-fetch)
      ("<remap> <save-buffer>" . elfeed-tube-save)
      )))
@@ -2664,26 +2682,26 @@ all without ever needing to log in.
   (add-hook 'eval-expression-minibuffer-setup-hook #'ch/minibuffer-enable-eval-sp)
   ;; load default config
   (:require smartparens-config)
-  (bind-keys
-   :map smartparens-mode-map
-   ("C-x C-t"                        . sp-transpose-hybrid-sexp)
-   ("C-M-t"                          . sp-transpose-sexp)
-   ("C-M-;"                          . sp-comment)
-   ("C-S-a"                          . sp-beginning-of-sexp)
-   ("C-S-e"                          . sp-end-of-sexp)
-   ("M-<delete>"                     . sp-unwrap-sexp)
-   ("M-<backspace>"                  . sp-backward-unwrap-sexp)
-   ("C-<right>"                      . sp-forward-slurp-sexp)
-   ("C-<left>"                       . sp-forward-barf-sexp)
-   ("C-M-<left>"                     . sp-backward-slurp-sexp)
-   ("C-M-<right>"                    . sp-backward-barf-sexp)
-   ("C-{"                            . sp-select-previous-thing)
-   ("C-}"                            . sp-select-next-thing)
-   ("M-i"                            . sp-change-enclosing)
-   ("M-S-i"                          . sp-change-inner)
-   :map emacs-lisp-mode-map
+    (bind-keys
+     :map smartparens-mode-map
+     ("C-x C-t"                        . sp-transpose-hybrid-sexp)
+     ("C-M-t"                          . sp-transpose-sexp)
+     ("C-M-;"                          . sp-comment)
+     ("C-S-a"                          . sp-beginning-of-sexp)
+     ("C-S-e"                          . sp-end-of-sexp)
+     ("M-<delete>"                     . sp-unwrap-sexp)
+     ("M-<backspace>"                  . sp-backward-unwrap-sexp)
+     ("C-<right>"                      . sp-forward-slurp-sexp)
+     ("C-<left>"                       . sp-forward-barf-sexp)
+     ("C-M-<left>"                     . sp-backward-slurp-sexp)
+     ("C-M-<right>"                    . sp-backward-barf-sexp)
+     ("C-{"                            . sp-select-previous-thing)
+     ("C-}"                            . sp-select-next-thing)
+     ("M-i"                            . sp-change-enclosing)
+     ("M-S-i"                          . sp-change-inner)
+     :map emacs-lisp-mode-map
    (";"                              . sp-comment)
-   :map smartparens-strict-mode-map
+     :map smartparens-strict-mode-map
    ("<remap> <c-electric-backspace>" . sp-backward-delete-char)
    )
 
@@ -3077,11 +3095,11 @@ In-buffer completion with pop-ups
    ("<TAB>" . ch/corfu-auto-toggle)
    )
   (:when-loaded
-	(bind-keys
-	 :map corfu-map
-	 ("C-o" . corfu-popupinfo-toggle)
-	 )
-	)
+    (bind-keys
+     :map corfu-map
+     ("C-o" . corfu-popupinfo-toggle)
+     )
+    )
 
   (setopt corfu-cycle t
           corfu-auto t
@@ -3198,7 +3216,7 @@ programming.
 
 (setup (:package org
                  org-contrib
-				 )
+                 )
   (:require org-protocol
             org-capture
             org-eldoc
@@ -3207,15 +3225,15 @@ programming.
             ol-bookmark
             ol-elisp-symbol
             ol-man
-			)
+            )
   (:hook writeroom-mode
          ch/fix-org-block-background
          stripe-table-mode
          )
   (:autoload org-store-link
-			 org-agenda
-			 org-capture
-			 )
+             org-agenda
+             org-capture
+             )
   (bind-keys
    ("C-c l"       . org-store-link)
    ("C-c C-l"     . org-insert-link)
@@ -3318,7 +3336,7 @@ programming.
     (:hook-into org-clock-in-hook org-clock-out-hook))
 
   (:when-loaded (org-clock-persistence-insinuate)
-				(ox-extras-activate '(latex-header-blocks ignore-headlines)))
+                (ox-extras-activate '(latex-header-blocks ignore-headlines)))
 
   ;; Must have xdg-freedesktop-sounds installed system-wide
   (setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga"
@@ -3798,14 +3816,14 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
              ("v"     . org-babel-expand-src-block)
              ("x"     . org-babel-do-key-sequence-in-edit-buffer)
              ("z"     . org-babel-switch-to-session-with-code)
-			 :repeat-map org-babel-block-repeat-map
-	         ("n"     . org-babel-next-src-block)
+             :repeat-map org-babel-block-repeat-map
+             ("n"     . org-babel-next-src-block)
              ("p"     . org-babel-previous-src-block)
              )
 
   (advice-add #'org-babel-tangle--unbracketed-link
               :around (lambda (old-fun &rest args)
-						(let (org-link-parameters)
+                        (let (org-link-parameters)
                           (s-replace "]" "\]"
                                      (s-replace "[" "\["
                                                 (apply old-fun args)))
@@ -4066,45 +4084,45 @@ and determine which entries are offered."
 #+begin_src emacs-lisp
 (setup (:package org-noter)
   (:load-after nov
-			   pdf-tools)
+               pdf-tools)
   (bind-keys
    :map  ch/notes-prefix-map
    ("s" . org-noter)
    )
   (:with-feature pdf-tools
-	(:when-loaded
-	  (bind-keys
-	   :map pdf-view-mode-map
-	   ("C-c C-;" . org-noter)
-	   ("C-c C-t" . org-noter-create-skeleton)
-	   ("C-c C-i" . org-noter-insert-note)
-	   ("C-c M-i" . org-noter-insert-precise-note)
-	   ("C-c C-;" . org-noter-sync-current-page-or-chapter)
-	   ("C-c C-n" . org-noter-sync-next-page-or-chapter)
-	   ("C-c C-p" . org-noter-sync-prev-page-or-chapter)
-	   ("C-c C-q" . org-noter-kill-session)
-	   )))
+    (:when-loaded
+      (bind-keys
+       :map pdf-view-mode-map
+       ("C-c C-;" . org-noter)
+       ("C-c C-t" . org-noter-create-skeleton)
+       ("C-c C-i" . org-noter-insert-note)
+       ("C-c M-i" . org-noter-insert-precise-note)
+       ("C-c C-;" . org-noter-sync-current-page-or-chapter)
+       ("C-c C-n" . org-noter-sync-next-page-or-chapter)
+       ("C-c C-p" . org-noter-sync-prev-page-or-chapter)
+       ("C-c C-q" . org-noter-kill-session)
+       )))
   (:when-loaded
-	(bind-keys
-	 :map nov-mode-map
-	 ("C-c C-;" . org-noter)
-	 ("C-c C-t" . org-noter-create-skeleton)
-	 ("C-c C-i" . org-noter-insert-note)
-	 ("C-c M-i" . org-noter-insert-precise-note)
-	 ("C-c C-;" . org-noter-sync-current-page-or-chapter)
-	 ("C-c C-n" . org-noter-sync-next-page-or-chapter)
-	 ("C-c C-p" . org-noter-sync-prev-page-or-chapter)
-	 ("C-c C-q" . org-noter-kill-session)
-	 ))
+    (bind-keys
+     :map nov-mode-map
+     ("C-c C-;" . org-noter)
+     ("C-c C-t" . org-noter-create-skeleton)
+     ("C-c C-i" . org-noter-insert-note)
+     ("C-c M-i" . org-noter-insert-precise-note)
+     ("C-c C-;" . org-noter-sync-current-page-or-chapter)
+     ("C-c C-n" . org-noter-sync-next-page-or-chapter)
+     ("C-c C-p" . org-noter-sync-prev-page-or-chapter)
+     ("C-c C-q" . org-noter-kill-session)
+     ))
 
-	(setopt org-noter-notes-search-path
-			(mapcar (lambda (x) (expand-file-name x org-directory))
-					'("notes"
-                      "journal"
-                      )))
-	(:when-loaded
-      (org-noter-enable-update-renames))
-	)
+  (setopt org-noter-notes-search-path
+          (mapcar (lambda (x) (expand-file-name x org-directory))
+                  '("notes"
+                    "journal"
+                    )))
+  (:when-loaded
+    (org-noter-enable-update-renames))
+  )
 #+end_src
 
 **** TODO [[https://github.com/jkitchin/org-ref][org-ref]] :ARCHIVE:
@@ -4452,14 +4470,14 @@ putStrLn "Hello, World!"
   (:nixpkgs "nil" "nixpkgs-fmt")
   (:match-file "*.nix")
   (:eglot-server "nixd"
-				 :initializationOptions
-				 (:formatting (:command ["nixpkgs-fmt"]))
-				 (:options
-				  (:nixos (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.numidium.options"))
-				  (:home-manager (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.numidium.options.home-manager.users.type.getSubOptions []"))
-				  )
-				 ;;(:diagnostic (:suppress ["sema-extra-with"]))
-				 )
+                 :initializationOptions
+                 (:formatting (:command ["nixpkgs-fmt"]))
+                 (:options
+                  (:nixos (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.numidium.options"))
+                  (:home-manager (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.numidium.options.home-manager.users.type.getSubOptions []"))
+                  )
+                 ;;(:diagnostic (:suppress ["sema-extra-with"]))
+                 )
   (:mode-repl nix-repl)
   (:org-babel-lang nix "nix")
   )
@@ -4475,8 +4493,8 @@ putStrLn "Hello, World!"
 
 (setup (:package nix3)
   (bind-keys :map ch/code-prefix-map
-			 ("n" . nix3-transient)
-			 )
+             ("n" . nix3-transient)
+             )
   )
 
 (setup (:package magit-nix3)
@@ -4657,10 +4675,10 @@ fun main() {
                "compser.lock")
   ;; TODO: Ensure this works
   (:when-loaded
-   (bind-keys
-	:map json-ts-mode-map
-	("C-c C-j" . consult-jq)
-	))
+    (bind-keys
+     :map json-ts-mode-map
+     ("C-c C-j" . consult-jq)
+     ))
   )
 #+end_src
 
@@ -4682,7 +4700,7 @@ fun main() {
               jq-interactive-default-options "--yaml-roundtrip")
   (:org-babel-lang nil "yaml" "yml" "eyaml" "eyml" "raml")
   (:when-loaded
-   (bind-keys :map yaml-ts-mode-map ("C-c C-j" . jq-interactively)))
+    (bind-keys :map yaml-ts-mode-map ("C-c C-j" . jq-interactively)))
   (:match-file "*.eyaml"
                "*.yaml"
                "*.yml"
@@ -5087,12 +5105,12 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
             (:from-or-to . 25)
             (:short-maildir . 30)
             (:subject))
-		  mu4e-headers-actions (append '(("view in browser" . mu4e-action-view-in-browser)
-									   ("save attachment" . mu4e-view-save-attachments))
-									   mu4e-headers-actions 
-									   )
-		  mu4e-view-actions mu4e-headers-actions
-		  )
+          mu4e-headers-actions (append '(("view in browser" . mu4e-action-view-in-browser)
+                                         ("save attachment" . mu4e-view-save-attachments))
+                                       mu4e-headers-actions 
+                                       )
+          mu4e-view-actions mu4e-headers-actions
+          )
   )
 #+end_src
 
@@ -5102,10 +5120,10 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
   "Cycle through the `mu4e-split-view' options."
   (interactive)
   (setq mu4e-split-view (pcase mu4e-split-view
-						  ('single-window 'vertical)
-						  ('vertical 'horizontal)
-						  ('horizontal 'single-window))))
-  
+                          ('single-window 'vertical)
+                          ('vertical 'horizontal)
+                          ('horizontal 'single-window))))
+
 
 (setup mu4e-view
   (add-hook 'mu4e-view-mode-hook #'toggle-word-wrap)
@@ -5212,10 +5230,10 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
                       :favorite t
                       )
                 (:key ?a :name "Actionable"       :query "label:actionable")
-				(:key ?* :name "All Mail"         :query "")
-				(:key ?t :name "Today's messages" :query "date:today..now")
-				(:key ?w :name "Last 7 days"      :query "date:7d..now")
-				(:key ?f :name "Flagged messages" :query "flag:flagged")
+                (:key ?* :name "All Mail"         :query "")
+                (:key ?t :name "Today's messages" :query "date:today..now")
+                (:key ?w :name "Last 7 days"      :query "date:7d..now")
+                (:key ?f :name "Flagged messages" :query "flag:flagged")
                 (:key ?! :name "Alerts"           :query ,(concat "not maildir:/Trash$/ and (label:alert or (from:no* and from:reply*)" (if ch/mu4e-alert-senders
                                                                                                                                             (concat " or " (from-any ch/mu4e-alert-senders)) nil) ")"))
                 (:key ?E :name "Employment"       :query ,(concat "not maildir:/Trash$/ and (label:employment" (if ch/mu4e-employment-senders
@@ -5224,36 +5242,36 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
                                                                                                                 (concat " or " (from-any ch/mu4e-article-senders)) nil) ")"))
                 (:key ?$ :name "Transactions"     :query ,(concat "not maildir:/Trash$/ and (label:transaction or subject:receipt or subject:order" (if ch/mu4e-transaction-senders
                                                                                                                                                         (concat " or " (from-any ch/mu4e-transaction-senders)) nil) ")"))
-				(:key ?s :name "Sent"             :query ,(from-any (mu4e-personal-addresses)))
+                (:key ?s :name "Sent"             :query ,(from-any (mu4e-personal-addresses)))
                 )
-			  ch/mu4e-article-senders '("werehere@mail.beehiiv.com"
-										"discourse@discourse.nixos.org"
-										)
-			  ch/mu4e-alert-senders '("CARFAX@carcare.no-reply.carfax.com"
-									  "digital-ocean@wawu-union.org"
-									  "calendar-notification@google.com"
-									  "drive-shares-dm-noreply@google.com"
-									  "noreply*"
-									  "notif*"
-									  "alert*"
-									  )
-			  ch/mu4e-employment-senders '("EnerSysDP2-jobnotification@noreply12.jobs2web.com"
-										   "donotreply@match.indeed.com"
-										   "messages-noreply@linkedin.com"
-										   "info@wayup.com"
-										   )
+              ch/mu4e-article-senders '("werehere@mail.beehiiv.com"
+                                        "discourse@discourse.nixos.org"
+                                        )
+              ch/mu4e-alert-senders '("CARFAX@carcare.no-reply.carfax.com"
+                                      "digital-ocean@wawu-union.org"
+                                      "calendar-notification@google.com"
+                                      "drive-shares-dm-noreply@google.com"
+                                      "noreply*"
+                                      "notif*"
+                                      "alert*"
+                                      )
+              ch/mu4e-employment-senders '("EnerSysDP2-jobnotification@noreply12.jobs2web.com"
+                                           "donotreply@match.indeed.com"
+                                           "messages-noreply@linkedin.com"
+                                           "info@wayup.com"
+                                           )
 
-			  ch/mu4e-transaction-senders '("support@privacy.com"
-											"CustomerService@cngc.com"
-											"no-reply@amazon.com"
-											"venmo@venmo.com"
-											"servicing.info@lendkey.com"
-											"donotreply@appfolio.com"
-											"SoFi@o.sofi.org"
-											)
-			  )
-	  )
-	))
+              ch/mu4e-transaction-senders '("support@privacy.com"
+                                            "CustomerService@cngc.com"
+                                            "no-reply@amazon.com"
+                                            "venmo@venmo.com"
+                                            "servicing.info@lendkey.com"
+                                            "donotreply@appfolio.com"
+                                            "SoFi@o.sofi.org"
+                                            )
+              )
+      )
+    ))
 #+end_src
 ***** mu4e-compose
 #+begin_center
@@ -5408,25 +5426,25 @@ Source: [[https://emacs.stackexchange.com/questions/63932/how-to-open-eml-files-
 (defun view-eml-as-gnus-group (file)
   "Open Gnus and create a Gnus group from EML FILE if 
 it does not already exist."
-    (let* ((file-name (file-name-nondirectory file))
-                 (group-name (car (cl-member file-name gnus-group-list :test 'string-suffix-p))))
-        (gnus)
-        (if group-name
-                (progn
-                    (message "Group '%s' already exists." group-name)
-                    (gnus-group-jump-to-group group-name))  ;; Enter the existing group
-            (progn
-                (gnus-group-make-doc-group file nil)  ;; Create the group
-                ))))
+  (let* ((file-name (file-name-nondirectory file))
+         (group-name (car (cl-member file-name gnus-group-list :test 'string-suffix-p))))
+    (gnus)
+    (if group-name
+        (progn
+          (message "Group '%s' already exists." group-name)
+          (gnus-group-jump-to-group group-name))  ;; Enter the existing group
+      (progn
+        (gnus-group-make-doc-group file nil)  ;; Create the group
+        ))))
 
 (define-derived-mode eml-mode fundamental-mode "EML"
-    "Major mode for editing .eml files."
-    (local-set-key (kbd "C-c C-c") 'view-eml-buffer-file-in-gnus))
+  "Major mode for editing .eml files."
+  (local-set-key (kbd "C-c C-c") 'view-eml-buffer-file-in-gnus))
 (add-to-list 'auto-mode-alist '("\\.eml\\'" . eml-mode))
 (defun view-eml-buffer-file-in-gnus ()
-    "View EML buffer file in Gnus."
-    (interactive)
-    (view-eml-as-gnus-group (buffer-file-name)))
+  "View EML buffer file in Gnus."
+  (interactive)
+  (view-eml-as-gnus-group (buffer-file-name)))
 #+end_src
 
 **** [[https://github.com/armindarvish/consult-mu][consult-mu]]
@@ -5494,7 +5512,7 @@ Does not use the arguments ARGS."
   (interactive)
   (if-let ((account (thing-at-point 'hledger-account)))
       (hledger-shell-command-to-string
-	   (format " balance -N %s " account))
+       (format " balance -N %s " account))
     ))
 
 (defun hledger-insert-currency-string-postfix ()
@@ -5527,28 +5545,28 @@ Does not use the arguments ARGS."
   (:local-hook eldoc-documentation-functions #'hledger-popup-balance-at-point)
 
   (:when-loaded
-	(fset 'hledger-insert-rupee
-		  #'hledger-insert-currency-string-postfix)
+    (fset 'hledger-insert-rupee
+          #'hledger-insert-currency-string-postfix)
 	(setopt hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/all.journal"))
-			;; TODO hledger-email-secrets-file (expand-file-name "secrets.el" emacs-assets-directory)
-			hledger-show-expanded-report nil
-			hledger-currency-string "USD"
-			))
+          ;; TODO hledger-email-secrets-file (expand-file-name "secrets.el" emacs-assets-directory)
+          hledger-show-expanded-report nil
+          hledger-currency-string "USD"
+          ))
   (:hook (lambda ()
            (make-local-variable 'completion-at-point-functions)
            (add-to-list 'completion-at-point-functions 'hledger-completion-at-point)))
 
   (:with-mode hledger-view-mode
-	(:hook
-	 (lambda ()
+    (:hook
+     (lambda ()
        (run-with-timer 1 nil
                        (lambda ()
-						 (when (equal hledger-last-run-command
+                         (when (equal hledger-last-run-command
                                       "balancesheet")
                            ;; TODO highlight frequently changing accounts
                            (highlight-regexp "^.*\\(savings\\|cash\\).*$")
                            (highlight-regexp "^.*credit-card.*$"
-											 'hledger-warning-face))))))))
+                                             'hledger-warning-face))))))))
 
 (setup (:package flymake-hledger)
   (:with-function flymake-hledger-enable
@@ -5811,10 +5829,10 @@ repository]] for more information.
    ("RET" . aidermacs-transient-menu)
    )
   (:when-loaded
-	(bind-keys
-	 :map aidermacs-comint-mode-map
-	 ("C-c RET" . aidermacs-transient-menu)
-	 ))
+    (bind-keys
+     :map aidermacs-comint-mode-map
+     ("C-c RET" . aidermacs-transient-menu)
+     ))
   
   (setopt aidermacs-backend 'comint
           ;; Some OpenRouter Models don't report context windows and things
@@ -5862,14 +5880,14 @@ repository]] for more information.
    ("C-M-z"     . minuet-configure-provider)
    )
   (:when-loaded
-	(bind-keys
-	 :map minuet-active-mode-map ;; These keymaps activate only when a minuet suggestion is displayed in the current buffer
-	 ("M-p"       . minuet-previous-suggestion)
-	 ("M-n"       . minuet-next-suggestion)
-	 ("M-<SPC>"   . minuet-accept-suggestion)
-	 ("C-M-<SPC>" . minuet-accept-suggestion-line)
-	 ("M-q"       . minuet-dismiss-suggestion)
-	 ))
+    (bind-keys
+     :map minuet-active-mode-map ;; These keymaps activate only when a minuet suggestion is displayed in the current buffer
+     ("M-p"       . minuet-previous-suggestion)
+     ("M-n"       . minuet-next-suggestion)
+     ("M-<SPC>"   . minuet-accept-suggestion)
+     ("C-M-<SPC>" . minuet-accept-suggestion-line)
+     ("M-q"       . minuet-dismiss-suggestion)
+     ))
 
   ;; You can use M-x minuet-configure-provider to interactively configure provider and model
   (setopt minuet-provider 'openai-fim-compatible
