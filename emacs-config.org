@@ -2683,11 +2683,11 @@ all without ever needing to log in.
 
 ;; Much of this came from the [[https://github.com/Fuco1/.emacs.d/blob/a04d23b19f19a248852796921a9698bd30c7f51e/files/smartparens.el][Maintainers Config]]
 (setup (:package smartparens)
-  (add-hook 'prog-mode-hook #'smartparens-mode)
-  (add-hook 'text-mode-hook #'smartparens-mode)
+  (add-hook 'after-init-hook #'smartparens-global-mode)
   (add-hook 'eval-expression-minibuffer-setup-hook #'ch/minibuffer-enable-eval-sp)
   ;; load default config
   (:require smartparens-config)
+  (:when-loaded
     (bind-keys
      :map smartparens-mode-map
      ("C-x C-t"                        . sp-transpose-hybrid-sexp)
@@ -2695,6 +2695,10 @@ all without ever needing to log in.
      ("C-M-;"                          . sp-comment)
      ("C-S-a"                          . sp-beginning-of-sexp)
      ("C-S-e"                          . sp-end-of-sexp)
+     ("C-M-h"                          . sp-mark-sexp)
+     ("C-M-d"                          . sp-kill-sexp)
+     ("C-M-["                          . sp-up-sexp)
+     ("C-M-]"                          . sp-down-sexp)
      ("M-<delete>"                     . sp-unwrap-sexp)
      ("M-<backspace>"                  . sp-backward-unwrap-sexp)
      ("C-<right>"                      . sp-forward-slurp-sexp)
@@ -2706,10 +2710,9 @@ all without ever needing to log in.
      ("M-i"                            . sp-change-enclosing)
      ("M-S-i"                          . sp-change-inner)
      :map emacs-lisp-mode-map
-   (";"                              . sp-comment)
+     ("C-M-;"                              . sp-comment)
      :map smartparens-strict-mode-map
-   ("<remap> <c-electric-backspace>" . sp-backward-delete-char)
-   )
+     ("<remap> <c-electric-backspace>" . sp-backward-delete-char)))
 
   (setopt sp-base-key-bindings 'sp)
 
