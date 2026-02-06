@@ -1854,11 +1854,7 @@ Packages and settings that improve my experience viewing and editing buffers.
    ("0" .  writeroom-adjust-width)
    )
 
-  (setopt writeroom-major-modes '(text-mode
-                                  org-mode
-                                  markdown-mode
-                                  )
-          writeroom-maximize-window nil
+  (setopt writeroom-maximize-window nil
           writeroom-width 84
           writeroom-global-effects nil
           visual-fill-column-enable-sensible-window-split t
@@ -3226,8 +3222,7 @@ programming.
             ol-elisp-symbol
             ol-man
             )
-  (:hook writeroom-mode
-         ch/fix-org-block-background
+  (:hook ch/fix-org-block-background
          stripe-table-mode
          )
   (:autoload org-store-link
