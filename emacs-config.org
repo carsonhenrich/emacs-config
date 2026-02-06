@@ -2140,6 +2140,7 @@ my file explorer is too good to give up.
      ("C-c C-l" . dirvish-ls-switches-menu)
      ("C-c C-s" . dirvish-setup-menu)
      ("C-c C-j" . dirvish-fd-jump)
+     ("C-c C-=" . dirvish-total-file-size)
      ))
 
   (dirvish-override-dired-mode)
