@@ -2645,6 +2645,15 @@ all without ever needing to log in.
 :header-args:emacs-lisp: :tangle ./emacs-temp/init.el :results silent :comments both
 :END:
 
+** Org Links Everywhere - [[elisp:(consult-gh "tarsius/orglink")][tarsius/orglink]]
+#+begin_src emacs-lisp
+(setup (:package orglink)
+  (add-hook 'after-init-hook #'global-orglink-mode)
+  (setopt orglink-activate-in-modes '(conf-mode
+                                      prog-mode
+                                      )))
+#+end_src
+
 **  Navigate and Modify Surrounding Characters - [[https://github.com/Fuco1/smartparens][smartparens]]
 
 #+begin_src emacs-lisp
