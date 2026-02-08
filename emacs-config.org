@@ -4799,7 +4799,8 @@ fun main() {
   (:nixpkgs "poppler-utils" "epdfinfo")
   (pdf-tools-install)
   (:with-mode pdf-view-mode
-    (:match-file "*.pdf'"))
+    (:match-file "*.pdf'")
+	(:hook pdf-view-roll-minor-mode))
   )
 #+end_src
 *** DocView Mode :@docs:
