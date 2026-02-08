@@ -1089,6 +1089,11 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
   (:with-hook minibuffer-setup-hook
     (:hook cursor-intangible-mode)))
 
+(setup minibuffer
+  (bind-keys :map minibuffer-mode-map
+			 ("M-s" . ch/search-prefix-map)
+			 ))
+
 ;; Basic completion settings
 (setup completion
   (setopt completion-in-region-function 'completion--in-region
