@@ -8,6 +8,7 @@
 let
   lib-makeConfig = import ./nix/lib/makeConfig.nix { inherit inputs lib getEmacsFromPkgs; Readme = ./emacs-config.org; };
   inherit (lib-makeConfig) makeConfig filterReadme archiveFilter earlyFilter earlySelector featureFilter;
+  inherit (inputs.haumea.lib) load loaders;
   getEmacsFromPkgs = pkgs: pkgs.emacs-pgtk;
 
   overlays = with inputs; [
@@ -16,7 +17,11 @@ let
     (final: prev: {
       epdfinfo = prev.emacsPackages.pdf-tools.overrideAttrs (o: {
         postInstall = "${o.postInstall}\\\n mkdir $out/bin;\\\n cp \"$out/share/emacs/site-lisp/elpa/${o.pname}-${o.version}/epdfinfo\" $out/bin";
-      });
+      } // (load {
+        src = ./pkgs;
+        inputs = prev; # Call packages using prev
+        loader = loaders.callPackage;
+      }));
     })
   ];
 in

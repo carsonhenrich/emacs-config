@@ -3607,7 +3607,7 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
    org-agenda-skip-scheduled-repeats-after-deadline t
    org-agenda-skip-deadline-prewarning-if-scheduled 'pre-scheduled
    org-agenda-skip-scheduled-delay-if-deadline 'post-deadline
-   org-habit-show-habits-only-for-today t
+   org-habit-show-habits-only-for-today nil
    org-refile-use-outline-path 'file
    org-outline-path-complete-in-steps nil
    org-agenda-start-day nil
@@ -5573,8 +5573,8 @@ Does not use the arguments ARGS."
 (setup (:package hledger-mode)
   (:nixpkgs hledger)
   (:hook hl-todo-mode)
-  ;; (:nixpkgs "hledger-language-server")
-  ;; (:eglot-server "hledger-language-server")
+  (:nixpkgs "hledger-lsp")
+  (:eglot-server "hledger-lsp")
   (:match-file "*.journal"
                "*.hledger"
                "*.ledger")
@@ -5594,7 +5594,7 @@ Does not use the arguments ARGS."
   (:when-loaded
     (fset 'hledger-insert-rupee
           #'hledger-insert-currency-string-postfix)
-    (setq hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/all.journal"))
+    (setopt hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/all.journal"))
           ;; TODO hledger-email-secrets-file (expand-file-name "secrets.el" emacs-assets-directory)
           hledger-show-expanded-report nil
           hledger-currency-string "USD"
