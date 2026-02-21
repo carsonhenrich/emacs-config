@@ -8,7 +8,6 @@
 let
   lib-makeConfig = import ./nix/lib/makeConfig.nix { inherit inputs lib getEmacsFromPkgs; Readme = ./emacs-config.org; };
   inherit (lib-makeConfig) makeConfig filterReadme archiveFilter earlyFilter earlySelector featureFilter;
-  inherit (inputs.haumea.lib) load loaders;
   getEmacsFromPkgs = pkgs: pkgs.emacs-pgtk;
 
   overlays = with inputs; [
@@ -17,11 +16,29 @@ let
     (final: prev: {
       epdfinfo = prev.emacsPackages.pdf-tools.overrideAttrs (o: {
         postInstall = "${o.postInstall}\\\n mkdir $out/bin;\\\n cp \"$out/share/emacs/site-lisp/elpa/${o.pname}-${o.version}/epdfinfo\" $out/bin";
-      } // (load {
-        src = ./pkgs;
-        inputs = prev; # Call packages using prev
-        loader = loaders.callPackage;
-      }));
+      });
+      hledger-lsp =
+        let
+          pname = "hledger-lsp";
+          version = "0.2.4";
+          owner = "juev";
+          repo = "hledger-lsp";
+        in
+        final.buildGoModule {
+          inherit pname version;
+          src = final.fetchFromGitHub {
+            inherit owner repo;
+            rev = "v${version}";
+            sha256 = "sha256-PZSP9bLcOIHgsBo3wnh5k4Irx2YOxDfrO/UVJ/nzagw=";
+          };
+          vendorHash = "sha256-Oo/8LCX6svcH/0vCowzOiAhlif9LJfNrU3OgNiZDupo=";
+          meta = with final.lib; {
+            homepage = "https://github.com/${owner}/${repo}";
+            description = "Language Server Protocol (LSP) implementation for hledger journal files";
+            mainProgram = "hledger-lsp";
+            license = licenses.mit;
+          };
+        };
     })
   ];
 in

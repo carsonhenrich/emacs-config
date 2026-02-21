@@ -98,6 +98,8 @@ nix run github:carsonhenrich/emacs-config#emacs-temp-base
 nix run github:carsonhenrich/emacs-config#emacs-temp-all-features
 #+end_src
 
+#+RESULTS:
+
 ** File Layout
 
 - *emacs-config.org*: This file - the main configuration
@@ -260,17 +262,6 @@ These macros will be used throughout the configuration for common patterns.
   and everything within that scope is only going to eval when FEATURES (all/any??)
   are loaded or if they are present in the load path (Say we have something like
   the following):
-
-  #+begin_src emacs-lisp :tangle no
-(setup (:package abc)
-  (:settings (abc-enable 't)
-             (abc-command "the-alphabet")
-             (abc-args "")
-             (:features ('zyx)
-                        (abc-args :append "--reverse"))
-             )
-  )
-  #+end_src
 
   The issue is I see this being relevant all over the place ie.:
 
@@ -541,7 +532,9 @@ Courtesy of [[https://emacs.stackexchange.com/a/69939/49141][This stackexchange 
 #+begin_src emacs-lisp
 (define-minor-mode ansi-color-mode
   "Minor mode allowing ANSI Color Sequences to be interpreted in a buffer."
-  nil nil nil
+  :global nil
+  :init-value nil
+  :keymap nil
   (ansi-color-apply-on-region 1 (buffer-size)))
 #+end_src
 
@@ -649,6 +642,7 @@ binding keymaps.
 (setup keymaps
   (:require s)
   (bind-keys
+   ("C-x g"   . revert-buffer)
    ("C-x C-|" . align)
    ("C-x M-|" . align-regexp)
    ("C-x M-k" . kmacro-keymap)
@@ -1211,6 +1205,12 @@ selecting of choices.
    ("<remap> <bookmark-jump>" . consult-bookmark)
    ("<remap> <repeat-complex-command>" . consult-complex-command)
    ("<remap> <project-switch-to-buffer>" . consult-project-buffer)
+   ("<remap> <next-matching-history-element>" . consult-history)
+   ("<remap> <prev-matching-history-element>" . consult-history)
+   ("<remap> <commint-history-isearch>" . consult-history)
+   ("<remap> <commint-history-isearch-regexp>" . consult-history)
+   ("<remap> <commint-history-isearch-backward>" . consult-history)
+   ("<remap> <commint-history-isearch-backward-regexp>" . consult-history)
    :map help-map
    ("i" . consult-info)
    ("C-m" . consult-man)
@@ -1995,8 +1995,9 @@ Basic utilities that enhance the Emacs experience.
           dashboard-icon-type 'nerd-icons
           dashboard-navigation-cycle t
           dashboard-center-content t
+		  dashboard-agenda-tags-format 'ignore ;; Tags are in the prefix
           dashboard-week-agenda nil
-          dashboard-agenda-prefix-format  " %i %s "
+          dashboard-agenda-prefix-format  "%-2:i %?-10s %?-5t %?10T"
           dashboard-sort-strategy '(time-up todo-state-up priority-up)
           dashboard-agenda-icon "󱇘"
           initial-buffer-choice (lambda () (get-buffer-create dashboard-buffer-name))
@@ -2678,7 +2679,10 @@ all without ever needing to log in.
   (bind-keys :map  elfeed-search-mode-map ("=" . #'elfeed-score-map))
   (:when-loaded (elfeed-score-enable)))
 #+end_src
-
+** TODO Twitch - [[https://github.com/atheriel/helm-twitch][helm-twitch]]
+#+begin_src emacs-lisp
+;; (setup (:package helm-twitch))
+#+end_src
 * TODO Editing Tools
 :PROPERTIES:
 :header-args:emacs-lisp: :tangle ./emacs-temp/init.el :results silent :comments both
@@ -3262,6 +3266,17 @@ programming.
   (set-face-background 'org-block-begin-line (face-background 'default))
   (set-face-background 'org-block-end-line (face-background 'default)))
 
+(advice-add 'consult-org-clock-goto :before (lambda (&optional _select) (other-window-prefix)) '((name . other-window-prefix-wrapped)))
+
+(defun ch/org-clock-add-note (&optional select)
+  "Use `consult-org-clock-goto' add a note to a recently clocked-in item.
+
+  See `consult-org-clock-goto' help for usage of SELECT, adds notes using `org-add-note'."
+  (interactive)
+  (save-window-excursion (consult-org-clock-goto select)
+						 (org-add-note)))
+
+
 (setup (:package org
                  org-contrib
                  )
@@ -3281,6 +3296,10 @@ programming.
              org-agenda
              org-capture
              )
+  (add-hook 'org-clock-goto-hook #'org-narrow-to-subtree)
+  (add-hook 'org-clock-goto-hook #'org-show-all)
+  (add-hook 'org-agenda-after-show-hook #'org-narrow-to-subtree)
+  (add-hook 'org-agenda-after-show-hook #'org-show-all)
   (bind-keys
    ("C-c l"       . org-store-link)
    ("C-c C-l"     . org-insert-link)
@@ -3298,6 +3317,7 @@ programming.
    ("r"           . org-resolve-clocks)
    ("C-t"         . org-timer-item)
    ("t"           . org-timer)
+   ("z"           . ch/org-clock-add-note)
    (";"           . org-timer-pause-or-continue)
    ("//"          . org-timer-set-timer)
    (","           . org-timer-start)
@@ -3387,6 +3407,10 @@ programming.
 
   ;; Must have xdg-freedesktop-sounds installed system-wide
   (setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga"
+		safe-local-variable-directories (append `(,(expand-file-name ".")
+												  ,(expand-file-name "~/Org")
+												  )
+												safe-local-variable-directories)
         org-latex-caption-above nil
         org-confirm-elisp-link-function nil)
 
@@ -3413,7 +3437,9 @@ programming.
           org-hide-emphasis-markers t
           org-pretty-entities t
           org-pretty-entities-include-sub-superscripts nil
-          org-id-method 'ts)
+          org-id-method 'ts
+		  org-export-with-toc nil
+		  )
   org-capture-templates
   (append `("h" "Habit" entry (file ,ch/org-agenda-habit-file)
             ,(concat "* TODO %?"
@@ -3488,27 +3514,28 @@ Org agenda tab handling is forked from the workflow described here: [[https://ch
 org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
 
 #+begin_src emacs-lisp
-(defun ct/display-buffer-org-agenda-managed-p (buffer-name action)
-  "Determine whether BUFFER-NAME is an org-agenda managed buffer."
-  (with-current-buffer buffer-name
-    (and (derived-mode-p 'org-mode)
-         (member (buffer-file-name) (org-agenda-files)))))
+;; (defun ct/display-buffer-org-agenda-managed-p (buffer-name action)
+;;   "Determine whether BUFFER-NAME is an org-agenda managed buffer."
+;;   (with-current-buffer buffer-name
+;; 	(or (derived-mode-p 'org-agenda-mode)
+;;     (and (derived-mode-p 'org-mode)
+;;          (member (buffer-file-name) (org-agenda-files))))))
 
-(add-to-list 'display-buffer-alist
-             `("\\*Org Agenda.*\\a*"
-               (display-buffer-in-tab  ;; Make sure to use the "Org Files" tab
-                display-buffer-reuse-mode-window
-                ((ignore-current-tab . t)
-                 (tab-name . "Org Files")
-                 (window-width . ,writeroom-width)
-                 (dedicated . side)  ;; Make the Agenda a dedicated side-window
-                 (side . left)       ;; to the left so it always stays open.
-                 (inhibit-same-window . nil)))))
-(add-to-list 'display-buffer-alist
-             '(ct/display-buffer-org-agenda-managed-p
-               (display-buffer-reuse-mode-window  ;; Prioritize reuse of current window
-                display-buffer-in-tab            ;; over switching to the Org tab.
-                ((tab-name . "Org Files")))))
+;; (add-to-list 'display-buffer-alist
+;;              `("\\*Org Agenda.*\\a*"
+;;                (display-buffer-in-tab  ;; Make sure to use the "Org Files" tab
+;;                 display-buffer-reuse-mode-window
+;;                 ((ignore-current-tab . t)
+;;                  (tab-name . "Org Files")
+;;                  (window-width . ,writeroom-width)
+;;                  (dedicated . side)  ;; Make the Agenda a dedicated side-window
+;;                  (side . left)       ;; to the left so it always stays open.
+;;                  (inhibit-same-window . nil)))))
+;; (add-to-list 'display-buffer-alist
+;;              '(ct/display-buffer-org-agenda-managed-p
+;;                (display-buffer-reuse-mode-window  ;; Prioritize reuse of current window
+;;                 display-buffer-in-tab            ;; over switching to the Org tab.
+;;                 ((tab-name . "Org Files")))))
 
 
 (defmacro ch/def-org-agenda-bulk-function (command &optional arglist docstring)
@@ -3632,6 +3659,7 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
    org-log-note-clock-out nil
    org-log-into-drawer t
    org-agenda-tags-column 0
+   org-agenda-sticky t
    org-agenda-files (cl-pushnew org-directory org-agenda-files)
    org-modules (cl-pushnew 'org-habit org-modules)
    org-agenda-window-setup 'only-window
@@ -3752,7 +3780,12 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
        (org-deadline-warning-days 7)
        (org-agenda-span 'day)
        (org-super-agenda-groups
-        '((:name ""
+        '((:name "Inbox"
+                 :category "inbox"
+				 :order 3)
+		  (:name "Habits"
+                 :habit t)
+          (:name "Today"
                  :time-grid t
                  :tag "calendar"
                  )
@@ -3760,10 +3793,6 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
           (:name "Important"
                  :priority "A"
                  :priority "B")
-          (:name "Habits"
-                 :habit t)
-          (:name "Inbox"
-                 :category "inbox")
           (:auto-todo t
                       :order 4))))
       (,(expand-file-name "org-agenda-export.html" org-directory))
@@ -4037,7 +4066,8 @@ as follows:
   (add-hook 'dired-mode-hook #'org-download-enable)
   (bind-keys :map ch/org-insert-prefix-map
              ("s" . org-download-screenshot)
-             ("y" . org-download-clipboard)
+			 ("y" . org-download-yank)
+             ("C-y" . org-download-clipboard)
              )
   (setopt org-download-method 'attach
           org-download-heading-lvl nil
@@ -5146,13 +5176,14 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
           mu4e-modeline-new-items '("N:" . " ")
           mu4e-modeline-unread-items '("U:" . " ")
           mu4e-headers-fields
-          '((:account-stripe . 1)
+          '((:account-stripe . 1) 
             (:human-date . 10)
-            (:flags . 8) ; 4 Icons flags
-            (:labels . 10)
-            (:from-or-to . 25)
-            (:short-maildir . 30)
+            (:flags . 9) ; 4 Icons flags + 1
+            (:labels . 30)
+            (:from-or-to . 20)
+            (:short-maildir . 20)
             (:subject))
+		    ;; 120 <= 1 + 9 + 10 + 20 + 20 + 30 + x <= 30
           mu4e-headers-actions (append '(("view in browser" . mu4e-action-view-in-browser)
                                          ("save attachment" . mu4e-view-save-attachments))
                                        mu4e-headers-actions 
@@ -5532,7 +5563,8 @@ it does not already exist."
 
 ** TODO Financial Tracking - [[https://hledger.org/][Hledger]] :@finances:
 #+begin_src emacs-lisp
-(defface hledger-warning-face
+(with-eval-after-load 'hledger-mode
+ (defface hledger-warning-face
   '((((background dark))
      :background "Red" :foreground "White")
     (((background light))
@@ -5575,7 +5607,7 @@ Does not use the arguments ARGS."
   (insert (concat "   " hledger-currency-string))
   (re-search-backward (concat " " hledger-currency-string))
   )
-
+)
 (setup (:package hledger-mode)
   (:nixpkgs hledger)
   (:hook hl-todo-mode)
@@ -5648,14 +5680,15 @@ mode, edited from emacs, and capture of new events.
 
  #+begin_src emacs-lisp
 (setup (:package khalel)
-  (:load-after org)
+  (:hook-into after-init-hook)
   (:require org)
-  (:autoload khalel-run-vdirsyncer)
+  (:autoload khalel-run-vdirsyncer khalel-mode khalel--make-temp-file)
   (bind-keys :map ch/notes-prefix-map ("c" . khalel-run-vdirsyncer))
   (:when-loaded
     (khalel-run-vdirsyncer)
     (defvar khalel-idle-timer (run-with-idle-timer 300 t #'khalel-run-vdirsyncer)
-      "Timer which will run vdirsyncer and import events when Emacs is idle for 5 minutes or longer"))
+      "Timer which will run vdirsyncer and import events when Emacs is idle for 5 minutes or longer"
+	  ))
   (setopt khalel-default-calendar "carson03henrich@gmail.com"
           khalel-default-alarm "1h"
           khalel-import-start-date "-60d"
@@ -5699,9 +5732,7 @@ mode, edited from emacs, and capture of new events.
            "[[elisp:(khalel-run-vdirsyncer)][Sync Khal with Remote Calendars]]\n")
 
           org-capture-templates
-          (cons `(,khalel-capture-key
-                  "Calendar Event"
-                  entry
+          (cons `("e" "Calendar Event" entry
                   (function khalel--make-temp-file)
                   ,(concat "* %?"
                            "\nSCHEDULED: %(let* ((start (org-read-date t t nil \"Start\" (current-time)))

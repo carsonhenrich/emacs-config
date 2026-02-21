@@ -7,3 +7,4 @@
 
 # pre-commit
 .pre-commit-config.yaml
+/emacs-temp/

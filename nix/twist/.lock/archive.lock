@@ -31,9 +31,9 @@
   },
   "cape": {
     "archive": {
-      "narHash": "sha256-CLEougyjZYCOtkhChd8/wOs6cBD8mVgeikeRilU4CgA=",
+      "narHash": "sha256-CvM+DRukoMdT+Aev1SUg+oveHIbDZlOKG01fMVZyjo8=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/cape-2.5.tar"
+      "url": "https://elpa.gnu.org/packages/cape-2.6.tar"
     },
     "inventory": {
       "type": "archive",
@@ -43,7 +43,7 @@
       "compat": "30",
       "emacs": "29.1"
     },
-    "version": "2.5"
+    "version": "2.6"
   },
   "consult": {
     "archive": {
@@ -142,9 +142,9 @@
   },
   "marginalia": {
     "archive": {
-      "narHash": "sha256-l5eSYjdjuI2OXt3vYfLcNjNVLSd4TdKrj1eHm+Lp4Fg=",
+      "narHash": "sha256-L1bNrAxUYxBTUHe8H+/buSFuf5i+cUhn1kVtDT27AY4=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/marginalia-2.8.tar"
+      "url": "https://elpa.gnu.org/packages/marginalia-2.9.tar"
     },
     "inventory": {
       "type": "archive",
@@ -154,7 +154,7 @@
       "compat": "30",
       "emacs": "29.1"
     },
-    "version": "2.8"
+    "version": "2.9"
   },
   "org-modern": {
     "archive": {
@@ -206,9 +206,9 @@
   },
   "tempel": {
     "archive": {
-      "narHash": "sha256-YDjLXilOGwFZJkKqijdw89WI13S/F9e/cyKzjuu+31s=",
+      "narHash": "sha256-xNlHmI1fCE7hxNq2qwOvuPhFc3MLslkC8IV7UNW7zfg=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/tempel-1.9.tar"
+      "url": "https://elpa.gnu.org/packages/tempel-1.11.tar"
     },
     "inventory": {
       "type": "archive",
@@ -218,7 +218,7 @@
       "compat": "30",
       "emacs": "29.1"
     },
-    "version": "1.9"
+    "version": "1.11"
   },
   "vertico": {
     "archive": {
