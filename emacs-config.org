@@ -5680,7 +5680,6 @@ mode, edited from emacs, and capture of new events.
 
  #+begin_src emacs-lisp
 (setup (:package khalel)
-  (:hook-into after-init-hook)
   (:require org)
   (:autoload khalel-run-vdirsyncer khalel-mode khalel--make-temp-file)
   (bind-keys :map ch/notes-prefix-map ("c" . khalel-run-vdirsyncer))
