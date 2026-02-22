@@ -4828,9 +4828,11 @@ fun main() {
   ;; listen epdfinfo is a messy package but I was frustrated with pdf-tools and haven't fixed it yet
   (:nixpkgs "poppler-utils" "epdfinfo")
   (pdf-tools-install)
+  (bind-keys :map pdf-view-mode-map
+			 ("C-c C-r r" . pdf-view-roll-minor-mode))
   (:with-mode pdf-view-mode
     (:match-file "*.pdf'")
-	(:hook pdf-view-roll-minor-mode))
+	  )
   )
 #+end_src
 *** DocView Mode :@docs:
