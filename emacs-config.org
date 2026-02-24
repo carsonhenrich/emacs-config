@@ -1746,7 +1746,10 @@ See `consult-omni-multi' for more details.
   )
 (setup (:package golden-ratio)
   (:hook-into after-init)
-  (bind-keys :map window-prefix-map ("g" .  golden-ratio))
+  (bind-keys
+   :map ch/settings-prefix-map ("g" . golden-ratio-mode)
+   :map window-prefix-map ("g" .  golden-ratio)
+   )
   (setopt golden-ratio-auto-scale t))
 
 (setup (:package transpose-frame)
