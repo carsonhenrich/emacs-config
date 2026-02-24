@@ -630,7 +630,7 @@ Standard directory setup using XDG environment variables.
   (expand-file-name "org-calendars" calendar-directory)
   "The Directory in which Calendars will be synced."
   :type 'directory)
- #+end_src
+#+end_src
 
 ** Keymaps and Keybinding Interface
 
@@ -895,6 +895,7 @@ or a function that accepts the text (unencoded)."
 		  )
   )
 #+end_src
+
 *** Execute Actions on Various Entities - [[info:embark][Embark]]
 
 Act on targets like files, regions, links, words, and more. Think of it like a
@@ -1100,7 +1101,7 @@ Jump to any text visible on the screen, and optionally perform some action.
                                                 (select-window
                                                  (cdr (ring-ref avy-ring 0))))
                                               t))))
-          #+end_src
+#+end_src
 
 *** Jump to Windows - [[elisp (consult-gh "abo-abo/ace-window")][Ace Window]]
 #+begin_src emacs-lisp
