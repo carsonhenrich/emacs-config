@@ -2072,13 +2072,17 @@ Basic utilities that enhance the Emacs experience.
 #+begin_src emacs-lisp
 (setup (:package dashboard)
   (bind-keys :map ch/apps-prefix-map ("d" . dashboard-open))
+  (add-hook 'dashboard-mode-hook (lambda ()  (setq-local writeroom-width 120)) -100)
+  (add-hook 'dashboard-mode-hook #'writeroom-mode)
   (setopt dashboard-items '((agenda . 15)(bookmarks . 5)(recents . 5)(projects . 5))
           dashboard-icon-type 'nerd-icons
-          dashboard-navigation-cycle t
-          dashboard-center-content t
+          dashboard-navigation-cycle 't
+          dashboard-center-content 'nil
+		  dashboard-vertically-center-content 'nil
 		  dashboard-agenda-tags-format 'ignore ;; Tags are in the prefix
-          dashboard-week-agenda nil
-          dashboard-agenda-prefix-format  "%-2:i %?-10s %?-5t %?10T"
+          dashboard-week-agenda 'nil
+		  dashboard-agenda-time-string-format "%Y-%m-%d %H:%M"
+          dashboard-agenda-prefix-format  "%-2:i %?-16s %?10T"
           dashboard-sort-strategy '(time-up todo-state-up priority-up)
           dashboard-agenda-icon "󱇘"
           initial-buffer-choice (lambda () (get-buffer-create dashboard-buffer-name))
