@@ -1864,36 +1864,33 @@ Clean, minimal modeline with mannnnny features.
   (global-anzu-mode +1))
 #+end_src
 
-*** Theme - [[elisp:(consult-gh "catppuccin/emacs")][Catppuccin]]
+*** Theme - [[elisp:(consult-gh "catppuccin/emacs")][Catppuccin]] OR Auto-Generated
 
 Simple theme configuration that works in both GUI and terminal, listen
 I'm a catppuccin girly til the day I die.
 
 #+begin_src emacs-lisp
-;; Basic theme configuration
-(defun ch/catppuccin-flavor-cycle ()
-  "Cycle through the flavors of catppuccin."
-  (interactive)
-  (setopt catppuccin-flavor
-          (car (nth (mod ( + 1 (-find-index #'(lambda (x) (equal (car x) catppuccin-flavor)) catppuccin-flavor-alist))
-                         (length catppuccin-flavor-alist))
-                    catppuccin-flavor-alist)
-               ))
-  (catppuccin-reload))
+  ;; Basic theme configuration
+  (defun ch/catppuccin-flavor-cycle ()
+    "Cycle through the flavors of catppuccin."
+    (interactive)
+    (setopt catppuccin-flavor
+            (car (nth (mod ( + 1 (-find-index #'(lambda (x) (equal (car x) catppuccin-flavor)) catppuccin-flavor-alist))
+                           (length catppuccin-flavor-alist))
+                      catppuccin-flavor-alist)
+                 ))
+    (catppuccin-reload))
 
+  (setup (:require dank-emacs-theme)
+    (load-theme 'dank-emacs :no-confirm))
 
-(defun on-after-init ()
-  (unless (display-graphic-p (selected-frame))
-    (set-face-background 'default "unspecified-bg" (selected-frame))))
-
-(add-hook 'window-setup-hook #'on-after-init)
-
-(setup (:package catppuccin-theme)
-  (add-hook 'after-init-hook (lambda () (load-theme 'catppuccin :no-confirm)))
-  (add-hook 'server-after-make-frame-hook #'catppuccin-reload)
-  (setopt catppuccin-flavor 'mocha)
-  (bind-keys :map ch/settings-prefix-map ("c" . ch/catppuccin-flavor-cycle))
-  )
+  (setup (:package catppuccin-theme)
+    (:only-if (not (and (featurep 'dank-emacs-theme) (load-theme 'dank-emacs :no-confirm)))
+  			  (add-hook 'after-init-hook (lambda () (load-theme 'catppuccin :no-confirm)))
+  			  (add-hook 'server-after-make-frame-hook #'catppuccin-reload)
+  			  (setopt catppuccin-flavor 'mocha)
+  			  (bind-keys :map ch/settings-prefix-map ("c" . ch/catppuccin-flavor-cycle))
+  			  ))
 #+end_src
 
 *** In-Buffer Interface
@@ -3663,6 +3660,7 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
   (bind-keys
    ("C-c a" . org-agenda)
    :map org-agenda-mode-map
+   ("V" . org-revert-all-org-buffers)
    ("C-c M-w" . org-agenda-refile-copy))
 
   (add-hook 'org-agenda-mode-hook #'+org-habit-resize-graph-h)
