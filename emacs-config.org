@@ -2177,24 +2177,28 @@ Truly a joy to use - I wouldn't be the Git wizard I can be without it.
    ("M-v" . magit-status)
    )
   )
+
 (setup smerge-mode
-  (bind-keys
-   :repeat-map smerge-repeat-map
-   ("C"   . smerge-combine-with-next)
-   ("R"   . smerge-refine)
-   ("RET" . smerge-keep-current)
-   ("a"   . smerge-keep-all)
-   ("b"   . smerge-keep-base)
-   ("l"   . smerge-keep-lower)
-   ("m"   . smerge-keep-upper)
-   ("n"   . smerge-next)
-   ("o"   . smerge-keep-lower)
-   ("p"   . smerge-prev)
-   ("r"   . smerge-resolve)
-   ("u"   . smerge-keep-upper)
-   :exit
-   ("E"   . smerge-ediff)
-   ))
+  (defhydra smerge-hydra (:exit t :hint nil)
+	"Smerge: "
+	("n" smerge-next "next" :column "Navigation")
+	("p" smerge-prev "previous")
+	("RET" smerge-keep-current "keep current" :column "Keep")
+	("a" smerge-keep-all "keep all")
+	("b" smerge-keep-base "keep base")
+	("l" smerge-keep-lower "keep lower")
+	("u" smerge-keep-upper "keep upper")
+	("<" smerge-diff-base-upper  "diff base and upper" :column "Diff")
+	("=" smerge-diff-upper-lower "diff upper and lower")
+	(">" smerge-diff-base-lower "diff base and lower")
+	("r" smerge-resolve "resolve" :column "Misc")
+	("C" smerge-combine-with-next "combine")
+	("R" smerge-refine "refine")
+	("E" smerge-ediff "ediff" :exit t)
+	("q" nil "quit" :exit t)
+	)
+  (bind-key "C-c ^" #'smerge-hydra/body smerge-mode-map)
+  )
 #+end_src
 
 *** [[elisp:(consult-gh "dandavison/magit-delta")][magit-delta]]
