@@ -1881,7 +1881,7 @@ I'm a catppuccin girly til the day I die.
                  ))
     (catppuccin-reload))
 
-  (setup (:require dank-emacs-theme)
+  (setup (:require dank-emacs)
     (load-theme 'dank-emacs :no-confirm))
 
   (setup (:package catppuccin-theme)
