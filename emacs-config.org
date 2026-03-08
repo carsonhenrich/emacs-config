@@ -1687,6 +1687,11 @@ See `consult-omni-multi' for more details.
 #+end_src
 
 ** TODO Windows and Frames
+:LOGBOOK:
+- Note taken on [2026-03-08 Sun 14:36] \\
+  Need to define a hydra here instead of a repeat map, use the change with
+  smerge as a template.
+:END:
 #+begin_src emacs-lisp
 (setup xdisp.c (setq frame-title-format "Emacs: %b"))
 
@@ -1759,8 +1764,8 @@ See `consult-omni-multi' for more details.
    ("t" . transpose-frame)
    ("v" . flip-frame)
    ("h" . flop-frame)
-   ("r" . rotate-frame)
-   ("R" . rotate-frame-clockwise)
+   ("r" . rotate-frame-clockwise)
+   ("R" . rotate-frame-anticlockwise)
    )
 
   (defvar-keymap window-layout-repeat-map
@@ -1770,8 +1775,8 @@ See `consult-omni-multi' for more details.
     "t"         #'transpose-frame
     "v"         #'flip-frame
     "h"         #'flop-frame
-    "r"         #'rotate-frame
-    "R"         #'rotate-frame-clockwise
+    "r"         #'rotate-frame-clockwise
+    "R"         #'rotate-frame-anticlockwise
     )
   )
 
