@@ -2012,7 +2012,7 @@ Secure credential management using freedesktop secret service.
    "
   (interactive)
   (require 'secrets nil t)
-  (secrets-open-session)
+  (with-demoted-errors (secrets-open-session)) ;; Allow a failed connection
   (if (memq "secrets:Secrets" auth-sources)
       auth-sources
     (if (not secrets-enabled)
@@ -5075,7 +5075,8 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
   (:require mu4e-icalendar)
   (add-hook 'emacs-startup-hook (lambda ()
                                   (unless (mu4e-running-p)
-                                    (save-excursion (mu4e)))))
+                                    (with-demoted-errors ;; If we can't get the lock on the mu db that's fine
+										(mu4e 't)))))
   (:when-loaded (mu4e-icalendar-setup))
   (bind-keys
    :map  ch/apps-prefix-map
