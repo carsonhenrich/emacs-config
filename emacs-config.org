@@ -2608,6 +2608,7 @@ Truly an amazing package for connecting to Calibre and other OPDS Servers. See
   (bind-key "C-x M" #'empv-hydra/body)
   (setopt empv-inv1idious-instance "" ;; XXX: All instances I know off are using Anubis
           empv-socket-file "/tmp/mpvsocket"
+		  empv-mpv-args '("--no-terminal" "--idle" "--input-ipc-server=/tmp/mpvsocket")
           empv-radio-channels
           '(("SomaFM - Groove Salad" . "http://www.somafm.com/groovesalad.pls")
             ("SomaFM - Drone Zone" . "http://www.somafm.com/dronezone.pls")
