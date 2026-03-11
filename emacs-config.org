@@ -2215,7 +2215,7 @@ Truly a joy to use - I wouldn't be the Git wizard I can be without it.
   )
 
 (setup smerge-mode
-  (defhydra smerge-hydra (:exit t :hint nil)
+  (defhydra smerge-hydra (:hint nil)
 	"Smerge: "
 	("n" smerge-next "next" :column "Navigation")
 	("p" smerge-prev "previous")
