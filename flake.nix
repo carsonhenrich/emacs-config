@@ -38,6 +38,8 @@
       flake = false;
     };
 
+    fetch-url.url = "github:carsonhenrich/fetch-url";
+
     melpa = {
       url = "github:melpa/melpa";
       flake = false;

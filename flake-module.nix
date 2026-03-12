@@ -13,10 +13,12 @@ let
   overlays = with inputs; [
     emacs-overlay.overlays.default
     org-babel.overlays.default
+    fetch-url.overlays.default
     (final: prev: {
       epdfinfo = prev.emacsPackages.pdf-tools.overrideAttrs (o: {
         postInstall = "${o.postInstall}\\\n mkdir $out/bin;\\\n cp \"$out/share/emacs/site-lisp/elpa/${o.pname}-${o.version}/epdfinfo\" $out/bin";
       });
+
       hledger-lsp =
         let
           pname = "hledger-lsp";

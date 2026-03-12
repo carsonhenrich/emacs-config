@@ -410,8 +410,9 @@ This section contains the minimal configuration needed for a functional Emacs se
 ;;; go read https://github.com/carsonhenrich/emacs-config/blob/main/README.org
 ;;; Code:
 
-(setup (:package gcmh)) ;; NOTE: Needed by early-init.el
-(setup (:package el-patch))
+(setup (:package gcmh)) ;; Needed by early-init.el
+(setup (:package el-patch)) ;; Needed by setup
+(setup (:package auto-minor-mode)) ;; Needed by setup
 #+end_src
 
 ** User Information
@@ -492,6 +493,60 @@ Otherwise, use the value of said variable as argument to a funcall."
 
 ;; Follows the binding of `org-tree-to-indirect-buffer'
 (bind-keys ("C-c C-x b" . indirect-region))
+
+(setup (:nixpkgs "fetch-url")
+  (defun ch/fetch-url (&optional url delay show-browser)
+	"Using fetch-url, fetch and store the url and title for a link at point.
+
+If no link at point will prompt the user for a link.
+
+Primarily used in situations where I captured a link which didn't
+correctly name itself. If non-null URL will be used instead of prompting
+or looking for a link at point. DELAY is the delay for the browser to run
+before querying the title and url. If SHOW-BROWSER is non-nil the
+browser will be shown during fetching."
+	(interactive "P")
+	(require 'link-hint)
+	(let* ((url (or url
+					(plist-get (link-hint--get-link-at-point) :args)
+					(read-string "URL to fetch: "))
+				)
+		   (fetch-url (executable-find "fetch-url"))
+		   (buf "*FETCH-URL-OUTPUT-BUFFER*")
+		   )
+	  (cond
+	   ((not url)
+		(warn "ch/fetch-url: No link provided")
+		nil)
+	   ((not fetch-url)
+		(warn "ch/fetch-url: Could not find fetch-url, is it on your PATH?")
+		nil)
+	   (t
+		(shell-command
+		 (c-concat-separated (remq nil (flatten-list
+										`(,fetch-url
+										  ,(when delay "--delay" delay)
+										  ,(when show-browser "--show-browser")
+										  "--json"
+										  ,url
+										  )))
+							 " ")
+		 buf)
+		(let* ((data   (with-current-buffer buf (beginning-of-buffer) (json-parse-buffer)))
+			   (desc (ht-get data "title"))
+			   (link (ht-get data "final_url"))
+			   )
+		  (org-link--add-to-stored-links link desc)
+		  
+		  )
+		)
+	   )
+	  )
+	)
+  (:require embark embark-org)
+  (bind-key "f" #'ch/fetch-url 'embark-url-map)
+  (bind-key "f" #'ch/fetch-url 'embark-org-link-map)
+  )
 #+end_src
 
 *** CSV utilities
@@ -3017,7 +3072,9 @@ server) but that will make offline search possible.
 #+begin_src emacs-lisp
 (setup (:package verb)
   (:load-after org-mode)
-  (bind-keys :map org-mode-map ("C-c C-r" . verb-command-map))
+  (:minor-match-file "*.verb.org")
+  (bind-key "C-c C-r" verb-command-map org-mode-map)
+  (:org-babel-lang verb "verb" "api")
   )
 #+end_src
 
@@ -3025,16 +3082,20 @@ server) but that will make offline search possible.
 #+begin_src emacs-lisp
 (setup (:package git-gutter)
   (global-git-gutter-mode 1)
-  (bind-keys
-   :map ch/code-prefix-map
-   :repeat-map git-gutter-repeat-map
-   ("n"   . git-gutter:next-hunk)
-   ("p"   . git-gutter:previous-hunk)
-   ("="   . git-gutter:popup-hunk)
-   ("s"   . git-gutter:stage-hunk)
-   ("v"   . git-gutter:revert-hunk)
-   ("SPC" . git-gutter:mark-hunk)
-   )
+  (defhydra git-gutter-hydra (:hint nil)
+	"Git Gutter: "
+	("n"  git-gutter:next-hunk "Next" :column "Navigation")
+	("p"  git-gutter:previous-hunk "Previous")
+	("e"  git-gutter:end-of-hunk "Jump to End of Hunk")
+	("="  git-gutter:popup-hunk "Popup")
+	("s"  git-gutter:stage-hunk "Stage" :column "Edit")
+	("v"  git-gutter:revert-hunk "Revert")
+	("h"  git-gutter:mark-hunk "Mark")
+	("." git-gutter:set-start-revision "Set Base Revision to Diff Against" :column "Misc")
+	("%"  git-gutter:statistic "Show Stats")
+	("q"  nil "quit" :exit t)
+	)
+  (bind-key "=" #'git-gutter-hydra/body 'ch/code-prefix-map)
   )
 #+end_src
 
