@@ -32,6 +32,12 @@
       repo = "anzu";
       type = "github";
     };
+    auto-minor-mode = {
+      flake = false;
+      owner = "joewreschnig";
+      repo = "auto-minor-mode";
+      type = "github";
+    };
     avy = {
       flake = false;
       owner = "abo-abo";

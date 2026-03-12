@@ -81,6 +81,22 @@
         "type": "github"
       }
     },
+    "auto-minor-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1571777456,
+        "narHash": "sha256-CisO+Y1FoSvi6I/q6xq4t5pFn7hgDvWvNVleYcRK+Mk=",
+        "owner": "joewreschnig",
+        "repo": "auto-minor-mode",
+        "rev": "17cfa1b54800fdef2975c0c0531dad34846a5065",
+        "type": "github"
+      },
+      "original": {
+        "owner": "joewreschnig",
+        "repo": "auto-minor-mode",
+        "type": "github"
+      }
+    },
     "avy": {
       "flake": false,
       "locked": {
@@ -2282,6 +2298,7 @@
         "aidermacs": "aidermacs",
         "aio": "aio",
         "anzu": "anzu",
+        "auto-minor-mode": "auto-minor-mode",
         "avy": "avy",
         "browser-hist": "browser-hist",
         "calibredb": "calibredb",
