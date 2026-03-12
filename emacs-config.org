@@ -1930,27 +1930,27 @@ Simple theme configuration that works in both GUI and terminal, listen
 I'm a catppuccin girly til the day I die.
 
 #+begin_src emacs-lisp
-  ;; Basic theme configuration
-  (defun ch/catppuccin-flavor-cycle ()
-    "Cycle through the flavors of catppuccin."
-    (interactive)
-    (setopt catppuccin-flavor
-            (car (nth (mod ( + 1 (-find-index #'(lambda (x) (equal (car x) catppuccin-flavor)) catppuccin-flavor-alist))
-                           (length catppuccin-flavor-alist))
-                      catppuccin-flavor-alist)
-                 ))
-    (catppuccin-reload))
+;; Basic theme configuration
+(defun ch/catppuccin-flavor-cycle ()
+  "Cycle through the flavors of catppuccin."
+  (interactive)
+  (setopt catppuccin-flavor
+          (car (nth (mod ( + 1 (-find-index #'(lambda (x) (equal (car x) catppuccin-flavor)) catppuccin-flavor-alist))
+                         (length catppuccin-flavor-alist))
+                    catppuccin-flavor-alist)
+               ))
+  (catppuccin-reload))
 
-  (setup (:require dank-emacs)
-    (load-theme 'dank-emacs :no-confirm))
+(setup (:require dank-emacs)
+  (load-theme 'dank-emacs :no-confirm))
 
-  (setup (:package catppuccin-theme)
-    (:only-if (not (and (featurep 'dank-emacs-theme) (load-theme 'dank-emacs :no-confirm)))
-  			  (add-hook 'after-init-hook (lambda () (load-theme 'catppuccin :no-confirm)))
-  			  (add-hook 'server-after-make-frame-hook #'catppuccin-reload)
-  			  (setopt catppuccin-flavor 'mocha)
-  			  (bind-keys :map ch/settings-prefix-map ("c" . ch/catppuccin-flavor-cycle))
-  			  ))
+(setup (:package catppuccin-theme)
+  (:only-if (not (and (featurep 'dank-emacs-theme) (load-theme 'dank-emacs :no-confirm)))
+  			(add-hook 'after-init-hook (lambda () (load-theme 'catppuccin :no-confirm)))
+  			(add-hook 'server-after-make-frame-hook #'catppuccin-reload)
+  			(setopt catppuccin-flavor 'mocha)
+  			(bind-keys :map ch/settings-prefix-map ("c" . ch/catppuccin-flavor-cycle))
+  			))
 #+end_src
 
 *** In-Buffer Interface
@@ -3924,12 +3924,12 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
         '((:name "Inbox"
                  :category "inbox"
 				 :order 3)
-		  (:name "Habits"
-                 :habit t)
-          (:name "Today"
+		  (:name "Today"
                  :time-grid t
                  :tag "calendar"
                  )
+          (:name "Habits"
+                 :habit t)
           (:discard (:todo "DONE" :todo "KILL"))
           (:name "Important"
                  :priority "A"
@@ -4996,7 +4996,7 @@ fun main() {
 			 ("C-c C-r r" . pdf-view-roll-minor-mode))
   (:with-mode pdf-view-mode
     (:match-file "*.pdf'")
-	  )
+	)
   )
 #+end_src
 *** DocView Mode :@docs:
@@ -5350,7 +5350,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
             (:from-or-to . 20)
             (:short-maildir . 20)
             (:subject))
-		    ;; 120 <= 1 + 9 + 10 + 20 + 20 + 30 + x <= 30
+		  ;; 120 <= 1 + 9 + 10 + 20 + 20 + 30 + x <= 30
           mu4e-headers-actions (append '(("view in browser" . mu4e-action-view-in-browser)
                                          ("save attachment" . mu4e-view-save-attachments))
                                        mu4e-headers-actions 
@@ -5731,50 +5731,50 @@ it does not already exist."
 ** TODO Financial Tracking - [[https://hledger.org/][Hledger]] :@finances:
 #+begin_src emacs-lisp
 (with-eval-after-load 'hledger-mode
- (defface hledger-warning-face
-  '((((background dark))
-     :background "Red" :foreground "White")
-    (((background light))
-     :background "Red" :foreground "White")
-    (t :inverse-video t))
-  "Face for warning"
-  :group 'hledger)
-(defvar hledger-whitespace-amount-regex
-  (format "\\s-*%s"
-          (format "\\<%s\\s-*[-]?[0-9]+\\(\\.[0-9]+\\)?\\>"
-                  (regexp-quote hledger-currency-string)))
-  "Regular expression for whitespace followed by amount."
-  )
-(defun hledger-next-entry ()
-  "Move to next entry and pulse."
-  (interactive)
-  (hledger-next-or-new-entry)
-  (hledger-pulse-momentary-current-entry))
+  (defface hledger-warning-face
+	'((((background dark))
+       :background "Red" :foreground "White")
+      (((background light))
+       :background "Red" :foreground "White")
+      (t :inverse-video t))
+	"Face for warning"
+	:group 'hledger)
+  (defvar hledger-whitespace-amount-regex
+	(format "\\s-*%s"
+			(format "\\<%s\\s-*[-]?[0-9]+\\(\\.[0-9]+\\)?\\>"
+					(regexp-quote hledger-currency-string)))
+	"Regular expression for whitespace followed by amount."
+	)
+  (defun hledger-next-entry ()
+	"Move to next entry and pulse."
+	(interactive)
+	(hledger-next-or-new-entry)
+	(hledger-pulse-momentary-current-entry))
 
-(defun hledger-prev-entry ()
-  "Move to last entry and pulse."
-  (interactive)
-  (hledger-backward-entry)
-  (hledger-pulse-momentary-current-entry))
+  (defun hledger-prev-entry ()
+	"Move to last entry and pulse."
+	(interactive)
+	(hledger-backward-entry)
+	(hledger-pulse-momentary-current-entry))
 
-(defun hledger-popup-balance-at-point ( &rest args )
-  "Create docstring of account at point, use in `eldoc-documentation-fuctions'.
+  (defun hledger-popup-balance-at-point ( &rest args )
+	"Create docstring of account at point, use in `eldoc-documentation-fuctions'.
 
 Does not use the arguments ARGS."
-  (interactive)
-  (if-let ((account (thing-at-point 'hledger-account)))
-      (hledger-shell-command-to-string
-       (format " balance -N %s " account))
-    ))
+	(interactive)
+	(if-let ((account (thing-at-point 'hledger-account)))
+		(hledger-shell-command-to-string
+		 (format " balance -N %s " account))
+      ))
 
-(defun hledger-insert-currency-string-postfix ()
-  "Insert the amount for a transaction in hledger."
-  (beginning-of-line)
-  (re-search-forward hledger-whitespace-account-regex)
-  (insert (concat "   " hledger-currency-string))
-  (re-search-backward (concat " " hledger-currency-string))
+  (defun hledger-insert-currency-string-postfix ()
+	"Insert the amount for a transaction in hledger."
+	(beginning-of-line)
+	(re-search-forward hledger-whitespace-account-regex)
+	(insert (concat "   " hledger-currency-string))
+	(re-search-backward (concat " " hledger-currency-string))
+	)
   )
-)
 (setup (:package hledger-mode)
   (:nixpkgs hledger)
   (:hook hl-todo-mode)
@@ -5800,22 +5800,22 @@ Does not use the arguments ARGS."
     (fset 'hledger-insert-rupee
           #'hledger-insert-currency-string-postfix)
     (setopt hledger-jfile (expand-file-name (concat (getenv "XDG_FINANCE_DIR") "/all.journal"))
-          ;; TODO hledger-email-secrets-file (expand-file-name "secrets.el" emacs-assets-directory)
-          hledger-show-expanded-report nil
-          hledger-currency-string "USD"
-          hledger-birth-year "2003"
-          hledger-show-expanded-report t
-          hledger-must-update-accounts t
-          hledger-daily-report-accounts  "expenses"
-          hledger-top-expense-account    "expenses"
-          hledger-top-income-account     "income"
-          hledger-top-asset-account      "assets"
-          hledger-ratios-debt-accounts   "liabilities"
-          hledger-ratios-assets-accounts "assets"
-          hledger-ratios-income-accounts "income"
-          hledger-ratios-liquid-asset-accounts  "assets:banks assets:cash"
-          hledger-ratios-essential-expense-accounts "expenses:home expenses:auto expenses:personal:health"
-          ))
+			;; TODO hledger-email-secrets-file (expand-file-name "secrets.el" emacs-assets-directory)
+			hledger-show-expanded-report nil
+			hledger-currency-string "USD"
+			hledger-birth-year "2003"
+			hledger-show-expanded-report t
+			hledger-must-update-accounts t
+			hledger-daily-report-accounts  "expenses"
+			hledger-top-expense-account    "expenses"
+			hledger-top-income-account     "income"
+			hledger-top-asset-account      "assets"
+			hledger-ratios-debt-accounts   "liabilities"
+			hledger-ratios-assets-accounts "assets"
+			hledger-ratios-income-accounts "income"
+			hledger-ratios-liquid-asset-accounts  "assets:banks assets:cash"
+			hledger-ratios-essential-expense-accounts "expenses:home expenses:auto expenses:personal:health"
+			))
   (:hook (lambda ()
            (make-local-variable 'completion-at-point-functions)
            (add-to-list 'completion-at-point-functions 'hledger-completion-at-point)))
@@ -5845,7 +5845,7 @@ Does not use the arguments ARGS."
 Allows events that are synced to khal on the device to be imported into org
 mode, edited from emacs, and capture of new events.
 
- #+begin_src emacs-lisp
+#+begin_src emacs-lisp
 (setup (:package khalel)
   (:require org)
   (:autoload khalel-run-vdirsyncer khalel-mode khalel--make-temp-file)
