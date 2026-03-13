@@ -150,9 +150,10 @@ Setup.el provides a cleaner alternative to use-package with better modularity.
 ;; Custom setup macros for better configuration management
 (defmacro defsetup (name signature &rest body)
   "Shorthand for `setup-define'.
-NAME is the name of the local macro.  SIGNATURE is used as the
-argument list for FN.  Any following keywords are passed
-as OPTS to `setup-define'."
+
+NAME is the name of the local macro.  SIGNATURE is used as the argument
+list for FN.  Any following keywords in BODY are passed as OPTS to
+`setup-define'."
   (declare (debug defun))
   (let (opts)
     (while (keywordp (car body))
@@ -3765,11 +3766,12 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
    ("V" . org-revert-all-org-buffers)
    ("C-c M-w" . org-agenda-refile-copy))
 
+  (:local-set writeroom-width 120)
   (add-hook 'org-agenda-mode-hook #'+org-habit-resize-graph-h)
   (add-hook 'org-agenda-mode-hook #'writeroom-mode)
+  (add-hook 'org-agenda-mode-hook #'toggle-truncate-lines)
   (add-hook 'org-agenda-mode-hook #'mixed-pitch-mode)
-  (add-hook 'org-agenda-mode-hook #'org-agenda-follow-mode)
-
+  
   (setopt
    org-agenda-bulk-custom-functions
    (append org-agenda-bulk-custom-functions
