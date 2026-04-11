@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+{ inputs, lib, ... }:
+{
+  flake-file.inputs = {
+    git-hooks-nix.url = lib.mkDefault "github:cachix/git-hooks.nix";
+    git-hooks-nix.inputs.nixpkgs.follows = lib.mkDefault "nixpkgs";
+  };
+
+  imports = [
+    inputs.git-hooks-nix.flakeModule
+  ];
+
+  perSystem =
+    { config
+    , pkgs
+    , ...
+    }:
+    let
+      cfg = config.pre-commit;
+    in
+    {
+      devenv.shells.default = {
+        enterShell = cfg.installationScript;
+        packages = cfg.settings.enabledPackages ++ [
+          cfg.settings.package
+          cfg.settings.gitPackage
+        ];
+      };
+
+      formatter = with cfg.settings; pkgs.writeShellScriptBin "pre-commit-run" ''
+        ${pkgs.lib.getExe package} run --all-files --config ${configFile}
+      '';
+
+      pre-commit = {
+        check.enable = true;
+        settings = {
+          package = pkgs.prek;
+          addGcRoot = true;
+          excludes = [
+            "LICENSES/.*"
+            "secrets/.*"
+            "flake.lock"
+            "flake.nix"
+            ".envrc"
+            ".direnv/.*"
+            ".gitignore"
+          ];
+          # See https://pre-commit.com/#confining-hooks-to-run-at-certain-stages
+          default_stages = [ "pre-commit" ];
+          hooks = {
+            ripsecrets.enable = true;
+            trim-trailing-whitespace.enable = true;
+            keep-sorted.enable = true;
+
+            conform = {
+              enable = true;
+              stages = [ "pre-push" ];
+            };
+
+            reuse = {
+              enable = true;
+              stages = [ "pre-push" ];
+            };
+
+            # TODO: Would really love to setup hunspell with a project local
+            # personal dictionary and integrate that with emacs (dir-locals) so
+            # that I can just use my typical tooling for interacting with hunspell
+            # hunspell = { enable = true; types = [ "text" ]; };
+          };
+        };
+      };
+    };
+}

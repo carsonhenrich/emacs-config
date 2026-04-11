@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+{ inputs, lib, ... }:
+{
+  flake-file.inputs = {
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs-lib";
+    };
+    systems.url = lib.mkDefault "github:nix-systems/default";
+    dmerge = {
+      url = lib.mkDefault "github:divnix/dmerge";
+      inputs.nixlib.follows = "nixpkgs-lib";
+    };
+  };
+  debug = true;
+  systems = import inputs.systems;
+}

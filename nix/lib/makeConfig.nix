@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-{ inputs, Readme, lib, getEmacsFromPkgs }:
+{ inputs, Readme, lib, ... }:
 let
   ob = inputs.org-babel.lib;
   earlySelector = ob.selectHeadlines (ob.tag "early");
@@ -20,7 +20,7 @@ in
     , features ? [ ]
     , prependToInitFile ? null
     , nativeCompileAheadDefault ? true
-    , emacsPackage ? getEmacsFromPkgs pkgs
+    , emacsPackage ? pkgs.emacs
     , initFile ? (pkgs.writeText "init.el" (filterReadme [
         archiveFilter
         earlyFilter

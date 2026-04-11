@@ -1,1 +1,7 @@
-emacs-config.org
+#+title: Carson's Emacs Configuration
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: English
+#+setupfile: docs/internal/links.org
+
+This is my Emacs configuration provided
+* 
