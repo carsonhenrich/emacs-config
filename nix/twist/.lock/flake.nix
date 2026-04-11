@@ -973,7 +973,7 @@
     };
     whisper = {
       flake = false;
-      owner = "emacselements";
+      owner = "emacsattic";
       repo = "whisper";
       type = "github";
     };

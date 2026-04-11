@@ -21,10 +21,10 @@
     "elpa-mirrors": {
       "flake": false,
       "locked": {
-        "lastModified": 1772957684,
-        "narHash": "sha256-Yl8yBoCHTjwEXpf85PvIOnl3QuttuCNnrmFon5wzVcc=",
+        "lastModified": 1775868597,
+        "narHash": "sha256-Q+o+Fdj2qsCSIOQCreZkTqKjHC/PgJnro0kxP1twSAU=",
         "ref": "master",
-        "rev": "9347ddd6908699edd90ad55b0589a6d5766ab05e",
+        "rev": "394b754175f6cea285f8e55d2898fa9cc66b1b98",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/d12frosted/elpa-mirror"
@@ -39,11 +39,11 @@
     "emacs": {
       "flake": false,
       "locked": {
-        "lastModified": 1772901984,
-        "narHash": "sha256-jXbLAAlJ5BcChjnJqHClPWdcVen0n2q23NU17GMk34k=",
+        "lastModified": 1775846319,
+        "narHash": "sha256-5qSJuIFjQEcPaXz9YBmV/kx+SuW83KOUEOkAm4VrvcE=",
         "owner": "emacs-mirror",
         "repo": "emacs",
-        "rev": "ba34e44cf3ce438629be020ca60774d1d9b8569a",
+        "rev": "52e484742d9d95dd488f15dbe35962d342712137",
         "type": "github"
       },
       "original": {
@@ -60,11 +60,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1772938270,
-        "narHash": "sha256-EGGrJl8GkQianhniX6dvC8VJgtzJuZz7MBQCaU4fqd0=",
+        "lastModified": 1775842753,
+        "narHash": "sha256-e0X/m2pzCg0w+faMo5OUjX9fq20f17B7xaIVElaXDz0=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "286f28782f03dcfbd6713fce333785e9f8c754e4",
+        "rev": "dcd018dbd7b1cf0addf581f3aae39f3ca32d2a23",
         "type": "github"
       },
       "original": {
@@ -76,11 +76,11 @@
     "epkgs": {
       "flake": false,
       "locked": {
-        "lastModified": 1772919643,
-        "narHash": "sha256-d+8RX5QPzcQIK+zAJ1eJqLb8lXskKRylSp/Y697SRXM=",
+        "lastModified": 1775467206,
+        "narHash": "sha256-tgSGvQ9/ta2+3yqe4SubVS6tp9W5dvNferQQdIVfXi0=",
         "owner": "emacsmirror",
         "repo": "epkgs",
-        "rev": "32758a6bdb73de41912a77e0b252b220533785a2",
+        "rev": "b23e3bee5b60ded41d4d6de2d01976ce4f29c78a",
         "type": "github"
       },
       "original": {
@@ -115,11 +115,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1772408722,
-        "narHash": "sha256-rHuJtdcOjK7rAHpHphUb1iCvgkU3GpfvicLMwwnfMT0=",
+        "lastModified": 1775087534,
+        "narHash": "sha256-91qqW8lhL7TLwgQWijoGBbiD4t7/q75KTi8NxjVmSmA=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "f20dc5d9b8027381c474144ecabc9034d6a839a3",
+        "rev": "3107b77cd68437b9a76194f0f7f9c55f2329ca5b",
         "type": "github"
       },
       "original": {
@@ -165,11 +165,11 @@
     "gnu-elpa": {
       "flake": false,
       "locked": {
-        "lastModified": 1772744248,
-        "narHash": "sha256-vOn0SkaqUyNDtNIhzaG7/3mV5oPCqkKxTRUs1hlL7NM=",
+        "lastModified": 1775839863,
+        "narHash": "sha256-7JaxHHZNL9x8wTiyaxFvrhnYP2WUwZYOTkg7X/WaG3Y=",
         "owner": "elpa-mirrors",
         "repo": "elpa",
-        "rev": "ac5afbeec70818a578c18863f30f1bfe0c2afa14",
+        "rev": "509fc27b85a8c507fcd5cea28ecef4f4fb89c144",
         "type": "github"
       },
       "original": {
@@ -206,11 +206,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1772845525,
-        "narHash": "sha256-Dp5Ir2u4jJDGCgeMRviHvEQDe+U37hMxp6RSNOoMMPc=",
+        "lastModified": 1775781825,
+        "narHash": "sha256-L5yKTpR+alrZU2XYYvIxCeCP4LBHU5jhwSj7H1VAavg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "27b93804fbef1544cb07718d3f0a451f4c4cd6c0",
+        "rev": "e35c39fca04fee829cecdf839a50eb9b54d8a701",
         "type": "github"
       },
       "original": {
@@ -222,11 +222,11 @@
     "melpa": {
       "flake": false,
       "locked": {
-        "lastModified": 1772909165,
-        "narHash": "sha256-sQ79hXd1Yk0JgFEfrlPRLzG0EBkHJ/YLt4xhmfa1UG4=",
+        "lastModified": 1775423834,
+        "narHash": "sha256-hDEGtIWieTDIQR2ZVUDeCwnNldg5sH54utQXlgozTs4=",
         "owner": "melpa",
         "repo": "melpa",
-        "rev": "a96f1cc5186be38146b93d2cc25cda06fe05a3da",
+        "rev": "f092656c1fc300c4d69c762a1e6c72dd3eb657d9",
         "type": "github"
       },
       "original": {
@@ -253,27 +253,27 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1767313136,
-        "narHash": "sha256-16KkgfdYqjaeRGBaYsNrhPRRENs0qzkQVUooNHtoy2w=",
+        "lastModified": 1775595990,
+        "narHash": "sha256-OEf7YqhF9IjJFYZJyuhAypgU+VsRB5lD4DuiMws5Ltc=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "ac62194c3917d5f474c1a844b6fd6da2db95077d",
+        "rev": "4e92bbcdb030f3b4782be4751dc08e6b6cb6ccf2",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-25.05",
+        "ref": "nixos-25.11",
         "repo": "nixpkgs",
         "type": "github"
       }
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1772736753,
-        "narHash": "sha256-au/m3+EuBLoSzWUCb64a/MZq6QUtOV8oC0D9tY2scPQ=",
+        "lastModified": 1775793324,
+        "narHash": "sha256-omax7atcZbol+6HJ2RLpP+ZCFcPa5bZ65Hn71RufeWQ=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "917fec990948658ef1ccd07cef2a1ef060786846",
+        "rev": "9d29d5f667d7467f98efc31881e824fa586c927e",
         "type": "github"
       },
       "original": {
@@ -286,11 +286,11 @@
     "nongnu-elpa": {
       "flake": false,
       "locked": {
-        "lastModified": 1772652600,
-        "narHash": "sha256-A8ifJnuY7ss/ZOPH/to9lo/6tssy4pkZn5n44TFoR7Y=",
+        "lastModified": 1775140556,
+        "narHash": "sha256-z6dxooNYIieHdDUVlepmjQWbxt2PzZMGRloh6hB9NNo=",
         "owner": "elpa-mirrors",
         "repo": "nongnu",
-        "rev": "13389da09a33798a59e52afd11e10908eab66331",
+        "rev": "9589680ec7cf0ac153aa0a0c7f9feae602826ad6",
         "type": "github"
       },
       "original": {
@@ -368,11 +368,11 @@
         "elisp-helpers": "elisp-helpers"
       },
       "locked": {
-        "lastModified": 1767245636,
-        "narHash": "sha256-JIHRt5IOrQTYvb2FCXAs3iu2rDW+dY8XQpfePJgNK9Y=",
+        "lastModified": 1773918055,
+        "narHash": "sha256-sOduLeCJGmxe1AkCSaPoPccSeP5q2kKASPdQBd26g9w=",
         "owner": "emacs-twist",
         "repo": "twist.nix",
-        "rev": "975398b1abfb970b07c01dc6035fd2554370ef45",
+        "rev": "a53210dab4eb40d56be7b6218f5a4f8b93eff214",
         "type": "github"
       },
       "original": {
