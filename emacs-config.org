@@ -4541,7 +4541,7 @@ echo "Hello world"
 **** Python
 #+begin_src emacs-lisp
 (setup python-mode
-  (:nixpkgs "python312Packages.python-lsp-server" "python312Packages.debugpy")
+  (:nixpkgs "pyright" "python312Packages.debugpy")
   (:match-file "*.py")
   (:mode-repl run-python)
   (:org-babel-lang python "py" "python")
