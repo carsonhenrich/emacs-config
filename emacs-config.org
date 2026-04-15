@@ -4687,17 +4687,10 @@ putStrLn "Hello, World!"
 **** Nix
 #+begin_src emacs-lisp
 (setup (:package nix-mode)
-  (:nixpkgs "nil" "nixpkgs-fmt")
+  ;; See [[https://nix-community.github.io/nixd/md_nixd_2docs_2configuration.html#autotoc_md15][nixd: Configuration]] for configuring nixd 
+  (:nixpkgs "nixd" "nixpkgs-fmt")
   (:match-file "*.nix")
-  (:eglot-server "nixd"
-                 :initializationOptions
-                 (:formatting (:command ["nixpkgs-fmt"]))
-                 (:options
-                  (:nixos (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.numidium.options"))
-                  (:home-manager (:expr "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.numidium.options.home-manager.users.type.getSubOptions []"))
-                  )
-                 ;;(:diagnostic (:suppress ["sema-extra-with"]))
-                 )
+  (:eglot-server "nixd")
   (:mode-repl nix-repl)
   (:org-babel-lang nix "nix")
   )
