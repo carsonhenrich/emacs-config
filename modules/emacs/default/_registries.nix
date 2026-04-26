@@ -29,7 +29,7 @@ in
   {
     name = "local";
     type = "melpa";
-    path = ./recipes;
+    path = ./_recipes;
   }
   # {
   #   name = "melpa-mirror";

@@ -538,7 +538,7 @@ browser will be shown during fetching."
 			   (link (ht-get data "final_url"))
 			   )
 		  (org-link--add-to-stored-links link desc)
-		  
+
 		  )
 		)
 	   )
@@ -1980,7 +1980,7 @@ Packages and settings that improve my experience viewing and editing buffers.
 (setup (:package writeroom-mode
                  visual-fill-column)
   (add-hook 'writeroom-mode-hook #'writeroom-toggle-mode-line)
-  
+
   (:when-loaded
     (bind-keys
      :map writeroom-mode-map
@@ -1991,7 +1991,7 @@ Packages and settings that improve my experience viewing and editing buffers.
      ("C-M-+" . writeroom-increase-width)
      ("C-M-0" . writeroom-adjust-width)
      ))
-  
+
   (bind-keys
    :map ch/settings-prefix-map
    ("z" . writeroom-mode)
@@ -2228,9 +2228,9 @@ Popup Emacs windows
 		  :geometry window-geometry)
 		 )
 	   )
-	 
+
 	 (add-to-list 'emacs-everywhere-markdown-apps "Equibop")
-	 
+
 	 (setq emacs-everywhere-system-configs
 		   (append emacs-everywhere-system-configs
 				   '(((wayland . niri)
@@ -2243,7 +2243,7 @@ Popup Emacs windows
 					 )
 				   )
 		   )
-	 
+
 	 )
    )
   )
@@ -3771,7 +3771,7 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
   (add-hook 'org-agenda-mode-hook #'writeroom-mode)
   (add-hook 'org-agenda-mode-hook #'toggle-truncate-lines)
   (add-hook 'org-agenda-mode-hook #'mixed-pitch-mode)
-  
+
   (setopt
    org-agenda-bulk-custom-functions
    (append org-agenda-bulk-custom-functions
@@ -5338,7 +5338,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
           mu4e-modeline-new-items '("N:" . " ")
           mu4e-modeline-unread-items '("U:" . " ")
           mu4e-headers-fields
-          '((:account-stripe . 1) 
+          '((:account-stripe . 1)
             (:human-date . 10)
             (:flags . 9) ; 4 Icons flags + 1
             (:labels . 30)
@@ -5348,7 +5348,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
 		  ;; 120 <= 1 + 9 + 10 + 20 + 20 + 30 + x <= 30
           mu4e-headers-actions (append '(("view in browser" . mu4e-action-view-in-browser)
                                          ("save attachment" . mu4e-view-save-attachments))
-                                       mu4e-headers-actions 
+                                       mu4e-headers-actions
                                        )
           mu4e-view-actions mu4e-headers-actions
           )
@@ -5651,7 +5651,7 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
   (defun obar/org-msg-confirm-send ()
 	(interactive)
 	(when (yes-or-no-p "Do you want to send this message? ")
-	  (org-ctrl-c-ctrl-c))) 
+	  (org-ctrl-c-ctrl-c)))
   ;; Jump past org preamble in reply
   (defun obar/org-msg-if-reply-goto-body (&rest _args)
 	(when (org-msg-message-fetch-field "subject")
@@ -5681,7 +5681,7 @@ Source: [[https://emacs.stackexchange.com/questions/63932/how-to-open-eml-files-
 
 #+begin_src emacs-lisp
 (defun view-eml-as-gnus-group (file)
-  "Open Gnus and create a Gnus group from EML FILE if 
+  "Open Gnus and create a Gnus group from EML FILE if
 it does not already exist."
   (let* ((file-name (file-name-nondirectory file))
          (group-name (car (cl-member file-name gnus-group-list :test 'string-suffix-p))))
@@ -6106,7 +6106,7 @@ repository]] for more information.
      :map aidermacs-comint-mode-map
      ("C-c RET" . aidermacs-transient-menu)
      ))
-  
+
   (setopt aidermacs-backend 'comint
           ;; Some OpenRouter Models don't report context windows and things
           aidermacs-extra-args '("--no-show-model-warnings")

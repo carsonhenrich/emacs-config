@@ -6,10 +6,19 @@
 
 { lib, inputs, ... }:
 let
-  lib-makeConfig = import ./nix/lib/makeConfig.nix { inherit inputs lib getEmacsFromPkgs; Readme = ./emacs-config.org; };
-  inherit (lib-makeConfig) makeConfig filterReadme archiveFilter earlyFilter earlySelector featureFilter;
+  lib-makeConfig = import ./nix/lib/makeConfig.nix {
+    inherit inputs lib getEmacsFromPkgs;
+    Readme = ./emacs-config.org;
+  };
+  inherit (lib-makeConfig)
+    makeConfig
+    filterReadme
+    archiveFilter
+    earlyFilter
+    earlySelector
+    featureFilter
+    ;
   getEmacsFromPkgs = pkgs: pkgs.emacs-pgtk;
-
   overlays = with inputs; [
     emacs-overlay.overlays.default
     org-babel.overlays.default
@@ -43,6 +52,7 @@ let
         };
     })
   ];
+
 in
 {
   flake = {
@@ -59,13 +69,21 @@ in
     };
   };
 
-  perSystem = { lib, system, config, ... }:
+  perSystem =
+    {
+      lib,
+      system,
+      config,
+      ...
+    }:
     let
       pkgs = import inputs.nixpkgs {
         inherit system overlays;
-        config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-          "copilot-language-server"
-        ];
+        config.allowUnfreePredicate =
+          pkg:
+          builtins.elem (lib.getName pkg) [
+            "copilot-language-server"
+          ];
       };
     in
     {
@@ -107,7 +125,6 @@ in
             earlyFilter
           ]);
         };
-
 
         emacs-temp-base = pkgs.callPackage ./nix/lib/tmpInitDirWrapper.nix { } {
           emacs-env = emacs-env-base;

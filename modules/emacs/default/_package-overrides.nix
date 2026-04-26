@@ -125,7 +125,7 @@ in
   });
 
 
-  # === === === Requires Mu4e === === === 
+  # === === === Requires Mu4e === === ===
   mu4e-query-fragments = prev.mu4e-query-fragments.overrideAttrs (o: {
     buildInputs = o.buildInputs ++ (with final; [ mu4e ]);
   });
