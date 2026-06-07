@@ -1015,5 +1015,5 @@
       type = "github";
     };
   };
-  outputs = _: { };
+  outputs = { ... }: { };
 }
