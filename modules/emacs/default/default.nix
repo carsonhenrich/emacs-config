@@ -72,6 +72,7 @@ in
       (<den/unfree> [
         "copilot-language-server"
       ])
+      <features/makeApps>
       <features/runWithTempDir>
       <features/tree-sitter-grammars>
     ];
@@ -124,49 +125,6 @@ in
         ...
       }:
       {
-
-        #     #   initEl-base = pkgs.writeText "init.el" (filterReadme [
-        #     #     archiveFilter
-        #     #     earlyFilter
-        #     #     (featureFilter [ ])
-        #     #   ]);
-        #     #   initEl-all-features = pkgs.writeText "init.el" (filterReadme [
-        #     #     archiveFilter
-        #     #     earlyFilter
-        #     #   ]);
-
-        #     #   earlyInitEl-base = pkgs.writeText "early-init.el" (filterReadme [
-        #     #     archiveFilter
-        #     #     earlySelector
-        #     #     (featureFilter [ ])
-        #     #   ]);
-        #     #   earlyInitEl-all-features = pkgs.writeText "early-init.el" (filterReadme [
-        #     #     earlySelector
-        #     #     archiveFilter
-        #     #   ]);
-
-        #     #   emacs-env-base = makeConfig {
-        #     #     inherit pkgs;
-        #     #   };
-        #     #   emacs-env-all-features = makeConfig {
-        #     #     inherit pkgs;
-        #     #     initFile = pkgs.writeText "init.el" (filterReadme [
-        #     #       archiveFilter
-        #     #       earlyFilter
-        #     #     ]);
-        #     #   };
-
-        #     #   emacs-temp-base = pkgs.callPackage ./nix/lib/tmpInitDirWrapper.nix { } {
-        #     #     emacs-env = emacs-env-base;
-        #     #     earlyInitEl = earlyInitEl-base;
-        #     #   };
-        #     #   emacs-temp-all-features = pkgs.callPackage ./nix/lib/tmpInitDirWrapper.nix { } {
-        #     #     emacs-env = emacs-env-all-features;
-        #     #     earlyInitEl = earlyInitEl-all-features;
-        #     #   };
-        #     # };
-
-        #     apps = config.packages.emacs-env-all-features.makeApps { lockDirName = "./nix/twist/.lock"; };
         #     checks = {
         #       inherit (config.packages.emacs-env-all-features) depsCheck;
         #       # Check if the elisp packages (and not the nixpkgs dependencies) are successfully built.

@@ -33,7 +33,7 @@
           earlyInitFile = mergeFilesWithName "early-init.el" emacs.env.initFiles;
         in
         {
-          "${emacs.name}-withTempDir" =
+          "emacsConfig_${emacs.name}-withTempDir" =
 
             pkgs.writeShellScriptBin "-temp" ''
               set +u
