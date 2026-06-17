@@ -5,6 +5,7 @@
   __findFile,
   lib,
   inputs,
+  den,
   emacs,
   ...
 }:
@@ -60,14 +61,14 @@ in
   #     };
   #   };
 
-  den.emacs.${system}.default = {
+  den.emacsConfigurations.${system}.defaultConfig = {
     pkgs = import inputs.nixpkgs {
       inherit system overlays;
     };
-    aspect = emacs.default;
+    aspect = den.aspects.emacsConfig-default;
   };
 
-  emacs.default = {
+  den.aspects.emacsConfig-default = {
     includes = [
       (<den/unfree> [
         "copilot-language-server"

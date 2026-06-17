@@ -1,5 +1,11 @@
 {
-  flake-file.inputs = {
+  inputs,
+  den,
+  lib,
+  ...
+}:
+{
+  config.flake-file.inputs = {
     # TODO: Move this input
     fetch-url.url = "github:carsonhenrich/fetch-url";
     # TODO: Move this input

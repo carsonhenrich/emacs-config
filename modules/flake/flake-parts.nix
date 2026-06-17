@@ -5,6 +5,7 @@
 { inputs, lib, ... }:
 {
   flake-file.inputs = {
+    nixpkgs-lib.follows = "nixpkgs";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs-lib";

@@ -12,8 +12,8 @@
 
   # other inputs may be defined at a module using them.
   flake-file.inputs = {
-    flake-aspects.url = lib.mkDefault "github:vic/flake-aspects";
-    den.url = lib.mkDefault "github:vic/den";
+    flake-aspects.url = lib.mkDefault "github:denful/flake-aspects";
+    den.url = lib.mkDefault "github:denful/den";
     flake-file.url = lib.mkDefault "github:vic/flake-file";
   };
 
