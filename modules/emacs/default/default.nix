@@ -301,7 +301,7 @@ in
         archiveFilter = ob.excludeHeadlines (ob.tag "ARCHIVE");
         filterReadme =
           filters:
-          ob.tangleOrgBabel { processLines = lines: lib.pipe lines filters; } (builtins.readFile Readme);
+          ob.tangleOrgBabel { transformLines = lines: lib.pipe lines filters; } (builtins.readFile Readme);
       in
 
       {
