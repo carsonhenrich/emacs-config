@@ -6,7 +6,7 @@
   lib,
   inputs,
   den,
-  emacs,
+  emacsConfigs,
   ...
 }:
 let
@@ -61,14 +61,14 @@ in
   #     };
   #   };
 
-  den.emacsConfigurations.${system}.defaultConfig = {
+  den.emacsConfigurations.${system}.default = {
     pkgs = import inputs.nixpkgs {
       inherit system overlays;
     };
-    aspect = den.aspects.emacsConfig-default;
+    aspect = emacsConfigs.default;
   };
 
-  den.aspects.emacsConfig-default = {
+  emacsConfigs.default = {
     includes = [
       (<den/unfree> [
         "copilot-language-server"
@@ -78,7 +78,7 @@ in
       <features/tree-sitter-grammars>
     ];
 
-    emacs =
+    emacsTwist =
       { pkgs, ... }:
       let
         ob = inputs.org-babel.lib;

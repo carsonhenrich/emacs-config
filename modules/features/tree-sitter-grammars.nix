@@ -1,7 +1,7 @@
 { __findFile, lib, ... }:
 {
   features.tree-sitter-grammars = {
-    emacs =
+    emacsTwist =
       { pkgs, ... }:
       let
         treeSitterLoadPath = lib.pipe pkgs.tree-sitter-grammars [

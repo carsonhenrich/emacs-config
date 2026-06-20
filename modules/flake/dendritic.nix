@@ -21,7 +21,7 @@
   imports = [
     # keep-sorted start
     (inputs.den.namespace "ch" false) # Configuration that is truly not going to be useful unless you are me
-    (inputs.den.namespace "emacs" true) # Ready to use Emacs Configurations
+    (inputs.den.namespace "emacsConfigs" true) # Ready to use Emacs Configurations
     (inputs.den.namespace "features" true) # Reuseable elements of an Emacs Configuation
     inputs.den.flakeModules.dendritic
     inputs.flake-aspects.flakeModule

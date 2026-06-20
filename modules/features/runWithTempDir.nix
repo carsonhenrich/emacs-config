@@ -7,17 +7,16 @@
 }:
 {
   features.runWithTempDir =
-    { emacs, ... }: # TODO: Define the emacs ctx
+    { emacsConfig, ... }:
     {
-      packages = lib.optionalAttrs (emacs ? "env") (
+      packages = lib.optionalAttrs (emacsConfig ? "intoAttr") (
         {
           pkgs,
-          emacsConfig,
-          config,
           ...
         }:
         let
           # Make all init and early-init config into one file each
+          resolvedConfig = lib.getAttrFromPath emacsConfig.intoAttr self;
           mergeFilesWithName =
             filename: sources:
             pkgs.runCommandLocal filename { } ''
@@ -29,17 +28,17 @@
                   echo >> $out/${filename}
               done
             '';
-          initFile = mergeFilesWithName "init.el" emacs.env.initFiles;
-          earlyInitFile = mergeFilesWithName "early-init.el" emacs.env.initFiles;
+          initFile = mergeFilesWithName "init.el" resolvedConfig.initFiles;
+          earlyInitFile = mergeFilesWithName "early-init.el" resolvedConfig.initFiles;
         in
         {
-          "emacsConfig_${emacs.name}-withTempDir" =
+          "emacsConfig_${emacsConfig.name}-withTempDir" =
 
             pkgs.writeShellScriptBin "-temp" ''
               set +u
               set -x
 
-              initdir="$(mktemp --tmpdir -d emacs-config-${emacs.name}-XXX)"
+              initdir="$(mktemp --tmpdir -d emacs-config-${emacsConfig.name}-XXX)"
 
               cleanup() {
                 rm -rf "$initdir"
@@ -50,7 +49,7 @@
               ln -s ${initFile}/init.el "$initdir/init.el"
               ln -s ${earlyInitFile}/early-init.el "$initdir/early-init.el"
 
-              ${emacs.env}/bin/emacs --init-directory="$initdir" "$@"
+              ${resolvedConfig}/bin/emacs --init-directory="$initdir" "$@"
             '';
         }
       );

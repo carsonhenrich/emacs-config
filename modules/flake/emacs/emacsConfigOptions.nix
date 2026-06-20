@@ -203,22 +203,18 @@ in
     org-babel.url = "github:emacs-twist/org-babel";
   };
 
-  den.lib.twist = {
-    aspect = {
-      emacs =
-        { pkgs, ... }:
-        {
-          options = {
-            packageOverrides = mkOption {
-              type = with types; raw;
-              default = { };
-              description = "Overrides for the elispPackages attrset.";
-            };
-            environmentArgs = mkOption {
-              type = types.submodule (environmentArgsOptions pkgs);
-            };
-          };
+  den.aspects.emacsConfigOptions = {
+    emacsTwist = { pkgs, ... }: {
+      options = {
+        packageOverrides = mkOption {
+          type = with types; raw;
+          default = { };
+          description = "Overrides for the elispPackages attrset.";
         };
+        environmentArgs = mkOption {
+          type = types.submodule (environmentArgsOptions pkgs);
+        };
+      };
     };
   };
 }

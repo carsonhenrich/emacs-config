@@ -13,7 +13,12 @@
   ];
 
   perSystem =
-    { pkgs, config, self', ... }:
+    {
+      pkgs,
+      config,
+      self',
+      ...
+    }:
     {
       devenv.shells.default = {
         # DOCS: https://devenv.sh/basics/
@@ -25,7 +30,6 @@
           direnv
           devenv
         ];
-
         # DOCS: https://devenv.sh/scripts/
         scripts = {
           "project-nix-chk" = {
