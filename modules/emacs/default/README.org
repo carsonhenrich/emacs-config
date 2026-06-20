@@ -4677,7 +4677,7 @@ putStrLn "Hello, World!"
 **** Nix
 #+begin_src emacs-lisp
 (setup (:package nix-mode)
-  ;; See [[https://nix-community.github.io/nixd/md_nixd_2docs_2configuration.html#autotoc_md15][nixd: Configuration]] for configuring nixd 
+  ;; See [[https://nix-community.github.io/nixd/md_nixd_2docs_2configuration.html#autotoc_md15][nixd: Configuration]] for configuring nixd
   (:nixpkgs "nixd" "nixpkgs-fmt")
   (:match-file "*.nix")
   (:eglot-server "nixd")
@@ -6077,7 +6077,12 @@ repository]] for more information.
 #+begin_src emacs-lisp
 (setup (:package mcp-server-lib)
   (:load-after emacs)
-  (:when-loaded (mcp-server-lib-install)))
+  (:when-loaded
+	(require 'mcp-server-lib-commands)
+	(unless (file-exists-p (mcp-server-lib-installed-script-path))
+	  (mcp-server-lib-install))
+	)
+  )
 
 (setup (:package elisp-dev-mcp)
   (:load-after mcp-server-lib)
