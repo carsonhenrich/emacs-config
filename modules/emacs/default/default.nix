@@ -77,6 +77,7 @@ in
       <features/runWithTempDir>
       <features/tree-sitter-grammars>
       <features/registries>
+      <features/inputOverrides>
     ];
 
     packagesFromTarball = [
@@ -123,6 +124,34 @@ in
       rainbow-csv = "(rainbow-csv :fetcher github :repo \"emacs-vs/rainbow-csv\")";
     };
 
+    inputOverrides = { pkgs, ... }: {
+      emms = _: _: {
+        origin = {
+          # git.savannah.org is unstable
+          type = "github";
+          owner = "emacsmirror";
+          repo = "emms";
+          ref = "master";
+        };
+      };
+      org = _: _: {
+        origin = {
+          # git.savannah.org is unstable
+          type = "github";
+          owner = "elpa-mirrors";
+          repo = "org-mode";
+          ref = "bugfix";
+        };
+      };
+      mu4e = _: _: {
+        src = pkgs.mu.mu4e;
+      };
+
+      persist = _: prev: {
+        files = removeAttrs prev.files [ "persist.texi" ];
+      };
+    };
+
     emacsTwist =
       { pkgs, ... }:
       let
@@ -145,7 +174,6 @@ in
           initParser = inputs.twist.lib.parseSetup { inherit lib; } { };
           configurationRevision = with builtins; "${substring 0 7 (hashFile "sha256" Readme)}";
           lockDir = ./_lock;
-          inputOverrides = import ./_input-overrides.nix { inherit inputs pkgs; };
           initFiles = [
             (pkgs.writeText "init.el" (filterReadme [
               archiveFilter
