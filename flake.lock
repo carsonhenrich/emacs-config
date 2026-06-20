@@ -155,10 +155,10 @@
     "elpa-mirrors": {
       "flake": false,
       "locked": {
-        "lastModified": 1781887924,
-        "narHash": "sha256-MvAOr+E8AYbLi1OlVZv8itn5p913J55y4z97aG/KAtw=",
+        "lastModified": 1781916375,
+        "narHash": "sha256-0svSxym6RlZlaJTl9g8IooUmJ0JQ5cavVpRdsar8RY4=",
         "ref": "master",
-        "rev": "e1ba62dab6cd80b3d0b1f22fe15f3ad9d22a11bf",
+        "rev": "094257d91f30a9ae971c6471114e577ce4e05167",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/d12frosted/elpa-mirror"
@@ -194,11 +194,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1781873513,
-        "narHash": "sha256-bRbQMTN/wJkVGLX1yjVV0qoYgjHwRjL5YxSwwqGBlKE=",
+        "lastModified": 1781926581,
+        "narHash": "sha256-qDlDsUlD+479pVgg7xCQ/bCLorx/zk7JN88vijxnym4=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "7c3f1b39e964716644c7e2ffd6878a60dc3ac1d3",
+        "rev": "cf7e7ca2aca6e0bd352c65a9042e0af11733ec75",
         "type": "github"
       },
       "original": {
@@ -545,11 +545,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1781890084,
-        "narHash": "sha256-0HPkaiZtNBOaA9KsF26YI18sBvp1KDs/o8Ioo2qCqaw=",
+        "lastModified": 1781906751,
+        "narHash": "sha256-6Ld1PqmptFtFKblE+SynhRgyBApUWcmrISetWqWHeeo=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "153bad8fb58fd3ad9bbfcbdd0a965acc89a869e1",
+        "rev": "37f21dfa5d27e71b75bacd9418b156f9265e312e",
         "type": "github"
       },
       "original": {
@@ -1020,17 +1020,17 @@
         "elisp-helpers": "elisp-helpers"
       },
       "locked": {
-        "lastModified": 1781478584,
-        "narHash": "sha256-NGwTdY2T4j6vK8/GubR13ya4E67SwfyHJHClfUcl90w=",
-        "owner": "emacs-twist",
-        "repo": "twist.nix",
-        "rev": "6af4377ee2edc5be1cc9b1fb57a87753202c6cb7",
-        "type": "github"
+        "lastModified": 1781927562,
+        "narHash": "sha256-NxLHhHyt6BIfJ+XcZy+4mRASKVwO9QxADEElFXa7QME=",
+        "ref": "refs/heads/main",
+        "rev": "92a2c194829999199d1e884daf71639dbbb54d99",
+        "revCount": 622,
+        "type": "git",
+        "url": "file:///home/carsonhenrich/Src/twist.nix"
       },
       "original": {
-        "owner": "emacs-twist",
-        "repo": "twist.nix",
-        "type": "github"
+        "type": "git",
+        "url": "file:///home/carsonhenrich/Src/twist.nix"
       }
     },
     "yants": {

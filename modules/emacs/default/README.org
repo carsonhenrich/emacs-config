@@ -3308,16 +3308,6 @@ In-buffer completion with pop-ups
   )
 #+end_src
 
-**** [[https://codeberg.org/akib/emacs-corfu-terminal][corfu-terminal]]
-
-Completion in non-GUI Emacs, since corfu uses childframes typically.
-
-#+begin_src emacs-lisp
-(setup (:package corfu-terminal)
-  :only-if (not (display-graphic-p))
-  (:hook-into corfu-mode-hook))
-#+end_src
-
 *** Language Server Protocol Support - [[info:eglot][eglot]]
 
 Although I have used ~lsp-mode~ in the past and found a decent amount of success

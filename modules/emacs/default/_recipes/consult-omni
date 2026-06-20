@@ -1,3 +1,0 @@
-;; SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
-;; SPDX-License-Identifier: AGPL-3.0-or-later
-(consult-omni :fetcher github :repo "armindarvish/consult-omni" :files (:defaults "sources/*.el" (:exclude "sources/consult-omni-notmuch.el")))

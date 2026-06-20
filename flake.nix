@@ -72,6 +72,6 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    twist.url = "github:emacs-twist/twist.nix";
+    twist.url = "git+file:///home/carsonhenrich/Src/twist.nix";
   };
 }

@@ -199,7 +199,7 @@ let
 in
 {
   flake-file.inputs = {
-    twist.url = "github:emacs-twist/twist.nix";
+    twist.url = "git+file:///home/carsonhenrich/Src/twist.nix";
     org-babel.url = "github:emacs-twist/org-babel";
   };
 
@@ -210,6 +210,9 @@ in
           type = with types; raw;
           default = { };
           description = "Overrides for the elispPackages attrset.";
+        };
+        warnings = mkOption {
+          type = with types; raw;
         };
         environmentArgs = mkOption {
           type = types.submodule (environmentArgsOptions pkgs);
