@@ -208,7 +208,7 @@ in
       options = {
         packageOverrides = mkOption {
           type = with types; raw;
-          default = { };
+          default = null;
           description = "Overrides for the elispPackages attrset.";
         };
         warnings = mkOption {

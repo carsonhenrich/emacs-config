@@ -90,12 +90,16 @@ let
                           ]
                           ++ modules;
                         }).config;
+                      twistConfig = inputs.twist.lib.makeEnv evaled.environmentArgs;
                     in
-                    (inputs.twist.lib.makeEnv evaled.environmentArgs).overrideScope (
-                      final: prev: {
-                        elispPackages = prev.elispPackages.overrideScope evaled.packageOverrides;
-                      }
-                    );
+                    if (evaled.packageOverrides != null) then
+                      twistConfig.overrideScope (
+                        final: prev: {
+                          elispPackages = prev.elispPackages.overrideScope evaled.packageOverrides;
+                        }
+                      )
+                    else
+                      break twistConfig;
                 }
                 .${config.class};
             };
