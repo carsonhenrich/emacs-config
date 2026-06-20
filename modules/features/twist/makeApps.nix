@@ -6,7 +6,7 @@
   ...
 }:
 {
-  features.makeApps.apps =
+  features.twist.provides.makeApps.apps =
     { emacsConfig, ... }:
     with lib;
     optionalAttrs (emacsConfig ? "intoAttr") lib.listToAttrs (

@@ -203,7 +203,7 @@ in
     org-babel.url = "github:emacs-twist/org-babel";
   };
 
-  den.aspects.emacsConfigOptions = {
+  features.twist.provides.emacsConfigOptions = {
     emacsTwist = { pkgs, ... }: {
       options = {
         packageOverrides = mkOption {

@@ -8,6 +8,7 @@
   ...
 }:
 let
+  inherit (den.lib.policy) resolve;
   inherit (import "${inputs.den}/nix/lib/entities/_types.nix" { inherit lib den; })
     strOpt
     lookupAspect
@@ -34,9 +35,6 @@ let
     }
   );
 
-  # WARN: emacsConfig.pkgs removed so that nixpkgs.hostPlatform and the other
-  # nixpkgs options can be used, pretty sure this won't work since emacs-twist
-  # doesn't define a nixpkgs option.
   emacsType =
     system:
     schemaLib.mkInstanceType den.schema.emacsConfig {
@@ -132,17 +130,36 @@ let
     };
 in
 {
-  # TODO: Convert this file to the policy API.
-  # Based on: [[https://den.denful.dev/reference/policies/#flake-output-traversal-flakenix][den.policies | den]], I think the method will look like: flake-system -route-> emacs -instantiate-> emacsConfig
   options.den.emacsConfigurations = emacsConfigsOption;
 
   config = {
     den.classes.emacsTwist = { };
+    den.policies.system-to-emacs-outputs =
+      { system, ... }:
+      let
+        emacsConfigs = den.emacsConfigurations.${system} or { };
+      in
+      lib.concatMap (
+        emacsConfig:
+        lib.optionals (emacsConfig.intoAttr != [ ]) [
+          (resolve.to "emacsConfig" { inherit emacsConfig; })
+          (den.lib.policy.instantiate emacsConfig)
+        ]
+      ) (builtins.attrValues emacsConfigs);
+
     den.schema = {
+      flake-system.includes = [
+        den.policies.system-to-emacs-outputs
+      ];
       emacsConfig = {
         imports = [ den.schema.conf ];
         includes = [
-          den.aspects.emacsConfigOptions
+          <features/twist/makeApps>
+          <features/twist/runWithTempDir>
+          <features/twist/inputOverrides>
+          <features/twist/packageOverrides>
+          <features/twist/registries>
+          <features/twist/emacsConfigOptions>
         ];
       };
     };

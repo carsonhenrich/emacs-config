@@ -6,7 +6,7 @@
   ...
 }:
 {
-  features.runWithTempDir =
+  features.twist.provides.runWithTempDir =
     { emacsConfig, ... }:
     {
       packages = lib.optionalAttrs (emacsConfig ? "intoAttr") (

@@ -60,6 +60,10 @@ in
   #       ];
   #     };
   #   };
+  flake-file.inputs = {
+    # TODO: Move this input
+    fetch-url.url = "github:carsonhenrich/fetch-url";
+  };
 
   den.emacsConfigurations.${system}.default = {
     pkgs = import inputs.nixpkgs {
@@ -73,12 +77,7 @@ in
       (<den/unfree> [
         "copilot-language-server"
       ])
-      <features/makeApps>
-      <features/runWithTempDir>
       <features/tree-sitter-grammars>
-      <features/registries>
-      <features/packageOverrides>
-      <features/inputOverrides>
     ];
 
     packagesFromTarball = [

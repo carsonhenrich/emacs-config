@@ -7,7 +7,30 @@
     packagesFromTarball.description = "Package definitions which should only be fulfilled by the gnu-archive or nongnu-archive registries";
   };
 
-  features.registries =
+  flake-file.inputs = {
+    elpa-mirrors = {
+      url = "git+https://github.com/d12frosted/elpa-mirror?shallow=1&ref=master";
+      flake = false;
+    };
+    melpa = {
+      url = "github:melpa/melpa";
+      flake = false;
+    };
+    gnu-elpa = {
+      url = "github:elpa-mirrors/elpa";
+      flake = false;
+    };
+    nongnu-elpa = {
+      url = "github:elpa-mirrors/nongnu";
+      flake = false;
+    };
+    epkgs = {
+      url = "github:emacsmirror/epkgs";
+      flake = false;
+    };
+  };
+
+  features.twist.provides.registries =
     {
       emacsConfig,
       ...
@@ -41,7 +64,9 @@
             );
         in
         {
-
+          # NOTE: I don't currently need much flexibility in the registry
+          # department, but from a 1 aspect == 1 concern POV the localRegistry
+          # part really should be factored into it's own aspect
           environmentArgs.registries = [
             {
               name = "local";

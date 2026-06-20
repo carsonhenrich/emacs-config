@@ -6,7 +6,7 @@
     inputOverrides.description = "A set of functions keyed by package name for overridding the input to each package";
   };
 
-  features.inputOverrides =
+  features.twist.provides.inputOverrides =
     {
       emacsConfig,
       ...
