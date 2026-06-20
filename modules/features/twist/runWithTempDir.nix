@@ -38,7 +38,7 @@
               set +u
               set -x
 
-              initdir="$(mktemp --tmpdir -d emacs-config-${emacsConfig.name}-XXX)"
+              initdir="$(mktemp --tmpdir -d emacsConfig-${emacsConfig.name}-XXX)"
 
               cleanup() {
                 rm -rf "$initdir"

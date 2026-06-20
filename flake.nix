@@ -17,14 +17,6 @@
       url = "git+https://github.com/d12frosted/elpa-mirror?shallow=1&ref=master";
       flake = false;
     };
-    emacs = {
-      url = "github:emacs-mirror/emacs";
-      flake = false;
-    };
-    emacs-overlay = {
-      url = "github:nix-community/emacs-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     epkgs = {
       url = "github:emacsmirror/epkgs";
       flake = false;

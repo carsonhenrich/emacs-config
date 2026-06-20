@@ -12,7 +12,6 @@
 let
   system = "x86_64-linux";
   overlays = with inputs; [
-    emacs-overlay.overlays.default
     org-babel.overlays.default
     fetch-url.overlays.default
     (final: prev: {

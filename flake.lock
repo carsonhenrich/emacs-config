@@ -155,10 +155,10 @@
     "elpa-mirrors": {
       "flake": false,
       "locked": {
-        "lastModified": 1781916375,
-        "narHash": "sha256-0svSxym6RlZlaJTl9g8IooUmJ0JQ5cavVpRdsar8RY4=",
+        "lastModified": 1781959165,
+        "narHash": "sha256-or/NapzV6G8231+QRmz/aMYkQONOWotFjO/VlZctpDk=",
         "ref": "master",
-        "rev": "094257d91f30a9ae971c6471114e577ce4e05167",
+        "rev": "2902d9c753b2df29da540ac9a2ebb3c14428b841",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/d12frosted/elpa-mirror"
@@ -168,43 +168,6 @@
         "shallow": true,
         "type": "git",
         "url": "https://github.com/d12frosted/elpa-mirror"
-      }
-    },
-    "emacs": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1781881377,
-        "narHash": "sha256-GnWFqxZGRb7uUZPjWK72yqgyW++lr9w9azepeMr3gBI=",
-        "owner": "emacs-mirror",
-        "repo": "emacs",
-        "rev": "29c44e61c595ce44301badd8251737fd725fe1d0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "emacs-mirror",
-        "repo": "emacs",
-        "type": "github"
-      }
-    },
-    "emacs-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "nixpkgs-stable": "nixpkgs-stable"
-      },
-      "locked": {
-        "lastModified": 1781926581,
-        "narHash": "sha256-qDlDsUlD+479pVgg7xCQ/bCLorx/zk7JN88vijxnym4=",
-        "owner": "nix-community",
-        "repo": "emacs-overlay",
-        "rev": "cf7e7ca2aca6e0bd352c65a9042e0af11733ec75",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "emacs-overlay",
-        "type": "github"
       }
     },
     "epkgs": {
@@ -718,22 +681,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-stable": {
-      "locked": {
-        "lastModified": 1781216227,
-        "narHash": "sha256-9mUW6gNwoN2SWc/l0fW4svPNOulXLl8ijqKyeSOGgJE=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "a0374025a863d007d98e3297f6aa46cc3141c2f0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-26.05",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs-stable-darwin": {
       "locked": {
         "lastModified": 1780020239,
@@ -880,8 +827,6 @@
         "devenv": "devenv",
         "dmerge": "dmerge",
         "elpa-mirrors": "elpa-mirrors",
-        "emacs": "emacs",
-        "emacs-overlay": "emacs-overlay",
         "epkgs": "epkgs",
         "fetch-url": "fetch-url",
         "flake-aspects": "flake-aspects",

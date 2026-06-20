@@ -142,9 +142,8 @@
     };
     consult-notes = {
       flake = false;
-      owner = "mclear-tools";
-      repo = "consult-notes";
-      type = "github";
+      type = "git";
+      url = "https://codeberg.org/mclear-tools/consult-notes.git";
     };
     consult-omni = {
       flake = false;
@@ -157,11 +156,6 @@
       owner = "overideal";
       repo = "consult-org-clock";
       type = "github";
-    };
-    corfu-terminal = {
-      flake = false;
-      type = "git";
-      url = "https://codeberg.org/akib/emacs-corfu-terminal";
     };
     csv-mode = {
       flake = false;
@@ -237,7 +231,7 @@
     };
     elfeed = {
       flake = false;
-      owner = "skeeto";
+      owner = "emacs-elfeed";
       repo = "elfeed";
       type = "github";
     };
@@ -797,11 +791,6 @@
       owner = "skuro";
       repo = "plantuml-mode";
       type = "github";
-    };
-    popon = {
-      flake = false;
-      type = "git";
-      url = "https://codeberg.org/akib/emacs-popon";
     };
     popup = {
       flake = false;
