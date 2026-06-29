@@ -134,22 +134,10 @@
       repo = "consult-jq";
       type = "github";
     };
-    consult-mu = {
-      flake = false;
-      owner = "armindarvish";
-      repo = "consult-mu";
-      type = "github";
-    };
     consult-notes = {
       flake = false;
       type = "git";
       url = "https://codeberg.org/mclear-tools/consult-notes.git";
-    };
-    consult-omni = {
-      flake = false;
-      owner = "armindarvish";
-      repo = "consult-omni";
-      type = "github";
     };
     consult-org-clock = {
       flake = false;
@@ -368,12 +356,6 @@
       repo = "flymake-haskell-multi";
       type = "github";
     };
-    flymake-hledger = {
-      flake = false;
-      owner = "DamienCassou";
-      repo = "flymake-hledger";
-      type = "github";
-    };
     focus = {
       flake = false;
       owner = "larstvei";
@@ -456,12 +438,6 @@
       flake = false;
       owner = "tarsius";
       repo = "hl-todo";
-      type = "github";
-    };
-    hledger-mode = {
-      flake = false;
-      owner = "narendraj9";
-      repo = "hledger-mode";
       type = "github";
     };
     ht = {
@@ -608,18 +584,6 @@
       repo = "mpvi";
       type = "github";
     };
-    mu4e = {
-      flake = false;
-      owner = "djcb";
-      repo = "mu";
-      type = "github";
-    };
-    mu4e-query-fragments = {
-      flake = false;
-      owner = "wavexx";
-      repo = "mu4e-query-fragments.el";
-      type = "gitlab";
-    };
     nerd-icons = {
       flake = false;
       owner = "rainstormstudio";
@@ -643,6 +607,11 @@
       owner = "emacs-twist";
       repo = "nix3.el";
       type = "github";
+    };
+    notmuch = {
+      flake = false;
+      type = "git";
+      url = "https://git.notmuchmail.org/git/notmuch";
     };
     nov = {
       flake = false;

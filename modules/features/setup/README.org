@@ -1,0 +1,231 @@
+#+title: Setup.el
+
+Setup.el provides a cleaner alternative to use-package with better modularity.
+
+* Require :early:
+
+Load setup.el first, clearly we cannot use setup.el to load setup.el
+
+#+begin_src emacs-lisp
+(eval-when-compile
+  (require 'setup)
+  (require 'cl-lib))
+#+end_src
+
+* Define macro ~defsetup~ :early:
+
+Custom shorthand macro for less verbose configuration management.
+
+#+begin_src emacs-lisp
+(defmacro defsetup (name signature &rest body)
+  "Shorthand for `setup-define'.
+
+NAME is the name of the local macro.  SIGNATURE is used as the argument
+list for FN.  Any following keywords in BODY are passed as OPTS to
+`setup-define'."
+  (declare (debug defun))
+  (let (opts)
+    (while (keywordp (car body))
+      (let* ((prop (pop body))
+             (val `',(pop body)))
+        (setq opts (nconc (list prop val) opts))))
+    `(setup-define ,name
+       (cl-function (lambda ,signature ,@body))
+       ,@opts)))
+#+end_src
+
+* Core Setup Macros :early:
+
+These macros will be used throughout the configuration for common patterns.
+
+#+begin_src emacs-lisp
+;; Autoload macro for lazy loading
+(eval-when-compile
+  (defsetup :autoload (command)
+			:documentation "Autoload COMMAND if not already bound."
+			:debug (sexp)
+			:ensure (func)
+			:repeatable t
+			`(autoload ,command ,(symbol-name (setup-get 'feature)) nil t)))
+
+(eval-when-compile
+  (defsetup :package (package)
+            :documentation "Fake installation of PACKAGE for twist-nix."
+            :repeatable t
+            :shorthand cadr
+			(ignore package)))
+
+(eval-when-compile
+  (defsetup :nixpkgs (nixpackage)
+            :documentation "Fake installation of PACKAGE via nixpkgs for twist-nix."
+            :repeatable t
+			(ignore nixpackage)
+			))
+
+(eval-when-compile
+  (defsetup :load-after (&rest features)
+			:documentation "Load the current feature after FEATURES."
+			(let ((body `(require ',(setup-get 'feature))))
+			  (dolist (feature (nreverse features))
+				(setq body `(with-eval-after-load ',feature ,body)))
+			  body)))
+
+(eval-when-compile
+  (defsetup :eglot-server (&rest assoc)
+			:documentation "Associate program with the current mode or specified mode(s) so eglot knows who to talk to"
+			(let ((head (car assoc))
+				  (tail (cdr assoc)))
+			  `(with-eval-after-load 'eglot
+				 (if (stringp ,head)
+					 (push (cons ',(setup-get 'mode) ',assoc) eglot-server-programs)
+				   (push (cons ,head  ',tail) eglot-server-programs))))))
+
+(eval-when-compile
+  (defsetup :mode-repl (repl-fn)
+            :documentation "Add an entry to `rtog/mode-repl-alist'."
+               (with-eval-after-load 'repl-toggle
+                 (push (cons ',(setup-get 'mode) ',repl-fn)
+                       rtog/mode-repl-alist)
+				 (add-hook ',(setup-get 'hook) #'repl-toggle-mode)
+				 )))
+
+(eval-when-compile
+  (defsetup :mode-remap (mode)
+            :documentation "Associate the current mode as a replacement for major mode MODE in `major-mode-remap-alist'"
+            :repeatable t
+            :indent 1
+            `(add-to-list 'major-mode-remap-alist (cons ',mode ',(setup-get 'mode)))
+            ))
+
+(eval-when-compile
+  (defsetup :org-babel-lang (identifier &rest block-strings)
+            :documentation "Associate the current mode with LANG src blocks in org-mode"
+            :repeatable nil
+            :indent 1
+            `(with-eval-after-load 'org
+               (with-eval-after-load 'ob
+                 (when ',identifier
+                   (org-babel-do-load-languages 'org-babel-load-languages (cons '(,identifier . t) org-babel-load-languages)))
+                 (mapcar (lambda (string) (add-to-list 'org-src-lang-modes (cons string (intern (replace-regexp-in-string (rx "-mode" eos) "" (symbol-name ',(setup-get 'mode)))))))
+                         ',block-strings)
+                 ))))
+
+(eval-when-compile
+  (defsetup :minor-match-file (pat)
+			:documentation "Associate the current mode with files that match PAT."
+			:debug '(form)
+			:repeatable t
+			:indent 1
+			`(:require auto-mode-alist
+					   (add-to-list 'auto-mode-alist (cons ,(wildcard-to-regexp pat) ',(setup-get 'mode))))
+			))
+#+end_src
+
+*** TODO Create New Unified Configuration Interface
+:LOGBOOK:
+- Note taken on [2025-12-19 Fri 19:47] \\
+  Adding onto this adding some kind of way for each thing to only evaluate
+  dependent on other features or rather when they are loaded would be amazing, I'm
+  seeing =:when-loaded= as a good place to start here but as it mentions in it's
+  docs you should really be creating other macros for things like that so could
+  even be neat to be able to put some kind of =(:features FEATURES BODY)= in these
+  and everything within that scope is only going to eval when FEATURES (all/any??)
+  are loaded or if they are present in the load path (Say we have something like
+  the following):
+
+  The issue is I see this being relevant all over the place ie.:
+
+  If X package is being used I want to:
+  - Patch one of it's functions
+  - Ensure this mode is active in all of its buffers (or more likely activate that
+    mode in all of my buffers)
+  - I want to set this option to a function defined in that package but I don't
+    want to load the package until I actually need it (Not at configuration time,
+    or load time, but at run time)
+  - Load this feature (within the current package) but only when another feature
+    is present (whether that's loaded or simply on the load-path idk could be
+    interesting)
+
+  Obviously this all could be done by some combination of =:when-loaded=, =:when=, =:require=, and
+  =:with-feature=, (or even just =with-/eval-after-load=) but if I can do it in a way
+  that'll look a little nicer and require less thought about which is the right
+  choice that'd make configuring easier to write, read, and maintain
+- Note taken on [2025-12-13 Sat 22:58] \\
+  This is obviously a big plan and I think is should come along with making
+  changed based on similar ideas within my NixOS Config but to begin with I think
+  it's important that I just start making somethings more consistent. To start I'm
+  working on keybindings now
+:END:
+- *Motivation:* There is too much ad-hoc inconsistency between each of my package
+  configurations
+  - Why is this a problem?
+    - If I want to make some change say I discover that setopt exists instead of
+      setq, I need to make many changes
+    - I cannot easily locate where something is defined
+    - If I was really consistent (where possible) I could define simple
+      templates which would meet the vast majority of my needs
+  - Also I just need this whole configuration to run together more coherently,
+    currently packages make assumptions about other packages all the time,
+    that's a problem
+    - Setup can solve this in some really clever ways but I need to use it to do so
+    - Also this config just makes too many assumptions, it works well when
+      everything is going as planned but things are never going as planned (See
+      Secret-Service Integration)
+- *Initial Thoughts:* How would I go about this? What would I need?
+  - Need to support at least 80% of configuration situations
+    - Hooks (with precedence)
+    - Bindings (supporting the full range of bind things all in one macro)
+      - Repeat/Hydra/Transient
+      - Maps (Bind the same things in multiple maps)
+      - Prefixes (Bind many keys with the same prefix applied to each)
+      - Embark Maps (Allow a map to be made consistent between an
+        embark/normal map)
+        - How do we use categories with this
+    - Settings (Use setopt where appropriate, use setq where not)
+      - This'll force me into ensuring that I am obeying the defined types and
+        things, if the package I'm using does a poor job of defining types
+        that'll force my configuration to be that little bit uglier (aka force
+        me to make a PR myself, or even el-patch/nix patch it)
+      - Should allow some kind of update/override system for settings, let's
+        not deal with this cons/append shit
+    - Advice (really other I should be using el-patch instead, right??)
+  - General ideas on formatting, while I have preferred fewer parenthesis in
+    the past al-la setopt/setq I think for formatting/processing/navigating/flexibility it
+    really is just easier if I surround every 'thing' (binding, map,
+    definition, setting) in it's own set of parenthesis (unless the full macro
+    deals with a list of things ie. :nixpkgs or :package or :require).
+  - Clarify loading times
+    - expand :when-loaded to run when this package is loaded versus when
+      something else is loaded
+- *Stretch Ideas:* If I were to go /almost/ too far, what would I do?
+  - Defining new user-options?
+    - As it is now I have defined a good number of options and don't make use of
+      consistent naming, customization groups, or other general good practices
+      because I am not forced too and I would need to write too much boilerplate.
+  - Defining Major UI Elements
+    - Consult(-omni) sources?
+    - At this point consult should be a through-line between all Emacs
+      interfaces
+    - As should Embark (especially empowered by Avy)
+      - Defining additional embark actions and embark targets
+    - Buffer Rules, Listen I'm getting real tired of having to define buffer
+      rules let's make this easier
+    - Help for different types
+    - Pairs for different modes (smartparens)
+    - Temp.el Templates
+    - Marginalia Annotations for Different Types
+    - Corfu Completions in different modes
+    - Eglot and other supported mode-specific/project-specific enhancements
+      - How cool would it be if I could just press a key bind and have a
+        transient menu of things that I can do in the current project
+        - Whether it is through setting dir-locals or we define
+          some predicates run on a given project (likely a combination)
+        - For example: We click our in-project transient menu and it see that we
+          have a Makefile so we get all of the defined actions as options, or
+          it has a flake.lock/flake.nix so we can update the flake inputs and do
+          other nix things (nix3.el anyone????) that kind of thing would be a
+          game changer.
+
+- *Limits:* Okay but let's be realistic how far is too far
+
+

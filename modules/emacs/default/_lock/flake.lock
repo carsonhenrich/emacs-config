@@ -353,22 +353,6 @@
         "type": "github"
       }
     },
-    "consult-mu": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1764718976,
-        "narHash": "sha256-nxutBOEO6qiPjSo7y3t1KWYb0n0AMKGl943N+uGTTjQ=",
-        "owner": "armindarvish",
-        "repo": "consult-mu",
-        "rev": "8b54bbf86c2f112e3520eeeefb70d509b4590385",
-        "type": "github"
-      },
-      "original": {
-        "owner": "armindarvish",
-        "repo": "consult-mu",
-        "type": "github"
-      }
-    },
     "consult-notes": {
       "flake": false,
       "locked": {
@@ -383,22 +367,6 @@
       "original": {
         "type": "git",
         "url": "https://codeberg.org/mclear-tools/consult-notes.git"
-      }
-    },
-    "consult-omni": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1764832849,
-        "narHash": "sha256-vmKKEmZpzHQ8RDbTuoTCWGRypLfMiHrEv9Zw0G6K1pg=",
-        "owner": "armindarvish",
-        "repo": "consult-omni",
-        "rev": "bdcd5a065340dce9906ac5c5f359906d31877963",
-        "type": "github"
-      },
-      "original": {
-        "owner": "armindarvish",
-        "repo": "consult-omni",
-        "type": "github"
       }
     },
     "consult-org-clock": {
@@ -978,22 +946,6 @@
         "type": "github"
       }
     },
-    "flymake-hledger": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1735241851,
-        "narHash": "sha256-XKkvkteyaYlADX1dpMpsJiAG00pJQw1Z2Oy1Mg122jc=",
-        "owner": "DamienCassou",
-        "repo": "flymake-hledger",
-        "rev": "3dd9d58ccd8e4c22c14553ebfac0ca1be3efebc5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "DamienCassou",
-        "repo": "flymake-hledger",
-        "type": "github"
-      }
-    },
     "focus": {
       "flake": false,
       "locked": {
@@ -1215,22 +1167,6 @@
       "original": {
         "owner": "tarsius",
         "repo": "hl-todo",
-        "type": "github"
-      }
-    },
-    "hledger-mode": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1761244475,
-        "narHash": "sha256-aSWzK06ObMwb+bMwCMHotJJCIklQKT6RSy8RCZJWISg=",
-        "owner": "narendraj9",
-        "repo": "hledger-mode",
-        "rev": "77766869e03ce1ab0d810d8c6fb5d482a3017854",
-        "type": "github"
-      },
-      "original": {
-        "owner": "narendraj9",
-        "repo": "hledger-mode",
         "type": "github"
       }
     },
@@ -1618,38 +1554,6 @@
         "type": "github"
       }
     },
-    "mu4e": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1781552929,
-        "narHash": "sha256-0svY7XhhimIgsYUbHcNT4OCmpmhE4otRxqoasABEIA4=",
-        "owner": "djcb",
-        "repo": "mu",
-        "rev": "52f64e6e21288ca3b51f49c230e2210d3b2279f4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "djcb",
-        "repo": "mu",
-        "type": "github"
-      }
-    },
-    "mu4e-query-fragments": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1713190865,
-        "narHash": "sha256-dvF2i2vgScl1dsgtcWA+Z01A38S94f5GGuC+miB49Aw=",
-        "owner": "wavexx",
-        "repo": "mu4e-query-fragments.el",
-        "rev": "14b38e4a7b7aae47f3c1bdccb6680f8c38c645bf",
-        "type": "gitlab"
-      },
-      "original": {
-        "owner": "wavexx",
-        "repo": "mu4e-query-fragments.el",
-        "type": "gitlab"
-      }
-    },
     "nerd-icons": {
       "flake": false,
       "locked": {
@@ -1712,6 +1616,22 @@
         "owner": "emacs-twist",
         "repo": "nix3.el",
         "type": "github"
+      }
+    },
+    "notmuch": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782189013,
+        "narHash": "sha256-wgTXHimvozpkLIoE5S8zbK4WjIXtFmQ68DSEOcdJw2Q=",
+        "ref": "refs/heads/master",
+        "rev": "039533fd5bb6cb6af7f38ea235b8408099bbecf3",
+        "revCount": 7681,
+        "type": "git",
+        "url": "https://git.notmuchmail.org/git/notmuch"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.notmuchmail.org/git/notmuch"
       }
     },
     "nov": {
@@ -2283,9 +2203,7 @@
         "consult-gh-nerd-icons": "consult-gh-nerd-icons",
         "consult-gh-with-pr-review": "consult-gh-with-pr-review",
         "consult-jq": "consult-jq",
-        "consult-mu": "consult-mu",
         "consult-notes": "consult-notes",
-        "consult-omni": "consult-omni",
         "consult-org-clock": "consult-org-clock",
         "csv-mode": "csv-mode",
         "dape": "dape",
@@ -2322,7 +2240,6 @@
         "fish-mode": "fish-mode",
         "flymake-easy": "flymake-easy",
         "flymake-haskell-multi": "flymake-haskell-multi",
-        "flymake-hledger": "flymake-hledger",
         "focus": "focus",
         "forge": "forge",
         "fullframe": "fullframe",
@@ -2337,7 +2254,6 @@
         "haskell-mode": "haskell-mode",
         "helpful": "helpful",
         "hl-todo": "hl-todo",
-        "hledger-mode": "hledger-mode",
         "ht": "ht",
         "htmlize": "htmlize",
         "hydra": "hydra",
@@ -2362,12 +2278,11 @@
         "mixed-pitch": "mixed-pitch",
         "mpv": "mpv",
         "mpvi": "mpvi",
-        "mu4e": "mu4e",
-        "mu4e-query-fragments": "mu4e-query-fragments",
         "nerd-icons": "nerd-icons",
         "nix-haskell-mode": "nix-haskell-mode",
         "nix-mode": "nix-mode",
         "nix3": "nix3",
+        "notmuch": "notmuch",
         "nov": "nov",
         "ob-browser": "ob-browser",
         "ob-duckdb": "ob-duckdb",

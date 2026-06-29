@@ -1,0 +1,35 @@
+#+Title: Startup
+
+Essential Emacs settings for better behavior and performance on startup.
+
+* GCMH :early:
+A package providing garbage collection optimization.
+
+#+begin_src emacs-lisp
+(setup (:package gcmh)
+  (:hook-into after-init-hook)
+  (setopt gcmh-verbose init-file-debug
+          gcmh-high-cons-threshold (* 128 1024 1024)))
+#+end_src
+
+* Startup :early:
+
+A built-in package configuring several initialization functions.
+
+#+begin_src emacs-lisp
+(setup startup
+  ;; Ignore X resources
+  (advice-add 'x-apply-session-resources :override 'ignore)
+
+  ;; Startup options
+  (setq inhibit-startup-echo-area-message t)
+  (setq inhibit-startup-screen t)
+  (setq initial-scratch-message nil)
+  (setq inhibit-startup-message t)
+  (setq use-dialog-box nil)
+
+  ;; Frame configuration
+  (setq frame-inhibit-implied-resize t)
+  (add-to-list 'default-frame-alist '(undecorated . t))
+  (setq ns-use-proxy-icon nil))
+#+end_src

@@ -94,39 +94,6 @@ it does not already exist."
   (view-eml-as-gnus-group (buffer-file-name)))
 #+end_src
 
-* [[https://github.com/jeremy-compostella/org-msg][jeremy-compostella/org-msg]]
-#+begin_src emacs-lisp
-(setup (:package org-msg)
-  (:hook-into message-mode-hook)
-  ;; Inspiration taken from this [[https://www.reddit.com/r/orgmode/comments/g1pxzh/comment/fnncb5d/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button][Reddit Comment]]
-  ;; Double-check before sending a message
-  (defun obar/org-msg-confirm-send ()
-	(interactive)
-	(when (yes-or-no-p "Do you want to send this message? ")
-	  (org-ctrl-c-ctrl-c)))
-  ;; Jump past org preamble in reply
-  (defun obar/org-msg-if-reply-goto-body (&rest _args)
-	(when (org-msg-message-fetch-field "subject")
-	  (search-forward org-msg-separator nil t)
-	  (previous-line 2)))
-  (advice-add 'org-msg-post-setup :after 'obar/org-msg-if-reply-goto-body)
-  (bind-keys :map org-msg-edit-mode-map
-			 ("C-c C-c" . obar/org-msg-confirm-send))
-
-  (setopt org-msg-greeting-fmt "\nHi%s,\n\n"
-          org-msg-greeting-name-limit 3
-          ;; org-msg-recipient-names (("" . "")) ;; NOTE: Simply here as a reminder this option exists
-          org-msg-default-alternatives
-          '((new           . (text html))
-            (reply-to-html . (text html))
-            (reply-to-text . (text)))
-          org-msg-convert-citation t
-		  org-msg-text-plain-alternative t
-          org-msg-signature "Cheers,\n\n#+begin_signature\n--\n*Carson Henrich*\n#+end_signature\n"
-          )
-  )
-#+end_src
-
 * [[https:github.com/emacsmirror/mu4e][djcb/mu4e]]
 #+begin_src emacs-lisp
 (defvar ch/mu4e-inbox-folder nil)

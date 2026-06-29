@@ -28,7 +28,11 @@ in
         "copilot-language-server"
       ])
       <features/tree-sitter-grammars>
+      <features/setup>
+      <features/startup>
       <features/notmuch>
+      <features/org-msg>
+      <features/elfeed>
     ];
 
     packagesFromTarball = [
@@ -56,7 +60,6 @@ in
       twist = "(twist :fetcher github :repo \"emacs-twist/twist.el\")";
       org-pandoc-import = "(org-pandoc-import :fetcher github :repo \"tecosaur/org-pandoc-import\")";
       org-modern-indent = "(org-modern-indent :fetcher github :repo \"jdtsmith/org-modern-indent\")";
-      meow = "(meow :fetcher github :repo \"meow-edit/meow\")";
       lv = "(lv :fetcher github :repo \"abo-abo/hydra\")";
       "fabric-gpt.el" = "(fabric-gpt.el :fetcher github :repo \"rajp152k/fabric-gpt.el\")";
       ement = "(ement :fetcher github :repo \"alphapapa/ement.el\" :ref \"master\")";
@@ -91,9 +94,6 @@ in
           ref = "bugfix";
         };
       };
-      mu4e = _: _: {
-        src = pkgs.mu.mu4e;
-      };
 
       persist = _: prev: {
         files = removeAttrs prev.files [ "persist.texi" ];
@@ -101,35 +101,16 @@ in
     };
 
     packageOverrides =
-      { pkgs, ... }:
-      final: prev:
-      let
-        # HACK Listen I don't love this way of doing it either but it works
-        overlaidFromNixpkgs =
-          pkgName: extraOverrides:
-          pkgs.emacsPackages.${pkgName}.overrideAttrs (
-            o:
-            extraOverrides
-            // {
-              postInstall =
-                (o.postInstall or "")
-                + "\n"
-                + ''
-                  mv $out/share/emacs/site-lisp/elpa/${o.pname}-${o.version}/* "$out/share/emacs/site-lisp/"
-                  rmdir -p --ignore-fail-on-non-empty "$out/share/emacs/site-lisp/elpa/${o.pname}-${o.version}/"
-                '';
-            }
-          );
-      in
-      {
+      { pkgs, overrideFromNixpkgs, ... }:
+      final: prev: {
 
-        emms = overlaidFromNixpkgs "emms" {
+        emms = overrideFromNixpkgs "emms" {
           inherit (prev.emms) src;
         };
 
-        pdf-tools = overlaidFromNixpkgs "pdf-tools" { };
+        pdf-tools = overrideFromNixpkgs "pdf-tools" { };
 
-        auctex = overlaidFromNixpkgs "auctex" { };
+        auctex = overrideFromNixpkgs "auctex" { };
 
         forge = prev.forge.overrideAttrs (o: {
           buildInputs = o.buildInputs ++ (with pkgs; [ git ]);
@@ -214,8 +195,6 @@ in
         environmentArgs = {
           emacsPackage = pkgs.emacs31-pgtk;
           exportManifest = true;
-          extraPackages = [ "setup" ];
-          initParser = inputs.twist.lib.parseSetup { inherit lib; } { };
           # configurationRevision = with builtins; "${substring 0 7 (hashFile "sha256" Readme)}";
           lockDir = ./_lock;
         };

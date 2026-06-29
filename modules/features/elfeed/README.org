@@ -1,0 +1,113 @@
+#+title: Elfeed
+#+author: Carson Henrich <carson03henrich@gmail.com>
+
+* Setup [[https://github.com/skeeto/elfeed][skeeto/elfeed]]
+
+An interface for downloading, searching, and accessing media from RSS/Atom feeds
+in emacs.
+
+#+begin_src emacs-lisp
+(setup (:package elfeed)
+  (:autoload elfeed)
+  (:with-mode elfeed-search-mode
+    (:hook toggle-hide-cursor))
+  (:with-mode elfeed-show-mode
+    (:local-set writeroom-width 120)
+    (:hook toggle-word-wrap))
+  (add-hook 'elfeed-show-mode-hook #'writeroom-mode 100) ;; Make sure it comes after the set width
+  (bind-keys :map ch/apps-prefix-map ("n" . elfeed))) ;; N for News
+#+end_src
+
+* Setup [[https://github.com/jeetelongname/elfeed-goodies][jeetelongname/elfeed-goodies]]
+#+begin_src emacs-lisp
+(setup (:package elfeed-goodies)
+  (:load-after elfeed)
+  (:when-loaded
+	(bind-keys
+	 :map elfeed-show-mode-map
+	 ("l" . elfeed-goodies/toggle-logs)
+	 ("'" . elfeed-goodies/show-link-hint)
+	 :map elfeed-search-mode-map
+	 ("l" . elfeed-goodies/toggle-logs)
+	 ("g" . elfeed-update)
+	 ))
+  (elfeed-goodies/setup))
+#+end_src
+
+* Setup [[https://github.com/remyhonig/elfeed-org][remyhonig/elfeed-org]]
+
+Use an org files defined in [[help:rmh-elfeed-org-files][rmh-elfeed-org-files]] to create the list of RSS feeds
+that elfeed will download.
+
+#+begin_src emacs-lisp
+(defun ime-elfeed-media-tagger (entry)
+  "Tag entries with a media enclosure with the media tag"
+  (when (elfeed-entry-enclosures entry)
+    (elfeed-tag entry 'media)))
+
+(setup (:package elfeed-org)
+  (:load-after elfeed org)
+  (:with-hook elfeed-new-entry-hook
+    (:hook ime-elfeed-media-tagger))
+  (:with-hook 'elfeed-search-mode-hook
+    (:hook elfeed-update))
+  (:when-loaded
+	(setopt rmh-elfeed-org-files `(,(expand-file-name "elfeed.org" org-directory))
+			rmh-elfeed-org-tree-id "elfeed"
+			rmh-elfeed-org-ignore-tag org-archive-tag)
+	(elfeed-org))
+  )
+#+end_src
+
+* Setup [[https://github.com/karthink/elfeed-tube][karthink/elfeed-tube]]
+
+Allow the download of YouTube videos and subscription to channels and playlists,
+all without ever needing to log in.
+
+#+begin_src emacs-lisp
+(setup (:package elfeed-tube)
+  (:nixpkgs yt-dlp)
+  (:load-after elfeed)
+  (setopt elfeed-tube-auto-save-p nil
+          elfeed-tube-captions-languages '("en" "english (auto generated)")
+          elfeed-tube-auto-fetch-p t)
+    (:when-loaded
+    (elfeed-tube-setup)
+    (bind-keys
+     :map elfeed-show-mode-map
+     ("f" . elfeed-tube-fill-feeds)
+     ("F" . elfeed-tube-fetch)
+     ("<remap> <save-buffer>" . elfeed-tube-save)
+     :map elfeed-search-mode-map
+     ("f" . elfeed-tube-fill-feeds)
+     ("F" . elfeed-tube-fetch)
+     ("<remap> <save-buffer>" . elfeed-tube-save)
+     )))
+
+
+#+end_src
+
+* Setup
+#+begin_src emacs-lisp
+(setup (:package elfeed-tube-mpv mpv)
+  (bind-keys
+   :map elfeed-search-mode-map
+   ("P" . elfeed-tube-mpv)
+   :map elfeed-show-mode-map
+   ("RET" . elfeed-tube-mpv)
+   ("<mouse-1>" . elfeed-tube-mpv)
+   ("C-c C-f" . elfeed-tube-mpv-follow-mode)
+   ("C-c C-w" . elfeed-tube-mpv-where)
+   )
+  (setopt elfeed-tube-mpv-options
+          '("--cache=yes" "--force-window=yes" "--player-operation-mode=pseudo-gui"))
+  )
+#+end_src
+* TODO [[https://github.com/sp1ff/elfeed-score][elfeed-score]]
+
+#+begin_src emacs-lisp
+(setup (:package elfeed-score)
+  (:load-after elfeed)
+  (bind-keys :map  elfeed-search-mode-map ("=" . #'elfeed-score-map))
+  (:when-loaded (elfeed-score-enable)))
+#+end_src

@@ -1,0 +1,36 @@
+#+title: TODO
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: english
+created: [2026-06-23 Tue 08:56]
+#+OPTIONS: toc:t
+
+* TODO Separate out Org Mode Config
+:PROPERTIES:
+:CREATED:  [2026-06-23 Tue 08:57]
+:END:
+:LOGBOOK:
+- Note taken on [2026-06-23 Tue 08:57] \\
+  Since org-mode is so fundemental to my configuration and workflow I thing it's
+  best to start there.
+
+  We will seperate the configuration that is unique to base org-mode and then add
+  features on to that.
+
+  Features:
+  - Org Babel
+    - Both the base ob config and then language config with their respective
+      features
+  - Org Export
+  - Org Agenda
+  - Denote
+  - Querying and Searching Org headlines, tasks, files, etc.
+
+  Beyond this each subsequent feature that relies on (or changes based on the
+  presence/absence of) org-mode can introspect if we have org-mode and
+  override/extend configuration accordingly.
+
+  I'm thinking init.el and early-init.el would do well if they were configured
+  through a quirk or at least had an associated quirk. (If we need the emacsConfig
+  in scope for this we can make the quirk a list/attrs of functions 
+  )
+:END:

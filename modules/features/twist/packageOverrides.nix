@@ -19,10 +19,40 @@
           packageOverrides,
           ...
         }:
+        let
+          # HACK: Listen I don't love this way of doing it either but it works
+          overrideFromNixpkgs =
+            pkgName: extraOverrides:
+            pkgs.emacsPackages.${pkgName}.overrideAttrs (
+              o:
+              extraOverrides
+              // {
+                postInstall =
+                  (o.postInstall or "")
+                  + "\n"
+                  + ''
+                    mv $out/share/emacs/site-lisp/elpa/${o.pname}-${o.version}/* "$out/share/emacs/site-lisp/"
+                    rmdir -p --ignore-fail-on-non-empty "$out/share/emacs/site-lisp/elpa/${o.pname}-${o.version}/"
+                  '';
+              }
+            );
+        in
         {
           packageOverrides =
             with lib;
-            composeManyExtensions (map (entry: entry { inherit config pkgs emacsConfig; }) packageOverrides);
+            composeManyExtensions (
+              map (
+                entry:
+                entry {
+                  inherit
+                    config
+                    pkgs
+                    emacsConfig
+                    overrideFromNixpkgs
+                    ;
+                }
+              ) packageOverrides
+            );
         };
     };
 }
