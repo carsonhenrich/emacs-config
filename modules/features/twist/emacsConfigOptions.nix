@@ -7,7 +7,7 @@
 let
   inherit (lib) types mkOption mkPackageOption;
   environmentArgsOptions =
-    pkgs:
+    system: overlays:
     { config, ... }:
     {
       options = {
@@ -15,12 +15,12 @@ let
           description = ''
             nixpkgs instance used to build the emacs configuration.
           '';
-          readOnly = true;
           type = lib.types.raw;
-          defaultText = lib.literalExpression "inputs.nixpkgs.legacyPackages.\${home.system}";
-          default = pkgs;
+          readOnly = true;
+          defaultText = lib.literalExpression "inputs.nixpkgs.legacyPackages.\${emacsConfig.system}";
+          default = import inputs.nixpkgs { inherit system overlays; };
         };
-        emacsPackage = mkPackageOption pkgs "emacs" {
+        emacsPackage = mkPackageOption config.pkgs "emacs" {
           nullable = false;
           example = "pkgs.emacs-pgtk";
         };
@@ -203,19 +203,22 @@ in
     org-babel.url = "github:emacs-twist/org-babel";
   };
 
-  features.twist.provides.emacsConfigOptions = {
-    emacsTwist = { pkgs, ... }: {
+  features.twist.provides.emacsConfigOptions = { emacsConfig, ... }: {
+    emacsTwist = { pkgs, config, ... }: {
       options = {
         packageOverrides = mkOption {
-          type = with types; raw;
+          type = types.raw;
           default = null;
           description = "Overrides for the elispPackages attrset.";
         };
         warnings = mkOption {
-          type = with types; raw;
+          type = types.raw;
+        };
+        nixpkgsOverlays = mkOption {
+          type = types.raw;
         };
         environmentArgs = mkOption {
-          type = types.submodule (environmentArgsOptions pkgs);
+          type = types.submodule (environmentArgsOptions emacsConfig.system config.nixpkgsOverlays);
         };
       };
     };

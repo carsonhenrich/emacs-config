@@ -155,6 +155,7 @@ in
         imports = [ den.schema.conf ];
         includes = [
           <features/twist/makeApps>
+          <features/twist/READMEs>
           <features/twist/runWithTempDir>
           <features/twist/inputOverrides>
           <features/twist/packageOverrides>

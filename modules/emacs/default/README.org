@@ -129,13 +129,6 @@ Features are configuration modules marked with @feature tags and can be enabled/
 
 This section contains configuration that needs to be loaded early in the Emacs startup process.
 
-** Early-Init.el Header
-#+begin_src emacs-lisp
-;;; early-init.el --- My Emacs Configuration -*- lexical-binding: t; -*-
-;;; Commentary:
-;;; go read https://github.com/carsonhenrich/emacs-config/blob/main/README.org
-;;; Code:
-#+end_src
 
 ** Setup.el Configuration
 
@@ -388,11 +381,6 @@ Essential Emacs settings for better behavior and performance.
   (setq ns-use-proxy-icon nil))
 #+end_src
 
-** Early-init.el Footer
-#+begin_src emacs-lisp
-(provide 'early-init)
-;;; early-init.el ends here
-#+end_src
 
 * Base Configuration
 :PROPERTIES:
@@ -406,11 +394,6 @@ This section contains the minimal configuration needed for a functional Emacs se
 [[elisp:(consult-gh "akirak/gcmh")]]
 
 #+begin_src emacs-lisp
-;;; init.el --- My Emacs Configuration -*- lexical-binding: t; -*-
-;;; Commentary:
-;;; go read https://github.com/carsonhenrich/emacs-config/blob/main/README.org
-;;; Code:
-
 (setup (:package gcmh)) ;; Needed by early-init.el
 (setup (:package el-patch)) ;; Needed by setup
 (setup (:package auto-minor-mode)) ;; Needed by setup
@@ -5613,15 +5596,6 @@ repository]] for more information.
           ))
 #+end_src
 
-* Init.el Footer
-:PROPERTIES:
-:header-args:emacs-lisp: :tangle ./emacs-temp/init.el :results silent :comments both
-:END:
-
-#+begin_src emacs-lisp
-(provide 'init)
-;;; init.el ends here
-#+end_src
 * TODO References and Inspiration
 - Note taken on [2025-09-21 Sun 19:49] \\
   Expand on inspirations (ie. mention doom emacs, neovim, terlar, akirak, Sacha Chu, System Crafters, etc.)
