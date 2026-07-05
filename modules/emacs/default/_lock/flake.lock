@@ -369,6 +369,22 @@
         "url": "https://codeberg.org/mclear-tools/consult-notes.git"
       }
     },
+    "consult-notmuch": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1755279588,
+        "narHash": "sha256-jBQ5HS01hXnptcFl8qn1ByxOkOoU3vaUfjEUIf8ao/s=",
+        "ref": "refs/heads/main",
+        "rev": "abc0318c9971b4288cc96f6f934ad6d36e63d9f9",
+        "revCount": 73,
+        "type": "git",
+        "url": "https://codeberg.org/jao/consult-notmuch.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/jao/consult-notmuch.git"
+      }
+    },
     "consult-org-clock": {
       "flake": false,
       "locked": {
@@ -2188,6 +2204,7 @@
         "anzu": "anzu",
         "auto-minor-mode": "auto-minor-mode",
         "avy": "avy",
+        "beancount": "beancount",
         "browser-hist": "browser-hist",
         "calibredb": "calibredb",
         "catppuccin-theme": "catppuccin-theme",
@@ -2204,6 +2221,7 @@
         "consult-gh-with-pr-review": "consult-gh-with-pr-review",
         "consult-jq": "consult-jq",
         "consult-notes": "consult-notes",
+        "consult-notmuch": "consult-notmuch",
         "consult-org-clock": "consult-org-clock",
         "csv-mode": "csv-mode",
         "dape": "dape",

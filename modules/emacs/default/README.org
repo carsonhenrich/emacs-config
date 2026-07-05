@@ -2705,17 +2705,33 @@ the most conditional completions."
   )
 #+end_src
 
-*** In-Buffer Completion Interface - [[https://github.com/minad/corfu][corfu]]
+*** In-Buffer Completion Interface -
 
 In-buffer completion with pop-ups
 
+**** Corfu Automatic Completion
 #+begin_src emacs-lisp
 (defun ch/corfu-auto-toggle ()
   (interactive)
   (corfu-mode -1)
   (setopt corfu-auto (not corfu-auto))
   (corfu-mode +1))
+#+end_src
 
+**** [[https://github.com/minad/corfu#completing-in-the-minibuffer][Corfu Completion in the minibuffer]] :ARCHIVE:
+:LOGBOOK:
+- Note taken on [2026-07-04 Sat 14:51] \\
+  Archived because sometimes I want corfu even when in a vertico minibuffer
+:END:
+#+begin_src emacs-lisp
+(defun ch/corfu-global-minibuffer-setup ()
+        (not (or (bound-and-true-p mct--active)
+                 (bound-and-true-p vertico--input)
+                 (eq (current-local-map) read-passwd-map))))
+#+end_src
+
+**** Setup [[https://github.com/minad/corfu][Corfu]]
+#+begin_src emacs-lisp
 (setup (:package corfu)
   (:require orderless)
   (add-hook 'after-init-hook        #'global-corfu-mode)
@@ -2738,6 +2754,7 @@ In-buffer completion with pop-ups
     )
 
   (setopt corfu-cycle t
+		  global-corfu-minibuffer t
           corfu-auto t
           corfu-auto-delay 0.4
           corfu-separator 32 ;; SPC as separator

@@ -1,0 +1,37 @@
+#+title: Consult-Notmuch
+#+author: Carson Henrich <carson03henrich@gmail.com>
+* Initial consult-notmuch-address Input
+ #+begin_src emacs-lisp
+ (defcustom ch/consult-notmuch-address-default-initial-input
+   "from:"
+   "The initial-addr to be used by `ch/consult-notmuch-address' when none is provided."
+   :type 'string)
+ (defun ch/consult-notmuch--address-prompt ()
+   (consult--read (consult--async-pipeline
+                   (consult--process-collection
+                    #'consult-notmuch--address-command))
+                  :prompt "Notmuch addresses: "
+                  :sort nil
+                  :initial ch/consult-notmuch-address-default-initial-input
+                  :category 'notmuch-address))
+ (advice-add 'consult-notmuch--address-prompt :override #'ch/consult-notmuch--address-prompt)
+ #+end_src
+
+*  Setup [[https://codeberg.org/jao/consult-notmuch][consult-notmuch]]
+
+#+begin_src emacs-lisp
+(setup (:package consult-notmuch)
+  (bind-keys
+   :map ch/apps-prefix-map
+   ("C-m" . consult-notmuch-address)
+   :map ch/search-prefix-map
+   ("m" . consult-notmuch)
+   ("M-m"  . consult-notmuch-tree))
+  (setopt
+   consult-notmuch-newest-first t
+   consult-notmuch-result-format notmuch-search-result-format
+   consult-notmuch-show-single-message t
+   )
+  )
+#+end_src
+

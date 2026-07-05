@@ -139,6 +139,11 @@
       type = "git";
       url = "https://codeberg.org/mclear-tools/consult-notes.git";
     };
+    consult-notmuch = {
+      flake = false;
+      type = "git";
+      url = "https://codeberg.org/jao/consult-notmuch.git";
+    };
     consult-org-clock = {
       flake = false;
       owner = "overideal";

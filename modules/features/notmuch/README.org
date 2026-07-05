@@ -26,9 +26,6 @@
     (notmuch-show-view-part)))
 #+end_src
 
-#+RESULTS:
-: ch/notmuch-display-email-in-xwidget
-
 * Sending Mail with Lieer for Gmail Accounts
 #+begin_src emacs-lisp
 (defcustom ch/address-to-maildir-alist ()
@@ -58,8 +55,6 @@
 	)
   )
 #+end_src
-
-#+RESULTS:
 
 * Custom Tag Change Groups
 #+begin_src emacs-lisp
@@ -131,12 +126,11 @@ the face."
 (def-notmuch-tag-face "sent"       '((t  :inherit nerd-icons-lmaroon)))
 (def-notmuch-tag-face "attachment" '((t  :inherit nerd-icons-lsilver)))
 (def-notmuch-tag-face "lists"      '((t  :inherit nerd-icons-blue)))
-(def-notmuch-tag-face "to-me"      '((t  :inherit nerd-icons-cyan)))
+(def-notmuch-tag-face "to-me"      '((t  :inherit nerd-icons-purple)))
 #+end_src
 
-#+RESULTS:
-
 * Address Completion Using Corfu
+
 #+begin_src emacs-lisp
 (defun company-grab (regexp &optional expression limit)
   (when (looking-back regexp limit)
@@ -180,8 +174,8 @@ the face."
       (no-cache t))))
 #+end_src
 
-#+RESULTS:
 * Override notmuch-tag-format-tags
+
 #+begin_src emacs-lisp
 
 (defun ch/notmuch-tag-format-tags (tags orig-tags &optional face)
@@ -202,6 +196,7 @@ the face."
 #+end_src
 
 * Setup [[https:notmuchmail.org/notmuch-emacs][Notmuch.el]]
+
 #+begin_src emacs-lisp
 (setup (:package notmuch)
   (:nixpkgs "lieer")
@@ -211,6 +206,9 @@ the face."
    :map ch/apps-prefix-map
    ("m" . notmuch)
    ("C-m" . notmuch-mua-mail)
+   :map ch/search-prefix-map
+   ("m" . notmuch-search)
+   ("M-m" . notmuch-tree)
    )
   (setopt
    mail-user-agent 'notmuch-user-agent
@@ -260,8 +258,8 @@ the face."
 	 ("inbox" (propertize (nerd-icons-mdicon "nf-md-inbox_full") 'face 'notmuch-tag-inbox))
      ("lists" (propertize (nerd-icons-faicon "nf-fa-list") 'face 'nerd-tag-lists))
 	 ("attachment" (propertize (nerd-icons-faicon "nf-fa-paperclip") 'face 'notmuch-tag-attachment))
-	 ("to-me" (propertize (nerd-icons-faicon "nf-fa-person") 'face 'notmuch-tag-to-me))
-     ("personal" (propertize (nerd-icons-mdicon "nf-md-bag_personal") 'face 'notmuch-tag-categories))
+	 ("to-me" (propertize (nerd-icons-mdicon "nf-md-home_import_outline") 'face 'notmuch-tag-to-me))
+     ("personal" (propertize (nerd-icons-faicon "nf-fa-person") 'face 'notmuch-tag-categories))
      ("sent" (propertize (nerd-icons-mdicon "nf-md-email_send") 'face 'notmuch-tag-sent))
      ("passed" (propertize (nerd-icons-faicon "nf-fa-mail_forward") 'face 'notmuch-tag-sent))
 	 ("replied" (propertize (nerd-icons-faicon "nf-fa-mail_reply") 'face 'notmuch-tag-sent))
@@ -298,6 +296,8 @@ the face."
 	(add-hook 'notmuch-mua-send-hook #'notmuch-mua-attachment-check)
 	(add-hook 'org-msg-edit-mode-hook #'ch/notmuch-sendmail-lieer-setup)
 	(bind-keys
+	 :map notmuch-show-part-map
+	 ("x" . ch/notmuch-display-email-in-xwidget)
 	 :map notmuch-tree-mode-map
 	 ("E" . nil)
 	 ("Z" . nil)
@@ -325,4 +325,3 @@ the face."
 #+end_src
 
 #+RESULTS:
-
