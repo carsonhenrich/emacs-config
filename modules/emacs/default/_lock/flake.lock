@@ -113,19 +113,19 @@
         "type": "github"
       }
     },
-    "bind": {
+    "beancount": {
       "flake": false,
       "locked": {
-        "lastModified": 1743941575,
-        "narHash": "sha256-hmGvOgt+IJhANLzpGR1TsvzUdB/+5u533mr6jZ8YGEM=",
-        "owner": "repelliuss",
-        "repo": "bind",
-        "rev": "db52074961704d08b9530b413391204573250aaa",
+        "lastModified": 1779041010,
+        "narHash": "sha256-WwV8yv0YvEcTPluLUbj399HQu2V7Bg+1tnDcsW4CHZc=",
+        "owner": "beancount",
+        "repo": "beancount-mode",
+        "rev": "37648f983ff42426b1f364831ce7d2d0d735686b",
         "type": "github"
       },
       "original": {
-        "owner": "repelliuss",
-        "repo": "bind",
+        "owner": "beancount",
+        "repo": "beancount-mode",
         "type": "github"
       }
     },
