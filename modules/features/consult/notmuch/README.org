@@ -17,7 +17,7 @@
  (advice-add 'consult-notmuch--address-prompt :override #'ch/consult-notmuch--address-prompt)
  #+end_src
 
-*  Setup [[https://codeberg.org/jao/consult-notmuch][consult-notmuch]]
+* Setup [[https://codeberg.org/jao/consult-notmuch][consult-notmuch]]
 
 #+begin_src emacs-lisp
 (setup (:package consult-notmuch)
