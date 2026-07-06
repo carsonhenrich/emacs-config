@@ -215,7 +215,7 @@ in
           type = types.raw;
         };
         nixpkgsOverlays = mkOption {
-          type = types.raw;
+          type = with types; listOf raw;
         };
         environmentArgs = mkOption {
           type = types.submodule (environmentArgsOptions emacsConfig.system config.nixpkgsOverlays);
