@@ -24,7 +24,7 @@
 
 ```emacs-lisp
 (setup (:package consult-notmuch)
-  (bind-keys
+ (bind-keys
    :map ch/apps-prefix-map
    ("C-m" . consult-notmuch-address)
    :map ch/search-prefix-map

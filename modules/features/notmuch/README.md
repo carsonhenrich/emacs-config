@@ -1,10 +1,16 @@
 - [[View HTML MIME Parts in Xwidgets](https://www.reddit.com/r/emacs/comments/1knr564/display_html_emails_in_xwidgeteaf_with_notmuch_no/)](#sec-1)
-- [Sending Mail with Lieer for Gmail Accounts](#sec-2)
-- [Custom Tag Change Groups](#sec-3)
-- [Faces](#sec-4)
+- [Open EML Files](#sec-2)
+- [Sending Mail with Lieer for Gmail Accounts](#sec-3)
+- [Custom Tag Change Groups](#sec-4)
 - [Address Completion Using Corfu](#sec-5)
 - [Override notmuch-tag-format-tags](#sec-6)
-- [Setup [Notmuch.el](https:notmuchmail.org/notmuch-emacs)](#sec-7)
+- [Setup [notmuch.el](https:notmuchmail.org/notmuch-emacs)](#sec-7)
+- [Setup [publicimageltd/notmuch-bookmarks](https://github.com/publicimageltd/notmuch-bookmarks)](#sec-8)
+- [Setup [tarsius/notmuch-addr](https://github.com/tarsius/notmuch-addr)](#sec-9)
+- [Setup [protesilaos/notmuch-indicator](https://github.com/protesilaos/notmuch-indicator)](#sec-10)
+- [Setup [tarsius/ol-notmuch](https://github.com/tarsius/ol-notmuch)](#sec-11)
+  - [Capture Emails to Agenda](#sec-11-1)
+- [HOLD Setup [tarsius/notmuch-transient](https://github.com/tarsius/notmuch-transient)](#sec-12)
 
 
 # [View HTML MIME Parts in Xwidgets](https://www.reddit.com/r/emacs/comments/1knr564/display_html_emails_in_xwidgeteaf_with_notmuch_no/)<a id="sec-1"></a>
@@ -33,7 +39,36 @@
     (notmuch-show-view-part)))
 ```
 
-# Sending Mail with Lieer for Gmail Accounts<a id="sec-2"></a>
+# Open EML Files<a id="sec-2"></a>
+
+Source: [gnus - How to open .eml files with mu4e? - Emacs Stack Exchange](https://emacs.stackexchange.com/questions/63932/how-to-open-eml-files-with-mu4e)
+
+```emacs-lisp
+(defun view-eml-as-gnus-group (file)
+  "Open Gnus and create a Gnus group from EML FILE if
+it does not already exist."
+  (let* ((file-name (file-name-nondirectory file))
+         (group-name (car (cl-member file-name gnus-group-list :test 'string-suffix-p))))
+    (gnus)
+    (if group-name
+        (progn
+          (message "Group '%s' already exists." group-name)
+          (gnus-group-jump-to-group group-name))  ;; Enter the existing group
+      (progn
+        (gnus-group-make-doc-group file nil)  ;; Create the group
+        ))))
+
+(define-derived-mode eml-mode fundamental-mode "EML"
+  "Major mode for editing .eml files."
+  (local-set-key (kbd "C-c C-c") 'view-eml-buffer-file-in-gnus))
+(add-to-list 'auto-mode-alist '("\\.eml\\'" . eml-mode))
+(defun view-eml-buffer-file-in-gnus ()
+  "View EML buffer file in Gnus."
+  (interactive)
+  (view-eml-as-gnus-group (buffer-file-name)))
+```
+
+# Sending Mail with Lieer for Gmail Accounts<a id="sec-3"></a>
 
 ```emacs-lisp
 (defcustom ch/address-to-maildir-alist ()
@@ -42,7 +77,7 @@
                                 :value-type directory)
   )
 
-(defun ch/notmuch-sendmail-lieer-setup ()
+(defun ch/notmuch-sendmail-setup ()
   (let* ((from (message-fetch-field "from"))
                  (address (if (s-contains? "<" from)
                                           (cadr (s-match (rx "<" (group (* (not "@"))"@" (* anything)) ">") from ))
@@ -51,20 +86,25 @@
         (if (s-matches? thing-at-point-email-regexp address)
                 (let ((maildir (or (expand-file-name address (getenv "XDG_MAIL_DIR")) (alist-get address ch/address-to-maildir-alist))))
                   (if (and (not (eq nil maildir)) (file-exists-p maildir))
-                          (when (file-exists-p (expand-file-name ".gmailieer.json" maildir))
-                                (setq sendmail-program "gmi"
-                                          notmuch-fcc-dirs 'nil ;; Don't save sent emails to disk (gmail will ensure they sync back)
-                                          message-sendmail-extra-arguments `("send" "--quiet" "-t" "-C" ,maildir)
-                                          )
+                          (if (file-exists-p (expand-file-name ".gmailieer.json" maildir))
+                                  (setq-local
+                                   sendmail-program "gmi"
+                                   notmuch-fcc-dirs 'nil ;; Don't save sent emails to disk (gmail will ensure they sync back)
+                                   message-sendmail-extra-arguments `("send" "--quiet" "-t" "-C" ,maildir)
+                                   )
+                                (setq-local
+                                 message-sendmail-extra-arguments `("-a" ,address)
+                                 )
                                 )
                         (message (concat "Cannot find maildir for address:" address))))
           (message (concat "Cannot get email address in from header.\nReceived:" address))
           )
         )
   )
+(add-hook 'message-send-hook #'ch/notmuch-sendmail-setup)
 ```
 
-# Custom Tag Change Groups<a id="sec-3"></a>
+# Custom Tag Change Groups<a id="sec-4"></a>
 
 ```emacs-lisp
 (defcustom notmuch-trash-tags '("-inbox" "+trash")
@@ -108,35 +148,6 @@ For example, if you wanted to remove an \"inbox\" tag and add a
   :type '(repeat string)
   :group 'notmuch-search
   :group 'notmuch-show)
-```
-
-# Faces<a id="sec-4"></a>
-
-```emacs-lisp
-(defmacro def-notmuch-tag-face (tag spec)
-  "Define a face for use in `notmuch-tag-formats'.
-
-The face will be named \"notmuch-tag-{TAG}\" and the SPEC will define
-the face."
-  `(defface ,(intern (concat "notmuch-tag-" tag))
-         ,spec
-         ,(concat "Default face used for the " tag " tag.\n\nFor use in `notmuch-tag-formats'")
-         :group 'notmuch-faces))
-(face-spec-set 'notmuch-search-trash-face '((t :inherit shadow)))
-(face-spec-set 'notmuch-search-flagged-face '((t :foreground nil :slant  italic :box (:line-width (1 . 1) :color "#fab387" :style flat-button))))
-(face-spec-set 'notmuch-search-unread-face  '((t :weight bold :box (:line-width (1 . 1) :color "#f38ba8" :style flat-button))))
-(def-notmuch-tag-face "default"    '((t )))
-(def-notmuch-tag-face "trash"     '((t  :inherit  nerd-icons-dsilver)))
-(def-notmuch-tag-face "unread"     '((t  :inherit  nerd-icons-red)))
-(def-notmuch-tag-face "flagged"    '((t  :inherit ner-icons-red)))
-(def-notmuch-tag-face "inbox"      '((t  :inherit nerd-icons-orange)))
-(def-notmuch-tag-face "important"  '((t  :inherit nerd-icons-yellow)))
-(def-notmuch-tag-face "categories" '((t  :inherit nerd-icons-green)))
-(def-notmuch-tag-face "spam"       '((t  :inherit nerd-icons-dmaroon)))
-(def-notmuch-tag-face "sent"       '((t  :inherit nerd-icons-lmaroon)))
-(def-notmuch-tag-face "attachment" '((t  :inherit nerd-icons-lsilver)))
-(def-notmuch-tag-face "lists"      '((t  :inherit nerd-icons-blue)))
-(def-notmuch-tag-face "to-me"      '((t  :inherit nerd-icons-cyan)))
 ```
 
 # Address Completion Using Corfu<a id="sec-5"></a>
@@ -187,7 +198,6 @@ the face."
 # Override notmuch-tag-format-tags<a id="sec-6"></a>
 
 ```emacs-lisp
-
 (defun ch/notmuch-tag-format-tags (tags orig-tags &optional face)
   "Return a string representing formatted TAGS."
   (let ((face (or face 'notmuch-tag-face))
@@ -197,7 +207,7 @@ the face."
                                 (sort ;; Sort in reverse order the output of the tag formatting, this means any icons will come first
                                  ;; nil indicates that the tag was deliberately hidden
                                  (delq nil (mapcar (apply-partially #'notmuch-tag-format-tag tags orig-tags)
-                                                                  all-tags)) #'string>)
+                                                                   all-tags)) #'string>)
                                 " ")
      face
      t)))
@@ -205,7 +215,7 @@ the face."
 (advice-add 'notmuch-tag-format-tags :override #'ch/notmuch-tag-format-tags)
 ```
 
-# Setup [Notmuch.el](https:notmuchmail.org/notmuch-emacs)<a id="sec-7"></a>
+# Setup [notmuch.el](https:notmuchmail.org/notmuch-emacs)<a id="sec-7"></a>
 
 ```emacs-lisp
 (setup (:package notmuch)
@@ -216,9 +226,13 @@ the face."
    :map ch/apps-prefix-map
    ("m" . notmuch)
    ("C-m" . notmuch-mua-mail)
+   :map ch/search-prefix-map
+   ("m" . notmuch-search)
+   ("M-m" . notmuch-tree)
    )
   (setopt
    mail-user-agent 'notmuch-user-agent
+   message-kill-buffer-on-exit 't
    send-mail-function #'sendmail-send-it
    notmuch-address-internal-completion '(received nil)
    notmuch-show-elide-non-matching-messages nil
@@ -247,35 +261,50 @@ the face."
    notmuch-search-result-format '(("date" . "%-12s ") ("count" . "%-7s")  ("tags" . " %-30.30s ") ("authors" . "%-40s") ("subject" . " %-s"))
    notmuch-tree-result-format '(("date" . "%-12s ") ("tags" . " %-30.30s ") ("authors" . "%-40s") ((("tree" . "%-s") ("subject" . " %-s")) . "%-s"))
    notmuch-unthreaded-result-format '(("date" . "%-12s ") ("tags" . " %-30.30s ") ("authors" . "%-40s") ("subject" . " %-s"))
-
    notmuch-search-line-faces
    '(("unread" . notmuch-search-unread-face)
          ("flagged" . notmuch-search-flagged-face)
          ("trash" . notmuch-search-trash-face)
          )
-
    notmuch-tag-formats
-   '(("flagged" (propertize (nerd-icons-mdicon "nf-md-flag") 'face 'notmuch-tag-flagged))
-     ("in_.*")
-         ("lists\\..*")
-         ("YELLOW_STAR")
-         ("trash" (propertize (nerd-icons-faicon "nf-fa-trash") 'face 'notmuch-tag-trash))
-         ("spam" (propertize (nerd-icons-faicon "nf-fa-poop") 'face 'notmuch-tag-spam))
-         ("unread" (propertize (nerd-icons-mdicon "nf-md-email") 'face 'notmuch-tag-unread))
-         ("inbox" (propertize (nerd-icons-mdicon "nf-md-inbox_full") 'face 'notmuch-tag-inbox))
-     ("lists" (propertize (nerd-icons-faicon "nf-fa-list") 'face 'nerd-tag-lists))
-         ("attachment" (propertize (nerd-icons-faicon "nf-fa-paperclip") 'face 'notmuch-tag-attachment))
-         ("to-me" (propertize (nerd-icons-faicon "nf-fa-person") 'face 'notmuch-tag-to-me))
-     ("personal" (propertize (nerd-icons-mdicon "nf-md-bag_personal") 'face 'notmuch-tag-categories))
-     ("sent" (propertize (nerd-icons-mdicon "nf-md-email_send") 'face 'notmuch-tag-sent))
-     ("passed" (propertize (nerd-icons-faicon "nf-fa-mail_forward") 'face 'notmuch-tag-sent))
-         ("replied" (propertize (nerd-icons-faicon "nf-fa-mail_reply") 'face 'notmuch-tag-sent))
-         ("updates" (propertize (nerd-icons-mdicon "nf-md-update") 'face 'notmuch-tag-categories))
-     ("forums" (propertize (nerd-icons-mdicon "nf-md-forum") 'face 'notmuch-tag-categories))
-         ("social" (propertize (nerd-icons-mdicon "nf-md-account_group") 'face 'notmuch-tag-categories))
-         ("promotions" (propertize (nerd-icons-mdicon "nf-md-shopping") 'face 'notmuch-tag-categories))
-         ("new" (propertize (nerd-icons-mdicon "nf-md-plus_box") 'face 'notmuch-tag-unread))
-         ("important" (propertize (nerd-icons-faicon "nf-fa-exclamation_triangle") 'face 'notmuch-tag-important))
+   `(;; Don't Display
+         ("in_.*") ;; WARN:
+         ("in/.*")
+         ("lists/.*")
+         ;; Stars
+     ("blue_star"     (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "blue")))
+     ("green_star"    (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "green")))
+     ("orange_star"   (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "orange")))
+     ("purple_star"   (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "purple")))
+     ("red_star"      (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "red")))
+     ("yellow_star"   (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "yellow")))
+     ;; Circles
+     ("blue_circle"   (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "blue")))
+     ("green_circle"  (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "green")))
+     ("orange_circle" (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "orange")))
+     ("purple_circle" (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "purple")))
+     ("red_circle"    (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "red")))
+     ("yellow_circle" (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "yellow")))
+     ;; Special
+     ("new"           (propertize (nerd-icons-mdicon "nf-md-plus_box")             'face '(:foreground "red")))
+     ("trash"         (propertize (nerd-icons-faicon "nf-fa-trash")                'face '(:foreground "grey")))
+     ("spam"          (propertize (nerd-icons-faicon "nf-fa-poop")                 'face '(:foreground "brown")))
+     ("unread"        (propertize (nerd-icons-mdicon "nf-md-email")                'face '(:foreground "red")))
+     ("inbox"         (propertize (nerd-icons-mdicon "nf-md-inbox_full")           'face '(:foreground "orange")))
+     ("important"     (propertize (nerd-icons-faicon "nf-fa-exclamation_triangle") 'face '(:foreground "yellow")))
+     ("attachment"    (propertize (nerd-icons-faicon "nf-fa-paperclip")            'face '(:foreground "azure3")))
+     ("sent"          (propertize (nerd-icons-mdicon "nf-md-email_send")           'face '(:foreground "green2")))
+     ("passed"        (propertize (nerd-icons-faicon "nf-fa-mail_forward")         'face '(:foreground "green2")))
+     ("replied"       (propertize (nerd-icons-faicon "nf-fa-mail_reply")           'face '(:foreground "green2")))
+     ;; Categories
+     ("personal"      (propertize (nerd-icons-faicon "nf-fa-person")               'face '(:foreground "DarkOliveGreen")))
+     ("updates"       (propertize (nerd-icons-mdicon "nf-md-update")               'face '(:foreground "DarkOliveGreen")))
+     ("forums"        (propertize (nerd-icons-mdicon "nf-md-forum")                'face '(:foreground "DarkOliveGreen")))
+     ("social"        (propertize (nerd-icons-mdicon "nf-md-account_group")        'face '(:foreground "DarkOliveGreen")))
+     ("promotions"    (propertize (nerd-icons-mdicon "nf-md-shopping")             'face '(:foreground "DarkOliveGreen")))
+     ;; Other
+     ("lists"         (propertize (nerd-icons-faicon "nf-fa-list")                 'face '(:foreground "medium slate blue")))
+     ("to-me"         (propertize (nerd-icons-mdicon "nf-md-home_import_outline")  'face '(:foreground "medium violet red")))
          )
    notmuch-tagging-keys
    '(("a" notmuch-archive-tags "Archive")
@@ -299,10 +328,16 @@ the face."
 
   (:when-loaded
         (org-msg-mode)
+        (face-spec-set 'notmuch-search-trash-face '((t :inherit shadow)))
+        (face-spec-set 'notmuch-search-flagged-face '((t :foreground nil :slant  italic :box (:line-width (1 . 1) :color "#fab387" :style flat-button))))
+        (face-spec-set 'notmuch-search-unread-face  '((t :weight bold :box (:line-width (1 . 1) :color "#f38ba8" :style flat-button))))
         (add-hook 'notmuch-mua-send-hook #'notmuch-mua-subject-check)
         (add-hook 'notmuch-mua-send-hook #'notmuch-mua-attachment-check)
-        (add-hook 'org-msg-edit-mode-hook #'ch/notmuch-sendmail-lieer-setup)
         (bind-keys
+         :map notmuch-show-mode-map
+         ("'" . link-hint-open-link)
+         :map notmuch-show-part-map
+         ("x" . ch/notmuch-display-email-in-xwidget)
          :map notmuch-tree-mode-map
          ("E" . nil)
          ("Z" . nil)
@@ -328,3 +363,94 @@ the face."
                                 ))
         ))
 ```
+
+# Setup [publicimageltd/notmuch-bookmarks](https://github.com/publicimageltd/notmuch-bookmarks)<a id="sec-8"></a>
+
+```emacs-lisp
+(setup (:package notmuch-bookmarks)
+  (:load-after notmuch)
+  (:when-loaded
+        (notmuch-bookmarks-mode)
+        (notmuch-bookmarks-annotation-mode)))
+```
+
+# Setup [tarsius/notmuch-addr](https://github.com/tarsius/notmuch-addr)<a id="sec-9"></a>
+
+```emacs-lisp
+(setup (:package notmuch-addr)
+  (:load-after notmuch-address)
+  (with-eval-after-load 'notmuch-address
+    (notmuch-addr-setup))
+  )
+```
+
+# Setup [protesilaos/notmuch-indicator](https://github.com/protesilaos/notmuch-indicator)<a id="sec-10"></a>
+
+> This package renders an indicator with an email count of the \`notmuch\` index on the Emacs mode line. The underlying mechanism is that of \`notmuch-count(1)\`, which is used to find the number of items that match the given search terms. In practice, the user can define one or more searches and display their counters. These form a string which realistically is like: \`@50 😱1000 ♥️0\` for unread messages, bills, and fan letters, respectively.
+>
+> -   Package name (GNU ELPA): \`notmuch-indicator\`
+> -   Official manual: <https://protesilaos.com/emacs/notmuch-indicator>
+> -   Change log: <https://protesilaos.com/emacs/notmuch-indicator-changelog>
+> -   Git repositories:
+>     -   GitHub: <https://github.com/protesilaos/notmuch-indicator>
+>     -   GitLab: <https://gitlab.com/protesilaos/notmuch-indicator>
+> -   Backronym: notmuch-&#x2026; Interested in Neatly Displayed Indicators that Count Any Terms Ordinarily Requested.
+
+```emacs-lisp
+(setup (:package notmuch-indicator)
+  (:load-after notmuch)
+  (:when-loaded (notmuch-indicator-mode))
+  (setopt
+   notmuch-indicator-refresh-count 60 ;; Refresh indicator every 60 seconds
+   notmuch-indicator-hide-empty-counter 't
+   notmuch-indicator-args '((:terms "tag:unread and tag:inbox" :label "📬")))
+  )
+```
+
+# Setup [tarsius/ol-notmuch](https://github.com/tarsius/ol-notmuch)<a id="sec-11"></a>
+
+```emacs-lisp
+(setup (:package ol-notmuch)
+  (:load-after notmuch))
+```
+
+## Capture Emails to Agenda<a id="sec-11-1"></a>
+
+Function for correctly storing a link to an email courtesy of [emacs - Using org-capture-templates with mu4e - Stack Overflow](https://stackoverflow.com/questions/17254967/using-org-capture-templates-with-mu4e)
+
+```emacs-lisp
+;; NOTE: remember that `insert-for-yank' and `yank-transform-functions' exist
+(defun ch/org-insert-string-as-email-quote (string)
+  (save-excursion
+        (if (string-empty-p string) (insert "\n")  (format "#+begin_quote\n%s\n#+end_quote\n" string)))
+  )
+
+(defun ch/org-capture-template-mail-quote ()
+  "The base template used by task templates"
+  (concat "* %a%? :MAIL:\n"
+                  ":PROPERTIES:\n"
+                  ":CREATED:      %U\n"
+                  ":STYLE:        %:type\n"
+                  ":SOURCE:       %a\n"
+                  ":MESSAGE_DATE: %(org-insert-timestamp (org-encode-time (parse-time-string \"%:date\")) 't 't)\n"
+                  ":MESSAGE_ID:   %:message-id\n"
+                  ":SUBJECT:      %:subject\n"
+                  ":FROM:         %:from\n"
+                  ":TO:           %:to\n"
+                  ":END:\n"
+                  "%(ch/org-insert-string-as-email-quote \"%i\")\n"
+                  ))
+
+(setq org-capture-templates-contexts
+          (cons `("m" ((in-mode . ,(rx bos "notmuch-" (or "show" "tree") "-mode" eos))))
+            org-capture-templates-contexts))
+(setopt org-capture-templates
+        (cons `("m" "Mail" entry (file denote-journal-path-to-new-or-existing-entry)
+                                ,(ch/org-capture-template-mail-quote))
+                          org-capture-templates)
+                )
+```
+
+# HOLD Setup [tarsius/notmuch-transient](https://github.com/tarsius/notmuch-transient)<a id="sec-12"></a>
+
+:CREATED: <span class="timestamp-wrapper"><span class="timestamp">[2026-07-07 Tue 10:37]</span></span>

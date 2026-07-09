@@ -533,10 +533,10 @@ interaction with emacs.
 
 ;; Customize system
 (setup customize
-  (:when-loaded
-    ;; Store customizations in a separate file
-    (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
-    (load custom-file t)))
+  ;; Store customizations in a separate file
+  (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
+  (load custom-file t)
+  )
 
 (setup (:package stripe-buffer))
 
@@ -1105,7 +1105,8 @@ selecting of choices.
    ("M-b" . consult-bookmark)
    )
 
-  (setopt consult-preview-key "C-o"
+  (setopt completion-in-region-function #'consult-completion-in-region
+		  consult-preview-key "C-o"
           consult-locate-args "plocate"
           register-preview-delay 0.5
           register-preview-function #'consult-register-format
@@ -2725,9 +2726,9 @@ In-buffer completion with pop-ups
 :END:
 #+begin_src emacs-lisp
 (defun ch/corfu-global-minibuffer-setup ()
-        (not (or (bound-and-true-p mct--active)
-                 (bound-and-true-p vertico--input)
-                 (eq (current-local-map) read-passwd-map))))
+  (not (or (bound-and-true-p mct--active)
+           (bound-and-true-p vertico--input)
+           (eq (current-local-map) read-passwd-map))))
 #+end_src
 
 **** Setup [[https://github.com/minad/corfu][Corfu]]
@@ -2993,8 +2994,7 @@ programming.
   (:with-function org-save-all-org-buffers
     (:hook-into org-clock-in-hook org-clock-out-hook))
 
-  (:when-loaded (org-clock-persistence-insinuate)
-                (ox-extras-activate '(latex-header-blocks ignore-headlines)))
+  (:when-loaded    (ox-extras-activate '(latex-header-blocks ignore-headlines)))
 
   ;; Must have xdg-freedesktop-sounds installed system-wide
   (setq org-clock-sound "/run/current-system/sw/share/sounds/freedesktop/stereo/complete.oga"
@@ -3022,8 +3022,7 @@ programming.
           ;; Massively slows down preview
           org-startup-with-latex-preview nil
           org-startup-with-inline-images nil
-          org-clock-persist t
-          org-startup-indented t
+		  org-startup-indented t
           org-startup-folded 'show2levels
           org-hide-emphasis-markers t
           org-pretty-entities t
@@ -3993,7 +3992,8 @@ echo "Hello world"
 **** Python
 #+begin_src emacs-lisp
 (setup python-mode
-  (:nixpkgs "pyright" "python312Packages.debugpy")
+  (:nixpkgs "pyright"
+			"python312Packages.debugpy")
   (:match-file "*.py")
   (:mode-repl run-python)
   (:org-babel-lang python "py" "python")
@@ -4021,7 +4021,6 @@ print("hello world")
   (:match-file "*.lua" "*.luau")
   (:mode-repl lua-show-process-buffer)
   (:org-babel-lang lua "lua")
-  (:with-mode lua-ts-mode (:mode-remap python-mode))
   )
 #+end_src
 
@@ -4218,7 +4217,7 @@ int main(){
 
 #+begin_src go
 func main(){
-    print("hello there");
+		print("hello there");
 };
 #+end_src
 
@@ -4287,7 +4286,7 @@ class Main {
 
 #+begin_src kotlin
 fun main() {
-    print("Hello, World!")
+print("Hello, World!")
 }
 #+end_src
 

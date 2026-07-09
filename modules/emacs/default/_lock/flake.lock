@@ -1650,6 +1650,54 @@
         "url": "https://git.notmuchmail.org/git/notmuch"
       }
     },
+    "notmuch-addr": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1780327818,
+        "narHash": "sha256-5BdcSXNxf2LO/vV6GATXaVY5qMyZY+7GHnXqG5ADAxw=",
+        "owner": "tarsius",
+        "repo": "notmuch-addr",
+        "rev": "0cb6f9e0dc0e27b31b4849630f7e74bafaa78758",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tarsius",
+        "repo": "notmuch-addr",
+        "type": "github"
+      }
+    },
+    "notmuch-bookmarks": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1764795586,
+        "narHash": "sha256-Yb4ZrSbva3/4ncUEK4AU7zAixneoCciYrgvBkFyqsY8=",
+        "owner": "publicimageltd",
+        "repo": "notmuch-bookmarks",
+        "rev": "11375003fc0a8440b7ff721b786a8eb4493af45f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "publicimageltd",
+        "repo": "notmuch-bookmarks",
+        "type": "github"
+      }
+    },
+    "notmuch-indicator": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1777026448,
+        "narHash": "sha256-vVk2lQguVi4TJqeLnOGv/HwmMGy4Cio7TRziqvMUl7Y=",
+        "owner": "protesilaos",
+        "repo": "notmuch-indicator",
+        "rev": "cb6d2abc005d0e8d9272090ef05e870041fbe13e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "protesilaos",
+        "repo": "notmuch-indicator",
+        "type": "github"
+      }
+    },
     "nov": {
       "flake": false,
       "locked": {
@@ -1791,6 +1839,22 @@
       "original": {
         "owner": "micanzhang",
         "repo": "ob-rust",
+        "type": "github"
+      }
+    },
+    "ol-notmuch": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1780327923,
+        "narHash": "sha256-U4/eOejhnPfGvsTSuMMm3ffpguMceFcIyDTRZkt2rbQ=",
+        "owner": "tarsius",
+        "repo": "ol-notmuch",
+        "rev": "fba0b5790a4c9aafeab69fd329776d0b4afa9aac",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tarsius",
+        "repo": "ol-notmuch",
         "type": "github"
       }
     },
@@ -2300,6 +2364,9 @@
         "nix-mode": "nix-mode",
         "nix3": "nix3",
         "notmuch": "notmuch",
+        "notmuch-addr": "notmuch-addr",
+        "notmuch-bookmarks": "notmuch-bookmarks",
+        "notmuch-indicator": "notmuch-indicator",
         "nov": "nov",
         "ob-browser": "ob-browser",
         "ob-duckdb": "ob-duckdb",
@@ -2309,6 +2376,7 @@
         "ob-mermaid": "ob-mermaid",
         "ob-nix": "ob-nix",
         "ob-rust": "ob-rust",
+        "ol-notmuch": "ol-notmuch",
         "orderless": "orderless",
         "org": "org",
         "org-appear": "org-appear",

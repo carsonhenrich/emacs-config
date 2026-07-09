@@ -618,6 +618,24 @@
       type = "git";
       url = "https://git.notmuchmail.org/git/notmuch";
     };
+    notmuch-addr = {
+      flake = false;
+      owner = "tarsius";
+      repo = "notmuch-addr";
+      type = "github";
+    };
+    notmuch-bookmarks = {
+      flake = false;
+      owner = "publicimageltd";
+      repo = "notmuch-bookmarks";
+      type = "github";
+    };
+    notmuch-indicator = {
+      flake = false;
+      owner = "protesilaos";
+      repo = "notmuch-indicator";
+      type = "github";
+    };
     nov = {
       flake = false;
       type = "git";
@@ -668,6 +686,12 @@
       flake = false;
       owner = "micanzhang";
       repo = "ob-rust";
+      type = "github";
+    };
+    ol-notmuch = {
+      flake = false;
+      owner = "tarsius";
+      repo = "ol-notmuch";
       type = "github";
     };
     orderless = {
