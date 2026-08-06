@@ -1,0 +1,45 @@
+#+title: Org-Msg
+#+author: Carson Henrich <carson03henrich@gmail.com>
+
+* Utility Functions
+Inspiration taken from this [[https://www.reddit.com/r/orgmode/comments/g1pxzh/comment/fnncb5d/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button][Reddit Comment]]
+
+#+begin_src emacs-lisp
+(defun ch/org-msg-confirm-send ()
+  "Double-check before sending a message with org-msg."
+  (interactive)
+  (when (yes-or-no-p "Do you want to send this message? ")
+	(org-msg-ctrl-c-ctrl-c)))
+
+(defun ch/org-msg-if-reply-goto-body (&rest _args)
+  "Jump past org preamble in reply."
+  (when (org-msg-message-fetch-field "subject")
+	(search-forward org-msg-separator nil t)
+	(previous-line 2)))
+#+end_src
+
+#+RESULTS:
+
+* Setup [[https://github.com/jeremy-compostella/org-msg][jeremy-compostella/org-msg]]
+#+begin_src emacs-lisp
+(setup (:package org-msg)
+  (:hook-into 'message-mode-hook)
+  (:once-loaded
+	(advice-add 'org-msg-post-setup :after #'ch/org-msg-if-reply-goto-body)
+	(bind-keys :map org-msg-edit-mode-map ("C-c C-c" . ch/org-msg-confirm-send)))
+  (setopt org-msg-greeting-fmt "\nHi%s,\n\n"
+          org-msg-greeting-name-limit 3
+          ;; org-msg-recipient-names (("" . "")) ;; NOTE: Simply here as a reminder this option exists
+          org-msg-default-alternatives
+          '((new           . (text html))
+            (reply-to-html . (text html))
+            (reply-to-text . (text)))
+          org-msg-convert-citation t
+		  org-msg-text-plain-alternative t
+          org-msg-signature "\n\n#+begin_signature\n--\n*Carson Henrich*\n#+end_signature\n"
+          )
+  )
+#+end_src
+
+#+RESULTS:
+

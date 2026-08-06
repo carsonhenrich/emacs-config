@@ -2,7 +2,7 @@
 
 Essential Emacs settings for better behavior and performance on startup.
 
-* GCMH :early:
+* Setup [[https://github.com/akirak/gcmh][GCMH: The GNU Emacs Garbage Collector Magic Hack]] :early:
 A package providing garbage collection optimization.
 
 #+begin_src emacs-lisp

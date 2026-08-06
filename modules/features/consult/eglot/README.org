@@ -1,0 +1,17 @@
+#+title: Consult-Eglot
+#+author: Carson Henrich <carson03henrich@gmail.com>
+* Setup [[https://github.com/mohkale/consult-eglot][mohkale/consult-eglot]]
+
+#+begin_src emacs-lisp
+(setup (:package consult-eglot)
+  (:require-once "eglot")
+  (:bind ch/code-prefix-map "j" #'consult-eglot-symbols)
+  )
+#+end_src
+
+* Setup [[https://github.com/mohkale/consult-eglot/tree/master/extensions/consult-eglot-embark][mohkale/consult-eglot/extensions/consult-eglot-embark]]
+#+begin_src emacs-lisp
+(setup (:package consult-eglot-embark)
+  (:once "consult-eglot"))
+#+end_src
+

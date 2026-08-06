@@ -1,9 +1,9 @@
-- [GCMH](#sec-1)
+- [Setup [GCMH: The GNU Emacs Garbage Collector Magic Hack](https://github.com/akirak/gcmh)](#sec-1)
 - [Startup](#sec-2)
 
 Essential Emacs settings for better behavior and performance on startup.
 
-# GCMH     :early:<a id="sec-1"></a>
+# Setup [GCMH: The GNU Emacs Garbage Collector Magic Hack](https://github.com/akirak/gcmh)     :early:<a id="sec-1"></a>
 
 A package providing garbage collection optimization.
 

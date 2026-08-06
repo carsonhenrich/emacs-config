@@ -1,0 +1,121 @@
+#+title: Calibredb.el: Emacs calibre client - A Document Management Solution in Emacs.
+#+author: Carson Henrich <carson03henrich@gmail.com>
+
+
+Truly an amazing package for connecting to Calibre and other OPDS Servers. See
+[[Media Modes]] for supporting different document types.
+
+* Setup [[https://github.com/chenyanming/calibredb.el][calibredb.el]]
+#+begin_src emacs-lisp
+(setup (:package calibredb)
+  (:load-after org)
+  (:autoload calibredb-consult-read
+    calibredb-consult-ripgrep-all)
+  (bind-keys
+   :map calibredb-search-mode-map ("f" . calibredb-add-format)
+   :map dired-mode-map ("C-c C-c" . calibredb-dired-add)
+   :map ch/apps-prefix-map ("c" . calibredb)
+   :map embark-file-map ("C-c" . calibredb-add)
+   :map ch/search-prefix-map
+   ("c"   . calibredb-consult-read)
+   ("M-c" . calibredb-consult-ripgrep-all)
+   )
+
+  (setopt calibredb-size-show t
+          calibredb-format-nerd-icons t
+          calibredb-fetch-covers "yes"
+          calibredb-show-results t
+          calibredb-preferred-format "epub"
+          calibredb-favorite-keyword "*Favorite"
+          calibredb-download-dir (or (getenv "XDG_DOWNLOAD_DIR") "~/Downloads")
+          calibredb-opds-download-dir calibredb-download-dir
+          calibredb-device-dir "/run/media/carsonhenrich/KOBOeReader/Calibre/"
+          calibredb-root-dir "~/Documents/Calibre_Library"
+          calibredb-db-dir (expand-file-name "metadata.db" calibredb-root-dir) ;; for folder driver metadata: it should be .metadata.calibre
+          calibredb-search-page-max-rows 100
+          calibredb-id-width 4
+          calibredb-format-width 10
+          calibredb-tag-width  50
+          calibredb-title-width  50
+          calibredb-author-width 20
+          calibredb-comment-width 0
+          calibredb-date-width 10
+          calibredb-consult-ripgrep-all-args
+          "rga --null --line-buffered --color=never --max-columns=1000 --max-columns-preview --path-separator /\  --smart-case --no-heading --with-filename --line-number"
+          calibredb-virtual-library-alist `()
+          calibredb-library-alist
+          `((,calibredb-root-dir (name . "Calibre")) ;; with name
+            ("http://arxiv.maplepop.com/catalog/" (name . "arxiv"))
+            ("http://bookserver.archive.org/catalog/" (name . "Internet Archive"))
+            ("https://m.gutenberg.org/ebooks.opds/" (name . "Gutenberg"))
+            ("http://www.baenebooks.com/stanza.aspx" (name . "Baen Ebooks"))
+            ("http://opds.oreilly.com/opds/" (name . "O'Reilly"))
+            ("https://zlibrary-asia.se/" (name . "Zlibrary"))
+            ("https://theanarchistlibrary.org/opds" (name . "Anarchist's Library"))
+            ("https://ws-export.wmcloud.org/opds/en/Ready_for_export.xml" (name . "WikiSource"))
+            ("http://srv.manybooks.net/opds/index.php" (name . "ManyBooks"))
+            )
+          )
+  ;; TODO Investigate org-ref https://github.com/jkitchin/org-ref
+  ;; Output BibTex file to be used with org-ref
+  ;; (:when-loaded
+  ;; (require 'org-ref)
+  ;; (setq calibredb-ref-default-bibliography (concat (file-name-as-directory calibredb-root-dir) "catalog.bib"))
+  ;; (add-to-list 'org-ref-default-bibliography calibredb-ref-default-bibliography)
+  ;; (setq org-ref-get-pdf-filename-function 'org-ref-get-mendeley-filename))
+  )
+#+end_src
+
+* def calibredb-consult-ripgrep-all
+#+begin_src emacs-lisp
+(defun calibredb-consult-group (cand transform)
+  (let ((parts (split-string cand "\0")))
+    (if transform (concat (cadr parts))
+      (car parts))))
+
+(defun calibredb-consult-ripgrep-all (&optional dir initial)
+  "Search with `rga` for files in DIR where the content matches a regexp.
+  The initial input is given by the INITIAL argument. See `consult-grep`
+  for more details.
+  PS: Currently only supports going to direct page with pdf"
+  (interactive "P")
+  (if (fboundp 'consult--grep)
+      (pcase-let* ((`(,prompt ,paths ,dir) (consult--directory-prompt "Search Calibredb: " (or dir calibredb-root-dir)))
+                   (default-directory dir)
+                   (builder (funcall #'calibredb-consult--ripgrep-all-make-builder paths))
+                   (consult-preview-key nil))
+        (consult--read
+         (consult--process-collection builder
+           (consult--grep-format builder)
+           :file-handler t) ;; allow tramp
+         :prompt prompt
+         :lookup (lambda (selected candidates &rest _)
+                   (let* ((result selected)
+                          (parts (split-string result "\0"))
+                          (file-name (car parts))
+                          (parts (split-string (cadr parts) ":"))
+                          (page (when (string-match "Page \\([0-9]+\\)" (nth 1 parts))
+                                  (match-string 1 (nth 1 parts)))))
+                     (find-file file-name)
+                     (when page
+                       (cond
+                        ((memq major-mode '(doc-view-mode pdf-view-mode))
+                         (if (eq major-mode 'doc-view-mode)
+                             (doc-view-goto-page (string-to-number page))
+                           (pdf-view-goto-page (string-to-number page))))
+                        (t ;; workaround, after find-file, the pdf is not yet opened, major-mode is still the old one
+                         (require 'eaf)
+                         (when-let* ((buffer (eaf-interleave--find-buffer (expand-file-name file-name))))
+                           (switch-to-buffer buffer)
+                           (eaf-interleave--display-buffer buffer)
+                           (eaf-interleave--pdf-viewer-goto-page (expand-file-name file-name) (string-to-number page))))))))
+         :state (consult--grep-state)
+         :initial initial
+         :require-match t
+         :category 'consult-grep
+         :group #'calibredb-consult-group
+         :history '(:input consult--grep-history)
+         :sort nil))))
+#+end_src
+
+

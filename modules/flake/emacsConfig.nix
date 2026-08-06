@@ -97,7 +97,7 @@ let
                         }
                       )
                     else
-                      break twistConfig;
+                      twistConfig;
                 }
                 .${config.class};
             };
@@ -154,13 +154,7 @@ in
       emacsConfig = {
         imports = [ den.schema.conf ];
         includes = [
-          <features/twist/makeApps>
-          <features/twist/READMEs>
-          <features/twist/runWithTempDir>
-          <features/twist/inputOverrides>
-          <features/twist/packageOverrides>
-          <features/twist/registries>
-          <features/twist/emacsConfigOptions>
+          <features/twist>
         ];
       };
     };

@@ -113,6 +113,22 @@
         "type": "github"
       }
     },
+    "bind": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1743941575,
+        "narHash": "sha256-hmGvOgt+IJhANLzpGR1TsvzUdB/+5u533mr6jZ8YGEM=",
+        "owner": "repelliuss",
+        "repo": "bind",
+        "rev": "db52074961704d08b9530b413391204573250aaa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "repelliuss",
+        "repo": "bind",
+        "type": "github"
+      }
+    },
     "browser-hist": {
       "flake": false,
       "locked": {
@@ -558,6 +574,38 @@
       "original": {
         "owner": "kennethloeffler",
         "repo": "eglot-luau",
+        "type": "github"
+      }
+    },
+    "eglot-tempel": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1731669036,
+        "narHash": "sha256-/oRKT3CJg1EOIrF+fLzQ2wTFrOj23vhjn0KoJL1j83E=",
+        "owner": "fejfighter",
+        "repo": "eglot-tempel",
+        "rev": "c6c9a18eba61f6bae7167fa62bab9b637592d20d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fejfighter",
+        "repo": "eglot-tempel",
+        "type": "github"
+      }
+    },
+    "eglot-typescript-preset": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1781659711,
+        "narHash": "sha256-Ouq6OqFi2V05AaohAlaR91I62SsAuts0LdUZpZ2seqM=",
+        "owner": "mwolson",
+        "repo": "eglot-typescript-preset",
+        "rev": "cc780650223cf08f2268bca3de16509c61ef885d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mwolson",
+        "repo": "eglot-typescript-preset",
         "type": "github"
       }
     },
@@ -1842,6 +1890,22 @@
         "type": "github"
       }
     },
+    "ob-ts-node": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1769127243,
+        "narHash": "sha256-PvykN50I2wIbFvpxdvF+rWov6YzYrztUHbdQwxVpVx4=",
+        "owner": "tmythicator",
+        "repo": "ob-ts-node",
+        "rev": "a480e19fc204847c5b4c1808b07856bca68dae1e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tmythicator",
+        "repo": "ob-ts-node",
+        "type": "github"
+      }
+    },
     "ol-notmuch": {
       "flake": false,
       "locked": {
@@ -1855,6 +1919,38 @@
       "original": {
         "owner": "tarsius",
         "repo": "ol-notmuch",
+        "type": "github"
+      }
+    },
+    "once": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1772065531,
+        "narHash": "sha256-UkJQSQ/P5AT0FSgCnCK6GQI9Q90YL3rw7DwOnOSK+HU=",
+        "owner": "emacs-magus",
+        "repo": "once",
+        "rev": "78a03dfa53a48304b82cbf2a0c3c0b89351fbb2f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emacs-magus",
+        "repo": "once",
+        "type": "github"
+      }
+    },
+    "once-setup": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1772065531,
+        "narHash": "sha256-UkJQSQ/P5AT0FSgCnCK6GQI9Q90YL3rw7DwOnOSK+HU=",
+        "owner": "emacs-magus",
+        "repo": "once",
+        "rev": "78a03dfa53a48304b82cbf2a0c3c0b89351fbb2f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emacs-magus",
+        "repo": "once",
         "type": "github"
       }
     },
@@ -2268,6 +2364,7 @@
         "anzu": "anzu",
         "auto-minor-mode": "auto-minor-mode",
         "avy": "avy",
+        "bind": "bind",
         "browser-hist": "browser-hist",
         "calibredb": "calibredb",
         "catppuccin-theme": "catppuccin-theme",
@@ -2296,6 +2393,8 @@
         "dockerfile-mode": "dockerfile-mode",
         "doom-modeline": "doom-modeline",
         "eglot-luau": "eglot-luau",
+        "eglot-tempel": "eglot-tempel",
+        "eglot-typescript-preset": "eglot-typescript-preset",
         "el-patch": "el-patch",
         "eldoc-box": "eldoc-box",
         "elfeed": "elfeed",
@@ -2376,7 +2475,10 @@
         "ob-mermaid": "ob-mermaid",
         "ob-nix": "ob-nix",
         "ob-rust": "ob-rust",
+        "ob-ts-node": "ob-ts-node",
         "ol-notmuch": "ol-notmuch",
+        "once": "once",
+        "once-setup": "once-setup",
         "orderless": "orderless",
         "org": "org",
         "org-appear": "org-appear",
@@ -2418,6 +2520,7 @@
         "transpose-frame": "transpose-frame",
         "treepy": "treepy",
         "ts": "ts",
+        "typescript-mode": "typescript-mode",
         "verb": "verb",
         "visual-fill-column": "visual-fill-column",
         "vterm": "vterm",
@@ -2685,6 +2788,22 @@
       "original": {
         "owner": "alphapapa",
         "repo": "ts.el",
+        "type": "github"
+      }
+    },
+    "typescript-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1764276054,
+        "narHash": "sha256-xyZ//xJmPZ6vqaGoKnEXhFj+EMzQyRhD8eitA7fX8X8=",
+        "owner": "emacs-typescript",
+        "repo": "typescript.el",
+        "rev": "2535780bdb318d86761b9bd21b0347ca6a89628f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emacs-typescript",
+        "repo": "typescript.el",
         "type": "github"
       }
     },

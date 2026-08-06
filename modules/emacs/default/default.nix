@@ -30,9 +30,17 @@ in
       <features/tree-sitter-grammars>
       <features/setup>
       <features/startup>
-      <features/notmuch>
-      <features/org-msg>
-      <features/elfeed>
+      <features/embark>
+      # <features/consult>
+      # <features/vertico>
+      <features/helpful>
+      <features/dashboard>
+      <features/eglot>
+      <features/programming/javascript>
+      <features/workstation/calibredb>
+      <features/workstation/notmuch>
+      <features/workstation/org-msg>
+      <features/workstation/elfeed>
     ];
 
     packagesFromTarball = [
@@ -63,7 +71,6 @@ in
       lv = "(lv :fetcher github :repo \"abo-abo/hydra\")";
       "fabric-gpt.el" = "(fabric-gpt.el :fetcher github :repo \"rajp152k/fabric-gpt.el\")";
       ement = "(ement :fetcher github :repo \"alphapapa/ement.el\" :ref \"master\")";
-      embark-consult = "(embark-consult :fetcher github :repo \"oantolin/embark\" :files (\"embark.el\" \"embark-consult.el\"))";
       browser-hist = "(browser-hist :fetcher github :repo \"agzam/browser-hist.el\")";
       consult-jq = "(consult-jq :fetcher github :repo \"bigbuger/consult-jq\")";
       consult-org-clock = "(consult-org-clock :fetcher github :repo \"overideal/consult-org-clock\")";

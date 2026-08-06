@@ -1,6 +1,11 @@
 # SPDX-FileCopyrightText: 2025 Carson Henrich <carson03henrich@gmail.com>
 # SPDX-License-Identifier: AGPL-3.0-or-later
-{ inputs, lib, ... }:
+{
+  inputs,
+  lib,
+  den,
+  ...
+}:
 {
   den.quirks = {
     localRegistry.description = "Package definitions for the local elispPackages Registry ";
@@ -60,7 +65,7 @@
                     }
                   else
                     abort "Local Registry Entry '${name}' is niether a Path nor a String, value: ${toString value}";
-              }) (head localRegistry)
+              }) (mergeAttrsList localRegistry)
             );
         in
         {

@@ -44,6 +44,12 @@
       repo = "avy";
       type = "github";
     };
+    bind = {
+      flake = false;
+      owner = "repelliuss";
+      repo = "bind";
+      type = "github";
+    };
     browser-hist = {
       flake = false;
       owner = "agzam";
@@ -208,6 +214,18 @@
       flake = false;
       owner = "kennethloeffler";
       repo = "eglot-luau";
+      type = "github";
+    };
+    eglot-tempel = {
+      flake = false;
+      owner = "fejfighter";
+      repo = "eglot-tempel";
+      type = "github";
+    };
+    eglot-typescript-preset = {
+      flake = false;
+      owner = "mwolson";
+      repo = "eglot-typescript-preset";
       type = "github";
     };
     el-patch = {
@@ -688,10 +706,28 @@
       repo = "ob-rust";
       type = "github";
     };
+    ob-ts-node = {
+      flake = false;
+      owner = "tmythicator";
+      repo = "ob-ts-node";
+      type = "github";
+    };
     ol-notmuch = {
       flake = false;
       owner = "tarsius";
       repo = "ol-notmuch";
+      type = "github";
+    };
+    once = {
+      flake = false;
+      owner = "emacs-magus";
+      repo = "once";
+      type = "github";
+    };
+    once-setup = {
+      flake = false;
+      owner = "emacs-magus";
+      repo = "once";
       type = "github";
     };
     orderless = {
@@ -939,6 +975,12 @@
       flake = false;
       owner = "alphapapa";
       repo = "ts.el";
+      type = "github";
+    };
+    typescript-mode = {
+      flake = false;
+      owner = "emacs-typescript";
+      repo = "typescript.el";
       type = "github";
     };
     verb = {
