@@ -1,5 +1,5 @@
 #+Title: JavaScript
-** Setup [[https://www.emacswiki.org/emacs/JavaScriptMode][js-mode]]
+* Setup [[https://www.emacswiki.org/emacs/JavaScriptMode][js-mode]]
 #+begin_src emacs-lisp
 (setup js-mode
   (:nixpkgs "typescript-language-server")
@@ -13,14 +13,14 @@
 console.log("Hello world")
 #+end_src
 
-** Setup [[https://github.com/emacs-typescript/typescript.el][typescript-mode]]
+* Setup [[https://github.com/emacs-typescript/typescript.el][typescript-mode]]
 #+begin_src emacs-lisp
 (setup (:package typescript-mode)
   (:match-file "*.ts")
   )
 #+end_src
 
-** Setup [[https://github.com/mwolson/eglot-typescript-preset][mwolson/eglot-typescript-preset: Configure TypeScript LSP support for Emacs using Eglot]]
+* Setup [[https://github.com/mwolson/eglot-typescript-preset][mwolson/eglot-typescript-preset: Configure TypeScript LSP support for Emacs using Eglot]]
 #+begin_src emacs-lisp
 (setup (:package eglot-typescript-preset)
   ;; These language servers are installed globally for emacs, otherwise should
@@ -42,27 +42,30 @@ console.log("Hello world")
   )
 #+end_src
 
-** Setup [[https://github.com/lurdan/ob-typescript][ob-typescript]]
+* Setup [[https://github.com/lurdan/ob-typescript][ob-typescript]]
 #+begin_src emacs-lisp
 (setup (:package ob-typescript)
   (:nixpkgs "typescript" "nodejs")
   (:load-after org)
-  (:org-babel-lang typescript "ts" "typescript")
+  (:with-mode typescript-mode
+	(:org-babel-lang typescript "ts" "typescript"))
   )
 #+end_src
 
-*** Examples
-**** Execute with node.js
+#+RESULTS:
+
+** Examples
+*** Execute with node.js
 
 #+BEGIN_SRC typescript :results output :var x="foo" :var y='("bar" "baz")
 module Greeting {
-    export class Hello {
-        constructor(private text : string) {
-        }
-        say() :void{
-            console.log(`${this.text}, ${x}, ${y}`);
-        }
-    }
+	export class Hello {
+		constructor(private text : string) {
+		}
+		say() :void{
+			console.log(`${this.text}, ${x}, ${y}`);
+		}
+	}
 }
 
 var hello : Greeting.Hello = new Greeting.Hello("Hello, World!");
@@ -72,19 +75,19 @@ hello.say();
 #+RESULTS:
 : Hello, World!, foo, bar,baz
 
-**** Transpile
+*** Transpile
 
 You can see transpile results by specifying ":wrap src js" header argument.
 
 #+BEGIN_SRC typescript :wrap "src js :results output"
 module Greeting {
-    export class Hello {
-        constructor(private text : string) {
-        }
-        say() :void{
-            console.log(this.text);
-        }
-    }
+	export class Hello {
+		constructor(private text : string) {
+		}
+		say() :void{
+			console.log(this.text);
+		}
+	}
 }
 
 var hello : Greeting.Hello = new Greeting.Hello("Hello, World!");

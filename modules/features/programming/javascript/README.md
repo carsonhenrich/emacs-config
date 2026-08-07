@@ -1,10 +1,10 @@
-  - [Setup [js-mode](https://www.emacswiki.org/emacs/JavaScriptMode)](#sec-1)
-  - [Setup [typescript-mode](https://github.com/emacs-typescript/typescript.el)](#sec-2)
-  - [Setup [mwolson/eglot-typescript-preset: Configure TypeScript LSP support for Emacs using Eglot](https://github.com/mwolson/eglot-typescript-preset)](#sec-3)
-  - [Setup [ob-typescript](https://github.com/lurdan/ob-typescript)](#sec-4)
-    - [Examples](#sec-4-1)
-      - [Execute with node.js](#sec-4-1-1)
-      - [Transpile](#sec-4-1-2)
+- [Setup [js-mode](https://www.emacswiki.org/emacs/JavaScriptMode)](#sec-1)
+- [Setup [typescript-mode](https://github.com/emacs-typescript/typescript.el)](#sec-2)
+- [Setup [mwolson/eglot-typescript-preset: Configure TypeScript LSP support for Emacs using Eglot](https://github.com/mwolson/eglot-typescript-preset)](#sec-3)
+- [Setup [ob-typescript](https://github.com/lurdan/ob-typescript)](#sec-4)
+  - [Examples](#sec-4-1)
+    - [Execute with node.js](#sec-4-1-1)
+    - [Transpile](#sec-4-1-2)
 
 
 # Setup [js-mode](https://www.emacswiki.org/emacs/JavaScriptMode)<a id="sec-1"></a>
@@ -59,7 +59,8 @@ console.log("Hello world")
 (setup (:package ob-typescript)
   (:nixpkgs "typescript" "nodejs")
   (:load-after org)
-  (:org-babel-lang typescript "ts" "typescript")
+  (:with-mode typescript-mode
+        (:org-babel-lang typescript "ts" "typescript"))
   )
 ```
 
@@ -69,13 +70,13 @@ console.log("Hello world")
 
 ```typescript
 module Greeting {
-    export class Hello {
-        constructor(private text : string) {
+        export class Hello {
+                constructor(private text : string) {
+                }
+                say() :void{
+                        console.log(`${this.text}, ${x}, ${y}`);
+                }
         }
-        say() :void{
-            console.log(`${this.text}, ${x}, ${y}`);
-        }
-    }
 }
 
 var hello : Greeting.Hello = new Greeting.Hello("Hello, World!");
@@ -88,13 +89,13 @@ You can see transpile results by specifying ":wrap src js" header argument.
 
 ```typescript
 module Greeting {
-    export class Hello {
-        constructor(private text : string) {
+        export class Hello {
+                constructor(private text : string) {
+                }
+                say() :void{
+                        console.log(this.text);
+                }
         }
-        say() :void{
-            console.log(this.text);
-        }
-    }
 }
 
 var hello : Greeting.Hello = new Greeting.Hello("Hello, World!");
