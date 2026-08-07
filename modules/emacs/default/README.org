@@ -435,7 +435,7 @@ binding keymaps.
   )
 ;; Allow the repeating of keybinds without retyping the full sequence
 (setup repeat
-  (:hook-into after-init-hook))
+  (:once 'server-after-make-frame-hook))
 
 ;; Which-key for keybinding hints
 (setup which-key
