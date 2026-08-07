@@ -113,6 +113,22 @@
         "type": "github"
       }
     },
+    "beancount": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1779041010,
+        "narHash": "sha256-WwV8yv0YvEcTPluLUbj399HQu2V7Bg+1tnDcsW4CHZc=",
+        "owner": "beancount",
+        "repo": "beancount-mode",
+        "rev": "37648f983ff42426b1f364831ce7d2d0d735686b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "beancount",
+        "repo": "beancount-mode",
+        "type": "github"
+      }
+    },
     "bind": {
       "flake": false,
       "locked": {
@@ -644,11 +660,11 @@
     "elfeed": {
       "flake": false,
       "locked": {
-        "lastModified": 1781802970,
-        "narHash": "sha256-HTiofjs8Os30GOMGOQPcXwhddKF2e0RsqLRpqxM3wnM=",
+        "lastModified": 1785918614,
+        "narHash": "sha256-1uKG+6pteR+pEeZ70bGeEDLBKkoTH05N9jnPiTh3lAk=",
         "owner": "emacs-elfeed",
         "repo": "elfeed",
-        "rev": "82274978814a32fc791570066c63b54e44c2ba1b",
+        "rev": "2970e5d1aa2a6f5c4cb607e0b835b91a6bffec4f",
         "type": "github"
       },
       "original": {
@@ -708,11 +724,11 @@
     "elfeed-tube": {
       "flake": false,
       "locked": {
-        "lastModified": 1779441396,
-        "narHash": "sha256-fSVwk/2ooGPr5iJkT/ESRwENGxximWULQEumUj5xreg=",
+        "lastModified": 1783020484,
+        "narHash": "sha256-vrsrwvxsPktzItMGcZE0urPV3GE6+z2ZGZK0hdoglNI=",
         "owner": "karthink",
         "repo": "elfeed-tube",
-        "rev": "ae763194ad36942ccdbd9d59a40926a33bffd89b",
+        "rev": "f653d5b7f27a2eace217d9e6b4f40e0e35ae88cd",
         "type": "github"
       },
       "original": {
@@ -724,11 +740,11 @@
     "elfeed-tube-mpv": {
       "flake": false,
       "locked": {
-        "lastModified": 1779441396,
-        "narHash": "sha256-fSVwk/2ooGPr5iJkT/ESRwENGxximWULQEumUj5xreg=",
+        "lastModified": 1783020484,
+        "narHash": "sha256-vrsrwvxsPktzItMGcZE0urPV3GE6+z2ZGZK0hdoglNI=",
         "owner": "karthink",
         "repo": "elfeed-tube",
-        "rev": "ae763194ad36942ccdbd9d59a40926a33bffd89b",
+        "rev": "f653d5b7f27a2eace217d9e6b4f40e0e35ae88cd",
         "type": "github"
       },
       "original": {
@@ -1890,19 +1906,19 @@
         "type": "github"
       }
     },
-    "ob-ts-node": {
+    "ob-typescript": {
       "flake": false,
       "locked": {
-        "lastModified": 1769127243,
-        "narHash": "sha256-PvykN50I2wIbFvpxdvF+rWov6YzYrztUHbdQwxVpVx4=",
-        "owner": "tmythicator",
-        "repo": "ob-ts-node",
-        "rev": "a480e19fc204847c5b4c1808b07856bca68dae1e",
+        "lastModified": 1703646678,
+        "narHash": "sha256-zDm3zhqpKbheGgpTknC/rIuTpzy+eMo6KMn7K5Km9v0=",
+        "owner": "lurdan",
+        "repo": "ob-typescript",
+        "rev": "5fe1762f8d8692dd5b6f1697bedbbf4cae9ef036",
         "type": "github"
       },
       "original": {
-        "owner": "tmythicator",
-        "repo": "ob-ts-node",
+        "owner": "lurdan",
+        "repo": "ob-typescript",
         "type": "github"
       }
     },
@@ -2364,6 +2380,7 @@
         "anzu": "anzu",
         "auto-minor-mode": "auto-minor-mode",
         "avy": "avy",
+        "beancount": "beancount",
         "bind": "bind",
         "browser-hist": "browser-hist",
         "calibredb": "calibredb",
@@ -2475,7 +2492,7 @@
         "ob-mermaid": "ob-mermaid",
         "ob-nix": "ob-nix",
         "ob-rust": "ob-rust",
-        "ob-ts-node": "ob-ts-node",
+        "ob-typescript": "ob-typescript",
         "ol-notmuch": "ol-notmuch",
         "once": "once",
         "once-setup": "once-setup",

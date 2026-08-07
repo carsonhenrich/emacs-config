@@ -36,9 +36,10 @@ in
       <features/eglot>
       <features/programming/javascript>
       <features/workstation/calibredb>
+      <features/workstation/elfeed>
+      <features/workstation/beancount>
       <features/workstation/notmuch>
       <features/workstation/org-msg>
-      <features/workstation/beancount>
     ];
 
     packagesFromTarball = [

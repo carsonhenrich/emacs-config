@@ -1,8 +1,13 @@
-  - [Setup js-mode](#sec-1)
-  - [Setup TypeScript](#sec-2)
+  - [Setup [js-mode](https://www.emacswiki.org/emacs/JavaScriptMode)](#sec-1)
+  - [Setup [typescript-mode](https://github.com/emacs-typescript/typescript.el)](#sec-2)
+  - [Setup [mwolson/eglot-typescript-preset: Configure TypeScript LSP support for Emacs using Eglot](https://github.com/mwolson/eglot-typescript-preset)](#sec-3)
+  - [Setup [ob-typescript](https://github.com/lurdan/ob-typescript)](#sec-4)
+    - [Examples](#sec-4-1)
+      - [Execute with node.js](#sec-4-1-1)
+      - [Transpile](#sec-4-1-2)
 
 
-# Setup js-mode<a id="sec-1"></a>
+# Setup [js-mode](https://www.emacswiki.org/emacs/JavaScriptMode)<a id="sec-1"></a>
 
 ```emacs-lisp
 (setup js-mode
@@ -17,21 +22,17 @@
 console.log("Hello world")
 ```
 
-# Setup TypeScript<a id="sec-2"></a>
+# Setup [typescript-mode](https://github.com/emacs-typescript/typescript.el)<a id="sec-2"></a>
 
 ```emacs-lisp
 (setup (:package typescript-mode)
   (:match-file "*.ts")
   )
+```
 
-(setup (:package ob-ts-node)
-  (:load-after org)
-  (:once-loaded (ob-ts-node-setup))
-  (:org-babel-lang ts-node "ts" "typescript")
-  ;; Recommended to pin `tsconfig.json`
-  (:set ob-ts-node-tsconfig "~/.config/ts-node/tsconfig.json")
-  )
+# Setup [mwolson/eglot-typescript-preset: Configure TypeScript LSP support for Emacs using Eglot](https://github.com/mwolson/eglot-typescript-preset)<a id="sec-3"></a>
 
+```emacs-lisp
 (setup (:package eglot-typescript-preset)
   ;; These language servers are installed globally for emacs, otherwise should
   ;; install lsp servers as project-local
@@ -52,6 +53,50 @@ console.log("Hello world")
   )
 ```
 
-```ts
-console.log("Hello world")
+# Setup [ob-typescript](https://github.com/lurdan/ob-typescript)<a id="sec-4"></a>
+
+```emacs-lisp
+(setup (:package ob-typescript)
+  (:nixpkgs "typescript" "nodejs")
+  (:load-after org)
+  (:org-babel-lang typescript "ts" "typescript")
+  )
+```
+
+## Examples<a id="sec-4-1"></a>
+
+### Execute with node.js<a id="sec-4-1-1"></a>
+
+```typescript
+module Greeting {
+    export class Hello {
+        constructor(private text : string) {
+        }
+        say() :void{
+            console.log(`${this.text}, ${x}, ${y}`);
+        }
+    }
+}
+
+var hello : Greeting.Hello = new Greeting.Hello("Hello, World!");
+hello.say();
+```
+
+### Transpile<a id="sec-4-1-2"></a>
+
+You can see transpile results by specifying ":wrap src js" header argument.
+
+```typescript
+module Greeting {
+    export class Hello {
+        constructor(private text : string) {
+        }
+        say() :void{
+            console.log(this.text);
+        }
+    }
+}
+
+var hello : Greeting.Hello = new Greeting.Hello("Hello, World!");
+hello.say();
 ```

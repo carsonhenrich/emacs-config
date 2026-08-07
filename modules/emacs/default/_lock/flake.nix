@@ -44,6 +44,12 @@
       repo = "avy";
       type = "github";
     };
+    beancount = {
+      flake = false;
+      owner = "beancount";
+      repo = "beancount-mode";
+      type = "github";
+    };
     bind = {
       flake = false;
       owner = "repelliuss";
@@ -706,10 +712,10 @@
       repo = "ob-rust";
       type = "github";
     };
-    ob-ts-node = {
+    ob-typescript = {
       flake = false;
-      owner = "tmythicator";
-      repo = "ob-ts-node";
+      owner = "lurdan";
+      repo = "ob-typescript";
       type = "github";
     };
     ol-notmuch = {
