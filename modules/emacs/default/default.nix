@@ -27,21 +27,18 @@ in
       (<den/unfree> [
         "copilot-language-server"
       ])
-      # <features/consult>
-      # <features/vertico>
-      <features/beancount>
-      <features/dashboard>
-      <features/eglot>
-      <features/embark>
-      <features/helpful>
-      <features/programming/javascript>
+      <features/tree-sitter-grammars>
       <features/setup>
       <features/startup>
+      <features/embark>
+      <features/helpful>
+      <features/dashboard>
+      <features/eglot>
+      <features/programming/javascript>
       <features/workstation/calibredb>
-      <features/workstation/elfeed>
       <features/workstation/notmuch>
       <features/workstation/org-msg>
-      <features/tree-sitter-grammars>
+      <features/workstation/beancount>
     ];
 
     packagesFromTarball = [

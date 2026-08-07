@@ -44,15 +44,10 @@
       repo = "avy";
       type = "github";
     };
-
     bind = {
       flake = false;
       owner = "repelliuss";
       repo = "bind";
-    beancount = {
-      flake = false;
-      owner = "beancount";
-      repo = "beancount-mode";
       type = "github";
     };
     browser-hist = {
