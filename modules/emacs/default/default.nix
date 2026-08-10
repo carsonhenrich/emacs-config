@@ -40,6 +40,11 @@ in
       <features/workstation/beancount>
       <features/workstation/notmuch>
       <features/workstation/org-msg>
+      <features/workstation/genai/gptel>
+      <features/workstation/genai/whisper>
+      <features/workstation/genai/aidermacs>
+      <features/workstation/genai/minuet>
+      <features/workstation/genai/mcp>
     ];
 
     packagesFromTarball = [
@@ -63,20 +68,15 @@ in
     ];
 
     localRegistry = {
-      whisper-live = "(whisper-live :fetcher github :repo \"ywatanabe1989/whisper-live.el\" :commit \"aca5eacb221b63f42e44b92d68ae84bd7bb9e4fc\" :files (:defaults \"src/*.el\"))";
       twist = "(twist :fetcher github :repo \"emacs-twist/twist.el\")";
       org-pandoc-import = "(org-pandoc-import :fetcher github :repo \"tecosaur/org-pandoc-import\")";
       org-modern-indent = "(org-modern-indent :fetcher github :repo \"jdtsmith/org-modern-indent\")";
       lv = "(lv :fetcher github :repo \"abo-abo/hydra\")";
-      "fabric-gpt.el" = "(fabric-gpt.el :fetcher github :repo \"rajp152k/fabric-gpt.el\")";
       ement = "(ement :fetcher github :repo \"alphapapa/ement.el\" :ref \"master\")";
       browser-hist = "(browser-hist :fetcher github :repo \"agzam/browser-hist.el\")";
       consult-jq = "(consult-jq :fetcher github :repo \"bigbuger/consult-jq\")";
       consult-org-clock = "(consult-org-clock :fetcher github :repo \"overideal/consult-org-clock\")";
-      gptel = "(gptel :fetcher github :repo \"karthink/gptel\")";
       magit-nix3 = "(magit-nix3 :fetcher github :repo \"emacs-twist/nix3.el\" :files (\"extra/magit-nix3.el\"))";
-      mcp = "(mcp :fetcher github :repo \"lizqwerscott/mcp.el\")";
-      mcp-server = "(mcp-server :fetcher github :repo \"utsahi/mcp-server.el\")";
       nix3 = "(nix3 :fetcher github :repo \"emacs-twist/nix3.el\")";
       rainbow-csv = "(rainbow-csv :fetcher github :repo \"emacs-vs/rainbow-csv\")";
     };

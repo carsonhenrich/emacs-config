@@ -1,0 +1,96 @@
+#+title: GPT.el
+#+author: Carson Henrich <carson03henrich@gmail.com>
+* LLM Backend Setup
+
+Configuration for LLM backends (OpenRouter and Ollama).
+
+#+begin_src emacs-lisp
+;; API Keys setup - get from authsource and set environment variables
+(get-secret "ANTHROPIC_API_KEY")
+(get-secret "OPENAI_API_KEY")
+(get-secret "OPENROUTER_API_KEY")
+
+;; Utility function to fetch available OpenRouter models
+(defun ch/fetch-openrouter-models ()
+  "Fetch the list of available models from OpenRouter API."
+  (require 'json)
+  (require 'url)
+  (with-current-buffer
+      (url-retrieve-synchronously "https://openrouter.ai/api/v1/models")
+    (goto-char url-http-end-of-headers)
+    (let* ((json-object-type 'alist)
+           (json-data (json-read))
+           (models (alist-get 'data json-data)))
+      (mapcar (lambda (model)
+                (cons (alist-get 'name model)
+                      (alist-get 'id model)))
+              models))))
+
+;; Utility function to fetch installed Ollama models
+(defun ch/fetch-ollama-models ()
+  "Fetch the list of installed Ollama models."
+  (let* ((output (shell-command-to-string "ollama list"))
+         (lines (split-string output "\n" t))
+         models)
+    (dolist (line (cdr lines))  ; Skip the first line
+      (when (string-match "^\\([^[:space:]]+\\)" line)
+        (push (match-string 1 line) models)))
+    (nreverse models)))
+
+;; Backend definitions
+(defvar ch/gptel-openrouter-backend
+  (gptel-make-openai "OpenRouter"
+    :host "openrouter.ai"
+    :endpoint "/api/v1/chat/completions"
+    :stream t
+    :key (get-secret "OPENROUTER_API_KEY")
+    :models (mapcar 'cdr (ch/fetch-openrouter-models))))
+(defvar ch/gptel-ollama-backend
+  (gptel-make-ollama "Ollama"
+    :host "localhost:11434"
+    :stream t
+    :models (ch/fetch-ollama-models)))
+#+end_src
+
+* Setup [[https://github.com/stuhlmueller/gpt.el][stuhlmueller/gpt.el: A simple Emacs package for calling instruction-following language models]]
+#+begin_src emacs-lisp
+;; GPTel configuration
+(setup (:package gptel)
+  (:require-incrementally)
+  (:also-load gptel-integrations gptel-org)
+
+  (:bind ch/apps-prefix-map
+   "a"   #'gptel
+   "C-a" #'gptel-send
+   )
+  (:once-loaded
+	(:bind gptel-mode-map
+	 "C-c RET" #'gptel-send
+	 "C-c C-RET" #'gptel-menu
+	 "C-c C-c" #'gptel-menu
+	 ))
+  (:set gptel-default-mode 'org-mode
+        gptel-crowdsourced-prompts-file (expand-file-name "gptel-crowdsourced-prompts.csv" user-emacs-directory)
+        gptel-org-convert-response t
+        gptel-use-curl t
+        gptel-use-tools t
+        gptel-confirm-tool-calls t
+        gptel-include-tool-results 'auto
+        )
+  )
+#+end_src
+* Setup [[https://github.com/rajp152k/fabric-gpt.el][rajp152k/fabric-gpt.el: Fabric Prompts for emacs gpt.el]]
+#+begin_src emacs-lisp
+(setup (:package fabric-gpt.el)
+  (:autoload fabric-gpt.el-send)
+  (:bind ch/code-prefix-map "M-a" #'fabric-gpt.el-send)
+
+  (:set fabric-gpt.el-root user-emacs-directory
+        fabric-gpt.el--remote-url "https://github.com/danielmiessler/Fabric"
+        fabric-gpt.el--patterns-path "Fabric/data/patterns"
+        fabric-gpt.el--patterns-subdirectory "data/patterns"
+        )
+  (:once-loaded (fabric-gpt.el-sync-patterns))
+  )
+#+end_src
+
