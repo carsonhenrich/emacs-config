@@ -22,15 +22,14 @@
   (:set beancount-highlight-transaction-at-point t
                   beancount-electric-currency t)
   (:once-loaded
-        (:hook outline-minor-mode
-                 flymake-bean-check-enable)
-  (bind-keys
-         :map beancount-mode-map
-         ("M-n" . beancount-goto-next-transaction)
-         ("M-p" . beancount-goto-previous-transaction)
-         ("C-c C-u" . outline-up-heading)
-         ("C-c C-n" . outline-next-visible-heading)
-         ("C-c C-p" . outline-previous-visible-heading)
+        (:hook #'outline-minor-mode
+                   #'flymake-bean-check-enable)
+  (:bind
+         "M-n"     #'beancount-goto-next-transaction
+         "M-p"     #'beancount-goto-previous-transaction
+         "C-c C-u" #'outline-up-heading
+         "C-c C-n" #'outline-next-visible-heading
+         "C-c C-p" #'outline-previous-visible-heading
          )
         )
   )
