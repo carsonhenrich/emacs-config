@@ -874,6 +874,12 @@
       repo = "rainbow-delimiters";
       type = "github";
     };
+    reformatter = {
+      flake = false;
+      owner = "purcell";
+      repo = "emacs-reformatter";
+      type = "github";
+    };
     repl-toggle = {
       flake = false;
       owner = "~tomterl";

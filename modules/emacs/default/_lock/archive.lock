@@ -31,9 +31,9 @@
   },
   "cape": {
     "archive": {
-      "narHash": "sha256-hrCKqzwoaTA0QLoCsh+C/fdCbeFE5n8PTFdjxct5Vug=",
+      "narHash": "sha256-Y7uKUqikMWSq+taXY+BldXCIAAOcVG8FuNnE/H5YsFE=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/cape-2.8.tar"
+      "url": "https://elpa.gnu.org/packages/cape-2.9.tar"
     },
     "inventory": {
       "type": "archive",
@@ -43,7 +43,7 @@
       "compat": "31",
       "emacs": "29.1"
     },
-    "version": "2.8"
+    "version": "2.9"
   },
   "consult": {
     "archive": {
@@ -63,9 +63,9 @@
   },
   "corfu": {
     "archive": {
-      "narHash": "sha256-tTM4r8tlJTVmLAuehgpDiJpFVhFTeEOu2iA2AHtOELA=",
+      "narHash": "sha256-Shao1//jgYWb6tNBThv/nBrZ53i/syLYMV4IkuktNp8=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/corfu-2.12.tar"
+      "url": "https://elpa.gnu.org/packages/corfu-2.14.tar"
     },
     "inventory": {
       "type": "archive",
@@ -75,7 +75,7 @@
       "compat": "31",
       "emacs": "29.1"
     },
-    "version": "2.12"
+    "version": "2.14"
   },
   "denote": {
     "archive": {
@@ -126,9 +126,9 @@
   },
   "jinx": {
     "archive": {
-      "narHash": "sha256-DAjkkxMgkRSUF6gACO5D7scQqvsLaoHvnqjLVLw5P9Y=",
+      "narHash": "sha256-8hTCOoJ5dEpOO2NMizcBok6L+w37evFAhJsLXde/ays=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/jinx-2.9.tar"
+      "url": "https://elpa.gnu.org/packages/jinx-2.10.tar"
     },
     "inventory": {
       "type": "archive",
@@ -138,13 +138,13 @@
       "compat": "31",
       "emacs": "29.1"
     },
-    "version": "2.9"
+    "version": "2.10"
   },
   "marginalia": {
     "archive": {
-      "narHash": "sha256-yqwSYP/dvRU458UascA6KFxETYg+FwOziRtcuQX2xdA=",
+      "narHash": "sha256-2ID9HY5UHiJ2RLgXKJVn8ATwjue/HSfyHRMPe3nohdc=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/marginalia-2.11.tar"
+      "url": "https://elpa.gnu.org/packages/marginalia-2.12.tar"
     },
     "inventory": {
       "type": "archive",
@@ -154,7 +154,7 @@
       "compat": "31",
       "emacs": "29.1"
     },
-    "version": "2.11"
+    "version": "2.12"
   },
   "org-modern": {
     "archive": {
@@ -237,9 +237,9 @@
   },
   "vertico": {
     "archive": {
-      "narHash": "sha256-1mLwkyfrMCu5Clfs0TknNegWgpKNgHnG1rpb9NOfCP0=",
+      "narHash": "sha256-R3I9pqamJus63IXiTSs/FDnmewivi3jkmRuAS0L31RM=",
       "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/vertico-2.12.tar"
+      "url": "https://elpa.gnu.org/packages/vertico-2.13.tar"
     },
     "inventory": {
       "type": "archive",
@@ -249,6 +249,6 @@
       "compat": "31",
       "emacs": "29.1"
     },
-    "version": "2.12"
+    "version": "2.13"
   }
 }

@@ -50,41 +50,9 @@ In practice =eglot= made me realize there were many compromises I'd made with
   (:hook 'prog-mode-hook #'eglot-ensure)
   (:set eglot-report-progress nil  ; Prevent minibuffer spam
 		eglot-autoshutdown t
-		eglot-confirm-server-edits nil
-		eglot-sync-connect nil
-		;;jsonrpc-event-hook nil ;; Optimization for eglot
-		(prepend ch/default-capfs) #'eglot-completion-at-point
-		(append* completion-category-overrides)
-		'((eglot (styles orderless partial-completion))
-		  (eglot-capf (styles orderless partial-completion)))
-		)
-  (:bind ch/code-prefix-map
-		 "a"    #'eglot-code-actions
-		 "f"    #'eglot-format-buffer
-		 "r"    #'eglot-rename
-		 "d"    #'eglot-find-declaration
-		 "C-d"  #'eglot-find-implementation
-		 )
-  (:with-hook eglot-managed-mode-hook
-;;	(:hook #'ch/setup-capfs)
-	(:local-hook before-save-hook #'eglot-format))
-  (:once "flymake"
-	(:set (prepend eldoc-documentation-functions) #'flymake-eldoc-function) ;; Show flymake diagnostics first.
-	)
-  (:once "cape"
-	;; Enable cache busting, depending on if your server returns
-	;; sufficiently many candidates in the first place.
-	(:add-advice eglot-completion-at-point :around #'cape-wrap-buster)
-	)
-  )
-#+end_src
-
-#+RESULTS:
-
-* Setup [[https://github.com/fejfighter/eglot-tempel][fejfighter/eglot-tempel: bridge for tempel templates with eglot]]
-#+begin_src emacs-lisp
-(setup (:package eglot-tempel)
-  (:once "eglot"))
+		eglot-confirm-server-edits 'diff
+		eglot-sync-connect 3
+		))
 #+end_src
 
 * Setup [[https://elpa.gnu.org/packages/eldoc.html][eldoc]]
