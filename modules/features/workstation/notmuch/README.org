@@ -204,8 +204,8 @@ For example, if you wanted to remove an \"inbox\" tag and add a
 (setup (:package notmuch)
   (:nixpkgs "lieer")
   (:hook 'notmuch-mua-send-hook
-		 '(#'notmuch-mua-subject-check
-		   #'notmuch-mua-attachment-check
+		 '(notmuch-mua-subject-check
+		   notmuch-mua-attachment-check
 		   ))
   (:hook 'org-msg-edit-mode-hook
 		 (lambda ()

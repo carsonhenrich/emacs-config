@@ -2450,7 +2450,7 @@ programming.
          #'stripe-table-mode
          )
   (:hook '(org-clock-goto-hook org-agenda-after-show-hook)
-         '(#'org-narrow-to-subtree #'org-show-all)
+         '(org-narrow-to-subtree org-show-all)
          )
   ;; Autosave org files as often as possible
   (:hook 'org-after-refile-insert #'save-buffer)
@@ -2805,8 +2805,9 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
    org-outline-path-complete-in-steps nil
    org-agenda-start-day nil
    org-agenda-follow-indirect t
-   org-agenda-log-mode-add-notes nil
-   org-agenda-start-with-log-mode '(closed clock)
+   org-agenda-log-mode-add-notes t
+   org-agenda-log-mode-items '(closed clock)
+   org-agenda-start-with-log-mode nil
    org-priority-highest ?A
    org-priority-default ?C
    org-priority-lowest  ?E
