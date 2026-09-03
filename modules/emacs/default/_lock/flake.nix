@@ -222,12 +222,6 @@
       repo = "eglot-luau";
       type = "github";
     };
-    eglot-tempel = {
-      flake = false;
-      owner = "fejfighter";
-      repo = "eglot-tempel";
-      type = "github";
-    };
     eglot-typescript-preset = {
       flake = false;
       owner = "mwolson";
@@ -383,6 +377,12 @@
       flake = false;
       owner = "purcell";
       repo = "flymake-haskell-multi";
+      type = "github";
+    };
+    flymake-sqlfluff = {
+      flake = false;
+      owner = "erickgnavar";
+      repo = "flymake-sqlfluff";
       type = "github";
     };
     focus = {
@@ -919,6 +919,12 @@
       flake = false;
       owner = "Fuco1";
       repo = "smartparens";
+      type = "github";
+    };
+    sql-indent = {
+      flake = false;
+      owner = "alex-hhh";
+      repo = "emacs-sql-indent";
       type = "github";
     };
     stripe-buffer = {

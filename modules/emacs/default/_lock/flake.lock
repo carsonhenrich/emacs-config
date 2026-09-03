@@ -593,22 +593,6 @@
         "type": "github"
       }
     },
-    "eglot-tempel": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1731669036,
-        "narHash": "sha256-/oRKT3CJg1EOIrF+fLzQ2wTFrOj23vhjn0KoJL1j83E=",
-        "owner": "fejfighter",
-        "repo": "eglot-tempel",
-        "rev": "c6c9a18eba61f6bae7167fa62bab9b637592d20d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "fejfighter",
-        "repo": "eglot-tempel",
-        "type": "github"
-      }
-    },
     "eglot-typescript-preset": {
       "flake": false,
       "locked": {
@@ -1023,6 +1007,22 @@
       "original": {
         "owner": "purcell",
         "repo": "flymake-haskell-multi",
+        "type": "github"
+      }
+    },
+    "flymake-sqlfluff": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1718110665,
+        "narHash": "sha256-l7BDXyPyTy6Hnl1Iem6pEpTp+amIeKQKzk3oaaJg5cQ=",
+        "owner": "erickgnavar",
+        "repo": "flymake-sqlfluff",
+        "rev": "0a836d7a919723ae5897fce01c3c7d651a30e8c6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "erickgnavar",
+        "repo": "flymake-sqlfluff",
         "type": "github"
       }
     },
@@ -2426,7 +2426,6 @@
         "dockerfile-mode": "dockerfile-mode",
         "doom-modeline": "doom-modeline",
         "eglot-luau": "eglot-luau",
-        "eglot-tempel": "eglot-tempel",
         "eglot-typescript-preset": "eglot-typescript-preset",
         "el-patch": "el-patch",
         "eldoc-box": "eldoc-box",
@@ -2453,6 +2452,7 @@
         "fish-mode": "fish-mode",
         "flymake-easy": "flymake-easy",
         "flymake-haskell-multi": "flymake-haskell-multi",
+        "flymake-sqlfluff": "flymake-sqlfluff",
         "focus": "focus",
         "forge": "forge",
         "fullframe": "fullframe",
@@ -2543,6 +2543,7 @@
         "setup": "setup",
         "shrink-path": "shrink-path",
         "smartparens": "smartparens",
+        "sql-indent": "sql-indent",
         "stripe-buffer": "stripe-buffer",
         "svg-lib": "svg-lib",
         "synosaurus": "synosaurus",
@@ -2644,6 +2645,22 @@
       "original": {
         "owner": "Fuco1",
         "repo": "smartparens",
+        "type": "github"
+      }
+    },
+    "sql-indent": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1731111743,
+        "narHash": "sha256-cKIWyhjSq4tM3uAWVktHtX/khegT1iCh3Z8Q2VKl128=",
+        "owner": "alex-hhh",
+        "repo": "emacs-sql-indent",
+        "rev": "2ed4c6a26b8f3d651ac6231eaafb2565d77c918b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alex-hhh",
+        "repo": "emacs-sql-indent",
         "type": "github"
       }
     },

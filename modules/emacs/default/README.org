@@ -3590,49 +3590,6 @@ print("hello world")
 print("Hello world!")
 #+end_src
 
-*** Query Languages
-**** DuckDB
-#+begin_src emacs-lisp
-(setup (:package ob-duckdb)
-  (:nixpkgs "duckdb")
-  (:with-mode sql-mode (:org-babel-lang duckdb "duckdb"))
-  )
-#+end_src
-****  GraphQL
-[[https://github.com/davazp/graphql-mode][davazp/graphql-mode]]
-el
-#+begin_src emacs-lisp
-(setup (:package graphql-mode
-                 ob-graphql)
-  )
-#+end_src
-**** SQL
-#+begin_src emacs-lisp
-(setup sql-mode
-  (:match-file "*.sql")
-  (:org-babel-lang sql "sql"))
-
-
-;; Taken from [[https://johncoder.com/using-emacs-with-postgresql/][Using Emacs With PostgreSQL]]
-
-(defmacro sql-specify-connections (&rest connections)
-  "Set the sql-connection-alist from CONNECTIONS.
-  Generates respective interactive functions to establish each
-  connection."
-  `(progn
-     ,@(mapcar (lambda (conn)
-                 `(add-to-list 'sql-connection-alist ',conn))
-               connections)
-     ,@(mapcar (lambda (conn)
-                 (let* ((varname (car conn))
-                        (fn-name (intern (format "sql-connect-to-%s" varname)))
-                        (buf-name (format "*%s*" varname)))
-                   `(defun ,fn-name ,'()
-                      (interactive)
-                      (sql-connect ',varname ,buf-name))))
-               connections)))
-#+end_src
-
 *** Functional
 **** Haskell
 
@@ -3678,52 +3635,6 @@ putStrLn "Hello, World!"
 #+begin_src emacs-lisp :tangle no :results none
 (message "Hey there chief")
 #+end_src
-
-**** Nix
-#+begin_src emacs-lisp
-(setup (:package nix-mode)
-  ;; See [[https://nix-community.github.io/nixd/md_nixd_2docs_2configuration.html#autotoc_md15][nixd: Configuration]] for configuring nixd
-  (:nixpkgs "nixd" "nixpkgs-fmt")
-  (:match-file "*.nix")
-  (:eglot-server "nixd")
-  (:mode-repl nix-repl)
-  (:org-babel-lang nix "nix")
-  )
-
-(setup (:package ob-nix))
-
-(setup nix-drv-mode
-  (:match-file "*.drv"))
-
-;; Allow running code blocks with a nix shell enabled
-(setup (:package org-nix-shell)
-  ;; TODO: Fix the frequent errors this package causes
-  ;; For now manual execution of the mode seems to work best
-  ;; (:hook-into 'org-mode-hook)
-
-  )
-
-(setup (:package nix3)
-  (:bind ch/code-prefix-map "n" #'nix3-transient)
-  )
-
-(setup (:package magit-nix3)
-  (:once "magit"
-         (magit-nix3-flake-mode t))
-  )
-#+end_src
-
-#+begin_src nix
-let
-  delimiter = " ";
-  a = "hello";
-  b = "world";
-in a + delimiter + b
-#+end_src
-
-#+RESULTS:
-: "hello world"
-
 
 *** Imperative
 **** C/C++

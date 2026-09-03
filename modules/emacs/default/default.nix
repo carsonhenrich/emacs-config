@@ -44,6 +44,9 @@ in
       <features/workstation/genai/whisper>
       <features/workstation/genai/aidermacs>
       <features/workstation/genai/minuet>
+      <features/programming/sql>
+      <features/programming/nix>
+      <features/programming/javascript>
       <features/workstation/genai/mcp>
     ];
 

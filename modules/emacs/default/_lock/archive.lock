@@ -173,21 +173,6 @@
     },
     "version": "1.15"
   },
-  "peg": {
-    "archive": {
-      "narHash": "sha256-y4fPWWdeH5cnVr5+5+my8vEgt6E+xjgIsbWQGodz9yU=",
-      "type": "tarball",
-      "url": "https://elpa.gnu.org/packages/peg-1.0.2.tar"
-    },
-    "inventory": {
-      "type": "archive",
-      "url": "https://elpa.gnu.org/packages/"
-    },
-    "packageRequires": {
-      "emacs": "25"
-    },
-    "version": "1.0.2"
-  },
   "persist": {
     "archive": {
       "narHash": "sha256-U0em7vsRvAqh7F2Tjmwu4HYsyZbN0zfhby65nhceqz4=",
