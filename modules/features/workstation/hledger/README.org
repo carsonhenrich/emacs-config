@@ -104,7 +104,7 @@ Does not use the arguments ARGS."
 
 (setup (:package flymake-hledger)
   (:with-function flymake-hledger-enable
-    (:hook-into hledger-mode-hook))
+    (:hook-into 'hledger-mode-hook))
   (:when-loaded
     (dolist (check '("ordereddates" "payees" "recentassertions" "tags"))
       (add-to-list 'flymake-hledger-checks check))))

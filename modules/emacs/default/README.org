@@ -439,7 +439,7 @@ binding keymaps.
 
 ;; Which-key for keybinding hints
 (setup which-key
-  (:hook-into after-init-hook)
+  (:hook-into 'after-init-hook)
   (bind-keys
    :map help-map
    ("C-b" . describe-bindings)
@@ -497,6 +497,7 @@ interaction with emacs.
   (setopt use-short-answers t ;; y-or-n-p instead of yes-or-no-p?
           disabled-command-function nil ;; If I'm running a function, please let me, thx
           async-shell-command-buffer 'new-buffer ;; Memory is free, if I asked you to do something dumb, let me be stupid
+          quit-window-kill-buffer 't
           ;; Disable startup screen
           inhibit-startup-screen t
           initial-scratch-message nil
@@ -632,8 +633,8 @@ Jump to any text visible on the screen, and optionally perform some action.
 (setup (:package avy)
   (:load-after emacs)
   (:autoload avy-isearch
-             avy-goto-char-2
-             avy-pop-mark)
+    avy-goto-char-2
+    avy-pop-mark)
   (bind-keys
    ("C-'"  . avy-goto-char-2)
    ("C-\"" . avy-pop-mark)
@@ -773,10 +774,10 @@ Modern completion stack with vertico, orderless, marginalia, and consult.
         completion-category-overrides '((file (styles partial-completion)))
         )
   (:once-loaded
-   (orderless-define-completion-style orderless-fast
-     (orderless-style-dispatchers '(orderless-fast-dispatch))
-     (orderless-matching-styles '(orderless-literal orderless-regexp)))
-   )
+    (orderless-define-completion-style orderless-fast
+      (orderless-style-dispatchers '(orderless-fast-dispatch))
+      (orderless-matching-styles '(orderless-literal orderless-regexp)))
+    )
   )
 
 ;; Vertico - VERTical Interactive COmpletion in the minibuffer
@@ -828,8 +829,8 @@ A Package allowing Annotations for Minibuffer Candidates "in the margin"
    ("M-a" . marginalia-cycle)
    )
   (:once-loaded
-	(marginalia-mode)
-	;; Add custom annotators
+    (marginalia-mode)
+    ;; Add custom annotators
     (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'command marginalia-annotators))
     (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'function marginalia-annotators))
     (cl-pushnew #'marginalia-annotate-symbol-with-alias (alist-get 'symbol marginalia-annotators))
@@ -850,7 +851,7 @@ selecting of choices.
 
 (setup (:package consult)
   (:require-incrementally
-	consult-autoloads
+    consult-autoloads
     consult-kmacro
     consult-imenu
     consult-xref
@@ -860,7 +861,7 @@ selecting of choices.
     consult-register
     flymake
     consult-info
-	)
+    )
 
   (bind-keys
    ("M-#" . consult-register-load)
@@ -971,7 +972,7 @@ selecting of choices.
 ;; Auto-revert for file watching
 (setup autorevert
   (:with-mode global-auto-revert-mode
-    (:hook-into after-init-hook))
+    (:hook-into 'after-init-hook))
   (setopt global-auto-revert-non-file-buffers t
           auto-revert-avoid-polling t)
   )
@@ -1016,11 +1017,11 @@ selecting of choices.
 
 (setup saveplace
   (:with-mode save-place-mode
-    (:hook-into after-init-hook))
+    (:hook-into 'after-init-hook))
   )
 
 (setup recentf
-  (:hook-into after-init-hook)
+  (:hook-into 'after-init-hook)
   (setopt recentf-max-saved-items 500
           recentf-auto-cleanup 'never
           ;; Exclude the matching directories from recentf
@@ -1036,15 +1037,6 @@ selecting of choices.
 
 ** [[info:emacs#Projects][Projects]]
 #+begin_src emacs-lisp
-(defun project-vterm ()
-  (interactive)
-  (defvar vterm-buffer-name)
-  (let* ((default-directory (project-root (project-current t)))
-         (vterm-buffer-name (project-prefixed-buffer-name "vterm"))
-         (vterm-buffer (get-buffer vterm-buffer-name)))
-    (if (and vterm-buffer (not current-prefix-arg))
-        (pop-to-buffer vterm-buffer (bound-and-true-p display-comint-buffer-action))
-      (vterm t))))
 
 (setup project
   (bind-keys
@@ -1058,11 +1050,8 @@ selecting of choices.
    ("g" . consult-ripgrep)
    ("o" . project-any-command)
    ("p" . project-switch-project)
-   ("v" . magit-project-status)
    ("c" . project-compile)
-   ("t" . project-vterm)
    ("s" . project-shell)
-   ("e" . project-eshell)
    ("x" . project-execute-extended-command)
    ("%" . project-query-replace-regexp)
    ("!" . project-shell-command)
@@ -1076,9 +1065,6 @@ selecting of choices.
             (project-find-file    "Find File")
             (project-find-dir     "Find Dir")
             (consult-ripgrep      "Grep")
-            (magit-project-status "Magit")
-            (project-vterm        "Vterm")
-            (project-eshell       "Eshell")
             (project-any-command  "Other")
             )
           )
@@ -1180,7 +1166,7 @@ selecting of choices.
   )
 
 (setup winner
-  (:hook-into after-init-hook)
+  (:hook-into 'after-init-hook)
   (defvar-keymap winner-repeat-map
     :parent window-prefix-map
     :doc "Undo and Redo Changes in Window Layout"
@@ -1248,7 +1234,7 @@ Clean, minimal modeline with mannnnny features.
 
 #+begin_src emacs-lisp
 (setup (:package doom-modeline)
-  (:hook-into after-init-hook)
+  (:hook-into 'after-init-hook)
   (display-time-mode 1)
   (display-battery-mode 1)
   (column-number-mode 1)
@@ -1305,7 +1291,7 @@ Packages and settings that improve my experience viewing and editing buffers.
 #+begin_src emacs-lisp
 ;; Mixed pitch for better text editing
 (setup (:package mixed-pitch)
-  (:hook-into text-mode-hook)
+  (:hook-into 'text-mode-hook)
   (:set mixed-pitch-variable-pitch-cursor nil))
 
 ;; Highlight current line
@@ -1379,7 +1365,7 @@ cycle through")
   display-line-numbers-type)
 
 (setup display-line-numbers
-  (:hook-into prog-mode-hook)
+  (:hook-into 'prog-mode-hook)
   (bind-keys :map ch/settings-prefix-map ("l" . ch/display-line-numbers-cycle))
   (setopt display-line-numbers-type 'absolute
           ch/display-line-numbers-types (list 'absolute 'relative 'none)))
@@ -1571,209 +1557,6 @@ Popup Emacs windows
    )
   )
 #+end_src
-** Git Interface - [[info:magit][magit]]
-
-The one true Git porcelain!
-Truly a joy to use - I wouldn't be the Git wizard I can be without it.
-
-
-#+begin_src emacs-lisp
-(setup (:package magit transient)
-  (:nixpkgs git)
-  (:autoload magit-status
-             magit-dispatch
-             magit-file-dispatch)
-  (bind-keys
-   :map ch/apps-prefix-map
-   ("v" . magit-status)
-   :map ch/code-prefix-map
-   ("v" . magit-file-dispatch)
-   ("C-v" . magit-dispatch)
-   ("M-v" . magit-status)
-   )
-  )
-
-(setup smerge-mode
-  (defhydra smerge-hydra (:hint nil)
-    "Smerge: "
-    ("n" smerge-next "next" :column "Navigation")
-    ("p" smerge-prev "previous")
-    ("RET" smerge-keep-current "keep current" :column "Keep")
-    ("a" smerge-keep-all "keep all")
-    ("b" smerge-keep-base "keep base")
-    ("l" smerge-keep-lower "keep lower")
-    ("u" smerge-keep-upper "keep upper")
-    ("<" smerge-diff-base-upper  "diff base and upper" :column "Diff")
-    ("=" smerge-diff-upper-lower "diff upper and lower")
-    (">" smerge-diff-base-lower "diff base and lower")
-    ("r" smerge-resolve "resolve" :column "Misc")
-    ("C" smerge-combine-with-next "combine")
-    ("R" smerge-refine "refine")
-    ("E" smerge-ediff "ediff" :exit t)
-    ("q" nil "quit" :exit t)
-    )
-  (bind-key "C-c ^" #'smerge-hydra/body smerge-mode-map)
-  )
-#+end_src
-
-*** [[elisp:(consult-gh "dandavison/magit-delta")][magit-delta]]
-
-Allows using [[https://dandavison.github.io/delta/][delta]] for diffs in magit, allowing syntax highlighting and
-simplified display.
-
-#+begin_src emacs-lisp
-(setup (:package magit-delta)
-  (:hook-into magit-mode-hook)
-  (setopt magit-delta-default-dark-theme "Catppuccin Mocha"
-          magit-delta-default-light-theme "Catppuccin Latte"
-          magit-delta-delta-args
-          '("--max-line-distance" "0.6" "--true-color" "always" "--color-only"))
-  )
-#+end_src
-
-** Git Remotes Interaction - [[elisp:(consult-gh "magit/forge")][forge]]
-
-Allows you to pull and push issues and PRs from remotes all within magit.
-
-#+begin_src emacs-lisp
-(setup (:package forge)
-  (:load-after magit)
-  (:autoload forge-dispatch)
-  (bind-keys :map ch/code-prefix-map ("/" . forge-dispatch))
-  (setopt forge-topic-list-limit '(30 . -1))
-  )
-#+end_src
-
-** Enhanced Dired - [[elisp:(consult-gh "alexluigit/dirvish")][Dirvish]]
-
-Improved dired, this one is definitely a quality of life package but having used
-this package the ability to preview many different filetypes and fully replace
-my file explorer is too good to give up.
-
-#+begin_src emacs-lisp
-(setup (:package dirvish)
-  (:also-load dirvish-emerge dirvish-side dirvish-peek)
-  (:hook #'toggle-hide-cursor)
-  ;; Dependencies https://github.com/alexluigit/dirvish/blob/main/docs/CUSTOMIZING.org#install-dependencies-for-an-enhanced-preview-experience
-  (:nixpkgs "vips" "epub-thumbnailer" "ffmpegthumbnailer" "mediainfo" "imagemagick" "p7zip" "poppler")
-  (bind-keys
-   :map ch/apps-prefix-map
-   ("f"   . dirvish-side)
-   ("C-f" . dirvish)
-   )
-  (:when-loaded
-    (bind-keys
-     :map dirvish-mode-map
-     ("TAB"     . dirvish-subtree-toggle)
-     ("M-n"     . dired-next-dirline)
-     ("I"       . dired-insert-subdir)
-     ("K"       . dired-kill-subdir)
-     ("M-p"     . dired-prev-dirline)
-     ("b"       . dired-up-directory)
-     ("M-f"     . dirvish-history-go-forward)
-     ("M-b"     . dirvish-history-go-backward)
-     ("C-c ^"   . dirvish-quicksort)
-     ("C-c C-w" . wdired-change-to-wdired-mode)
-     ("C-c C-b" . dirvish-quick-access)
-     ("C-c C-r" . dirvish-mark-menu)
-     ("C-c C-e" . dirvish-emerge-menu)
-     ("C-c C-f" . dirvish-file-info-menu)
-     ("C-c C-t" . dirvish-layout-switch)
-     ("C-c C-y" . dirvish-yank-menu)
-     ("C-c C-n" . dirvish-narrow)
-     ("C-c C-v" . dirvish-vc-menu)
-     ("C-c C-l" . dirvish-ls-switches-menu)
-     ("C-c C-s" . dirvish-setup-menu)
-     ("C-c C-j" . dirvish-fd-jump)
-     ("C-c C-=" . dirvish-total-file-size)
-     ))
-
-  (dirvish-override-dired-mode)
-  (dirvish-peek-mode)
-  (dirvish-side-follow-mode)
-
-
-  (setopt dirvish-side-auto-close t
-          dirvish-reuse-session t
-          dirvish-peek-key 'any
-          dirvish-large-directory-threshold 50000
-          dirvish-subtree-state-style 'nerd
-
-          dirvish-mode-line-format '(:left (sort symlink) :right (omit yank index))
-          dirvish-attributes '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg)
-          dirvish-path-separators (list
-                                   (format "  %s " (nerd-icons-codicon "nf-cod-home"))
-                                   (format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
-                                   (format " %s " (nerd-icons-faicon "nf-fa-angle_right")))
-          dirvish-emerge-groups '(("Directories"  (predicate .  directories))
-                                  ("Symlinks"     (predicate .  symlinks))
-                                  ("Plaintext"    (extensions "md" "txt" "org"))
-                                  ("Documents"    (extensions "pdf" "tex" "bib" "epub"))
-                                  ("Video"        (extensions "mp4" "mkv" "webm"))
-                                  ("Pictures"     (extensions "jpg" "png" "svg" "gif"))
-                                  ("Audio"        (extensions "mp3" "flac" "wav" "ape" "aac"))
-                                  ("Archives"     (extensions "gz" "rar" "zip"))
-                                  )
-          dirvish-quick-access-entries
-          (mapcar (lambda (item) (list (nth 0 item) (expand-file-name (nth 1 item)) (nth 2 item)))
-                  '(("h" "~/"                "Home")
-                    ("H" "~/.config/hive"    "Hive")
-                    ("o" "~/org"             "Org")
-                    ("d" "~/Downloads/"      "Downloads")
-                    ("D" "~/Desktop/"        "Desktop"))))
-
-  (:with-mode dirvish-emerge-mode
-    (:hook-into dirvish-setup-hook))
-
-  (:when-loaded
-    (dirvish-define-preview eza (file)
-      "Use `eza' to generate directory preview."
-      :require ("eza") ; tell Dirvish to check if we have the executable
-      (when (file-directory-p file) ; we only interest in directories here
-        `(shell . ("eza" "-al" "--color=always" "--icons=always"
-                   "--group-directories-first" ,file))))
-
-    (push 'eza dirvish-preview-dispatchers))
-  )
-#+end_src
-
-** Terminals
-:LOGBOOK:
-- Refiled on [2025-10-07 Tue 13:00]
-:END:
-*** Interactive Terminal Emulator in Emacs - [[elisp:(consult-gh "akermu/emacs-libvterm")][Vterm]]
-#+begin_src emacs-lisp
-(setup (:package vterm)
-  (bind-keys
-   :map ch/apps-prefix-map
-   ("t" . vterm)
-   )
-  (:when-loaded
-    (bind-keys
-     :map vterm-mode-map
-     ("<remap> <display-local-help>" .man)
-     )
-    )
-  )
-#+end_src
-
-*** Interactive Elisp Shell - [[info:eshell][Eshell]]
-#+begin_src emacs-lisp
-(setup eshell
-  (bind-keys
-   :map ch/apps-prefix-map
-   ("e" . eshell)
-   )
-  (:when-loaded
-    (require 'esh-mode)
-    (bind-keys
-     :map eshell-mode-map
-     ("<remap> <display-local-help>" . man)
-     )
-    )
-  )
-#+end_src
-
 ** Emacs Calculator - [[info:calc][Calc]]
 #+begin_src emacs-lisp
 (setup calc
@@ -1928,7 +1711,7 @@ my file explorer is too good to give up.
 #+begin_src emacs-lisp
 (setup (:package orglink)
   (:once "org"
-	(global-orglink-mode))
+    (global-orglink-mode))
   (:set orglink-activate-in-modes '(conf-mode prog-mode))
   )
 #+end_src
@@ -2069,17 +1852,17 @@ my file explorer is too good to give up.
           ("WARN" .   ,(catppuccin-color 'peach))
           ("XXXX*" .  ,(catppuccin-color 'red))))
   (:once "hl-todo-flymake"
-         (:with-mode prog-mode
-           (:set-local (append flymake-diagnostic-functions) #'hl-todo-flymake))
-         ;; Eglot is convinced that no one else's diagnostics could possibly matter
-         (:with-mode eglot-managed-mode
-           (:set-local (append flymake-diagnostic-functions) #'hl-todo-flymake))
-         )
+    (:with-mode prog-mode
+      (:set-local (append flymake-diagnostic-functions) #'hl-todo-flymake))
+    ;; Eglot is convinced that no one else's diagnostics could possibly matter
+    (:with-mode eglot-managed-mode
+      (:set-local (append flymake-diagnostic-functions) #'hl-todo-flymake))
+    )
   (:once "magit"
-         (:hook
-          '(magit-log-wash-summary-hook magit-revision-wash-message-hook)
-          #'hl-todo-search-and-highlight t)
-         )
+    (:hook
+     '(magit-log-wash-summary-hook magit-revision-wash-message-hook)
+     #'hl-todo-search-and-highlight t)
+    )
   )
 #+end_src
 
@@ -2090,18 +1873,18 @@ Flymake provides a framework for a variety of checks to run and expose errors.
 #+begin_src emacs-lisp
 (setup flymake
   (:autoload
-	flymake-show-project-diagnostics
-	flymake-goto-next-error
-	flymake-goto-prev-error
-	)
+      flymake-show-project-diagnostics
+    flymake-goto-next-error
+    flymake-goto-prev-error
+    )
   (:set flymake-show-diagnostics-at-end-of-line 't
-		;;		(prepend eldoc-documentation-functions) #'flymake-eldoc-function
-		)
+        ;;              (prepend eldoc-documentation-functions) #'flymake-eldoc-function
+        )
   (:bind ch/code-prefix-map
-		 "e"   #'flymake-show-project-diagnostics
-		 "M-n" #'flymake-goto-next-error
-		 "M-p" #'flymake-goto-prev-error
-		 )
+         "e"   #'flymake-show-project-diagnostics
+         "M-n" #'flymake-goto-next-error
+         "M-p" #'flymake-goto-prev-error
+         )
   )
 #+end_src
 
@@ -2116,7 +1899,7 @@ Hunspell as the back-end.
 ;; TODO: Do we need jinx to support LocalWords? https://github.com/minad/jinx/wiki#make-jinx-read-from-localwords
 (setup (:package jinx)
   (:nixpkgs "enchant")
-  (:hook-into text-mode-hook)
+  (:hook-into 'text-mode-hook)
   (bind-keys
    ("M-$" . jinx-correct)
    ("C-M-$" . jinx-languages)
@@ -2214,7 +1997,7 @@ inheritenv.
                  inheritenv)
   (:nixpkgs direnv)
   (:with-mode envrc-global-mode
-    (:hook-into after-init-hook)))
+    (:hook-into 'after-init-hook)))
 #+end_src
 
 *** Emacs GDB Interface - [[info:emacs#GDB Graphical Interface][gdb]]
@@ -2258,17 +2041,17 @@ inheritenv.
         )
   (:bind ch/code-prefix-map "`" #'dape)
   (:once-loaded
-                                                                                ; Load breakpoints on startup
-   (dape-breakpoint-load)
-   ;; Save breakpoints on quit
-   (:hook 'kill-emacs-hook #'dape-breakpoint-save)
-   ;; Save buffers on startup, useful for interpreted languages
-   (:hook 'dape-start-hook (lambda () (save-some-buffers t t)))
-   ;; Pulse source line (performance hit)
-   (:hook 'dape-display-source-hook #'pulse-momentary-highlight-one-line)
-   ;; Kill compile buffer on build success
-   (:hook 'dape-compile-hook #'kill-buffer)
-   )
+										; Load breakpoints on startup
+    (dape-breakpoint-load)
+    ;; Save breakpoints on quit
+    (:hook 'kill-emacs-hook #'dape-breakpoint-save)
+    ;; Save buffers on startup, useful for interpreted languages
+    (:hook 'dape-start-hook (lambda () (save-some-buffers t t)))
+    ;; Pulse source line (performance hit)
+    (:hook 'dape-display-source-hook #'pulse-momentary-highlight-one-line)
+    ;; Kill compile buffer on build success
+    (:hook 'dape-compile-hook #'kill-buffer)
+    )
 
   ;; NOTE: Turn on global bindings for setting breakpoints with mouse
   ;; (dape-breakpoint-global-mode +1)
@@ -2354,7 +2137,7 @@ the most conditional completions."
         corfu-auto-trigger ""
         cape-file-prefix '("file:"))
   (:once-loaded
-	(:bind global-map "C-c <tab>" #'cape-prefix-map))
+    (:bind global-map "C-c <tab>" #'cape-prefix-map))
   )
 #+end_src
 
@@ -2386,6 +2169,7 @@ In-buffer completion with pop-ups
 **** Setup [[https://github.com/minad/corfu][Corfu]]
 #+begin_src emacs-lisp
 (setup (:package corfu)
+  (:require-incrementally)
   (:require orderless)
   (:set-local completion-styles '(orderless-fast basic)
               completion-category-overrides nil
@@ -2404,12 +2188,11 @@ In-buffer completion with pop-ups
         )
   (:bind ch/code-prefix-map (:autoload "<TAB>" #'ch/corfu-auto-toggle))
   (:once-loaded
-	(:bind corfu-map "C-o" #'corfu-popupinfo-toggle)
-	(global-corfu-mode)
-	(corfu-popupinfo-mode)
-	(corfu--minibuffer-on)
-	)
-
+    (:bind corfu-map "C-o" #'corfu-popupinfo-toggle)
+    (global-corfu-mode)
+    (corfu-popupinfo-mode)
+    (corfu--minibuffer-on)
+    )
   )
 #+end_src
 
@@ -2443,6 +2226,10 @@ programming.
   "The file in which habits should be stored"
   :type 'file)
 
+(defcustom ch/org-inbox-file (expand-file-name "inbox.org" org-directory)
+  "The file in which notes should be captured"
+  :type 'file)
+
 (setup (:package org
                  org-contrib
                  )
@@ -2460,9 +2247,9 @@ programming.
            )
          #'org-save-all-org-buffers)
   (:autoload org-store-link
-             org-agenda
-             org-capture
-             )
+    org-agenda
+    org-capture
+    )
   (:bind global-map
          "C-c l"       #'org-store-link
          "C-c C-l"     #'org-insert-link
@@ -2586,36 +2373,54 @@ programming.
         )
 
   (:once "org-capture"
-         (:set (append org-capture-templates)
-               `("h" "Habit" entry (file ,ch/org-agenda-habit-file)
-                 ,(concat "* TODO %?"
-                          "\nSCHEDULED: %(let* ((start (org-read-date nil 't nil \"Enter the First Occurrence\" (current-time)))
-                                                (format (org-time-stamp-format (and (boundp 'org-time-was-given) org-time-was-given) 'no-brackets))
-                                                (repeater \"%^{Specify Repeater|+1w|+1w|++1w|.+1w}\")
-                                                )
-                                           (concat \"<\" (format-time-string format start) \" \" repeater \">\"))"
-                          "\n:PROPERTIES:"
-                          "\n:CREATED: %U"
-                          "\n:STYLE: habit"
-                          "\n:END:"
-                          "\n%i\n")
-                 :kill-buffer t
-                 :empty-lines 1)
-               )
-         )
+    (:set (append* org-capture-templates)
+          `(("c" "Capture" entry
+           (file ch/org-inbox-file)
+           ,(concat "* %?"
+                    "\n:PROPERTIES:"
+                    "\n:CREATED: %U"
+                    "\n:END:"
+                    "\n\n"
+                    "%(unless (string-empty-p \"%i\") \"#+begin_quote\n%i\n#+end_quote\n\n\")"
+                    ))
+          ("w" "Web" entry
+           (file ch/org-inbox-file)
+           ,(concat "* %:annotation%?"
+                    "\n:PROPERTIES:"
+                    "\n:CREATED: %U"
+                    "\n:END:"
+                    "\n\n"
+                    "%(unless (string-empty-p \"%i\") \"#+begin_quote\n%i\n#+end_quote\n\n\")"
+                    ))
+          ;; `("h" "Habit" entry (file ,ch/org-agenda-habit-file)
+          ;;   ,(concat "* TODO %?"
+          ;;            "\nSCHEDULED: %(let* ((start (org-read-date nil 't nil \"Enter the First Occurrence\" (current-time)))
+          ;;                                       (format (org-time-stamp-format (and (boundp 'org-time-was-given) org-time-was-given) 'no-brackets))
+          ;;                                       (repeater \"%^{Specify Repeater|+1w|+1w|++1w|.+1w}\")
+          ;;                                       )
+          ;;                                  (concat \"<\" (format-time-string format start) \" \" repeater \">\"))"
+          ;;            "\n:PROPERTIES:"
+          ;;            "\n:CREATED: %U"
+          ;;            "\n:STYLE: habit"
+          ;;            "\n:END:"
+          ;;            "\n%i\n")
+          ;;   :empty-lines 1)
+          )
+		  )
+    )
   (:once "ox-extras" (ox-extras-activate '(latex-header-blocks ignore-headlines)))
   (:once-loaded
-   (:require-incrementally
-    org-protocol
-    org-capture
-    org-eldoc
-    ox-groff
-    ox-extra
-    ol-bookmark
-    ol-elisp-symbol
-    ol-man
+    (:require-incrementally
+      org-protocol
+      org-capture
+      org-eldoc
+      ox-groff
+      ox-extra
+      ol-bookmark
+      ol-elisp-symbol
+      ol-man
+      )
     )
-   )
   )
 #+end_src
 
@@ -2668,7 +2473,7 @@ programming.
   )
 #+end_src
 
-*** Org Agenda
+* Agenda
 
 Org agenda tab handling is forked from the workflow described here: [[https://christiantietze.de/posts/2022/12/updated-org-mode-agenda-display-buffer-alist/][Better
 org-mode Agenda display-buffer-alist Settings • Christian Tietze]]
@@ -3070,7 +2875,7 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
                                           (:tangle . "no")))
   )
 #+end_src
-*** Org Workflow - Denote
+*** Org Workflow - Denote :ARCHIVE:
 As workflows goes mine has definitely taken some time to get together and it has
 been made with the intention of being specialized to my needs. Those needs are
 as follows:
@@ -3131,35 +2936,35 @@ as follows:
           )
 
   (:once-loaded
-   (:require denote-journal denote-org org-agenda)
-   (denote-rename-buffer-mode)
-   (mapcar
-    (lambda (type)
-      (let* ((extension (plist-get (cdr type) :extension))
-             (mode (cdr (-first (lambda (entry) (s-match (car entry) extension)) auto-mode-alist)))
-             (map (intern (concat (symbol-name mode) "-map")))
-             )
-        (bind-keys
-         :map map
-         :prefix-map ch/notes-prefix-map
-         :prefix "C-c n"
-         ("R" . denote-rename-file-using-front-matter)
-         ("i" . denote-link-or-create)
-         ("M-j" . denote-journal-link-or-create)
-         ("I" . denote-add-links)
-         ("q" . denote-query-filenames-link)
-         ("Q" . denote-query-contents-link)
-         ("l" . denote-find-link)
-         ("b" . denote-find-backlink)
-         )
-        )) denote-file-types)
+    (:require denote-journal denote-org org-agenda)
+    (denote-rename-buffer-mode)
+    (mapcar
+     (lambda (type)
+       (let* ((extension (plist-get (cdr type) :extension))
+              (mode (cdr (-first (lambda (entry) (s-match (car entry) extension)) auto-mode-alist)))
+              (map (intern (concat (symbol-name mode) "-map")))
+              )
+         (bind-keys
+          :map map
+          :prefix-map ch/notes-prefix-map
+          :prefix "C-c n"
+          ("R" . denote-rename-file-using-front-matter)
+          ("i" . denote-link-or-create)
+          ("M-j" . denote-journal-link-or-create)
+          ("I" . denote-add-links)
+          ("q" . denote-query-filenames-link)
+          ("Q" . denote-query-contents-link)
+          ("l" . denote-find-link)
+          ("b" . denote-find-backlink)
+          )
+         )) denote-file-types)
 
 
-   ;; Date is a field used by exports, I would not like to
-   ;; interfere with such a
-   (add-to-list 'denote-file-types
-                (cons 'org (plist-put (alist-get 'org denote-file-types) :date-key-regexp "^#\\+created\\s-*:")))
-   )
+    ;; Date is a field used by exports, I would not like to
+    ;; interfere with such a
+    (add-to-list 'denote-file-types
+                 (cons 'org (plist-put (alist-get 'org denote-file-types) :date-key-regexp "^#\\+created\\s-*:")))
+    )
 
   )
 
@@ -3186,99 +2991,27 @@ as follows:
         denote-journal-title-format 'day-date-month-year)
 
   (:once "org-capture"
-         (:set (append* org-capture-templates)
-               `(("j" "Journal" entry
-                  (file denote-journal-path-to-new-or-existing-entry)
-                  "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
-                  :kill-buffer t
-                  :empty-lines 1)
-                 ("w" "Web" entry
-                  (file denote-journal-path-to-new-or-existing-entry)
-                  ,(concat "* %:annotation%?"
-                           "\n:PROPERTIES:"
-                           "\n:CREATED: %U"
-                           "\n:END:"
-                           "\n\n"
-                           "%(unless (string-empty-p \"%i\") \"#+begin_quote\n%i\n#+end_quote\n\n\")"
-                           )))))
+    (:set (append* org-capture-templates)
+          `(("j" "Journal" entry
+             (file denote-journal-path-to-new-or-existing-entry)
+             "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
+             :kill-buffer t
+             :empty-lines 1)
+            ("w" "Web" entry
+             (file denote-journal-path-to-new-or-existing-entry)
+             ,(concat "* %:annotation%?"
+                      "\n:PROPERTIES:"
+                      "\n:CREATED: %U"
+                      "\n:END:"
+                      "\n\n"
+                      "%(unless (string-empty-p \"%i\") \"#+begin_quote\n%i\n#+end_quote\n\n\")"
+                      )))))
   )
 (setup (:package denote-org)
   (bind-keys :map org-mode-map ("C-c C-x n" . denote-org-extract-org-subtree))
   )
 #+end_src
-****  [[https://github.com/kawabata/ox-pandoc][kawabata/ox-pandoc]]
-#+begin_src emacs-lisp
-(setup (:package ox-pandoc)
-  (:nixpkgs "pandoc")
-  (:load-after org))
-#+end_src
-**** [[https://github.com/abo-abo/org-download][org-download]]
-#+begin_src emacs-lisp
-(setup (:package org-download)
-  (:load-after org)
-  (:nixpkgs "grim" "slurp")
-  (add-hook 'dired-mode-hook #'org-download-enable)
-  (bind-keys :map ch/org-insert-prefix-map
-             ("s" . org-download-screenshot)
-             ("y" . org-download-yank)
-             ("C-y" . org-download-clipboard)
-             )
-  (setopt org-download-method 'attach
-          org-download-heading-lvl nil
-          org-download-timestamp "%Y%m%d-%H%M%S_"
-          org-image-actual-width 300
-          org-download-screenshot-method "grim -g \"$(slurp)\" %s"
-          )
-  )
-#+end_src
-**** [[elisp:(consult-gh "overideal/consult-org-clock")][consult-org-clock]]
-#+begin_src emacs-lisp
-(defun consult-org-clock-agenda-predicate (entry)
-  "Return non-nil if ENTRY belongs to no file or to an org agenda file."
-  (let ((file (buffer-file-name (marker-buffer entry))))
-    (or (not file) (org-agenda-file-p file))))
-
-(setup (:package consult-org-clock)
-  (setq consult-org-clock-predicate-secondary #'consult-org-clock-agenda-predicate)
-  (bind-keys
-   ("<remap> <org-clock-in>" . consult-org-clock)
-   ("<remap> <org-clock-goto>" . consult-org-clock-goto)
-   )
-  )
-#+end_src
-**** consult-org
-#+begin_src emacs-lisp
-(defmacro consult-org-capture-target (match scope)
-  "Choose a capture target interactively.
-This function returns a value suitable for use as the `target' entry of
-`org-capture-templates'.  MATCH and SCOPE are as in `org-map-entries'
-and determine which entries are offered."
-  `(list 'function
-         (lambda ()
-           (set-buffer (save-window-excursion
-                         (consult-org-heading ,match ,scope)
-                         (current-buffer))))))
-(defcustom ch/consult-org-agenda-match nil
-  "MATCH arg to pass to consult-org-heading when looking for agenda items")
-
-(setup consult-org
-  (:bind ch/search-prefix-map
-         "a" (lambda () (interactive) (consult-org-agenda ch/consult-org-agenda-match))
-         )
-  (:once "org-mode" (:bind org-mode-map "M-s o" #'consult-org-heading))
-  (:once "org-capture"
-         (:set (append org-capture-templates)
-               `("a" "Agenda"
-                 entry ,(consult-org-capture-target ch/consult-org-agenda-match 'agenda)
-                 "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
-                 :empty-lines 1
-                 :kill-buffer t)
-               )
-         )
-  )
-#+end_src
-
-**** [[https://github.com/mclear-tools/consult-notes][consult-notes]]
+**** Denote [[https://github.com/mclear-tools/consult-notes][consult-notes]]
 
 #+begin_src emacs-lisp
 (defun consult-notes-embark-denote-rename (cand)
@@ -3311,8 +3044,160 @@ and determine which entries are offered."
   (setf (alist-get 'notes embark-exporters-alist) #'embark-export-dired)
   )
 #+end_src
+*** Org-Roam
+#+begin_src emacs-lisp
+(defcustom ch/org-roam-file-header
+  (concat "#+title: ${title}\\n"
+          "#+created: %U\n"
+          )
+  "Base file header which will be used for all captures with org-roam")
 
-**** Annotations - [[https://github.com/org-noter/org-noter][org-noter]]
+(setup (:package org-roam)
+  (:require-incrementally)
+  (:bind ch/notes-prefix-map
+         "l" #'org-roam-buffer-toggle
+         "f" #'org-roam-node-find
+         "g" #'org-roam-graph
+         "i" #'org-roam-node-insert
+         "c" #'org-roam-capture
+         ;; Dailies
+         "j" #'org-roam-dailies-capture-today
+         )
+  (:set
+   org-roam-directory (file-truename org-directory)
+   (append* org-agenda-files) (mapcar (lambda (path) (expand-file-name path org-roam-directory)) '("inbox.org"
+																								   "documents"
+																								   "articles"
+																								   "articles/journal" ;; TODO:
+																								   "references"))
+   org-roam-node-display-template (concat (propertize "${type:10} " 'face 'org-level-1) (propertize "${todo:8} " 'face 'org-todo) "${title:*} " (propertize "${tags:30}" 'face 'org-tag))
+   org-roam-db-node-include-function (lambda () (not (-intersection '("ARCHIVED") (org-get-tags))))
+   org-roam-capture-templates
+   '(("a" "article" plain
+      "%?"
+      :if-new (file+head "articles/${slug}.org" ,ch/org-roam-file-header)
+      :immediate-finish t
+      :unnarrowed t)
+     ("r" "reference" plain "%?"
+      :if-new (file+head "references/${title}.org" ,ch/org-roam-file-header)
+      :unnarrowed t)
+     ("d" "document" plain "%?"
+      :if-new (file+head "documents/${title}.org" ,(concat ch/org-roam-file-header "#+filetags: :article:\n"))
+      :immediate-finish t
+	  :unnarrowed t))
+   )
+  (:once-loaded
+	(org-roam-db-autosync-mode)
+	(require 'org-roam-protocol)
+	(cl-defmethod org-roam-node-type ((node org-roam-node))
+	  "Return the TYPE of NODE."
+	  (condition-case nil
+		  (file-name-nondirectory
+		   (directory-file-name
+			(file-name-directory
+			 (file-relative-name (org-roam-node-file node) org-roam-directory))))
+		(error ""))))
+  )
+#+end_src
+
+#+RESULTS:
+
+*** [[https://github.com/kawabata/ox-pandoc][kawabata/ox-pandoc]]
+#+begin_src emacs-lisp
+(setup (:package ox-pandoc)
+  (:nixpkgs "pandoc")
+  (:load-after org))
+#+end_src
+*** [[https://github.com/abo-abo/org-download][org-download]]
+#+begin_src emacs-lisp
+(setup (:package org-download)
+  (:load-after org)
+  (:nixpkgs "grim" "slurp")
+  (add-hook 'dired-mode-hook #'org-download-enable)
+  (bind-keys :map ch/org-insert-prefix-map
+             ("s" . org-download-screenshot)
+             ("y" . org-download-yank)
+             ("C-y" . org-download-clipboard)
+             )
+  (setopt org-download-method 'attach
+          org-download-heading-lvl nil
+          org-download-timestamp "%Y%m%d-%H%M%S_"
+          org-image-actual-width 300
+          org-download-screenshot-method "grim -g \"$(slurp)\" %s"
+          )
+  )
+#+end_src
+*** [[elisp:(consult-gh "overideal/consult-org-clock")][consult-org-clock]]
+#+begin_src emacs-lisp
+(defun consult-org-clock-agenda-predicate (entry)
+  "Return non-nil if ENTRY belongs to no file or to an org agenda file."
+  (let ((file (buffer-file-name (marker-buffer entry))))
+    (or (not file) (org-agenda-file-p file))))
+
+(setup (:package consult-org-clock)
+  (setq consult-org-clock-predicate-secondary #'consult-org-clock-agenda-predicate)
+  (bind-keys
+   ("<remap> <org-clock-in>" . consult-org-clock)
+   ("<remap> <org-clock-goto>" . consult-org-clock-goto)
+   )
+  )
+#+end_src
+*** [[https://github.com/mclear-tools/consult-notes][consult-notes]]
+
+#+begin_src emacs-lisp
+(setup (:package consult-notes)
+  (:bind
+   ch/search-prefix-map
+   "n"   #'consult-notes
+   "M-n" #'consult-notes-search-in-all-notes
+   )
+
+  (:set
+   consult-notes-use-rg t
+   (append embark-keymap-alist) '(notes . consult-notes-map))
+  (setf (alist-get 'notes embark-exporters-alist) #'embark-export-dired)
+
+  (:once-loaded
+    (consult-notes-org-roam-mode)
+    (:once "marginalia"
+      (add-to-list 'marginalia-prompt-categories '("onotes" . notes))))
+  )
+#+end_src
+
+*** consult-org
+#+begin_src emacs-lisp
+(defmacro consult-org-capture-target (match scope)
+  "Choose a capture target interactively.
+This function returns a value suitable for use as the `target' entry of
+`org-capture-templates'.  MATCH and SCOPE are as in `org-map-entries'
+and determine which entries are offered."
+  `(list 'function
+         (lambda ()
+           (set-buffer (save-window-excursion
+                         (consult-org-heading ,match ,scope)
+                         (current-buffer))))))
+(defcustom ch/consult-org-agenda-match nil
+  "MATCH arg to pass to consult-org-heading when looking for agenda items")
+
+(setup consult-org
+  (:bind ch/search-prefix-map
+         "a" (lambda () (interactive) (consult-org-agenda ch/consult-org-agenda-match))
+         )
+  (:once "org-mode" (:bind org-mode-map "M-s o" #'consult-org-heading))
+  ;; WARN: This breaks the idea of independent notes/tasks, a link/reference would be better
+  ;; (:once "org-capture"
+  ;;   (:set (append org-capture-templates)
+  ;;         `("a" "Agenda"
+  ;;           entry ,(consult-org-capture-target ch/consult-org-agenda-match 'agenda)
+  ;;           "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n"
+  ;;           :empty-lines 1
+  ;;           :kill-buffer t)
+  ;;         )
+  ;;   )
+  )
+#+end_src
+
+*** Annotations - [[https://github.com/org-noter/org-noter][org-noter]]
 #+begin_src emacs-lisp
 (setup (:package org-noter)
   (:load-after nov
@@ -3357,7 +3242,7 @@ and determine which entries are offered."
   )
 #+end_src
 
-**** TODO [[https://github.com/jkitchin/org-ref][org-ref]] :ARCHIVE:
+*** TODO [[https://github.com/jkitchin/org-ref][org-ref]] :ARCHIVE:
 :LOGBOOK:
 - Note taken on [2025-11-14 Fri 20:50] \\
   Currently won't build
@@ -3371,7 +3256,7 @@ and determine which entries are offered."
   )
 #+end_src
 
-**** Go to file line org-protocol :ARCHIVE:
+*** Go to file line org-protocol :ARCHIVE:
 
 #+begin_src emacs-lisp
 ;; Source: https://emacs.stackexchange.com/questions/52085/have-an-org-protocol-that-opens-a-file-and-moves-point-to-it/52088#52088
@@ -3608,7 +3493,7 @@ print("Hello world!")
 
 (setup (:package nix-haskell-mode)
   (:load-after haskell-mode)
-  (:hook-into haskell-mode-hook))
+  (:hook-into 'haskell-mode-hook))
 #+end_src
 
 #+begin_src haskell
@@ -3787,7 +3672,7 @@ print("Hello, World!")
 #+begin_src emacs-lisp
 (setup json-ts-mode
   (:nixpkgs "vscode-langservers-extracted"
-                        "jq")
+            "jq")
   (:match-file "*.json"
                "*.lock"
                )
@@ -3796,11 +3681,11 @@ print("Hello, World!")
 (setup (:package consult-jq)
   (:load-after json-ts-mode)
   (setopt consult-jq-completion-styles '(basic partial-completion)
-                  consult-jq-json-buffer-mode #'json-ts-mode
-                  )
+          consult-jq-json-buffer-mode #'json-ts-mode
+          )
   (:when-loaded
-        (bind-keys :map json-ts-mode-map ("C-c C-j" . consult-jq))
-        )
+    (bind-keys :map json-ts-mode-map ("C-c C-j" . consult-jq))
+    )
   )
 
 (setup (:package jq-mode)
@@ -4033,10 +3918,10 @@ mode, edited from emacs, and capture of new events.
 
 (setup (:package khalel)
   (:autoload khalel-run-vdirsyncer khalel-mode khalel--make-temp-file)
-  (:bind ch/notes-prefix-map "c" #'khalel-run-vdirsyncer)
+  (:bind ch/notes-prefix-map "C" #'khalel-run-vdirsyncer)
   (:once-loaded
-   (khalel-run-vdirsyncer)
-   )
+    (khalel-run-vdirsyncer)
+    )
   (:set khalel-default-calendar "carson03henrich@gmail.com"
         khalel-default-alarm "1h"
         khalel-import-start-date "-60d"
@@ -4080,32 +3965,32 @@ mode, edited from emacs, and capture of new events.
         )
 
   (:once "org-id"
-         ;; do not store the ids in `org-id-locations-file'
-         (advice-add 'org-id-add-location
-                     :around #'khalel--ignore-khal-captures-in-org-id-locations-file-a)
-         )
+    ;; do not store the ids in `org-id-locations-file'
+    (advice-add 'org-id-add-location
+                :around #'khalel--ignore-khal-captures-in-org-id-locations-file-a)
+    )
   (:once "org-capture"
-         (:set
-          (append org-capture-templates)
-          `("e" "Calendar Event" entry
-            (function khalel--make-temp-file)
-            ,(concat "* %?"
-                     "\nSCHEDULED: %(let* ((start (org-read-date t t nil \"Start\" (current-time)))
+    (:set
+     (append org-capture-templates)
+     `("e" "Calendar Event" entry
+       (function khalel--make-temp-file)
+       ,(concat "* %?"
+                "\nSCHEDULED: %(let* ((start (org-read-date t t nil \"Start\" (current-time)))
                                                 (end (org-read-date t t nil \"End\" (time-add start 3600)))
                                                 (format (org-time-stamp-format t)))
                                                 (concat (format-time-string format start) \"--\" (format-time-string format end)))"
-                     "\n:PROPERTIES:"
-                     "\n:CREATED: %U"
-                     "\n:CALENDAR: %(khalel--ask-for-calendar)"
-                     "\n:END:"
-                     "\n%i\n"
-                     "%^{CATEGORY|event}p"
-                     "%^{LOCATION}p"
-                     "%^{APPT_WARNTIME|" khalel-default-alarm "}p"
-                     "%(add-hook 'org-capture-before-finalize-hook #'khalel--capture-finalize-calendar-export nil t)\n" ;; WARN: Does this work????
-                     ))
-          )
-         )
+                "\n:PROPERTIES:"
+                "\n:CREATED: %U"
+                "\n:CALENDAR: %(khalel--ask-for-calendar)"
+                "\n:END:"
+                "\n%i\n"
+                "%^{CATEGORY|event}p"
+                "%^{LOCATION}p"
+                "%^{APPT_WARNTIME|" khalel-default-alarm "}p"
+                "%(add-hook 'org-capture-before-finalize-hook #'khalel--capture-finalize-calendar-export nil t)\n" ;; WARN: Does this work????
+                ))
+     )
+    )
   )
 #+end_src
 

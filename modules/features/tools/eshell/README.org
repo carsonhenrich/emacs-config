@@ -1,0 +1,17 @@
+#+title: Eshell
+#+author: Carson Henrich <carson03henrich@gmail.com>
+
+* Setup [[https://www.gnu.org/software/emacs/manual/html_mono/eshell.html][Eshell]]
+#+begin_src emacs-lisp
+(setup eshell
+  (:bind
+   (ch/apps-prefix-map "e" #'eshell)
+   (project-prefix-map "e" #'project-eshell)
+   )
+  (:set (append project-switch-commands) '(project-eshell "Eshell"))
+  (:once "esh-mode"
+    (:bind eshell-mode-map "<remap> <display-local-help>" #'man)
+    )
+  )
+#+end_src
+

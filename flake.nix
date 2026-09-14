@@ -45,12 +45,17 @@
       url = "github:melpa/melpa";
       flake = false;
     };
+    mk-shell-bin.url = "github:rrbutani/nix-mk-shell-bin";
     nix-project = {
       url = "github:shajra/nix-project";
       inputs = {
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
       };
+    };
+    nix2container = {
+      url = "github:nlewo/nix2container";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz";
     nixpkgs-lib.follows = "nixpkgs";

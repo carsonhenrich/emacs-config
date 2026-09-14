@@ -98,18 +98,6 @@
       repo = "cond-let";
       type = "github";
     };
-    consult-eglot = {
-      flake = false;
-      owner = "mohkale";
-      repo = "consult-eglot";
-      type = "github";
-    };
-    consult-eglot-embark = {
-      flake = false;
-      owner = "mohkale";
-      repo = "consult-eglot";
-      type = "github";
-    };
     consult-gh = {
       flake = false;
       owner = "armindarvish";
@@ -150,11 +138,6 @@
       flake = false;
       type = "git";
       url = "https://codeberg.org/mclear-tools/consult-notes.git";
-    };
-    consult-notmuch = {
-      flake = false;
-      type = "git";
-      url = "https://codeberg.org/jao/consult-notmuch.git";
     };
     consult-org-clock = {
       flake = false;
@@ -794,6 +777,12 @@
       flake = false;
       owner = "org-noter";
       repo = "org-noter";
+      type = "github";
+    };
+    org-roam = {
+      flake = false;
+      owner = "org-roam";
+      repo = "org-roam";
       type = "github";
     };
     org-super-agenda = {

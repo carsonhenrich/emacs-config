@@ -1,0 +1,35 @@
+#+title: Vterm
+#+author: Carson Henrich <carson03henrichh@gmail.com>
+
+* Open Vterm at Project Root
+
+#+begin_src emacs-lisp
+(defun project-vterm ()
+  (interactive)
+  (defvar vterm-buffer-name)
+  (let* ((default-directory (project-root (project-current t)))
+         (vterm-buffer-name (project-prefixed-buffer-name "vterm"))
+         (vterm-buffer (get-buffer vterm-buffer-name)))
+    (if (and vterm-buffer (not current-prefix-arg))
+        (pop-to-buffer vterm-buffer (bound-and-true-p display-comint-buffer-action))
+      (vterm t))))
+#+end_src
+
+
+* Setup [[elisp:(consult-gh "akermu/emacs-libvterm")][Vterm]]
+
+Interactive Terminal Emulator in Emacs
+
+#+begin_src emacs-lisp
+(setup (:package vterm)
+  (:bind
+   (ch/apps-prefix-map "t" #'vterm)
+   (project-prefix-map "t" #'project-vterm)
+   )
+  (:set (append project-switch-commands) '(project-vterm "Vterm"))
+  (:when-loaded
+	(:bind vterm-mode-map "<remap> <display-local-help>" #'man)
+	)
+  )
+#+end_src
+

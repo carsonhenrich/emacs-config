@@ -21,19 +21,29 @@ in
 
   features.twist.provides.READMEs.emacsTwist =
     {
+      config,
       pkgs,
+      self,
+      inputs,
+      lib,
+      emacsConfig,
       READMEs,
       ...
-    }:
+    }@args:
     let
+      safeArgs = lib.removeAttrs args [ "READMEs" ];
       filterReadmes =
         filters:
-        (map (
-          readme:
-          ob.tangleOrgBabel {
-            transformLines = lines: lib.pipe lines filters;
-          } (builtins.readFile readme)
-        ) (lib.flatten READMEs));
+        lib.pipe READMEs [
+          (map (readme: (if (builtins.isFunction readme) then (readme safeArgs) else readme)))
+          lib.flatten
+          (map (
+            readme:
+            ob.tangleOrgBabel {
+              transformLines = lines: lib.pipe lines filters;
+            } (builtins.readFile readme)
+          ))
+        ];
 
       earlyInitLines = lib.concatStringsSep "\n" (
         lib.flatten [

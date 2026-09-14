@@ -27,27 +27,30 @@ in
       (<den/unfree> [
         "copilot-language-server"
       ])
-      <features/tree-sitter-grammars>
-      <features/setup>
+      <features/lib/setup>
+      <features/lib/tree-sitter-grammars>
+      <features/modes/javascript>
+      <features/modes/nix>
+      <features/modes/sql>
       <features/startup>
-      <features/embark>
-      <features/helpful>
-      <features/dashboard>
-      <features/eglot>
-      <features/programming/javascript>
+      <features/tools/vterm>
+      <features/tools/eshell>
+      <features/tools/dirvish>
+      <features/tools/magit>
+      <features/tools/eglot>
+      <features/ui/dashboard>
+      <features/ui/embark>
+      <features/ui/helpful>
+      <features/workstation/beancount>
       <features/workstation/calibredb>
       <features/workstation/elfeed>
-      <features/workstation/beancount>
+      <features/workstation/genai/aidermacs>
+      <features/workstation/genai/gptel>
+      <features/workstation/genai/mcp>
+      <features/workstation/genai/minuet>
+      <features/workstation/genai/whisper>
       <features/workstation/notmuch>
       <features/workstation/org-msg>
-      <features/workstation/genai/gptel>
-      <features/workstation/genai/whisper>
-      <features/workstation/genai/aidermacs>
-      <features/workstation/genai/minuet>
-      <features/programming/sql>
-      <features/programming/nix>
-      <features/programming/javascript>
-      <features/workstation/genai/mcp>
     ];
 
     packagesFromTarball = [
@@ -79,8 +82,6 @@ in
       browser-hist = "(browser-hist :fetcher github :repo \"agzam/browser-hist.el\")";
       consult-jq = "(consult-jq :fetcher github :repo \"bigbuger/consult-jq\")";
       consult-org-clock = "(consult-org-clock :fetcher github :repo \"overideal/consult-org-clock\")";
-      magit-nix3 = "(magit-nix3 :fetcher github :repo \"emacs-twist/nix3.el\" :files (\"extra/magit-nix3.el\"))";
-      nix3 = "(nix3 :fetcher github :repo \"emacs-twist/nix3.el\")";
       rainbow-csv = "(rainbow-csv :fetcher github :repo \"emacs-vs/rainbow-csv\")";
     };
 

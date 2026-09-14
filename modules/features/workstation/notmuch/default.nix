@@ -1,10 +1,18 @@
-{ __findFile, inputs, ... }: {
-  features.workstation.provides.notmuch = {
-    includes = [
-      <features/consult/notmuch> # WARN: This doesn't check for consult aspect inclusion
-    ];
-    READMEs = [
+{
+  __findFile,
+  inputs,
+  den,
+  features,
+  lib,
+  ...
+}:
+{
+  features.workstation.provides.notmuch.READMEs =
+    { emacsConfig, ... }:
+    [
       ./README.org
+    ]
+    ++ lib.optionals (emacsConfig.hasAspect.forClass "emacsTwist" features.ui.consult) [
+      ./consult-eglot.org
     ];
-  };
 }

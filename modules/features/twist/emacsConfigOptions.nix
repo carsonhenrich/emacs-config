@@ -191,8 +191,8 @@ let
         };
         extraSiteStartElisp = mkOption {
           type = with types; str;
-          description = "Extra configuration to place in the .";
-          default = "Extra configuration to place in the site-start.el of the wrapper";
+          description = "Extra configuration to place in the site-start.el of the wrapper";
+          default = "";
         };
       };
     };

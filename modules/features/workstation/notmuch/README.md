@@ -281,8 +281,8 @@ For example, if you wanted to remove an \"inbox\" tag and add a
                 notmuch-address-internal-completion '(received nil)
                 notmuch-show-elide-non-matching-messages nil
                 notmuch-show-logo nil
-                notmuch-show-depth-limit 3
-                notmuch-show-height-limit 5
+                notmuch-show-depth-limit nil
+                notmuch-show-height-limit nil
                 notmuch-show-part-button-default-action 'notmuch-show-interactively-view-part
                 notmuch-show-imenu-indent t
                 notmuch-show-indent-multipart t

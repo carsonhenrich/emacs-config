@@ -7,7 +7,7 @@ A package providing garbage collection optimization.
 
 #+begin_src emacs-lisp
 (setup (:package gcmh)
-  (:hook-into after-init-hook)
+  (:hook-into 'after-init-hook)
   (setopt gcmh-verbose init-file-debug
           gcmh-high-cons-threshold (* 128 1024 1024)))
 #+end_src
