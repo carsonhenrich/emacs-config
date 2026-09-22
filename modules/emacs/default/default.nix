@@ -53,25 +53,25 @@ in
       <features/workstation/org-msg>
     ];
 
-    packagesFromTarball = [
-      "async"
-      "auctex"
-      "cape"
-      "consult"
-      "consult-denote"
-      "corfu"
-      "denote"
-      "denote-journal"
-      "denote-org"
-      "jinx"
-      "marginalia"
-      "org-modern"
-      "org-transclusion"
-      "persist"
-      "plz"
-      "tempel"
-      "vertico"
-    ];
+    # packagesFromTarball = [
+    #   "async"
+    #   "auctex"
+    #   "cape"
+    #   "consult"
+    #   "consult-denote"
+    #   "corfu"
+    #   "denote"
+    #   "denote-journal"
+    #   "denote-org"
+    #   "jinx"
+    #   "marginalia"
+    #   "org-modern"
+    #   "org-transclusion"
+    #   "persist"
+    #   "plz"
+    #   "tempel"
+    #   "vertico"
+    # ];
 
     localRegistry = {
       twist = "(twist :fetcher github :repo \"emacs-twist/twist.el\")";

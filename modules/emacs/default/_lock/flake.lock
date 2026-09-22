@@ -81,6 +81,39 @@
         "type": "github"
       }
     },
+    "async": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1451290400,
+        "narHash": "sha256-5nTkAnB6SOsFg9aXOxI5oON9RBByVO3Lq/vrmqHVgw4=",
+        "owner": "jwiegley",
+        "repo": "emacs-async",
+        "rev": "1794ea4955c6eeb62471b232a2d4fd6a6925a2c9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jwiegley",
+        "repo": "emacs-async",
+        "type": "github"
+      }
+    },
+    "auctex": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789462606,
+        "narHash": "sha256-WU2ih+pWZSeDQYKGP7xdk9ByMXbfcwXEnB6tKei5vzM=",
+        "ref": "main",
+        "rev": "cc5a4776967eeaac3bba75b3be4365695d7dc97d",
+        "revCount": 8990,
+        "type": "git",
+        "url": "https://git.savannah.gnu.org/git/auctex.git"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://git.savannah.gnu.org/git/auctex.git"
+      }
+    },
     "auto-minor-mode": {
       "flake": false,
       "locked": {
@@ -177,6 +210,22 @@
         "type": "github"
       }
     },
+    "cape": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788584405,
+        "narHash": "sha256-B1p9phUYk/xS9ukXsNaNmasJkVanECYJeaeNwGcFFnQ=",
+        "owner": "minad",
+        "repo": "cape",
+        "rev": "1c543fce9151821e8400258aefcfdee2fb24920d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "minad",
+        "repo": "cape",
+        "type": "github"
+      }
+    },
     "catppuccin-theme": {
       "flake": false,
       "locked": {
@@ -254,6 +303,22 @@
       "original": {
         "owner": "tarsius",
         "repo": "cond-let",
+        "type": "github"
+      }
+    },
+    "consult": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789338728,
+        "narHash": "sha256-JuxcWsm3tNsuYwKlQzbniFfzTZd2TM3o7g0U6VYrPDw=",
+        "owner": "minad",
+        "repo": "consult",
+        "rev": "9979fbb02e633267d0f6bc6cafa266fe87a0007f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "minad",
+        "repo": "consult",
         "type": "github"
       }
     },
@@ -382,6 +447,22 @@
       "original": {
         "owner": "overideal",
         "repo": "consult-org-clock",
+        "type": "github"
+      }
+    },
+    "corfu": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789313238,
+        "narHash": "sha256-JwssB1UFF/FH0wn0GbcOWtjiWh2T4QF0GSAEyohglds=",
+        "owner": "minad",
+        "repo": "corfu",
+        "rev": "b468efac023dda39332acc943edc9895c80b5a6f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "minad",
+        "repo": "corfu",
         "type": "github"
       }
     },
@@ -516,11 +597,11 @@
     "doom-modeline": {
       "flake": false,
       "locked": {
-        "lastModified": 1789151468,
-        "narHash": "sha256-nn9+l4U1hoAoSxnpkL+dgAppr1ka7VnoPkNAKKFj3c8=",
+        "lastModified": 1789642524,
+        "narHash": "sha256-REPvUHMd+cwwMGXtysNKDfMw0vRt7NjUet5EDKZQnj4=",
         "owner": "seagle0128",
         "repo": "doom-modeline",
-        "rev": "c07049eef28caa499625895f530a02acf66843f0",
+        "rev": "f80a74fdea1734962ee91678ae68b6bcd3d1c450",
         "type": "github"
       },
       "original": {
@@ -997,11 +1078,11 @@
     "forge": {
       "flake": false,
       "locked": {
-        "lastModified": 1789146090,
-        "narHash": "sha256-ktVXhqIg/crRdcI3eq6UUog2gNgh0mmG7Dz+w0U1sVQ=",
+        "lastModified": 1789665453,
+        "narHash": "sha256-iRfYz3xxTvfY6Frpe5WrDHG2o+L24gXkzKyS9TAuNTg=",
         "owner": "magit",
         "repo": "forge",
-        "rev": "3d4e66fb72112a2ece50375a8e089512f2866259",
+        "rev": "5abd6d4e623c88d346479b7841bf5479ed9045b9",
         "type": "github"
       },
       "original": {
@@ -1266,6 +1347,22 @@
         "type": "github"
       }
     },
+    "jinx": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789592940,
+        "narHash": "sha256-TKdr8PTfFwTI9yhOcYv6fS537MYJPwGgfnWFEtZa4ik=",
+        "owner": "minad",
+        "repo": "jinx",
+        "rev": "deacd6770efec5d9f98fc74df781fc0836124d79",
+        "type": "github"
+      },
+      "original": {
+        "owner": "minad",
+        "repo": "jinx",
+        "type": "github"
+      }
+    },
     "jq-mode": {
       "flake": false,
       "locked": {
@@ -1397,11 +1494,11 @@
     "magit": {
       "flake": false,
       "locked": {
-        "lastModified": 1789146079,
-        "narHash": "sha256-PyFpSqub4WYl512vwBaFtHcdtgJA0OdSXgA1ztRWnHQ=",
+        "lastModified": 1789666248,
+        "narHash": "sha256-m+qF2Ms7LKSVpxpS2s8sFFoUz48Bv9GLdHx+AU3Z2Fk=",
         "owner": "magit",
         "repo": "magit",
-        "rev": "83ba66c8ab6fcdbd809077ae4db1f7e2ed832655",
+        "rev": "532adafa244b013bd10604ff885bd2806c9eec6e",
         "type": "github"
       },
       "original": {
@@ -1445,16 +1542,32 @@
     "magit-section": {
       "flake": false,
       "locked": {
-        "lastModified": 1789146079,
-        "narHash": "sha256-PyFpSqub4WYl512vwBaFtHcdtgJA0OdSXgA1ztRWnHQ=",
+        "lastModified": 1789666248,
+        "narHash": "sha256-m+qF2Ms7LKSVpxpS2s8sFFoUz48Bv9GLdHx+AU3Z2Fk=",
         "owner": "magit",
         "repo": "magit",
-        "rev": "83ba66c8ab6fcdbd809077ae4db1f7e2ed832655",
+        "rev": "532adafa244b013bd10604ff885bd2806c9eec6e",
         "type": "github"
       },
       "original": {
         "owner": "magit",
         "repo": "magit",
+        "type": "github"
+      }
+    },
+    "marginalia": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788757877,
+        "narHash": "sha256-TWjDgP8pHNqnRdMBVydvkHwqB8nDOIkCIYm7ZHeTdfA=",
+        "owner": "minad",
+        "repo": "marginalia",
+        "rev": "c5d0139012d2a84f8040219b9aee17db4e145e5c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "minad",
+        "repo": "marginalia",
         "type": "github"
       }
     },
@@ -2019,6 +2132,22 @@
         "type": "sourcehut"
       }
     },
+    "org-modern": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787037041,
+        "narHash": "sha256-ggheWacPRFJpVHplriDWXUZeTGSmoJRUXyPHcfPiV0c=",
+        "owner": "minad",
+        "repo": "org-modern",
+        "rev": "d106d02cf045cc968c09989e9c48e0f2b44c574c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "minad",
+        "repo": "org-modern",
+        "type": "github"
+      }
+    },
     "org-modern-indent": {
       "flake": false,
       "locked": {
@@ -2179,6 +2308,22 @@
         "type": "github"
       }
     },
+    "persist": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1760211519,
+        "narHash": "sha256-tgoWId3Ez5YOBS2dfDdXXR4KWIuFIxgC0JiFgdYiwiQ=",
+        "owner": "emacsmirror",
+        "repo": "persist",
+        "rev": "3b4b421d5185f2c33bae478aa057dff13701cc25",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emacsmirror",
+        "repo": "persist",
+        "type": "github"
+      }
+    },
     "plantuml-mode": {
       "flake": false,
       "locked": {
@@ -2192,6 +2337,23 @@
       "original": {
         "owner": "skuro",
         "repo": "plantuml-mode",
+        "type": "github"
+      }
+    },
+    "plz": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1723842760,
+        "narHash": "sha256-GRdYTm+7lslbfiMzT3xFKWiekQrYXWW8RXkuThDPL/Y=",
+        "owner": "alphapapa",
+        "repo": "plz.el",
+        "rev": "c579f039ffdb52ff61775ff25510a9c26e25d0c5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alphapapa",
+        "ref": "stable",
+        "repo": "plz.el",
         "type": "github"
       }
     },
@@ -2362,17 +2524,21 @@
         "aidermacs": "aidermacs",
         "aio": "aio",
         "anzu": "anzu",
+        "async": "async",
+        "auctex": "auctex",
         "auto-minor-mode": "auto-minor-mode",
         "avy": "avy",
         "beancount": "beancount",
         "bind": "bind",
         "browser-hist": "browser-hist",
         "calibredb": "calibredb",
+        "cape": "cape",
         "catppuccin-theme": "catppuccin-theme",
         "cdlatex": "cdlatex",
         "closql": "closql",
         "compat": "compat",
         "cond-let": "cond-let",
+        "consult": "consult",
         "consult-gh": "consult-gh",
         "consult-gh-embark": "consult-gh-embark",
         "consult-gh-forge": "consult-gh-forge",
@@ -2381,6 +2547,7 @@
         "consult-jq": "consult-jq",
         "consult-notes": "consult-notes",
         "consult-org-clock": "consult-org-clock",
+        "corfu": "corfu",
         "csv-mode": "csv-mode",
         "dape": "dape",
         "dash": "dash",
@@ -2436,6 +2603,7 @@
         "htmlize": "htmlize",
         "hydra": "hydra",
         "inheritenv": "inheritenv",
+        "jinx": "jinx",
         "jq-mode": "jq-mode",
         "just-mode": "just-mode",
         "khalel": "khalel",
@@ -2448,6 +2616,7 @@
         "magit-delta": "magit-delta",
         "magit-nix3": "magit-nix3",
         "magit-section": "magit-section",
+        "marginalia": "marginalia",
         "markdown-mode": "markdown-mode",
         "mcp": "mcp",
         "mcp-server-lib": "mcp-server-lib",
@@ -2483,6 +2652,7 @@
         "org-contrib": "org-contrib",
         "org-download": "org-download",
         "org-emms": "org-emms",
+        "org-modern": "org-modern",
         "org-modern-indent": "org-modern-indent",
         "org-msg": "org-msg",
         "org-nix-shell": "org-nix-shell",
@@ -2493,7 +2663,9 @@
         "ox-gfm": "ox-gfm",
         "ox-pandoc": "ox-pandoc",
         "pdf-tools": "pdf-tools",
+        "persist": "persist",
         "plantuml-mode": "plantuml-mode",
+        "plz": "plz",
         "popup": "popup",
         "popwin": "popwin",
         "powerline": "powerline",
@@ -2516,6 +2688,7 @@
         "tablist": "tablist",
         "taxy": "taxy",
         "taxy-magit-section": "taxy-magit-section",
+        "tempel": "tempel",
         "tempel-collection": "tempel-collection",
         "transient": "transient",
         "transpose-frame": "transpose-frame",
@@ -2523,6 +2696,7 @@
         "ts": "ts",
         "typescript-mode": "typescript-mode",
         "verb": "verb",
+        "vertico": "vertico",
         "visual-fill-column": "visual-fill-column",
         "vterm": "vterm",
         "whisper": "whisper",
@@ -2728,6 +2902,22 @@
         "type": "github"
       }
     },
+    "tempel": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1786745272,
+        "narHash": "sha256-VSOpxchSuOAUySHmTGxXXksXuUE7aiJjusphxW/R9To=",
+        "owner": "minad",
+        "repo": "tempel",
+        "rev": "9299c5d0f35dbb02de2565404a082224c4d11654",
+        "type": "github"
+      },
+      "original": {
+        "owner": "minad",
+        "repo": "tempel",
+        "type": "github"
+      }
+    },
     "tempel-collection": {
       "flake": false,
       "locked": {
@@ -2840,6 +3030,22 @@
         "type": "github"
       }
     },
+    "vertico": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789313132,
+        "narHash": "sha256-Xg0yPOYWWYI5dxdY0e+aFHUNL8R+acMc1P+JwHrijGk=",
+        "owner": "minad",
+        "repo": "vertico",
+        "rev": "a9998a777f1d92348f84d091bb15b87df933a7a2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "minad",
+        "repo": "vertico",
+        "type": "github"
+      }
+    },
     "visual-fill-column": {
       "flake": false,
       "locked": {
@@ -2859,11 +3065,11 @@
     "vterm": {
       "flake": false,
       "locked": {
-        "lastModified": 1785420858,
-        "narHash": "sha256-I/tppD7Lp3w5nCvHRRrn/dhm8BEg7u4Le3+SerfLvQs=",
+        "lastModified": 1789404089,
+        "narHash": "sha256-fL2UPEyov4wKjfe1F27y/uohJZZiFNpxHfQ+TCTLqtc=",
         "owner": "akermu",
         "repo": "emacs-libvterm",
-        "rev": "70921114908ebb260d6686db8cbe2445a64f90a2",
+        "rev": "6d715a93fa0e5182bc137d4db09f376e06938aa5",
         "type": "github"
       },
       "original": {

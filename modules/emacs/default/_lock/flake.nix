@@ -32,6 +32,18 @@
       repo = "anzu";
       type = "github";
     };
+    async = {
+      flake = false;
+      owner = "jwiegley";
+      repo = "emacs-async";
+      type = "github";
+    };
+    auctex = {
+      flake = false;
+      ref = "main";
+      type = "git";
+      url = "https://git.savannah.gnu.org/git/auctex.git";
+    };
     auto-minor-mode = {
       flake = false;
       owner = "joewreschnig";
@@ -68,6 +80,12 @@
       repo = "calibredb.el";
       type = "github";
     };
+    cape = {
+      flake = false;
+      owner = "minad";
+      repo = "cape";
+      type = "github";
+    };
     catppuccin-theme = {
       flake = false;
       owner = "catppuccin";
@@ -96,6 +114,12 @@
       flake = false;
       owner = "tarsius";
       repo = "cond-let";
+      type = "github";
+    };
+    consult = {
+      flake = false;
+      owner = "minad";
+      repo = "consult";
       type = "github";
     };
     consult-gh = {
@@ -143,6 +167,12 @@
       flake = false;
       owner = "overideal";
       repo = "consult-org-clock";
+      type = "github";
+    };
+    corfu = {
+      flake = false;
+      owner = "minad";
+      repo = "corfu";
       type = "github";
     };
     csv-mode = {
@@ -476,6 +506,12 @@
       repo = "inheritenv";
       type = "github";
     };
+    jinx = {
+      flake = false;
+      owner = "minad";
+      repo = "jinx";
+      type = "github";
+    };
     jq-mode = {
       flake = false;
       owner = "ljos";
@@ -546,6 +582,12 @@
       flake = false;
       owner = "magit";
       repo = "magit";
+      type = "github";
+    };
+    marginalia = {
+      flake = false;
+      owner = "minad";
+      repo = "marginalia";
       type = "github";
     };
     markdown-mode = {
@@ -755,6 +797,12 @@
       repo = "org-emms";
       type = "sourcehut";
     };
+    org-modern = {
+      flake = false;
+      owner = "minad";
+      repo = "org-modern";
+      type = "github";
+    };
     org-modern-indent = {
       flake = false;
       owner = "jdtsmith";
@@ -815,10 +863,23 @@
       repo = "pdf-tools";
       type = "github";
     };
+    persist = {
+      flake = false;
+      owner = "emacsmirror";
+      repo = "persist";
+      type = "github";
+    };
     plantuml-mode = {
       flake = false;
       owner = "skuro";
       repo = "plantuml-mode";
+      type = "github";
+    };
+    plz = {
+      flake = false;
+      owner = "alphapapa";
+      ref = "stable";
+      repo = "plz.el";
       type = "github";
     };
     popup = {
@@ -954,6 +1015,12 @@
       repo = "taxy.el";
       type = "github";
     };
+    tempel = {
+      flake = false;
+      owner = "minad";
+      repo = "tempel";
+      type = "github";
+    };
     tempel-collection = {
       flake = false;
       owner = "Crandel";
@@ -994,6 +1061,12 @@
       flake = false;
       owner = "federicotdn";
       repo = "verb";
+      type = "github";
+    };
+    vertico = {
+      flake = false;
+      owner = "minad";
+      repo = "vertico";
       type = "github";
     };
     visual-fill-column = {
