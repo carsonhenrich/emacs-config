@@ -1,0 +1,41 @@
+#+title: Shell
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+#+OPTIONS: toc:nil
+
+I typically have fish as my default shell but bash is simply too ubiquitous to
+ever truly escape.
+
+* Setup Bash
+#+begin_src emacs-lisp
+(setup bash-ts-mode
+  (:org-babel-lang shell "bash")
+  (:nixpkgs "bash-language-server")
+  )
+#+end_src
+
+** Testing
+#+begin_src bash
+echo "Hello world"
+#+end_src
+
+#+RESULTS:
+: Hello world
+
+* Setup Fish
+#+begin_src emacs-lisp
+(setup (:package fish-mode)
+  (:nixpkgs "fish-lsp")
+  (:match-file "*.fish")
+  (:org-babel-lang shell "fish")
+  (:local-hook before-save-hook #'fish_indent-before-save)
+  )
+#+end_src
+
+** Testing
+#+begin_src fish
+echo "Hello world"
+#+end_src
+
+#+RESULTS:
+: Hello world

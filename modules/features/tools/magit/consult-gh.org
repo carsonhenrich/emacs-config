@@ -1,0 +1,17 @@
+#+title: [[Https://github.com/armindarvish/consult-gh][Consult-gh]]
+* Setup
+#+begin_src emacs-lisp
+(setup (:package consult-gh
+                 consult-gh-embark
+                 consult-gh-forge
+                 consult-gh-nerd-icons
+                 consult-gh-with-pr-review
+                 )
+  (:nixpkgs git gh)
+  (:load-after consult)
+  (bind-keys :map ch/search-prefix-map ("v" . consult-gh))
+  (consult-gh-embark-mode +1)
+  (consult-gh-forge-mode +1)
+  )
+#+end_src
+

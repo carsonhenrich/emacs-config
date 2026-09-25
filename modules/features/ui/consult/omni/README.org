@@ -175,4 +175,12 @@ See `consult-omni-multi' for more details.
   (add-to-list 'embark-become-keymaps embark-become-consult-omni-map)
   )
 #+end_src
+* Setup [[https://github.com/agzam/browser-hist.el][browser-hist]]
+#+begin_src emacs-lisp
+(setup (:package browser-hist)
+  (:require embark)
+  (setq browser-hist-default-browser 'firefox)
+  )
+#+end_src
+
 

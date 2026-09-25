@@ -1,0 +1,27 @@
+* Haskell
+
+#+begin_src emacs-lisp
+  (setup (:package haskell-mode)
+    (:nixpkgs "ghc" "cabal-install" "haskell-language-server")
+    (:org-babel-lang haskell "haskell" "hs")
+    (:eglot-server "haskell-language-server-wrapper" "--lsp" )
+    (:match-file "*.hs"))
+
+  (setup (:package flymake-haskell-multi)
+    (:nixpkgs "hlint")
+    (:hook 'haskell-mode-hook #'flymake-haskell-multi-load)
+    )
+
+  (setup (:package nix-haskell-mode)
+    (:load-after haskell-mode)
+    (:hook-into 'haskell-mode-hook))
+#+end_src
+
+** Testing
+#+begin_src haskell
+  putStrLn "Hello, World!"
+#+end_src
+
+#+RESULTS:
+: Hello, World!
+

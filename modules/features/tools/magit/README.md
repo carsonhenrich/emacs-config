@@ -28,7 +28,7 @@
     ("E" smerge-ediff "ediff" :exit t)
     ("q" nil "quit" :exit t)
     )
-  (:bind "C-c ^" #'smerge-hydra/body)
+  (:once-loaded (:bind "C-c ^" #'smerge-hydra/body))
   )
 ```
 

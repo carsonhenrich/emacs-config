@@ -11,6 +11,7 @@ MCP client for Emacs that enables LLM integration with external tools and servic
 (setup (:package mcp)
   (:load-after gptel mcp-server-lib secrets)
   (:nixpkgs nodejs_24 uv)
+  (:require cc-defs)
   (setopt mcp-hub-start-all-server t)
   (setq mcp-hub-servers
         `(("nixos" . (:command "uvx" :args "mcp-nixos"))

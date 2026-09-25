@@ -1,5 +1,6 @@
 - [Define Custom consult-omni-multi](#sec-1)
 - [Setup](#sec-2)
+- [Setup [browser-hist](https://github.com/agzam/browser-hist.el)](#sec-3)
 
 
 # Define Custom consult-omni-multi<a id="sec-1"></a>
@@ -178,5 +179,14 @@ See `consult-omni-multi' for more details.
     )
 
   (add-to-list 'embark-become-keymaps embark-become-consult-omni-map)
+  )
+```
+
+# Setup [browser-hist](https://github.com/agzam/browser-hist.el)<a id="sec-3"></a>
+
+```emacs-lisp
+(setup (:package browser-hist)
+  (:require embark)
+  (setq browser-hist-default-browser 'firefox)
   )
 ```

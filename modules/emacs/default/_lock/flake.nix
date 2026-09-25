@@ -68,12 +68,6 @@
       repo = "bind";
       type = "github";
     };
-    browser-hist = {
-      flake = false;
-      owner = "agzam";
-      repo = "browser-hist.el";
-      type = "github";
-    };
     calibredb = {
       flake = false;
       owner = "chenyanming";
@@ -122,6 +116,18 @@
       repo = "consult";
       type = "github";
     };
+    consult-eglot = {
+      flake = false;
+      owner = "mohkale";
+      repo = "consult-eglot";
+      type = "github";
+    };
+    consult-eglot-embark = {
+      flake = false;
+      owner = "mohkale";
+      repo = "consult-eglot";
+      type = "github";
+    };
     consult-gh = {
       flake = false;
       owner = "armindarvish";
@@ -162,6 +168,11 @@
       flake = false;
       type = "git";
       url = "https://codeberg.org/mclear-tools/consult-notes.git";
+    };
+    consult-notmuch = {
+      flake = false;
+      type = "git";
+      url = "https://codeberg.org/jao/consult-notmuch.git";
     };
     consult-org-clock = {
       flake = false;
@@ -769,10 +780,9 @@
     };
     org = {
       flake = false;
-      owner = "elpa-mirrors";
       ref = "bugfix";
-      repo = "org-mode";
-      type = "github";
+      type = "git";
+      url = "https://git.savannah.gnu.org/git/emacs/org-mode.git";
     };
     org-appear = {
       flake = false;

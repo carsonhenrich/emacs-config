@@ -67,7 +67,7 @@ Function for correctly storing a link to an email courtesy of [emacs - Using org
           (cons `("m" ((in-mode . ,(rx bos "mu4e-" (or "view" "headers") "-mode" eos))))
                 org-capture-templates-contexts))
     (setopt org-capture-templates
-            (cons `("m" "Mail" entry (file denote-journal-path-to-new-or-existing-entry)
+            (cons `("m" "Mail" entry (file ch/org-inbox-file)
                     ,(ch/org-capture-template-email))
                   org-capture-templates)
             )

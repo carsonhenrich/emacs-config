@@ -1,0 +1,25 @@
+#+title: Python
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+#+OPTIONS: toc:nil
+
+
+* Setup Python-Mode
+#+begin_src emacs-lisp
+(setup python-mode
+  (:nixpkgs "pyright"
+            "python312Packages.debugpy")
+  (:match-file "*.py")
+  (:mode-repl run-python)
+  (:org-babel-lang python "py" "python")
+  (:with-mode python-ts-mode (:mode-remap python-mode))
+  )
+#+end_src
+
+** Testing
+#+begin_src python
+print("hello world")
+#+end_src
+
+#+RESULTS:
+: hello world

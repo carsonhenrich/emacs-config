@@ -1,0 +1,31 @@
+#+title: Rust
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+#+OPTIONS: toc:nil
+
+
+* Setup rust-mode
+#+begin_src emacs-lisp
+(setup (:package rust-mode
+                 ob-rust)
+  (:nixpkgs "rust-analyzer"
+            "rustc"
+            "rust-script"
+            "rustup"
+            "cargo")
+  (:match-file "*.rs")
+  (:org-babel-lang rust "rs" "rust")
+  (setopt rust-mode-treesitter-derive t)
+  )
+#+end_src
+
+** Testing
+#+begin_src rust
+fn main(){
+    print("hello there");
+}
+#+end_src
+
+
+#+RESULTS:
+

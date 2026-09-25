@@ -25,6 +25,10 @@ Inspiration taken from this [Reddit Comment](https://www.reddit.com/r/orgmode/co
 ```emacs-lisp
 (setup (:package org-msg)
   (:hook-into 'message-mode-hook)
+  (:hook (lambda () (auto-fill-mode -1)))
+  ;; Source: https://emacs.stackexchange.com/a/34431/49141
+  (:once "message"
+        (:set message-cite-style 'message-cite-style-gmail))
   (:once-loaded
         (advice-add 'org-msg-post-setup :after #'ch/org-msg-if-reply-goto-body)
         (bind-keys :map org-msg-edit-mode-map ("C-c C-c" . ch/org-msg-confirm-send)))

@@ -29,15 +29,33 @@ in
       ])
       <features/lib/setup>
       <features/lib/tree-sitter-grammars>
+      <features/modes/C>
+      <features/modes/config>
+      <features/modes/data>
+      <features/modes/diagrams>
+      <features/modes/documents>
+      <features/modes/elisp>
+      <features/modes/go>
+      <features/modes/haskell>
+      <features/modes/java>
       <features/modes/javascript>
+      <features/modes/lua>
+      <features/modes/markdown>
       <features/modes/nix>
+      <features/modes/org>
+      <features/modes/python>
+      <features/modes/rust>
+      <features/modes/shell>
       <features/modes/sql>
+      <features/modes/web>
       <features/startup>
-      <features/tools/vterm>
-      <features/tools/eshell>
       <features/tools/dirvish>
-      <features/tools/magit>
       <features/tools/eglot>
+      <features/tools/eshell>
+      <features/tools/magit>
+      <features/tools/tempel>
+      <features/tools/vterm>
+      <features/ui/consult>
       <features/ui/dashboard>
       <features/ui/embark>
       <features/ui/helpful>
@@ -49,6 +67,7 @@ in
       <features/workstation/genai/mcp>
       <features/workstation/genai/minuet>
       <features/workstation/genai/whisper>
+      <features/workstation/khalel>
       <features/workstation/notmuch>
       <features/workstation/org-msg>
     ];
@@ -75,14 +94,9 @@ in
 
     localRegistry = {
       twist = "(twist :fetcher github :repo \"emacs-twist/twist.el\")";
-      org-pandoc-import = "(org-pandoc-import :fetcher github :repo \"tecosaur/org-pandoc-import\")";
-      org-modern-indent = "(org-modern-indent :fetcher github :repo \"jdtsmith/org-modern-indent\")";
       lv = "(lv :fetcher github :repo \"abo-abo/hydra\")";
       ement = "(ement :fetcher github :repo \"alphapapa/ement.el\" :ref \"master\")";
       browser-hist = "(browser-hist :fetcher github :repo \"agzam/browser-hist.el\")";
-      consult-jq = "(consult-jq :fetcher github :repo \"bigbuger/consult-jq\")";
-      consult-org-clock = "(consult-org-clock :fetcher github :repo \"overideal/consult-org-clock\")";
-      rainbow-csv = "(rainbow-csv :fetcher github :repo \"emacs-vs/rainbow-csv\")";
     };
 
     inputOverrides = { pkgs, ... }: {
@@ -95,16 +109,6 @@ in
           ref = "master";
         };
       };
-      org = _: _: {
-        origin = {
-          # git.savannah.org is unstable
-          type = "github";
-          owner = "elpa-mirrors";
-          repo = "org-mode";
-          ref = "bugfix";
-        };
-      };
-
       persist = _: prev: {
         files = removeAttrs prev.files [ "persist.texi" ];
       };
@@ -117,14 +121,6 @@ in
         emms = overrideFromNixpkgs "emms" {
           inherit (prev.emms) src;
         };
-
-        pdf-tools = overrideFromNixpkgs "pdf-tools" { };
-
-        auctex = overrideFromNixpkgs "auctex" { };
-
-        forge = prev.forge.overrideAttrs (o: {
-          buildInputs = o.buildInputs ++ (with pkgs; [ git ]);
-        });
 
         whisper-live = prev.whisper-live.overrideAttrs (o: {
           buildInputs = o.buildInputs ++ (with final; [ request ]);
@@ -157,39 +153,6 @@ in
               '';
           }
         );
-
-        consult-gh-forge = prev.consult-gh-forge.overrideAttrs (o: {
-          nativeBuildInputs = with pkgs; [
-            git
-          ];
-        });
-
-        vterm = prev.vterm.overrideAttrs (o: {
-          nativeBuildInputs = with pkgs; [
-            cmake
-            gcc
-          ];
-          buildInputs = o.buildInputs ++ (with pkgs; [ libvterm-neovim ]);
-          cmakeFlags = [ "-DEMACS_SOURCE=${pkgs.emacs.src}" ];
-          preBuild = ''
-            mkdir -p build
-            cd build
-            cmake ..
-            make
-            install -m444 -t . ../*.so
-            install -m600 -t . ../*.el
-            cp -r -t . ../etc
-            rm -rf {CMake*,build,*.c,*.h,Makefile,*.cmake}
-          '';
-        });
-
-        magit-delta = prev.magit-delta.overrideAttrs (o: {
-          buildInputs =
-            o.buildInputs
-            ++ (with final; [
-              dash
-            ]);
-        });
       };
     READMEs = [
       ./README.org

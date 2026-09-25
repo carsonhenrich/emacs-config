@@ -13,6 +13,6 @@
       ./README.org
     ]
     ++ lib.optionals (emacsConfig.hasAspect.forClass "emacsTwist" features.ui.consult) [
-      ./consult-eglot.org
+      ./consult-notmuch.org
     ];
 }

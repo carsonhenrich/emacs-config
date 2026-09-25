@@ -417,27 +417,20 @@ For example, if you wanted to remove an \"inbox\" tag and add a
 Function for correctly storing a link to an email courtesy of [emacs - Using org-capture-templates with mu4e - Stack Overflow](https://stackoverflow.com/questions/17254967/using-org-capture-templates-with-mu4e)
 
 ```emacs-lisp
-;; NOTE: remember that `insert-for-yank' and `yank-transform-functions' exist
-(defun ch/org-insert-string-as-email-quote (string)
-  (save-excursion
-        (if (string-empty-p string) (insert "\n")  (format "#+begin_quote\n%s\n#+end_quote\n" string))
-        )
-  )
-
-(defun ch/org-capture-template-mail-quote ()
+(defun ch/org-capture-template-mail ()
   "The base template used by task templates"
-  (concat "* %a%? :MAIL:\n"
+  (concat "* %a%? :references:mail:\n"
                   ":PROPERTIES:\n"
                   ":CREATED:      %U\n"
                   ":STYLE:        %:type\n"
-                  ":SOURCE:       %a\n"
+                  ":ROAM_REFS:    %a\n"
                   ":MESSAGE_DATE: %(org-insert-timestamp (org-encode-time (parse-time-string \"%:date\")) 't 't)\n"
                   ":MESSAGE_ID:   %:message-id\n"
                   ":SUBJECT:      %:subject\n"
                   ":FROM:         %:from\n"
                   ":TO:           %:to\n"
                   ":END:\n"
-                  "%(ch/org-insert-string-as-email-quote \"%i\")\n"
+                  "%(ch/org-insert-string-as-quote \"%i\")\n"
                   ))
 ```
 
@@ -448,8 +441,8 @@ Function for correctly storing a link to an email courtesy of [emacs - Using org
   (:require-once "notmuch")
   (:once "org-capture"
         (:set (append org-capture-templates-contexts) `("m" ((in-mode . ,(rx bos "notmuch-" (or "show" "tree") "-mode" eos))))
-                  (append org-capture-templates) `("m" "Mail" entry (file denote-journal-path-to-new-or-existing-entry)
-                                                                                   ,(ch/org-capture-template-mail-quote))
+                  (append org-capture-templates) `("m" "Mail" entry (file ch/org-inbox-file)
+                                                                                   ,(ch/org-capture-template-mail))
                   ))
   )
 ```

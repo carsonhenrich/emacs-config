@@ -1,0 +1,27 @@
+#+title: Lua
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+#+OPTIONS: toc:nil
+
+
+* Setup Lua-Mode
+#+begin_src emacs-lisp
+(setup (:package lua-mode
+                 eglot-luau
+                 )
+  (:nixpkgs "lua"
+            "luajit"
+            "luau"
+            "luau-lsp"
+            "lua52Packages.lua-lsp"
+            "lua52Packages.luacheck")
+  (:match-file "*.lua" "*.luau")
+  (:mode-repl lua-show-process-buffer)
+  (:org-babel-lang lua "lua")
+  )
+#+end_src
+** Testing
+#+begin_src lua
+print("Hello world!")
+#+end_src
+

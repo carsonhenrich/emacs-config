@@ -178,22 +178,6 @@
         "type": "github"
       }
     },
-    "browser-hist": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1777145441,
-        "narHash": "sha256-wmCk4W02pWxt91rVGQAsO196HI1DIk84VfnbfQGwtRM=",
-        "owner": "agzam",
-        "repo": "browser-hist.el",
-        "rev": "aab0a364077bfbf5559085086545d30bbaf7ac5e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "agzam",
-        "repo": "browser-hist.el",
-        "type": "github"
-      }
-    },
     "calibredb": {
       "flake": false,
       "locked": {
@@ -322,6 +306,38 @@
         "type": "github"
       }
     },
+    "consult-eglot": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1781361828,
+        "narHash": "sha256-oONTmkhUC+11lec00s0mdwyVOXEi3eQjd02agXaBemU=",
+        "owner": "mohkale",
+        "repo": "consult-eglot",
+        "rev": "3e4d9a40911b897c0a2c5d20199d0f7c30bfc1c2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mohkale",
+        "repo": "consult-eglot",
+        "type": "github"
+      }
+    },
+    "consult-eglot-embark": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1781361828,
+        "narHash": "sha256-oONTmkhUC+11lec00s0mdwyVOXEi3eQjd02agXaBemU=",
+        "owner": "mohkale",
+        "repo": "consult-eglot",
+        "rev": "3e4d9a40911b897c0a2c5d20199d0f7c30bfc1c2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mohkale",
+        "repo": "consult-eglot",
+        "type": "github"
+      }
+    },
     "consult-gh": {
       "flake": false,
       "locked": {
@@ -432,6 +448,22 @@
       "original": {
         "type": "git",
         "url": "https://codeberg.org/mclear-tools/consult-notes.git"
+      }
+    },
+    "consult-notmuch": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1755279588,
+        "narHash": "sha256-jBQ5HS01hXnptcFl8qn1ByxOkOoU3vaUfjEUIf8ao/s=",
+        "ref": "refs/heads/main",
+        "rev": "abc0318c9971b4288cc96f6f934ad6d36e63d9f9",
+        "revCount": 73,
+        "type": "git",
+        "url": "https://codeberg.org/jao/consult-notmuch.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/jao/consult-notmuch.git"
       }
     },
     "consult-org-clock": {
@@ -2056,16 +2088,16 @@
       "locked": {
         "lastModified": 1789151664,
         "narHash": "sha256-FZasd1AP9b+EgX/pre+CB23u58G+wXYxtVuhykAMYJo=",
-        "owner": "elpa-mirrors",
-        "repo": "org-mode",
+        "ref": "bugfix",
         "rev": "9b0a23e0b0cdf4bab11e60a0c17b197cf08ef7bb",
-        "type": "github"
+        "revCount": 28673,
+        "type": "git",
+        "url": "https://git.savannah.gnu.org/git/emacs/org-mode.git"
       },
       "original": {
-        "owner": "elpa-mirrors",
         "ref": "bugfix",
-        "repo": "org-mode",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.savannah.gnu.org/git/emacs/org-mode.git"
       }
     },
     "org-appear": {
@@ -2530,7 +2562,6 @@
         "avy": "avy",
         "beancount": "beancount",
         "bind": "bind",
-        "browser-hist": "browser-hist",
         "calibredb": "calibredb",
         "cape": "cape",
         "catppuccin-theme": "catppuccin-theme",
@@ -2539,6 +2570,8 @@
         "compat": "compat",
         "cond-let": "cond-let",
         "consult": "consult",
+        "consult-eglot": "consult-eglot",
+        "consult-eglot-embark": "consult-eglot-embark",
         "consult-gh": "consult-gh",
         "consult-gh-embark": "consult-gh-embark",
         "consult-gh-forge": "consult-gh-forge",
@@ -2546,6 +2579,7 @@
         "consult-gh-with-pr-review": "consult-gh-with-pr-review",
         "consult-jq": "consult-jq",
         "consult-notes": "consult-notes",
+        "consult-notmuch": "consult-notmuch",
         "consult-org-clock": "consult-org-clock",
         "corfu": "corfu",
         "csv-mode": "csv-mode",

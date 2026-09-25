@@ -1,0 +1,18 @@
+* HTML
+#+begin_src emacs-lisp
+(setup html-mode
+  (:package ob-browser)
+  (:nixpkgs "vscode-langservers-extracted")
+  (:org-babel-lang browser "html" "browser")
+  )
+#+end_src
+* CSS
+#+begin_src emacs-lisp
+(setup css-mode
+  (:nixpkgs "vscode-langservers-extracted"
+            "tailwindcss-language-server")
+  (:org-babel-lang css "css" "CSS")
+  (:with-mode css-ts-mode (:mode-remap css-mode))
+  )
+#+end_src
+

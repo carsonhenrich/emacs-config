@@ -1,0 +1,31 @@
+#+title: C/C++
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+#+OPTIONS: toc:nil
+
+* Setup C/C++
+#+begin_src emacs-lisp
+(setup c-mode
+  (:nixpkgs "clang-tools" "gdb" "glibc")
+  (:match-file "*.c"
+               "*.cpp")
+  (:org-babel-lang C "C" "c")
+  (:bind c-mode-base-map "TAB" #'completion-at-point))
+(setup c-ts-mode (:mode-remap c-mode))
+#+end_src
+
+** Testing
+#+begin_src C
+#include <stdio.h>
+
+int main(){
+  printf("hello there");
+  return 0;
+}
+#+end_src
+
+#+RESULTS:
+: hello there
+
+
+

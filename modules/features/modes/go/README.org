@@ -1,0 +1,27 @@
+#+title: Go
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+#+OPTIONS: toc:nil
+
+* Setup Go
+#+begin_src emacs-lisp
+(setup (:package go-mode
+                 ob-go)
+  (:nixpkgs "gopls" "go")
+  (:match-file "*.go")
+  (:org-babel-lang go "go" "golang")
+  )
+(setup go-ts-mode (:mode-remap go-mode))
+#+end_src
+
+** Testing
+#+begin_src go
+func main(){
+		print("hello there");
+};
+#+end_src
+
+#+RESULTS:
+
+
+
