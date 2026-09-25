@@ -9,6 +9,12 @@ The configuration language is **`setup.el`** (the `setup` macro), **not**
 `use-package`. Nix side uses **emacs-twist** (`twist.nix`) plus **den** /
 **flake-aspects** / **flake-file**.
 
+**This repo is mid-migration.** The configuration is being split out of a single
+legacy central file (`modules/emacs/default/README.org`, ~83 KB / ~1500 lines)
+into reusable per-feature modules under `modules/features/**`. Read
+"[Migration status & module design philosophy](#migration-status--module-design-philosophy)"
+before doing any structural work.
+
 ---
 
 ## Non-negotiable gotchas (read first)
@@ -51,6 +57,83 @@ The configuration language is **`setup.el`** (the `setup` macro), **not**
 6. **`keep-sorted` comments are semantic.** `# keep-sorted start` / `# keep-sorted end`
    wrap lists (imports, links, excludes) that a pre-commit hook enforces stay
    sorted. Add new entries in sorted position.
+
+## Migration status & module design philosophy
+
+**This repo is in the thick of a migration**, splitting one central literate file
+into the `modules/features/**` module system. `modules/emacs/default/README.org`
+(~83 KB) is what currently *remains* of the previous centralized configuration;
+it is steadily being refactored out into features. There is no
+`modules/emacs/base` yet — that is planned, not present.
+
+### Design goals
+
+1. **Reusable, selectively-includable modules.** Any user should be able to pick
+   and choose features written here *or elsewhere* and build a working Emacs
+   configuration from them.
+2. **Dynamic modules.** A feature may change its behavior based on which other
+   features are included.
+3. **Self-sufficient modules.** Each feature should carry everything it needs:
+   its own `default.nix`, its own `README.org`, its own `localRegistry` entries
+   and overrides.
+
+### Cross-feature dependencies (the "split it out" rule)
+
+When part of a feature depends on another feature, that part must be **separated
+into its own `.org` file and only tangled when all prerequisites are present**.
+Concrete working examples:
+
+- `tools/magit/` → `README.org` + `consult-gh.org` (`consult-gh` needs `consult`,
+  which lives in `ui/consult`).
+- `tools/eglot/` → `README.org` + `consult-eglot.org`.
+- `workstation/notmuch/` → `README.org` + `consult-notmuch.org`.
+
+The mechanism is a **function-valued `READMEs` key** plus the
+`hasAspect.forClass` guard (from `tools/magit/default.nix`):
+
+```nix
+{ features, lib, ... }: {
+  features.tools.provides.magit = {
+    READMEs =
+      { emacsConfig, ... }:
+      [ ./README.org ]
+      ++ lib.optionals
+        (emacsConfig.hasAspect.forClass "emacsTwist" features.ui.consult)
+        [ ./consult-gh.org ];
+    # the same guard, with optionalAttrs, is used to scope packageOverrides:
+    packageOverrides = { emacsConfig, ... }: final: prev: { ... }
+      // lib.optionalAttrs
+        (emacsConfig.hasAspect.forClass "emacsTwist" features.ui.consult)
+        { consult-gh-forge = prev.consult-gh-forge.overrideAttrs (...); };
+    };
+  };
+}
+```
+
+`features` here is a top-level module argument (den populates
+`features.<ns>.<name>`), captured by the closure; `READMEs` is called later with
+`emacsConfig` (and other `args`) whose `hasAspect.forClass "emacsTwist"
+features.<ns>.<name>` returns whether that feature is part of the active config.
+
+### Open problem: feature prerequisites (not yet solved)
+
+There is not yet a declared way to express prerequisites for a feature or
+`README`. In particular the "base" packages that most features just *assume* are
+present — `setup`, `once`, `bind` — currently have no prerequisite system.
+Planned direction: a system that lets a feature/README declare prerequisites and
+choose build-time behavior when they are unmet (error / warn / ignore /
+auto-include / auto-exclude), leveraging Nix's flexibility during evaluation.
+
+### Planned `modules/emacs/base`
+
+- The intended minimal base config: Emacs defaults installed via `setup`, `once`,
+  `bind`, the `ch/…` prefix maps, utility functions, and base keybindings.
+- Base keybindings should be bound to **built-in Emacs commands** (or base-config
+  commands). Features layered on top then **`<remap>`** those keys to improved
+  versions while preserving the keybinding interface (e.g. `consult` remaps
+  `switch-to-buffer`, `man`, `imenu`, …; `helpful` remaps the `describe-*`
+  family via the `help-map`). This remap-on-top convention is already used
+  throughout — see the many `("<remap> <cmd>" . …)` forms in `ui/consult/README.org`.
 
 ## Commands (devenv scripts)
 
@@ -95,11 +178,13 @@ modules/
     flake-parts.nix, emacsConfig.nix, treefmt.nix, pre-commit.nix,
     devenv.nix, home-manager.nix, nix-project.nix
   emacs/
-    default/                     # the "default" emacsConfig (x86_64-linux)
+    default/                     # the only emacsConfig today (x86_64-linux);
+                                 #   LEGACY central config being split into features
       default.nix                # lists every <features/...> include + registries +
                                  #   inputOverrides/packageOverrides + emacsTwist.environmentArgs
-      README.org                 # ~1500 lines of literate config (main source)
+      README.org                 # ~83 KB of legacy literate config (being refactored out)
       _lock/                     # AUTO-GENERATED package lock (flake.nix, flake.lock)
+    base/                        # PLANNED (does not exist yet): minimal base config
   features/                      # all the reusable configuration "features"
     twist/                       # emacs-twist glue (registries, overrides, lock, apps)
     lib/                         # setup/bind/once/general-minimal + tree-sitter grammars
@@ -262,5 +347,13 @@ move genai to features`, `fix(typescript): fix ob-typescript mode recognition`.
    with the `provides` block + a `README.org`, then add a
    `<features/<ns>/<name>>` entry to the `includes` list in
    `modules/emacs/default/default.nix`.
-4. Add `# SPDX-FileCopyrightText` + `# SPDX-License-Identifier` to every new file,
+4. **Migration direction: extract, don't accumulate.** New Emacs config goes into
+   a `modules/features/**` feature — do not add new setup blocks to the legacy
+   `modules/emacs/default/README.org`. When touching that file, prefer moving a
+   coherent chunk out into a feature (`default.nix` + `README.org`) over editing
+   it in place.
+5. When part of a feature depends on another feature, split that part into its own
+   `.org` and gate it behind `emacsConfig.hasAspect.forClass` (see
+   "[Cross-feature dependencies](#cross-feature-dependencies-the-split-it-out-rule)").
+6. Add `# SPDX-FileCopyrightText` + `# SPDX-License-Identifier` to every new file,
    and keep `# keep-sorted` lists sorted.
