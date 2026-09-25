@@ -41,6 +41,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:vic/import-tree";
+    jailed-agents.url = "git+file:/home/carsonhenrich/Src/jailed-agents";
     melpa = {
       url = "github:melpa/melpa";
       flake = false;

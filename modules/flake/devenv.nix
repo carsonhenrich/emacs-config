@@ -7,6 +7,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mk-shell-bin.url = "github:rrbutani/nix-mk-shell-bin";
+    jailed-agents.url = "git+file:/home/carsonhenrich/Src/jailed-agents";
     nix2container = {
       url = "github:nlewo/nix2container";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,6 +23,7 @@
       pkgs,
       config,
       self',
+      system,
       ...
     }:
     {
@@ -34,6 +36,10 @@
           git
           direnv
           devenv
+          (inputs.jailed-agents.lib.${system}.makeJailedCrush {
+            extraPkgs = [
+            ];
+          })
         ];
         # DOCS: https://devenv.sh/scripts/
         scripts = {

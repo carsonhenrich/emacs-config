@@ -14,9 +14,10 @@
   ];
 
   perSystem =
-    { config
-    , pkgs
-    , ...
+    {
+      config,
+      pkgs,
+      ...
     }:
     let
       cfg = config.pre-commit;
@@ -30,9 +31,11 @@
         ];
       };
 
-      formatter = with cfg.settings; pkgs.writeShellScriptBin "pre-commit-run" ''
-        ${pkgs.lib.getExe package} run --all-files --config ${configFile}
-      '';
+      formatter =
+        with cfg.settings;
+        pkgs.writeShellScriptBin "pre-commit-run" ''
+          ${pkgs.lib.getExe package} run --all-files --config ${configFile}
+        '';
 
       pre-commit = {
         check.enable = true;
@@ -47,13 +50,17 @@
             ".envrc"
             ".direnv/.*"
             ".gitignore"
+            "AGENTS.md"
           ];
           # See https://pre-commit.com/#confining-hooks-to-run-at-certain-stages
           default_stages = [ "pre-commit" ];
           hooks = {
             ripsecrets.enable = true;
             trim-trailing-whitespace.enable = true;
-            keep-sorted.enable = true;
+            keep-sorted = {
+              enable = true;
+
+            };
 
             conform = {
               enable = true;
