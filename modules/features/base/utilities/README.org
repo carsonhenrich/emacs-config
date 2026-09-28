@@ -1,0 +1,221 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Utilities
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Utilities
+
+** Future Setup Macros
+
+#+begin_src emacs-lisp
+  ;; Niether of these are currently used much or integrated into setup, there
+  ;; are several places throughout this configuration where I believe they would
+  ;; be helpful to integrate into the configuration
+  (setup (:package el-patch))
+  (setup (:package auto-minor-mode))
+#+end_src
+
+** Utility Functions
+
+Useful functions that don't justify an entire package.
+
+*** Sensible Beginning of Line
+
+Taken from [[https://emacsredux.com/blog/2013/05/22/smarter-navigation-to-the-beginning-of-a-line/][Smarter navigation to the beginning of a line | Emacs Redux]].
+
+#+begin_src emacs-lisp
+  (defun sensible-move-beginning-of-line (arg)
+    "Move point back to indentation of beginning of line.
+
+  Move point to the first non-whitespace character on this line.
+  If point is already there, move to the beginning of the line.
+  Effectively toggle between the first non-whitespace character and
+  the beginning of the line.
+  If ARG is not nil or 1, move forward ARG - 1 lines first.  If
+  point reaches the beginning or end of the buffer, stop there."
+    (interactive "^p")
+    (setq arg (or arg 1))
+    ;; Move lines first
+    (when (/= arg 1)
+      (let ((line-move-visual nil))
+        (forward-line (1- arg))))
+    (let ((orig-point (point)))
+      (back-to-indentation)
+      (when (= orig-point (point))
+        (move-beginning-of-line 1))))
+
+  (bind-keys ("C-a" . sensible-move-beginning-of-line))
+#+end_src
+
+*** Indirect Region
+
+Found [[https://www.emacswiki.org/emacs/IndirectBuffers#:~:text=Indirect%20Region%20Extension%20to%20Vanilla%20Emacs][here]]
+
+#+begin_src emacs-lisp
+  (defvar indirect-mode-name nil
+    "Mode to set for indirect buffers.")
+
+  ;; Should set this for given modes in a :set-local
+  (make-variable-buffer-local 'indirect-mode-name)
+
+  (defun indirect-region (start end)
+    "Edit the region from START to END in another buffer.
+
+  If the buffer-local variable `indirect-mode-name' is not set, prompt
+  for mode name to choose for the indirect buffer interactively.
+  Otherwise, use the value of said variable as argument to a funcall."
+    (interactive "r")
+    (let ((buffer-name (generate-new-buffer-name (format "%s-*indirect*" (buffer-name))))
+          (mode
+           (if (not indirect-mode-name)
+               (setq indirect-mode-name
+                     (intern
+                      (completing-read
+                       "Mode: "
+                       (mapcar (lambda (e)
+                                 (list (symbol-name e)))
+                               (apropos-internal "-mode$" 'commandp))
+                       nil t)))
+             indirect-mode-name)))
+      (pop-to-buffer (make-indirect-buffer (current-buffer) buffer-name))
+      (funcall mode)
+      (narrow-to-region start end)
+      (goto-char (point-min))
+      (shrink-window-if-larger-than-buffer)))
+
+  ;; Follows the binding of `org-tree-to-indirect-buffer'
+  (bind-keys ("C-c C-x b" . indirect-region))
+
+  (setup (:nixpkgs "fetch-url")
+    (defun ch/fetch-url (&optional url delay show-browser)
+      "Using fetch-url, fetch and store the url and title for a link at point.
+
+  If no link at point will prompt the user for a link.
+
+  Primarily used in situations where I captured a link which didn't
+  correctly name itself. If non-null URL will be used instead of prompting
+  or looking for a link at point. DELAY is the delay for the browser to run
+  before querying the title and url. If SHOW-BROWSER is non-nil the
+  browser will be shown during fetching."
+      (interactive "P")
+      (require 'link-hint)
+      (let* ((url (or url
+                      (plist-get (link-hint--get-link-at-point) :args)
+                      (read-string "URL to fetch: "))
+                  )
+             (fetch-url (executable-find "fetch-url"))
+             (buf "*FETCH-URL-OUTPUT-BUFFER*")
+             )
+        (cond
+         ((not url)
+          (warn "ch/fetch-url: No link provided")
+          nil)
+         ((not fetch-url)
+          (warn "ch/fetch-url: Could not find fetch-url, is it on your PATH?")
+          nil)
+         (t
+          (shell-command
+           (c-concat-separated
+  		  (remq nil (flatten-list
+                       `(,fetch-url
+                         ,(when delay "--delay" delay)
+                         ,(when show-browser "--show-browser")
+                         "--json"
+                         ,url
+                         )))
+            " ")
+           buf)
+          (let* ((data   (with-current-buffer buf (beginning-of-buffer) (json-parse-buffer)))
+                 (desc (ht-get data "title"))
+                 (link (ht-get data "final_url"))
+                 )
+            (org-link--add-to-stored-links link desc)
+
+            )
+          )
+         )
+        )
+      )
+    (:require embark embark-org)
+    (bind-key "f" #'ch/fetch-url 'embark-url-map)
+    (bind-key "f" #'ch/fetch-url 'embark-org-link-map)
+	(bind-key "C-r" #'org-refile-copy 'embark-org-heading-map)
+    )
+#+end_src
+
+*** CSV utilities
+
+Just a few functions for working with CSVs mostly used in org-mode src blocks.
+
+#+begin_src emacs-lisp
+  (defun ch/csv-to-list (path &optional col row)
+    "Read the contents of a csv file located at PATH and transform it into a list.
+
+  Each element of the list is itself a list using COL, which defaults to
+  ',', as the column separator and ROW, which defaults to '\\n', as
+  the row separator."
+
+    (let ((col (or col ","))
+          (row (or row "\n")))
+      (mapcar
+       #'(lambda (item)
+           (progn (s-trim item)
+                  (s-split col item)))
+       (s-split row (f-read path)))))
+
+  (defun ch/list-to-csv (tbl &optional col row)
+    "Transform the contents of TBL, a list of lists, to a string in csv format.
+
+  Uses COL, which defaults to ',', as the column separator and ROW, which
+  defaults to '\\n', as the row separator."
+    (let ((col (or col ","))
+          (row (or row "\n")))
+      (s-join row
+              (mapcar #'(lambda (tbl-row) (s-join col tbl-row)) tbl))))
+#+end_src
+
+*** ANSI Color Mode
+Allow ANSI Color Sequences to be interpreted in a buffer
+
+Courtesy of [[https://emacs.stackexchange.com/a/69939/49141][This stackexchange comment]]
+#+begin_src emacs-lisp
+  (define-minor-mode ansi-color-mode
+    "Minor mode allowing ANSI Color Sequences to be interpreted in a buffer."
+    :global nil
+    :init-value nil
+    :keymap nil
+    (ansi-color-apply-on-region 1 (buffer-size)))
+#+end_src
+
+*** Find Unbound Keys
+[[https://emacs.stackexchange.com/a/15114/49141][Source]]
+#+begin_src emacs-lisp
+  (require 's)
+  (defun list-known-bindings (key)
+    "Search in all loaded keymaps for KEY and list all definitions found."
+    (interactive "kList known bindings for key: ")
+    (with-current-buffer (get-buffer-create "*known bindings*")
+      (erase-buffer)
+      (mapatoms (lambda (sym)
+                  (when (or (eq sym 'global-map)
+                            (and (boundp sym)
+                                 (symbol-value sym)
+                                 (s-ends-with-p "-mode-map" (symbol-name sym))
+                                 (keymapp (symbol-value sym))))
+                    (let ((binding (lookup-key (symbol-value sym) key t)))
+                      (when (and binding
+                                 (not (numberp binding)))
+                        (insert (format "%-40s `%s'\n"
+                                        (format "`%s'" sym)
+                                        (if (keymapp binding)
+                                            "KEYMAP"
+                                          binding))))))))
+      (sort-lines nil (point-min) (point-max))
+      (goto-char (point-min))
+      (insert
+       (format "Known bindings for key: %s\n\n" (key-description key))
+       (format "%-40s %s" "Map" "Binding\n")
+       (s-repeat 40 "-") " " (s-repeat 30 "-") "\n")
+      (display-buffer (current-buffer))))
+#+end_src

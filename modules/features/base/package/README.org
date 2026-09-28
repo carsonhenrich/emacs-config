@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Package Management
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Package Management
+
+Package management is handled by emacs-twist, but it is still useful to have
+the package archives configured for browsing/searching packages.
+
+#+begin_src emacs-lisp
+  (setup package
+    (setopt package-archives '(("gnu"    . "https://elpa.gnu.org/packages/")
+                               ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+                               ("melpa"  . "https://melpa.org/packages/"))))
+#+end_src

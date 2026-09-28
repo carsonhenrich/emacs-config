@@ -3,9 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 {
   __findFile,
-  lib,
   inputs,
-  den,
   emacsConfigs,
   ...
 }:
@@ -29,6 +27,10 @@ in
       ])
       <features/lib/setup>
       <features/lib/tree-sitter-grammars>
+      <features/base/keymaps>
+      <features/base/directories>
+      <features/base/utilities>
+      <features/base/package>
       <features/modes/C>
       <features/modes/config>
       <features/modes/data>
@@ -100,15 +102,6 @@ in
     };
 
     inputOverrides = { pkgs, ... }: {
-      emms = _: _: {
-        origin = {
-          # git.savannah.org is unstable
-          type = "github";
-          owner = "emacsmirror";
-          repo = "emms";
-          ref = "master";
-        };
-      };
       persist = _: prev: {
         files = removeAttrs prev.files [ "persist.texi" ];
       };
@@ -117,15 +110,6 @@ in
     packageOverrides =
       { pkgs, overrideFromNixpkgs, ... }:
       final: prev: {
-
-        emms = overrideFromNixpkgs "emms" {
-          inherit (prev.emms) src;
-        };
-
-        whisper-live = prev.whisper-live.overrideAttrs (o: {
-          buildInputs = o.buildInputs ++ (with final; [ request ]);
-        });
-
         jinx = prev.jinx.overrideAttrs (
           o:
           let

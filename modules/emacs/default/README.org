@@ -124,6 +124,19 @@ Features are configuration modules marked with @feature tags and can be enabled/
 - Basic fonts, themes, and modeline are always loaded
 - GUI-specific enhancements (nerd fonts) are in @gui feature
 
+** TODO References and Inspiration
+- Note taken on [2025-09-21 Sun 19:49] \\
+  Expand on inspirations (ie. mention doom emacs, neovim, terlar, akirak, Sacha Chu, System Crafters, etc.)
+This configuration draws inspiration from:
+
+# TODO Link each of these
+- *akirak/emacs-config*: Clean literate programming approach
+- *Tecosaur's Emacs Config*: Well-organized Doom Emacs configuration
+- *cmacrae/configs*: Another emacs-twist based configuration
+- *SystemCrafters*: Excellent Emacs tutorials and videos
+
+#  LocalWords:  minibuffer keybinds
+
 * Base Configuration
 :PROPERTIES:
 :header-args:emacs-lisp: :tangle ./emacs-temp/init.el :results silent :comments both
@@ -138,23 +151,6 @@ This section contains the minimal configuration needed for a functional Emacs se
     (setopt user-full-name "Carson Henrich"
             user-mail-address "carson03henrich@gmail.com"))
 #+end_src
-** Package Management
-
-Package management is handled by emacs-twist, but I like to keep a basic setup.
-Although not used for package management (other than when I really just wanna
-try something momentarily) it is still useful to have sources setup correctly
-for searching through packages.
-
-See [[file:nix/twist/recipes/][recipes]] and [[file:nix/twist/registries.nix][registries]] for the actual sources that I am pulling packages
-from.
-
-#+begin_src emacs-lisp
-  (setup package
-    (setopt package-archives '(("gnu"    . "https://elpa.gnu.org/packages/")
-                               ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-                               ("melpa"  . "https://melpa.org/packages/"))))
-#+end_src
-
 ** Authsource and Secrets Service :@secrets:
 
 Secure credential management using freedesktop secret service.
@@ -298,6 +294,12 @@ interaction with emacs.
 #+begin_src emacs-lisp
   (setup arc-mode
     (:set archive-zip-extract '("unzip" "-q" "-p")))
+#+end_src
+
+EasyPG, GPG Support made easy
+#+begin_src emacs-lisp
+  (setup epg-config
+    (setopt epg-pinentry-mode 'loopback))
 #+end_src
 
 #+begin_src emacs-lisp
@@ -1196,19 +1198,7 @@ Popup Emacs windows
     )
 #+end_src
 
-** Encryption and Secrets
 
-Let's teach emacs how to keep a secret (or really rather how to access one).
-
-*** TODO File and Text Encryption
-Encrypt/decrypt files and text using gpg.
-
-**** epg-config
-EasyPG, GPG Support made easy
-#+begin_src emacs-lisp
-  (setup epg-config
-    (setopt epg-pinentry-mode 'loopback))
-#+end_src
 
 * Tools
 :PROPERTIES:
@@ -1307,110 +1297,6 @@ Basic utilities that enhance the Emacs experience.
      ("="   . quick-calc)
      ("C-=" . calc)
      ))
-#+end_src
-
-** Emacs Multimedia System - [[https://www.gnu.org/software/emms/][Emms]]
-#+begin_src emacs-lisp
-  (defun my-emms-track-desc (track)
-    (cond
-     ((eq (emms-track-type track)
-          'streamlist)
-      (format "%-42s(%s)"
-              (car (emms-track-get track 'metadata))
-              (emms-track-get track 'name)))
-     (t
-      (emms-track-simple-description track))))
-
-  (setup (:package emms org-emms)
-    (:nixpkgs "exiftool")
-    (:autoload emms)
-
-    ;; TODO Adjust binding with the introduction of empv
-    (bind-keys :map ch/apps-prefix-map ("p" . emms))
-
-    (add-to-list 'emms-player-list 'emms-player-mpv)
-    (setq emms-info-functions (list #'emms-info-exiftool))
-    (setopt
-     emms-track-description-function 'my-emms-track-desc
-     emms-mode-line-length-limit 20
-     emms-browser-thumbnail-small-size 64
-     emms-browser-thumbnail-medium-size 128
-     emms-source-playlist-default-format 'm3u
-     emms-playlist-mode-center-when-go t
-     emms-playlist-default-major-mode 'emms-playlist-mode
-     emms-player-mpv-environment '("PULSE_PROP_media.role=music")
-     emms-player-mpv-parameters '("--quiet" "--really-quiet" "--no-audio-display" "--force-window=no" "--vo=null")
-     emms-volume-change-function 'emms-volume-mpv-change
-     emms-volume-mpv-method 'smart
-     emms-show-format ": %s"
-     emms-mode-line-format ": %s"
-     emms-source-file-default-directory (or (getenv "XDG_MUSIC_DIR") "~/Music")
-     )
-
-    (:when-loaded
-      (emms-mode-line-mode)
-      (emms-all)
-      (emms-playing-time-mode 1)
-      (setq emms-player-base-format-list '("ogg"
-                                           "mp3"
-                                           "wav"
-                                           "mpg"
-                                           "mpeg"
-                                           "wmv"
-                                           "wma"
-                                           "mov"
-                                           "avi"
-                                           "divx"
-                                           "ogm"
-                                           "ogv"
-                                           "asf"
-                                           "mkv"
-                                           "rm"
-                                           "rmvb"
-                                           "mp4"
-                                           "flac"
-                                           "vob"
-                                           "m4a"
-                                           "m4b"
-                                           "ape"
-                                           "flv"
-                                           "webm"
-                                           "aif"
-                                           "opus"
-                                           "spc"))
-      (emms-player-set emms-player-mpv 'regex
-                       (apply #'emms-player-simple-regexp emms-player-base-format-list))
-      )
-
-    )
-#+end_src
-
-*** TODO [[https://github.com/emacsmirror/empv][EMPV]]
-#+begin_src emacs-lisp
-  (setup (:package empv)
-    (bind-key "C-x m" empv-map)
-    (require 'hydra)
-    (bind-key "C-x M" #'empv-hydra/body)
-    (setopt empv-inv1idious-instance "" ;; XXX: All instances I know off are using Anubis
-            empv-socket-file "/tmp/mpvsocket"
-            empv-mpv-args '("--no-terminal" "--idle" "--input-ipc-server=/tmp/mpvsocket")
-            empv-radio-channels
-            '(("SomaFM - Groove Salad" . "http://www.somafm.com/groovesalad.pls")
-              ("SomaFM - Drone Zone" . "http://www.somafm.com/dronezone.pls")
-              ("SomaFM - Sonic Universe" . "https://somafm.com/sonicuniverse.pls")
-              ("SomaFM - Metal" . "https://somafm.com/metal.pls")
-              ("SomaFM - Vaporwaves" . "https://somafm.com/vaporwaves.pls")
-              )
-            )
-    (:when-loaded
-      (with-eval-after-load 'embark (empv-embark-initialize-extra-actions)))
-    )
-#+end_src
-
-*** TODO [[https://github.com/lorniu/mpvi][MPVi]]
-#+begin_src emacs-lisp
-  (setup (:package mpvi)
-    )
 #+end_src
 
 ** Emacs Web Wowser - [[info:eww][Eww]]
@@ -1955,19 +1841,6 @@ as follows:
     (bind-keys :map ch/apps-prefix-map ("M" . ement-connect))
     )
 #+end_src
-
-* TODO References and Inspiration
-- Note taken on [2025-09-21 Sun 19:49] \\
-  Expand on inspirations (ie. mention doom emacs, neovim, terlar, akirak, Sacha Chu, System Crafters, etc.)
-This configuration draws inspiration from:
-
-# TODO Link each of these
-- *akirak/emacs-config*: Clean literate programming approach
-- *Tecosaur's Emacs Config*: Well-organized Doom Emacs configuration
-- *cmacrae/configs*: Another emacs-twist based configuration
-- *SystemCrafters*: Excellent Emacs tutorials and videos
-
-#  LocalWords:  minibuffer keybinds
 
 # Local Variables:
 # writeroom-width: 120

@@ -69,25 +69,24 @@ mode, edited from emacs, and capture new events.
   (:once "org-capture"
     (:set
 	 (append org-agenda-files) (expand-file-name "calendar.org" calendar-directory))
-     (append org-capture-templates)
-     `("e" "Calendar Event" entry
-       (function khalel--make-temp-file)
-       ,(concat "* %?"
-                "\nSCHEDULED: %(let* ((start (org-read-date t t nil \"Start\" (current-time)))
+    (append org-capture-templates)
+    `("e" "Calendar Event" entry
+      (function khalel--make-temp-file)
+      ,(concat "* %?"
+               "\nSCHEDULED: %(let* ((start (org-read-date t t nil \"Start\" (current-time)))
                                                 (end (org-read-date t t nil \"End\" (time-add start 3600)))
                                                 (format (org-time-stamp-format t)))
                                                 (concat (format-time-string format start) \"--\" (format-time-string format end)))"
-                "\n:PROPERTIES:"
-                "\n:CREATED: %U"
-                "\n:CALENDAR: %(khalel--ask-for-calendar)"
-                "\n:END:"
-                "\n%i\n"
-                "%^{CATEGORY|event}p"
-                "%^{LOCATION}p"
-                "%^{APPT_WARNTIME|" khalel-default-alarm "}p"
-                "%(add-hook 'org-capture-before-finalize-hook #'khalel--capture-finalize-calendar-export nil t)\n" ;; WARN: Does this work????
-                ))
-     )
+               "\n:PROPERTIES:"
+               "\n:CREATED: %U"
+               "\n:CALENDAR: %(khalel--ask-for-calendar)"
+               "\n:END:"
+               "\n%i\n"
+               "%^{CATEGORY|event}p"
+               "%^{LOCATION}p"
+               "%^{APPT_WARNTIME|" khalel-default-alarm "}p"
+               "%(add-hook 'org-capture-before-finalize-hook #'khalel--capture-finalize-calendar-export nil t)\n" ;; WARN: Does this work????
+               ))
     )
   )
 #+end_src

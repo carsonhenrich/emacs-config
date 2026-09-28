@@ -70,8 +70,9 @@ before doing any structural work.
 **This repo is in the thick of a migration**, splitting one central literate file
 into the `modules/features/**` module system. `modules/emacs/default/README.org`
 (~83 KB) is what currently *remains* of the previous centralized configuration;
-it is steadily being refactored out into features. There is no
-`modules/emacs/base` yet — that is planned, not present.
+it is steadily being refactored out into features. The minimal "base" layer has
+already been extracted into three features under `modules/features/base/`
+(`keymaps`, `directories`, `utilities`) included by the `default` emacsConfig.
 
 ### Design goals
 
@@ -131,19 +132,31 @@ Planned direction: a system that lets a feature/README declare prerequisites and
 choose build-time behavior when they are unmet (error / warn / ignore /
 auto-include / auto-exclude), leveraging Nix's flexibility during evaluation.
 
-### Planned `modules/emacs/base`
+### The base layer (`features/base/*`)
 
-- The intended minimal base config: Emacs defaults installed via `setup`, `once`,
-  `bind`, the `ch/…` prefix maps, utility functions, and base keybindings. For
-  now the completion stack (`corfu`, `vertico`, `orderless`, `marginalia`,
-  `embark`, `consult`) is treated as part of base; once the prerequisite system
-  lands, nothing is assumed.
-- Base keybindings should be bound to **built-in Emacs commands** (or base-config
-  commands). Features layered on top then **`<remap>`** those keys to improved
-  versions while preserving the keybinding interface (e.g. `consult` remaps
-  `switch-to-buffer`, `man`, `imenu`, …; `helpful` remaps the `describe-*`
-  family via the `help-map`). This remap-on-top convention is already used
-  throughout — see the many `("<remap> <cmd>" . …)` forms in `ui/consult/README.org`.
+The minimal base config is realized as three features under `modules/features/base/`:
+
+- `keymaps/` — the `ch/…` prefix maps + global `C-x` bindings (tagged `:early:`
+  so the maps exist before any feature binds to them), plus the keybinding
+  interface (`repeat`, `which-key`, `hydra`).
+- `directories/` — the XDG `defcustom`s (`data-dir`, `cache-dir`, …).
+- `utilities/` — `ch/fetch-url`, CSV helpers, `ansi-color-mode`, and misc ELisp.
+
+The completion stack (`corfu`, `vertico`, `orderless`, `marginalia`, `embark`,
+`consult`) is *currently* treated as base; once the prerequisite system lands,
+nothing is assumed.
+
+Keybindings in base should target **built-in Emacs commands** (or base-config
+commands). Features layered on top then **`<remap>`** those keys to improved
+versions while preserving the keybinding interface (e.g. `consult` remaps
+`switch-to-buffer`, `man`, `imenu`, …; `helpful` remaps the `describe-*` family
+via the `help-map`).
+
+**Tangle ordering gotcha:** the config's own `READMEs = [ ./README.org ]`
+tangles *before* all feature `READMEs`, so any symbol a feature or the central
+README needs at load time must be tagged `:early:` (which emits into
+`early-init.el`, loaded before `init.el`). This is how the `ch/…` prefix maps are
+defined ahead of their many consumers.
 
 ### Personal-only config → the `ch` namespace
 
@@ -203,8 +216,8 @@ modules/
                                  #   inputOverrides/packageOverrides + emacsTwist.environmentArgs
       README.org                 # ~83 KB of legacy literate config (being refactored out)
       _lock/                     # AUTO-GENERATED package lock (flake.nix, flake.lock)
-    base/                        # PLANNED (does not exist yet): minimal base config
   features/                      # all the reusable configuration "features"
+    base/                        # the minimal base layer (keymaps/directories/utilities)
     twist/                       # emacs-twist glue (registries, overrides, lock, apps)
     lib/                         # setup/bind/once/general-minimal + tree-sitter grammars
     startup/

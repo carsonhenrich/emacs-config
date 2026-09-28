@@ -14,42 +14,35 @@ here *or elsewhere*. Robust and maintainable without sacrificing flexibility.
 
 * Current State
 
-- ~default~ emacsConfig (~x86_64-linux~) in =modules/emacs/default/=; a new
-  =modules/emacs/base= config aspect now exists and is included by =default=.
-- The legacy *central* literate file =modules/emacs/default/README.org=
-  (~83 KB) still holds:
+- One emacsConfig today: ~default~ (~x86_64-linux~) in =modules/emacs/default/=.
+- The base layer (=features/base/=) now holds =keymaps=, =directories=,
+  =utilities=; the legacy *central* literal file
+  =modules/emacs/default/README.org= (~83 KB) still holds:
   - =Base Configuration= (: user info, package management, =UI=, encryption &
-    secrets) - the =Lib= + keymaps core has been extracted into base.
+    secrets).
   - A large =Tools= section (browse-url, calc, eww, emms, flymake, jinx, dape,
     corfu/cape, erc, envrc, ...).
 - ~40 features already migrated into =modules/features/**= ( =lib/=, =startup/=,
-  =modes/= (19), =tools/= (6), =ui/= (5), =workstation/= (~13) ).
+  =modes/= (19), =tools/= (6), =ui/= (5), =workstation/= (~13), =base/= (3) ).
 - No feature/=README= prerequisite system yet (open problem).
 
 * Phases
 
-** Phase 1 - Establish =modules/emacs/base=
+** Phase 1 - Establish the base layer (=features/base/=)
 
-Create the minimal base configuration that the rest of the config assumes.
+Extract the minimal, assumed-always-present config into *features* so aspects can
+include and order them (an earlier =emacsConfigs.base= "sibling" approach tangled
+the keymaps after the central README and was reverted).
 
-- [X] Create =modules/emacs/base/default.nix= + =README.org=.
-- [X] Wire =emacsConfigs.default= to include =<emacsConfigs/base>=.
-- [X] Move the =Lib= block (directory configuration, utility functions, keymaps
-  + ~ch/…~ prefix maps) out of the central README into base.
-- [X] Install the assumed-always-present packages =setup= / =once= / =bind=
-  via =<features/lib/setup>= (pulls in =once=, =bind=, =general-minimal=).
-- [] Defaults (via =setup=) and =early.el= startup settings still live in
-  =features/startup= (gcmh) + the central README =UI= section - to review.
-- [] *For now*, include the completion stack in =base= (=corfu=, =vertico=,
-  =orderless=, =marginalia=, =embark=, =consult=); once the prerequisite system
-  lands, nothing is assumed and each can stand as its own conditional feature.
-- [] Bind base keys only to *built-in* commands (or base-config commands).
-- [] Codify the ~<remap>~-on-top convention so features overlay improved
-  versions without changing the keybind interface (cf. =consult=, =helpful=).
-- [] Move *personal-only* config (=user-full-name=, =user-mail-address=,
-  =authsource=) out of the central README and into the =ch= namespace.
-- [] Verify tangle order (base keymaps must precede feature key bindings) via
-  =project-nix-chk= and a live =nix run=.
+- [X] Extract =Lib= + keymaps from the central README into =features/base/=:
+  - [X] =features/base/keymaps= ( =ch/…= prefix maps, tagged =:early:= )
+  - [X] =features/base/directories= ( XDG =defcustom=s )
+  - [X] =features/base/utilities= ( CSV, =ch/fetch-url=, misc )
+- [X] Include them in =emacsConfigs.default= before =modes/=.
+- [X] Install =setup= / =once= / =bind= via =<features/lib/setup>=.
+- [] Include the completion stack as base features once =:early:= ordering is proven.
+- [] =Package Management= + =User Information= remain in the central README (chunk to move next).
+- [] Verify tangle order via =project-nix-chk= and a live =nix run=.
 
 ** Phase 2 - Finish extracting the central README into features
 
@@ -95,13 +88,17 @@ with Carson before extracting it*.
 
 * Decisions
 
-1. ~~modules/emacs/base~~ scope: the completion stack (=corfu=, =vertico=,
-   =orderless=, =marginalia=, =embark=, =consult=) is *currently* part of =base=.
-   Once the prerequisite system lands, nothing is assumed and they can stand as
-   their own conditional features.
+1. The base layer is realized as ~features~ (=modules/features/base/=), *not* a
+   separate =emacsConfig= (the earlier =emacsConfigs.base= "sibling" attempt was
+   reverted because it tangled after the central README). The completion stack
+   (=corfu=, =vertico=, =orderless=, =marginalia=, =embark=, =consult=) is
+   *currently* treated as base; once the prerequisite system lands, nothing is
+   assumed.
 2. Personal-only config lives in the =ch= namespace, *not* reusable features.
    Example already in the codebase: ~User Information~ in
    =modules/emacs/default/README.org= (and other personal bits that stayed in
    =features= when they should have moved out).
 3. Org-mode config lives in =modules/features/modes/org/= (already extracted);
    the old "Separate out Org Mode Config" entry in ~todo.org~ was stale and is removed.
+4. Tangle order: the config's own =READMEs= tangle before feature =READMEs=, so
+   anything needed at load time (the =ch/…= maps) must be tagged =:early:=.

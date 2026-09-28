@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Directories
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Directories
+
+** Directory Configuration
+
+Standard directory setup using XDG environment variables.
+
+#+begin_src emacs-lisp
+  ;; Data and cache directories
+  (defcustom data-dir
+    (if (getenv "XDG_DATA_HOME")
+        (concat (getenv "XDG_DATA_HOME") "/emacs/")
+      (expand-file-name "~/.local/share/emacs/"))
+    "Directory for data."
+    :type 'directory)
+
+  (defcustom cache-dir
+    (if (getenv "XDG_CACHE_HOME")
+        (concat (getenv "XDG_CACHE_HOME") "/emacs/")
+      (expand-file-name "~/.cache/emacs/"))
+    "Directory for cache."
+    :type 'directory)
+
+  (defcustom pictures-dir
+    (or (getenv "XDG_PICTURES_DIR")
+        (expand-file-name "~/Pictures/"))
+    "Directory for pictures."
+    :type 'directory)
+
+  (defcustom project-directory
+    (or (getenv "XDG_SRC_DIR")
+        (file-truename "~/Src"))
+    "The default directory in which to place new projects."
+    :type 'directory)
+
+  (defcustom calendar-directory
+    (or (getenv "XDG_CAL_DIR")
+        (file-truename "~/.caldir"))
+    "The default directory in which calendars are synced."
+    :type 'directory)
+
+  (defcustom mail-directory
+    (or (getenv "XDG_MAIL_DIR")
+        (file-truename "~/.maildir"))
+    "The default directory in which emails are synced."
+    :type 'directory)
+
+  (defcustom mount-directory
+    (or (getenv "XDG_MOUNT_DIR")
+        (file-truename "~/Mount"))
+    "The default directory in which drives are typically mounted."
+    :type 'directory)
+
+  ;; Org directories
+
+  (setopt org-directory
+          (or (getenv "XDG_ORG_DIR")
+              (file-truename "~/Org/")))
+
+  (defcustom org-calendar-directory
+    (expand-file-name "org-calendars" calendar-directory)
+    "The Directory in which Calendars will be synced."
+    :type 'directory)
+#+end_src
+
