@@ -58,6 +58,13 @@ before doing any structural work.
    wrap lists (imports, links, excludes) that a pre-commit hook enforces stay
    sorted. Add new entries in sorted position.
 
+7. **The pinned `den` input is out of date.** Newer den versions have breaking
+   changes, most notably it *deprecates the `provides` indirection*: angle-bracket
+   paths like `<features/modes/rust>` resolve through `features.modes.provides.rust`
+   and emit a warning to "migrate to direct nesting" (`features.modes.rust`).
+   Upgrading den requires migrating every `features.<ns>.provides.<name>` in the
+   `default.nix` files to direct nesting first — do not bump the input casually.
+
 ## Migration status & module design philosophy
 
 **This repo is in the thick of a migration**, splitting one central literate file
@@ -127,13 +134,25 @@ auto-include / auto-exclude), leveraging Nix's flexibility during evaluation.
 ### Planned `modules/emacs/base`
 
 - The intended minimal base config: Emacs defaults installed via `setup`, `once`,
-  `bind`, the `ch/…` prefix maps, utility functions, and base keybindings.
+  `bind`, the `ch/…` prefix maps, utility functions, and base keybindings. For
+  now the completion stack (`corfu`, `vertico`, `orderless`, `marginalia`,
+  `embark`, `consult`) is treated as part of base; once the prerequisite system
+  lands, nothing is assumed.
 - Base keybindings should be bound to **built-in Emacs commands** (or base-config
   commands). Features layered on top then **`<remap>`** those keys to improved
   versions while preserving the keybinding interface (e.g. `consult` remaps
   `switch-to-buffer`, `man`, `imenu`, …; `helpful` remaps the `describe-*`
   family via the `help-map`). This remap-on-top convention is already used
   throughout — see the many `("<remap> <cmd>" . …)` forms in `ui/consult/README.org`.
+
+### Personal-only config → the `ch` namespace
+
+`den.namespace "ch"` (registered in `modules/flake/dendritic.nix`, currently
+unused) is reserved for config that is "truly not going to be useful unless you
+are me" — e.g. `user-full-name`/`user-mail-address`, `authsource`, and
+`:@secrets:`. Such config must NOT go into reusable `features/**` modules. Some
+already slipped in (see `User Information` in `modules/emacs/default/README.org`
+and personal bits inside features); it should be migrated out.
 
 ## Commands (devenv scripts)
 
@@ -352,8 +371,14 @@ move genai to features`, `fix(typescript): fix ob-typescript mode recognition`.
    `modules/emacs/default/README.org`. When touching that file, prefer moving a
    coherent chunk out into a feature (`default.nix` + `README.org`) over editing
    it in place.
-5. When part of a feature depends on another feature, split that part into its own
+5. **Confirm each extraction before committing it.** The legacy README does not
+   map 1:1 onto the feature tree — a headline may span multiple features, a
+   feature may draw from several headlines, and personal-only bits may hide in an
+   otherwise-reusable block. For each chunk moved out of
+   `modules/emacs/default/README.org`, propose the target feature(s)/`ch`
+   namespace split and get confirmation before changing the code.
+6. When part of a feature depends on another feature, split that part into its own
    `.org` and gate it behind `emacsConfig.hasAspect.forClass` (see
    "[Cross-feature dependencies](#cross-feature-dependencies-the-split-it-out-rule)").
-6. Add `# SPDX-FileCopyrightText` + `# SPDX-License-Identifier` to every new file,
+7. Add `# SPDX-FileCopyrightText` + `# SPDX-License-Identifier` to every new file,
    and keep `# keep-sorted` lists sorted.

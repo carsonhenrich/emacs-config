@@ -1,0 +1,107 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Roadmap
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+#+OPTIONS: toc:t
+
+* North Star
+
+A library of ~reusable~, ~selectively-includable~, ~self-sufficient~ and
+~dynamic~ Emacs configuration features (built on emacs-twist + den). Any user
+should be able to compose a working Emacs config by choosing features written
+here *or elsewhere*. Robust and maintainable without sacrificing flexibility.
+
+* Current State
+
+- ~default~ emacsConfig (~x86_64-linux~) in =modules/emacs/default/=; a new
+  =modules/emacs/base= config aspect now exists and is included by =default=.
+- The legacy *central* literate file =modules/emacs/default/README.org=
+  (~83 KB) still holds:
+  - =Base Configuration= (: user info, package management, =UI=, encryption &
+    secrets) - the =Lib= + keymaps core has been extracted into base.
+  - A large =Tools= section (browse-url, calc, eww, emms, flymake, jinx, dape,
+    corfu/cape, erc, envrc, ...).
+- ~40 features already migrated into =modules/features/**= ( =lib/=, =startup/=,
+  =modes/= (19), =tools/= (6), =ui/= (5), =workstation/= (~13) ).
+- No feature/=README= prerequisite system yet (open problem).
+
+* Phases
+
+** Phase 1 - Establish =modules/emacs/base=
+
+Create the minimal base configuration that the rest of the config assumes.
+
+- [X] Create =modules/emacs/base/default.nix= + =README.org=.
+- [X] Wire =emacsConfigs.default= to include =<emacsConfigs/base>=.
+- [X] Move the =Lib= block (directory configuration, utility functions, keymaps
+  + ~ch/…~ prefix maps) out of the central README into base.
+- [X] Install the assumed-always-present packages =setup= / =once= / =bind=
+  via =<features/lib/setup>= (pulls in =once=, =bind=, =general-minimal=).
+- [] Defaults (via =setup=) and =early.el= startup settings still live in
+  =features/startup= (gcmh) + the central README =UI= section - to review.
+- [] *For now*, include the completion stack in =base= (=corfu=, =vertico=,
+  =orderless=, =marginalia=, =embark=, =consult=); once the prerequisite system
+  lands, nothing is assumed and each can stand as its own conditional feature.
+- [] Bind base keys only to *built-in* commands (or base-config commands).
+- [] Codify the ~<remap>~-on-top convention so features overlay improved
+  versions without changing the keybind interface (cf. =consult=, =helpful=).
+- [] Move *personal-only* config (=user-full-name=, =user-mail-address=,
+  =authsource=) out of the central README and into the =ch= namespace.
+- [] Verify tangle order (base keymaps must precede feature key bindings) via
+  =project-nix-chk= and a live =nix run=.
+
+** Phase 2 - Finish extracting the central README into features
+
+Move each remaining chunk of =modules/emacs/default/README.org= into a
+=modules/features/<ns>/<name>/= feature (=default.nix= + =README.org=), per the
+"split it out" rule for cross-feature dependencies. The legacy README does *not*
+map 1:1 onto the feature tree, so *confirm the target feature(s) for each chunk
+with Carson before extracting it*.
+
+- [] =Tools= -> =features/tools/=: browse-url, calc, eww, word search, flymake,
+  jinx, synosaurus, verb, envrc, gdb/=dape=, repl-toggle, git-gutter, erc.
+- [] =UI= -> =features/ui/=: =avy=, =ace-window=, =nerd-icons=, modeline
+  (=doom-modeline=), theme (=catppuccin=), in-buffer UX (writeroom, hideshow,
+  smartparens, hl-todo), =yequake=, =emacs-everywhere=.
+- [] Encryption & Secrets (:@secrets:) -> =ch= namespace (personal-only).
+- [] Communication -> =ement= (:@matrix:), IRC (=erc=).
+- [] After each move: run =project-nix-upd= + =project-docgen=, verify
+  =project-nix-chk=.
+
+** Phase 3 - Feature prerequisite system (open problem)
+
+- [] Design a way for a feature/=README= to declare prerequisites.
+- [] Define build-time behavior when prerequisites are unmet:
+  ~error~ / ~warn~ / ~ignore~ / ~auto-include~ / ~auto-exclude~.
+- [] Retire the implicit assumption of =setup=, =once=, =bind= by making them
+  declared prerequisites of the features that need them.
+
+** Phase 4 - Hardening & ergonomics
+
+- [] A reference composition (e.g. "all features", "base only") that exercises
+  selective inclusion end-to-end.
+- [] Validation: extend =flake check= / =project-nix-chk= to catch a tangle or
+  a missing prerequisite at build time rather than first launch.
+- [] Extract personal-only config into the =ch= namespace (=den.namespace "ch"=).
+
+** Phase 5 - Upgrade den (breaking changes)
+
+- [ ] The pinned =den= input is out of date; current den has ~breaking changes~.
+- [ ] den now ~deprecates~ the =provides= indirection: bracket paths such as
+  =<features/modes/rust>= emit ="uses 'provides.X' - migrate to direct nesting"=.
+- [ ] Migrate =features.<ns>.provides.<name>= -> direct nesting
+  =features.<ns>.<name>= across all =default.nix= files before upgrading.
+
+* Decisions
+
+1. ~~modules/emacs/base~~ scope: the completion stack (=corfu=, =vertico=,
+   =orderless=, =marginalia=, =embark=, =consult=) is *currently* part of =base=.
+   Once the prerequisite system lands, nothing is assumed and they can stand as
+   their own conditional features.
+2. Personal-only config lives in the =ch= namespace, *not* reusable features.
+   Example already in the codebase: ~User Information~ in
+   =modules/emacs/default/README.org= (and other personal bits that stayed in
+   =features= when they should have moved out).
+3. Org-mode config lives in =modules/features/modes/org/= (already extracted);
+   the old "Separate out Org Mode Config" entry in ~todo.org~ was stale and is removed.

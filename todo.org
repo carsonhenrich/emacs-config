@@ -1,36 +1,51 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
 #+title: TODO
 #+author: Carson Henrich <carson03henrich@gmail.com>
-#+language: english
+#+language: en
 created: [2026-06-23 Tue 08:56]
 #+OPTIONS: toc:t
 
-* TODO Separate out Org Mode Config
-:PROPERTIES:
-:CREATED:  [2026-06-23 Tue 08:57]
-:END:
+* DONE Phase 1a: Scaffold =modules/emacs/base=
+** DONE Scafold =modules/emacs/base/default.nix= + =README.org=
+** DONE Wire =emacsConfigs.default= to include =<emacsConfigs/base>=
+** DONE Install =setup= / =once= / =bind= as base dependencies (via =<features/lib/setup>=)
+** DONE Move =Lib= block into base (Directory Configuration, Utility Functions, ~ch/…~ keymaps)
 :LOGBOOK:
-- Note taken on [2026-06-23 Tue 08:57] \\
-  Since org-mode is so fundemental to my configuration and workflow I thing it's
-  best to start there.
-
-  We will seperate the configuration that is unique to base org-mode and then add
-  features on to that.
-
-  Features:
-  - Org Babel
-    - Both the base ob config and then language config with their respective
-      features
-  - Org Export
-  - Org Agenda
-  - Denote
-  - Querying and Searching Org headlines, tasks, files, etc.
-
-  Beyond this each subsequent feature that relies on (or changes based on the
-  presence/absence of) org-mode can introspect if we have org-mode and
-  override/extend configuration accordingly.
-
-  I'm thinking init.el and early-init.el would do well if they were configured
-  through a quirk or at least had an associated quirk. (If we need the emacsConfig
-  in scope for this we can make the quirk a list/attrs of functions 
-  )
+- Note taken on [today] \\
+  Extracted the =** Lib= section (=Future Setup Macros=, =Directory Configuration=,
+  =Utility Functions=, =Keymaps and Keybinding Interface=) from
+  =modules/emacs/default/README.org= into =modules/emacs/base/README.org=.
+  =Authsource and Secrets Service= (:@secrets:) stayed in the central file but was
+  promoted to a top-level =**= heading (it is personal-only and belongs in =ch=).
 :END:
+
+* TODO Phase 1b: Finish =modules/emacs/base=
+** TODO Include completion stack in base (=corfu=, =vertico=, =orderless=, =marginalia=, =embark=, =consult=)
+** TODO Bind base keys to built-in commands only; document the ~<remap>~ convention
+** TODO Verify tangle order (base keymaps must precede feature keybindings) via =project-nix-chk=
+
+* TODO Phase 1c: personal-only config != features
+** TODO Move =User Information= (=user-full-name=, =user-mail-address=) out of =features= / base
+** TODO Move =Package Management= out of the central file into base
+** TODO Move =Authsource= & :@secrets: config into =ch= namespace
+:LOGBOOK:
+- Note taken on [today] \\
+  Personal-only config lives in =den.namespace "ch"= (registered in
+  =modules/flake/dendritic.nix=, currently unused), not in reusable features.
+:END:
+
+* TODO Phase 2: Extract the central README into features
+** TODO =Tools= -> =features/tools/= (browse-url, calc, eww, flymake, jinx, dape, repl-toggle, git-gutter, erc, ...)
+** TODO =UI= -> =features/ui/= (avy, ace-window, modeline, theme, yequake, ...)
+** TODO Communication -> =ement= (:@matrix:), IRC
+
+* TODO Phase 3: Feature prerequisite system
+** TODO Design README/feature prerequisite declaration
+** TODO Implement build-time behavior: error / warn / ignore / auto-include / auto-exclude
+** TODO Make =setup= / =once= / =bind= declared prerequisites (retire implicit assumption)
+
+* TODO Phase 4: Hardening
+** TODO Add a "base only" and "all features" reference composition
+** TODO Wire tangle/prerequisite checks into =project-nix-chk=
+** TODO Migrate =provides= indirection to direct nesting (den deprecation)
