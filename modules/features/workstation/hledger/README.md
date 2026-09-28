@@ -1,6 +1,6 @@
   - [Financial Tracking - [Hledger](https://hledger.org/)](#sec-1)
 
-# TODO Financial Tracking - [Hledger](https://hledger.org/)     :@finances:<a id="sec-1"></a>
+# TODO Financial Tracking - [Hledger](https://hledger.org/)<a id="sec-1"></a>
 
 ```emacs-lisp
 (with-eval-after-load 'hledger-mode

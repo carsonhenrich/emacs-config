@@ -4,14 +4,16 @@
 #+author: Carson Henrich (carsonhenrich)
 #+startup: showeverything
 
-* Migration Roadmap
+* Context of an Earlier Configuration
+
+** Migration Roadmap
 
 This is a fresh start for my Emacs configuration, inspired by
 akirak/emacs-config's approach to literate programming and maintainable
 configuration. The goal is to create a clean, well-documented, and modular Emacs
 setup.
 
-** Migration Strategy
+*** Migration Strategy
 
 The migration from old-emacs-config.org will be done systematically:
 
@@ -49,7 +51,7 @@ The migration from old-emacs-config.org will be done systematically:
    - [X] Implement error handling
    - [X] Performance optimization
 
-** Key Principles
+*** Key Principles
 
 1. *Minimal Base*: Keep core configuration lean and fast
 2. *Feature-Based*: Use @feature tags for optional functionality
@@ -57,7 +59,7 @@ The migration from old-emacs-config.org will be done systematically:
 4. *Reproducible*: Maintain Nix-based package management
 5. *Maintainable*: Clear structure and separation of concerns
 
-** What We're Keeping from Old Config
+*** What We're Keeping from Old Config
 
 - Nix-based package management with emacs-twist
 - Feature-based conditional loading
@@ -65,7 +67,7 @@ The migration from old-emacs-config.org will be done systematically:
 - Integration with hive (NixOS configuration)
 - Core packages: Embark, Avy, Hydra, Meow
 
-** What We're Improving
+*** What We're Improving
 
 - Better documentation and explanations
 - Cleaner feature organization
@@ -74,7 +76,7 @@ The migration from old-emacs-config.org will be done systematically:
 - Simplified configuration structure
 - Tutorial-style documentation
 
-* About This Configuration
+** About This Configuration
 
 This Emacs configuration is built using:
 - *emacs-twist/twist.nix* for package management
@@ -83,7 +85,7 @@ This Emacs configuration is built using:
 - *setup.el* as an alternative to use-package
 - *Feature-based loading* for modularity
 
-** Trying This Configuration
+*** Trying This Configuration
 :PROPERTIES:
 :ID:       20251029T160151.811708
 :END:
@@ -100,14 +102,14 @@ To test this configuration without installing it permanently:
 
 #+RESULTS:
 
-** File Layout
+*** File Layout
 
 - *emacs-config.org*: This file - the main configuration
 - *old-emacs-config.org*: Previous configuration (for reference)
 - *nix/**: Nix configuration and custom recipes
 - *modules/**: (Home-manager) modules
 
-** Feature System
+*** Feature System
 
 Features are configuration modules marked with @feature tags and can be enabled/disabled:
 - @gui: GUI-specific configuration (nerd fonts, enhanced visual features)
@@ -118,7 +120,7 @@ Features are configuration modules marked with @feature tags and can be enabled/
   - @khal: Calendar integration (part of workstation)
 - @hunspell: Spell checking (standalone feature)
 
-** Appearance Configuration
+*** Appearance Configuration
 - Basic fonts, themes, and modeline are always loaded
 - GUI-specific enhancements (nerd fonts) are in @gui feature
 
@@ -129,14 +131,6 @@ Features are configuration modules marked with @feature tags and can be enabled/
 
 This section contains the minimal configuration needed for a functional Emacs setup.
 
-** Init.el Header
-[[elisp:(consult-gh "radian-software/el-patch")]]
-
-#+begin_src emacs-lisp
-  (setup (:package el-patch)) ;; Needed by setup
-  (setup (:package auto-minor-mode)) ;; Needed by setup
-#+end_src
-
 ** User Information
 
 #+begin_src emacs-lisp
@@ -144,329 +138,12 @@ This section contains the minimal configuration needed for a functional Emacs se
     (setopt user-full-name "Carson Henrich"
             user-mail-address "carson03henrich@gmail.com"))
 #+end_src
-
-** Utility Functions
-
-Useful functions that don't justify an entire package.
-
-*** Sensible Beginning of Line
-
-Taken from [[https://emacsredux.com/blog/2013/05/22/smarter-navigation-to-the-beginning-of-a-line/][Smarter navigation to the beginning of a line | Emacs Redux]].
-
-#+begin_src emacs-lisp
-  (defun sensible-move-beginning-of-line (arg)
-    "Move point back to indentation of beginning of line.
-
-  Move point to the first non-whitespace character on this line.
-  If point is already there, move to the beginning of the line.
-  Effectively toggle between the first non-whitespace character and
-  the beginning of the line.
-  If ARG is not nil or 1, move forward ARG - 1 lines first.  If
-  point reaches the beginning or end of the buffer, stop there."
-    (interactive "^p")
-    (setq arg (or arg 1))
-    ;; Move lines first
-    (when (/= arg 1)
-      (let ((line-move-visual nil))
-        (forward-line (1- arg))))
-    (let ((orig-point (point)))
-      (back-to-indentation)
-      (when (= orig-point (point))
-        (move-beginning-of-line 1))))
-
-  (bind-keys ("C-a" . sensible-move-beginning-of-line))
-#+end_src
-
-*** Indirect Region
-
-Found [[https://www.emacswiki.org/emacs/IndirectBuffers#:~:text=Indirect%20Region%20Extension%20to%20Vanilla%20Emacs][here]]
-
-#+begin_src emacs-lisp
-  (defvar indirect-mode-name nil
-    "Mode to set for indirect buffers.")
-
-  ;; Should set this for given modes in a :set-local
-  (make-variable-buffer-local 'indirect-mode-name)
-
-  (defun indirect-region (start end)
-    "Edit the region from START to END in another buffer.
-
-  If the buffer-local variable `indirect-mode-name' is not set, prompt
-  for mode name to choose for the indirect buffer interactively.
-  Otherwise, use the value of said variable as argument to a funcall."
-    (interactive "r")
-    (let ((buffer-name (generate-new-buffer-name (format "%s-*indirect*" (buffer-name))))
-          (mode
-           (if (not indirect-mode-name)
-               (setq indirect-mode-name
-                     (intern
-                      (completing-read
-                       "Mode: "
-                       (mapcar (lambda (e)
-                                 (list (symbol-name e)))
-                               (apropos-internal "-mode$" 'commandp))
-                       nil t)))
-             indirect-mode-name)))
-      (pop-to-buffer (make-indirect-buffer (current-buffer) buffer-name))
-      (funcall mode)
-      (narrow-to-region start end)
-      (goto-char (point-min))
-      (shrink-window-if-larger-than-buffer)))
-
-  ;; Follows the binding of `org-tree-to-indirect-buffer'
-  (bind-keys ("C-c C-x b" . indirect-region))
-
-  (setup (:nixpkgs "fetch-url")
-    (defun ch/fetch-url (&optional url delay show-browser)
-      "Using fetch-url, fetch and store the url and title for a link at point.
-
-  If no link at point will prompt the user for a link.
-
-  Primarily used in situations where I captured a link which didn't
-  correctly name itself. If non-null URL will be used instead of prompting
-  or looking for a link at point. DELAY is the delay for the browser to run
-  before querying the title and url. If SHOW-BROWSER is non-nil the
-  browser will be shown during fetching."
-      (interactive "P")
-      (require 'link-hint)
-      (let* ((url (or url
-                      (plist-get (link-hint--get-link-at-point) :args)
-                      (read-string "URL to fetch: "))
-                  )
-             (fetch-url (executable-find "fetch-url"))
-             (buf "*FETCH-URL-OUTPUT-BUFFER*")
-             )
-        (cond
-         ((not url)
-          (warn "ch/fetch-url: No link provided")
-          nil)
-         ((not fetch-url)
-          (warn "ch/fetch-url: Could not find fetch-url, is it on your PATH?")
-          nil)
-         (t
-          (shell-command
-           (c-concat-separated
-  		  (remq nil (flatten-list
-                       `(,fetch-url
-                         ,(when delay "--delay" delay)
-                         ,(when show-browser "--show-browser")
-                         "--json"
-                         ,url
-                         )))
-            " ")
-           buf)
-          (let* ((data   (with-current-buffer buf (beginning-of-buffer) (json-parse-buffer)))
-                 (desc (ht-get data "title"))
-                 (link (ht-get data "final_url"))
-                 )
-            (org-link--add-to-stored-links link desc)
-
-            )
-          )
-         )
-        )
-      )
-    (:require embark embark-org)
-    (bind-key "f" #'ch/fetch-url 'embark-url-map)
-    (bind-key "f" #'ch/fetch-url 'embark-org-link-map)
-	(bind-key "C-r" #'org-refile-copy 'embark-org-heading-map)
-    )
-#+end_src
-
-*** CSV utilities
-
-Just a few functions for working with CSVs mostly used in org-mode src blocks.
-
-#+begin_src emacs-lisp
-  (defun ch/csv-to-list (path &optional col row)
-    "Read the contents of a csv file located at PATH and transform it into a list.
-
-  Each element of the list is itself a list using COL, which defaults to
-  ',', as the column separator and ROW, which defaults to '\\n', as
-  the row separator."
-
-    (let ((col (or col ","))
-          (row (or row "\n")))
-      (mapcar
-       #'(lambda (item)
-           (progn (s-trim item)
-                  (s-split col item)))
-       (s-split row (f-read path)))))
-
-  (defun ch/list-to-csv (tbl &optional col row)
-    "Transform the contents of TBL, a list of lists, to a string in csv format.
-
-  Uses COL, which defaults to ',', as the column separator and ROW, which
-  defaults to '\\n', as the row separator."
-    (let ((col (or col ","))
-          (row (or row "\n")))
-      (s-join row
-              (mapcar #'(lambda (tbl-row) (s-join col tbl-row)) tbl))))
-#+end_src
-
-*** ANSI Color Mode
-Allow ANSI Color Sequences to be interpreted in a buffer
-
-Courtesy of [[https://emacs.stackexchange.com/a/69939/49141][This stackexchange comment]]
-#+begin_src emacs-lisp
-  (define-minor-mode ansi-color-mode
-    "Minor mode allowing ANSI Color Sequences to be interpreted in a buffer."
-    :global nil
-    :init-value nil
-    :keymap nil
-    (ansi-color-apply-on-region 1 (buffer-size)))
-#+end_src
-
-*** Find Unbound Keys
-[[https://emacs.stackexchange.com/a/15114/49141][Source]]
-#+begin_src emacs-lisp
-  (require 's)
-  (defun list-known-bindings (key)
-    "Search in all loaded keymaps for KEY and list all definitions found."
-    (interactive "kList known bindings for key: ")
-    (with-current-buffer (get-buffer-create "*known bindings*")
-      (erase-buffer)
-      (mapatoms (lambda (sym)
-                  (when (or (eq sym 'global-map)
-                            (and (boundp sym)
-                                 (symbol-value sym)
-                                 (s-ends-with-p "-mode-map" (symbol-name sym))
-                                 (keymapp (symbol-value sym))))
-                    (let ((binding (lookup-key (symbol-value sym) key t)))
-                      (when (and binding
-                                 (not (numberp binding)))
-                        (insert (format "%-40s `%s'\n"
-                                        (format "`%s'" sym)
-                                        (if (keymapp binding)
-                                            "KEYMAP"
-                                          binding))))))))
-      (sort-lines nil (point-min) (point-max))
-      (goto-char (point-min))
-      (insert
-       (format "Known bindings for key: %s\n\n" (key-description key))
-       (format "%-40s %s" "Map" "Binding\n")
-       (s-repeat 40 "-") " " (s-repeat 30 "-") "\n")
-      (display-buffer (current-buffer))))
-#+end_src
-
-** Directory Configuration
-
-Standard directory setup using XDG environment variables.
-
-#+begin_src emacs-lisp
-  ;; Data and cache directories
-  (defcustom data-dir
-    (if (getenv "XDG_DATA_HOME")
-        (concat (getenv "XDG_DATA_HOME") "/emacs/")
-      (expand-file-name "~/.local/share/emacs/"))
-    "Directory for data."
-    :type 'directory)
-
-  (defcustom cache-dir
-    (if (getenv "XDG_CACHE_HOME")
-        (concat (getenv "XDG_CACHE_HOME") "/emacs/")
-      (expand-file-name "~/.cache/emacs/"))
-    "Directory for cache."
-    :type 'directory)
-
-  (defcustom pictures-dir
-    (or (getenv "XDG_PICTURES_DIR")
-        (expand-file-name "~/Pictures/"))
-    "Directory for pictures."
-    :type 'directory)
-
-  (defcustom project-directory
-    (or (getenv "XDG_SRC_DIR")
-        (file-truename "~/Src"))
-    "The default directory in which to place new projects."
-    :type 'directory)
-
-  (defcustom calendar-directory
-    (or (getenv "XDG_CAL_DIR")
-        (file-truename "~/.caldir"))
-    "The default directory in which calendars are synced."
-    :type 'directory)
-
-  (defcustom mail-directory
-    (or (getenv "XDG_MAIL_DIR")
-        (file-truename "~/.maildir"))
-    "The default directory in which emails are synced."
-    :type 'directory)
-
-  (defcustom mount-directory
-    (or (getenv "XDG_MOUNT_DIR")
-        (file-truename "~/Mount"))
-    "The default directory in which drives are typically mounted."
-    :type 'directory)
-
-  ;; Org directories
-
-  (setopt org-directory
-          (or (getenv "XDG_ORG_DIR")
-              (file-truename "~/Org/")))
-
-  (defcustom org-calendar-directory
-    (expand-file-name "org-calendars" calendar-directory)
-    "The Directory in which Calendars will be synced."
-    :type 'directory)
-#+end_src
-
-** Keymaps and Keybinding Interface
-
-Packages and configuration which allows for better ergonomics of using and
-binding keymaps.
-
-#+begin_src emacs-lisp
-  ;; Organized keybinding structure maps under C-c.
-  (setup keymaps
-    (:require s)
-    (:bind global-map
-           "C-x g"   #'revert-buffer
-           "C-x C-|" #'align
-           "C-x M-|" #'align-regexp
-           "C-x M-k" #'kmacro-keymap
-           "C-x C-n" #'scratch-buffer
-           "C-x C-k" (lambda () (interactive) (kill-buffer nil))
-           "M-s"     (setq ch/search-prefix-map     (make-sparse-keymap))
-           "C-c n"   (setq ch/notes-prefix-map      (make-sparse-keymap))
-           "C-x 9"   (setq ch/activities-prefix-map (make-sparse-keymap))
-           "C-x ,"   (setq ch/settings-prefix-map   (make-sparse-keymap))
-           "C-c o"   (setq ch/apps-prefix-map       (make-sparse-keymap))
-           "C-c z"   (setq ch/code-prefix-map       (make-sparse-keymap))
-           )
-    )
-  ;; Allow the repeating of keybinds without retyping the full sequence
-  (setup repeat
-    (:once 'server-after-make-frame-hook))
-
-  ;; Which-key for keybinding hints
-  (setup which-key
-    (:hook-into 'after-init-hook)
-    (bind-keys
-     :map help-map
-     ("C-b" . describe-bindings)
-     ("b" . which-key-show-top-level))
-    (with-eval-after-load 'golden-ratio
-      (add-to-list 'golden-ratio-inhibit-functions
-                   (lambda ()
-                     (and which-key--buffer
-                          (window-live-p (get-buffer-window which-key--buffer))))))
-    (setopt which-key-idle-delay 0.3
-            which-key-min-display-lines 3
-            which-key-max-display-columns 5
-            which-key-idle-secondary-delay 0.05
-            which-key-show-early-on-C-h t
-            which-key-popup-type 'side-window
-            which-key-add-column-padding 1)
-    )
-  (setup (:package hydra))
-#+end_src
-
 ** Package Management
 
-Package management is handled by emacs-twist, but we still need basic setup.
-Although not used in the slightest for installing packages it is still useful to
-have sources setup correctly for searching through packages.
+Package management is handled by emacs-twist, but I like to keep a basic setup.
+Although not used for package management (other than when I really just wanna
+try something momentarily) it is still useful to have sources setup correctly
+for searching through packages.
 
 See [[file:nix/twist/recipes/][recipes]] and [[file:nix/twist/registries.nix][registries]] for the actual sources that I am pulling packages
 from.
@@ -478,7 +155,77 @@ from.
                                ("melpa"  . "https://melpa.org/packages/"))))
 #+end_src
 
-** User Interface
+** Authsource and Secrets Service :@secrets:
+
+Secure credential management using freedesktop secret service.
+
+#+begin_src emacs-lisp
+  ;; Allow Authsource to use FreeDesktop's Secrets Service
+  (defun setup-secrets ()
+    "Setup the secret-service auth-source ensuring there is a service providing it.
+
+     Returns nil and warns on unsuccessful setup, returns `auth-sources' on success
+     "
+    (interactive)
+    (require 'secrets nil t)
+    (with-demoted-errors (secrets-open-session)) ;; Allow a failed connection
+    (if (memq "secrets:Secrets" auth-sources)
+        auth-sources
+      (if (not secrets-enabled)
+          (progn
+            (warn "There is no service providing secrets, some services will not be available until such a service is started, restart emacs once such a service is started")
+            nil)
+        (secrets-unlock-collection "Secrets")
+        (setq auth-sources (cons "secrets:Secrets" auth-sources))
+        (message "Secrets have been configured")
+        )
+      )
+    )
+
+  ;; Helper function to get secrets from environment or authsource
+  (defun get-secret (title &optional &key attr env-var fallback)
+    "Get secret from environment variable or authsource for the given title (if secrets are set up),
+    If ENV-VAR is provided, check that environment variable first, then auth-source.
+    If FALLBACK is provided, use it when secret is not found."
+    (when (setup-secrets)
+      (let ((secret (or (when env-var (getenv env-var))
+                        (let ((auth-info (auth-source-search :Title title :max 1)))
+                          (if auth-info
+                              (auth-info-password (car auth-info))
+                            (message "No secret found for %s in authsource" title)
+                            nil)))))
+        (when secret
+          (when env-var
+            (setenv env-var secret)))
+        (or secret fallback))))
+
+  (defun get-secret-attr (title attr &optional &key fallback)
+    "Get attribute from secrets-service for the given title (if secrets are set up),
+    If FALLBACK is provided, use it when ATTR is not found."
+    (when (setup-secrets)
+      (let ((secret (let ((auth-info (auth-source-search :Title title :max 1)))
+                      (if secrets-enabled
+                          (secrets-get-attribute "Secrets" title attr)
+                        (message "No Attribute %s found for %s in authsource" attr title)
+                        nil))))
+        (or secret fallback))))
+
+  (setup secrets
+    (:load-after auth-source)
+    (:when-loaded (setup-secrets))
+    ;; Keybinding for secrets UI
+    (bind-keys :map ch/apps-prefix-map ("s" . secrets-show-secrets))
+    )
+
+  ;; Authsource configuration for secure credential management
+  (setup auth-source
+    (setopt auth-sources '("~/.authinfo" "~/.authinfo.gpg" "~/.netrc")
+            auth-source-cache-expiry 300 ;; Five minutes of caching
+            auth-source-debug t
+            auth-source-secrets-save-function 'auth-source-secrets-save))
+#+end_src
+
+** UI
 
 Configuration of options that directly affect large elements of the user's
 interaction with emacs.
@@ -545,171 +292,206 @@ interaction with emacs.
     )
 #+end_src
 
-*** Search and Browse the Web - [[elisp:(find-library "browse-url.el")][browse-url.el]]
-#+begin_src emacs-lisp
-  (defcustom ch/search-web-handler "https://duckduckgo.com/html/?q="
-    "How to search. Could be a string that accepts the search query at the end (URL-encoded)
-  or a function that accepts the text (unencoded)."
-    :type '(choice (string :tag "Prefix URL to search engine.")
-                   (function :tag "Handler function.")))
 
-  (defcustom ch/browse-url-browser-function-choices
-    (list #'browse-url-default-browser
-          #'browse-url-xdg-open
-          #'browse-url-firefox
-          #'browse-url-chromium
-          #'browse-url-emacs
-          #'browse-url-eww
-          #'browse-url-chrome
-          )
-    "Choices that'll be used by `ch/browse-url-choose-browser-function'."
+*** TODO Files and Buffers
+
+#+begin_src emacs-lisp
+  (setup arc-mode
+    (:set archive-zip-extract '("unzip" "-q" "-p")))
+#+end_src
+
+#+begin_src emacs-lisp
+  ;; Auto-revert for file watching
+  (setup autorevert
+    (:with-mode global-auto-revert-mode
+      (:hook-into 'after-init-hook))
+    (setopt global-auto-revert-non-file-buffers t
+            auto-revert-avoid-polling t)
     )
 
-  (defun ch/browse-url-choose-browser-function (url &rest args)
-    "Ask the user to choose between an internal and external web browser, the choice then persisting."
-    (interactive "sURL: ")
-    (apply (consult--read
-            (mapcar (lambda (fn) (propertize (symbol-name fn) 'consult--candidate fn))
-                    ch/browse-url-browser-function-choices)
-            :prompt "Choose a browser: "
-            :sort nil
-            :lookup #'consult--lookup-candidate
-            :default (symbol-name 'browse-url-default-browser)
+  ;; Buffer configuration
+  (setup buffer.c
+    (setopt tab-width 4
+            fill-column 80)
+    )
+
+  ;; Interactive Buffer list
+  (setup ibuffer
+    (bind-keys ("<remap> <list-buffers>" . ibuffer-other-window))
+    )
+
+  ;; Lock Files to prevent outside editing
+  (setup filelock.c
+    (setopt create-lockfiles nil ;; No lockfiles
             )
-           url args))
+    )
 
-  (defun ch/open-url-or-search-web (&optional text-or-url)
-    (interactive (list (if (region-active-p)
-                           (buffer-substring (region-beginning) (region-end))
-                         (or
-                          (and (derived-mode-p 'org-mode)
-                               (let ((elem (org-element-context)))
-                                 (and (eq (org-element-type elem) 'link)
-                                      (buffer-substring-no-properties
-                                       (org-element-begin elem)
-                                       (org-element-end elem)))))
-                          (thing-at-point 'url)
-                          (thing-at-point 'email)
-                          (thing-at-point 'filename)
-                          (thing-at-point 'word)))))
-    (catch 'done
-      (let (links)
-        (with-temp-buffer
-          (insert text-or-url)
-          (org-mode)
-          (goto-char (point-min))
-          ;; We add all the links to a list first because following them may change the point
-          (while (re-search-forward org-any-link-re nil t)
-            (cl-pushnew (match-string-no-properties 0) links))
-          (when links
-            (dolist (link links)
-              (org-link-open-from-string link))
-            (throw 'done links))
-          ;; Try emails
-          (while (re-search-forward thing-at-point-email-regexp nil t)
-            (cl-pushnew (match-string-no-properties 0) links))
-          (when links
-            (compose-mail (string-join links ", "))
-            (throw 'done links)))
-        ;; Open filename if specified, or do a web search
-        (cond
-         ((ffap-guesser) (find-file-at-point))
-         ((functionp ch/search-web-handler)
-          (funcall ch/search-web-handler text-or-url))
-         ((stringp ch/search-web-handler)
-          (browse-url (concat ch/search-web-handler (url-hexify-string text-or-url))))))))
+  ;; Low-level setup of filesystem access
+  (setup fileio.c
+    (setopt delete-by-moving-to-trash t)
+    )
 
-  (setup browse-url
-    (keymap-global-set "C-," #'ch/open-url-or-search-web)
-    (setopt browse-url-function #'ch/browse-url-choose-browser-function
-            browse-url-secondary-browser-function #'browse-url-default-browser
+  ;; Defines Emacs filesystem functions
+  (setup files
+    (setopt large-file-warning-threshold 50000000
+            make-backup-files  nil ;; No backups, that's what version control is for
+            confirm-kill-emacs #'yes-or-no-p ;; Confirm on kill emacs
+            safe-local-variable-values '((buffer-read-only . 1))
+            )
+    )
+
+  ;; Save history, last location in a file, and recent files
+  (setup savehist
+    (setopt savehist-additional-variables '(search-ring regexp-search-ring))
+    (:when-loaded
+      (savehist-mode 1))
+    )
+
+  (setup saveplace
+    (:with-mode save-place-mode
+      (:hook-into 'after-init-hook))
+    )
+
+  (setup recentf
+    (:hook-into 'after-init-hook)
+    (setopt recentf-max-saved-items 500
+            recentf-auto-cleanup 'never
+            ;; Exclude the matching directories from recentf
+            recentf-exclude (list
+                             (rx bos (or
+                                      (: "/nix/store/" (* anychar))
+                                      (: (eval user-emacs-directory) (* anychar))
+                                      )
+                                 eos))
             )
     )
 #+end_src
 
-*** Jump to Locations - [[elisp:(consult-gh "abo-abo/avy")][Avy]]
-
-Jump to any text visible on the screen, and optionally perform some action.
-
+*** TODO Windows and Frames
+:LOGBOOK:
+- Note taken on [2026-03-08 Sun 14:36] \\
+  Need to define a hydra here instead of a repeat map, use the change with
+  smerge as a template.
+:END:
 #+begin_src emacs-lisp
-  (setup (:package avy)
-    (:load-after emacs)
-    (:autoload avy-isearch
-      avy-goto-char-2
-      avy-pop-mark)
+  (setup xdisp.c (setq frame-title-format "Emacs: %b"))
+
+  (setup windmove
     (bind-keys
-     ("C-'"  . avy-goto-char-2)
-     ("C-\"" . avy-pop-mark)
-     :map isearch-mode-map
-     ("M-;"  . avy-isearch)
+     :map window-prefix-map
+     :repeat-map windmove-repeat-map
+     ("<left>"    . windmove-left)
+     ("<down>"    . windmove-down)
+     ("<up>"      . windmove-up)
+     ("<right>"   . windmove-right)
+     ("S-<left>"  . windmove-swap-states-left)
+     ("S-<right>" . windmove-swap-states-right)
+     ("S-<up>"    . windmove-swap-states-up)
+     ("S-<down>"  . windmove-swap-states-down)
+     )
+    )
+
+  (defun display-buffer-same-window-unless-one-window (buffer alist)
+    "Display BUFFER in the selected window, if other windows exist.
+
+    ALIST is an association list of action symbols and values.  See
+    Info node (elisp) Buffer Display Action Alists for details of
+    such alists.
+
+    If `one-window-p' returns non-nil for BUFFER's name, call
+    display-buffer-same-window and return its value.  Otherwise,
+    return nil."
+    (unless (one-window-p 't)
+      (display-buffer-same-window buffer alist)))
+
+  (setup window
+    (setopt split-height-threshold 80
+            split-width-threshold 160
+            )
+    (bind-keys
+     :map window-prefix-map
+     ("-" . fit-window-to-buffer)
+     ("0" . delete-windows-on)
+     ("1" . delete-other-windows)
+     ("2" . split-root-window-below)
+     ("3" . split-root-window-right)
+     ("4" . tab-window-detach)
+     ("5" . tear-off-window)
+     ("d" . toggle-window-dedicated)
+     ("q" . quit-window)
+     ("s" . window-toggle-side-windows)
      )
 
-    (setopt avy-timeout-seconds 0.2
-            avy-all-windows t
-            avy-single-candidate-jump nil)
+    (defvar-keymap window-repeat-map
+      :doc "Shrink and Grow Windows"
+      :repeat t
+      "^" #'enlarge-window
+      "-" #'shrink-window
+      "}" #'enlarge-window-horizontally
+      "{" #'shrink-window-horizontally
+      )
+    )
+  (setup (:package golden-ratio)
+    (:once after-init-hook)
+    (:set golden-ratio-auto-scale t)
+    (:bind
+     (ch/settings-prefix-map "g" #'golden-ratio-mode)
+     (window-prefix-map "g" #'golden-ratio)
+     )
+    )
 
-    (:when-loaded
-      (setf (alist-get ?t avy-dispatch-alist) 'avy-action-teleport
-            (alist-get ?w avy-dispatch-alist) 'avy-action-copy
-            (alist-get ?y avy-dispatch-alist) 'avy-action-yank
-            (alist-get ?k avy-dispatch-alist) 'avy-action-kill-stay
-            (alist-get ?  avy-dispatch-alist) (defun avy-action-mark-to-char (pt)
-                                                (activate-mark)
-                                                (goto-char pt))
-            (alist-get ?K avy-dispatch-alist) (defun avy-action-kill-whole-line (pt)
-                                                (save-excursion
-                                                  (goto-char pt)
-                                                  (kill-whole-line))
-                                                (select-window
-                                                 (cdr (ring-ref avy-ring 0)))
-                                                t)
-            (alist-get ?T avy-dispatch-alist) (defun avy-action-teleport-whole-line (pt)
-                                                (avy-action-kill-whole-line pt)
-                                                (save-excursion (yank)) t)
-            (alist-get ?W avy-dispatch-alist) (defun avy-action-copy-whole-line (pt)
-                                                (save-excursion
-                                                  (goto-char pt)
-                                                  (cl-destructuring-bind (start . end)
-                                                      (bounds-of-thing-at-point 'line)
-                                                    (copy-region-as-kill start end)))
-                                                (select-window
-                                                 (cdr (ring-ref avy-ring 0)))
-                                                t)
-            (alist-get ?Y avy-dispatch-alist) (defun avy-action-yank-whole-line (pt)
-                                                (avy-action-copy-whole-line pt)
-                                                (save-excursion (yank))
-                                                t)
-            (alist-get ?, avy-dispatch-alist) (defun avy-action-embark (pt)
-                                                (unwind-protect
-                                                    (save-excursion
-                                                      (goto-char pt)
-                                                      (embark-act))
-                                                  (select-window
-                                                   (cdr (ring-ref avy-ring 0))))
-                                                t))))
-#+end_src
+  (setup (:package transpose-frame)
+    (:bind window-prefix-map
+           "t" #'transpose-frame
+           "v" #'flip-frame
+           "h" #'flop-frame
+           "r" #'rotate-frame-clockwise
+           "R" #'rotate-frame-anticlockwise
+           )
 
-*** Jump to Windows - [[elisp (consult-gh "abo-abo/ace-window")][Ace Window]]
-#+begin_src emacs-lisp
-  (setup (:package ace-window
-                   transpose-frame)
-    (bind-keys ("C-M-'" . ace-window))
-    (setopt aw-dispatch-always t
-            aw-keys '(?a ?s ?d ?f ?g ?h ?j ?l ?\;)
-            aw-dispatch-alist '((?0 aw-delete-window "Delete Window")
-                                (?1 delete-other-windows "Delete Other Windows")
-                                (?2 aw-split-window-vert "Split Vert Window")
-                                (?3 aw-split-window-horz "Split Horz Window")
-                                (?4 aw-split-window-fair "Split Fair Window")
-                                (?b aw-switch-buffer-in-window "Select Buffer")
-                                (?B aw-switch-buffer-other-window "Switch Buffer Other Window")
-                                (?r aw-flip-window "Flip Window")
-                                (?x aw-swap-window "Swap Windows")
-                                (?m aw-move-window "Move Window")
-                                (?c aw-copy-window "Copy Window")
-                                (?e aw-execute-command-other-window "Execute Command Other Window")
-                                (?t aw-transpose-frame "Transpose Frame")
-                                (?h aw-show-dispatch-help)))
+    (defvar-keymap window-layout-repeat-map
+      :parent window-prefix-map
+      :doc "Mirror, Rotate, and Transpose Windows"
+      :repeat t
+      "t"         #'transpose-frame
+      "v"         #'flip-frame
+      "h"         #'flop-frame
+      "r"         #'rotate-frame-clockwise
+      "R"         #'rotate-frame-anticlockwise
+      )
+    )
+
+  (setup winner
+    (:hook-into 'after-init-hook)
+    (defvar-keymap winner-repeat-map
+      :parent window-prefix-map
+      :doc "Undo and Redo Changes in Window Layout"
+      :repeat t
+      "C-<left>"  #'winner-undo
+      "C-<right>" #'winner-redo
+      "<left>"  #'winner-undo
+      "<right>" #'winner-redo
+      )
+    )
+
+  (setup (:package activities)
+    (activities-mode)
+    (activities-tabs-mode)
+    (setopt activities-bookmark-store t)
+    ;; Prevent `edebug' default bindings from interfering.
+    (bind-keys
+     :map ch/activities-prefix-map
+     ("n" . activities-new)
+     ("d" . activities-define)
+     ("r" . activities-resume)
+     ("s" . activities-suspend)
+     ("k" . activities-kill)
+     ("C-k" . activities-discard)
+     ("RET" . activities-switch)
+     ("b" . activities-switch-buffer)
+     ("v" . activities-revert)
+     ("l" . activities-list)
+     )
     )
 #+end_src
 
@@ -840,7 +622,7 @@ A Package allowing Annotations for Minibuffer Candidates "in the margin"
     )
 #+end_src
 
-**** Isearch
+*** Isearch
 
 #+begin_src emacs-lisp
   (setup isearch
@@ -849,81 +631,7 @@ A Package allowing Annotations for Minibuffer Candidates "in the margin"
 
 #+end_src
 
-** TODO Files and Buffers
-
-#+begin_src emacs-lisp
-  (setup arc-mode
-    (:set archive-zip-extract '("unzip" "-q" "-p")))
-#+end_src
-
-#+begin_src emacs-lisp
-  ;; Auto-revert for file watching
-  (setup autorevert
-    (:with-mode global-auto-revert-mode
-      (:hook-into 'after-init-hook))
-    (setopt global-auto-revert-non-file-buffers t
-            auto-revert-avoid-polling t)
-    )
-
-  ;; Buffer configuration
-  (setup buffer.c
-    (setopt tab-width 4
-            fill-column 80)
-    )
-
-  ;; Interactive Buffer list
-  (setup ibuffer
-    (bind-keys ("<remap> <list-buffers>" . ibuffer-other-window))
-    )
-
-  ;; Lock Files to prevent outside editing
-  (setup filelock.c
-    (setopt create-lockfiles nil ;; No lockfiles
-            )
-    )
-
-  ;; Low-level setup of filesystem access
-  (setup fileio.c
-    (setopt delete-by-moving-to-trash t)
-    )
-
-  ;; Defines Emacs filesystem functions
-  (setup files
-    (setopt large-file-warning-threshold 50000000
-            make-backup-files  nil ;; No backups, that's what version control is for
-            confirm-kill-emacs #'yes-or-no-p ;; Confirm on kill emacs
-            safe-local-variable-values '((buffer-read-only . 1))
-            )
-    )
-
-  ;; Save history, last location in a file, and recent files
-  (setup savehist
-    (setopt savehist-additional-variables '(search-ring regexp-search-ring))
-    (:when-loaded
-      (savehist-mode 1))
-    )
-
-  (setup saveplace
-    (:with-mode save-place-mode
-      (:hook-into 'after-init-hook))
-    )
-
-  (setup recentf
-    (:hook-into 'after-init-hook)
-    (setopt recentf-max-saved-items 500
-            recentf-auto-cleanup 'never
-            ;; Exclude the matching directories from recentf
-            recentf-exclude (list
-                             (rx bos (or
-                                      (: "/nix/store/" (* anychar))
-                                      (: (eval user-emacs-directory) (* anychar))
-                                      )
-                                 eos))
-            )
-    )
-#+end_src
-
-** [[info:emacs#Projects][Projects]]
+*** [[info:emacs#Projects][Projects]]
 #+begin_src emacs-lisp
 
   (setup project
@@ -959,137 +667,91 @@ A Package allowing Annotations for Minibuffer Candidates "in the margin"
     )
 #+end_src
 
-** TODO Windows and Frames
-:LOGBOOK:
-- Note taken on [2026-03-08 Sun 14:36] \\
-  Need to define a hydra here instead of a repeat map, use the change with
-  smerge as a template.
-:END:
+*** Jump to Locations - [[elisp:(consult-gh "abo-abo/avy")][Avy]]
+
+Jump to any text visible on the screen, and optionally perform some action.
+
 #+begin_src emacs-lisp
-  (setup xdisp.c (setq frame-title-format "Emacs: %b"))
-
-  (setup windmove
+  (setup (:package avy)
+    (:load-after emacs)
+    (:autoload avy-isearch
+      avy-goto-char-2
+      avy-pop-mark)
     (bind-keys
-     :map window-prefix-map
-     :repeat-map windmove-repeat-map
-     ("<left>"    . windmove-left)
-     ("<down>"    . windmove-down)
-     ("<up>"      . windmove-up)
-     ("<right>"   . windmove-right)
-     ("S-<left>"  . windmove-swap-states-left)
-     ("S-<right>" . windmove-swap-states-right)
-     ("S-<up>"    . windmove-swap-states-up)
-     ("S-<down>"  . windmove-swap-states-down)
-     )
-    )
-
-  (defun display-buffer-same-window-unless-one-window (buffer alist)
-    "Display BUFFER in the selected window, if other windows exist.
-
-    ALIST is an association list of action symbols and values.  See
-    Info node (elisp) Buffer Display Action Alists for details of
-    such alists.
-
-    If `one-window-p' returns non-nil for BUFFER's name, call
-    display-buffer-same-window and return its value.  Otherwise,
-    return nil."
-    (unless (one-window-p 't)
-      (display-buffer-same-window buffer alist)))
-
-  (setup window
-    (setopt split-height-threshold 80
-            split-width-threshold 160
-            )
-    (bind-keys
-     :map window-prefix-map
-     ("-" . fit-window-to-buffer)
-     ("0" . delete-windows-on)
-     ("1" . delete-other-windows)
-     ("2" . split-root-window-below)
-     ("3" . split-root-window-right)
-     ("4" . tab-window-detach)
-     ("5" . tear-off-window)
-     ("d" . toggle-window-dedicated)
-     ("q" . quit-window)
-     ("s" . window-toggle-side-windows)
+     ("C-'"  . avy-goto-char-2)
+     ("C-\"" . avy-pop-mark)
+     :map isearch-mode-map
+     ("M-;"  . avy-isearch)
      )
 
-    (defvar-keymap window-repeat-map
-      :doc "Shrink and Grow Windows"
-      :repeat t
-      "^" #'enlarge-window
-      "-" #'shrink-window
-      "}" #'enlarge-window-horizontally
-      "{" #'shrink-window-horizontally
-      )
-    )
-  (setup (:package golden-ratio)
-    (:once after-init-hook)
-    (:set golden-ratio-auto-scale t)
-    (:bind
-     (ch/settings-prefix-map "g" #'golden-ratio-mode)
-     (window-prefix-map "g" #'golden-ratio)
-     )
-    )
+    (setopt avy-timeout-seconds 0.2
+            avy-all-windows t
+            avy-single-candidate-jump nil)
 
-  (setup (:package transpose-frame)
-    (:bind window-prefix-map
-           "t" #'transpose-frame
-           "v" #'flip-frame
-           "h" #'flop-frame
-           "r" #'rotate-frame-clockwise
-           "R" #'rotate-frame-anticlockwise
-           )
-
-    (defvar-keymap window-layout-repeat-map
-      :parent window-prefix-map
-      :doc "Mirror, Rotate, and Transpose Windows"
-      :repeat t
-      "t"         #'transpose-frame
-      "v"         #'flip-frame
-      "h"         #'flop-frame
-      "r"         #'rotate-frame-clockwise
-      "R"         #'rotate-frame-anticlockwise
-      )
-    )
-
-  (setup winner
-    (:hook-into 'after-init-hook)
-    (defvar-keymap winner-repeat-map
-      :parent window-prefix-map
-      :doc "Undo and Redo Changes in Window Layout"
-      :repeat t
-      "C-<left>"  #'winner-undo
-      "C-<right>" #'winner-redo
-      "<left>"  #'winner-undo
-      "<right>" #'winner-redo
-      )
-    )
-
-  (setup (:package activities)
-    (activities-mode)
-    (activities-tabs-mode)
-    (setopt activities-bookmark-store t)
-    ;; Prevent `edebug' default bindings from interfering.
-    (bind-keys
-     :map ch/activities-prefix-map
-     ("n" . activities-new)
-     ("d" . activities-define)
-     ("r" . activities-resume)
-     ("s" . activities-suspend)
-     ("k" . activities-kill)
-     ("C-k" . activities-discard)
-     ("RET" . activities-switch)
-     ("b" . activities-switch-buffer)
-     ("v" . activities-revert)
-     ("l" . activities-list)
-     )
-    )
+    (:when-loaded
+      (setf (alist-get ?t avy-dispatch-alist) 'avy-action-teleport
+            (alist-get ?w avy-dispatch-alist) 'avy-action-copy
+            (alist-get ?y avy-dispatch-alist) 'avy-action-yank
+            (alist-get ?k avy-dispatch-alist) 'avy-action-kill-stay
+            (alist-get ?  avy-dispatch-alist) (defun avy-action-mark-to-char (pt)
+                                                (activate-mark)
+                                                (goto-char pt))
+            (alist-get ?K avy-dispatch-alist) (defun avy-action-kill-whole-line (pt)
+                                                (save-excursion
+                                                  (goto-char pt)
+                                                  (kill-whole-line))
+                                                (select-window
+                                                 (cdr (ring-ref avy-ring 0)))
+                                                t)
+            (alist-get ?T avy-dispatch-alist) (defun avy-action-teleport-whole-line (pt)
+                                                (avy-action-kill-whole-line pt)
+                                                (save-excursion (yank)) t)
+            (alist-get ?W avy-dispatch-alist) (defun avy-action-copy-whole-line (pt)
+                                                (save-excursion
+                                                  (goto-char pt)
+                                                  (cl-destructuring-bind (start . end)
+                                                      (bounds-of-thing-at-point 'line)
+                                                    (copy-region-as-kill start end)))
+                                                (select-window
+                                                 (cdr (ring-ref avy-ring 0)))
+                                                t)
+            (alist-get ?Y avy-dispatch-alist) (defun avy-action-yank-whole-line (pt)
+                                                (avy-action-copy-whole-line pt)
+                                                (save-excursion (yank))
+                                                t)
+            (alist-get ?, avy-dispatch-alist) (defun avy-action-embark (pt)
+                                                (unwind-protect
+                                                    (save-excursion
+                                                      (goto-char pt)
+                                                      (embark-act))
+                                                  (select-window
+                                                   (cdr (ring-ref avy-ring 0))))
+                                                t))))
 #+end_src
 
-** Look and Feel
-
-Configuration for fonts, themes, and visual appearance.
+*** Jump to Windows - [[elisp (consult-gh "abo-abo/ace-window")][Ace Window]]
+#+begin_src emacs-lisp
+  (setup (:package ace-window
+                   transpose-frame)
+    (bind-keys ("C-M-'" . ace-window))
+    (setopt aw-dispatch-always t
+            aw-keys '(?a ?s ?d ?f ?g ?h ?j ?l ?\;)
+            aw-dispatch-alist '((?0 aw-delete-window "Delete Window")
+                                (?1 delete-other-windows "Delete Other Windows")
+                                (?2 aw-split-window-vert "Split Vert Window")
+                                (?3 aw-split-window-horz "Split Horz Window")
+                                (?4 aw-split-window-fair "Split Fair Window")
+                                (?b aw-switch-buffer-in-window "Select Buffer")
+                                (?B aw-switch-buffer-other-window "Switch Buffer Other Window")
+                                (?r aw-flip-window "Flip Window")
+                                (?x aw-swap-window "Swap Windows")
+                                (?m aw-move-window "Move Window")
+                                (?c aw-copy-window "Copy Window")
+                                (?e aw-execute-command-other-window "Execute Command Other Window")
+                                (?t aw-transpose-frame "Transpose Frame")
+                                (?h aw-show-dispatch-help)))
+    )
+#+end_src
 
 *** Enhanced Fonts with Icons - [[elisp:(consult-gh "rainstormstudio/nerd-icons.el")][Nerd Icons]]
 
@@ -1258,98 +920,185 @@ listed in =ch/display-line-numbers-types=.
     (setopt display-line-numbers-type 'absolute
             ch/display-line-numbers-types (list 'absolute 'relative 'none)))
 #+end_src
-
-** Encryption and Secrets
-
-Let's teach emacs how to keep a secret (or really rather how to access one).
-
-*** TODO File and Text Encryption
-Encrypt/decrypt files and text using gpg.
-
-**** epg-config
-EasyPG, GPG Support made easy
+**** File Folding - [[info:emacs#Hideshow][Hideshow]]
 #+begin_src emacs-lisp
-  (setup epg-config
-    (setopt epg-pinentry-mode 'loopback))
+  (defun ch/hs-toggle-all (&optional e)
+    "Toggle hiding/showing of all blocks.
+  See `hs-hide-all' and `hs-show-all'.
+  Argument E should be the event that triggered this action."
+    (interactive (list last-nonmenu-event))
+    (hs-life-goes-on
+     (when e (posn-set-point (event-end e)))
+     (if (hs-already-hidden-p)
+         (hs-show-all)
+       (hs-hide-all))))
+
+  (setup hideshow
+    (:hook #'hs-minor-mode '(prog-mode-hook
+                             conf-mode-hook
+                             ))
+    (:bind ch/code-prefix-map
+           "t"   #'hs-toggle-hiding
+           "C-t" #'ch/hs-toggle-all
+           "M-t" #'hs-hide-level
+           )
+    (:set hs-isearch-open 't
+          hs-set-up-overlay #'ignore ;; TODO: Could be nice to have a little display
+          hs-hide-comments-when-hiding-all 't
+          )
+    )
 #+end_src
-
-*** Authsource and Secrets Service :@secrets:
-
-Secure credential management using freedesktop secret service.
+**** TODO Keeping Track of Comment TODOs - [[elisp:(consult-gh "tarsius/hl-todo")][hl-todo]]
 
 #+begin_src emacs-lisp
-  ;; Allow Authsource to use FreeDesktop's Secrets Service
-  (defun setup-secrets ()
-    "Setup the secret-service auth-source ensuring there is a service providing it.
+  ;; Highlight TODO/WARN/NOTE keywords in comments
+  (setup (:package hl-todo)
+    (:require catppuccin-theme)
+    (:hook '(text-mode-hook prog-mode-hook) #'hl-todo-mode)
 
-     Returns nil and warns on unsuccessful setup, returns `auth-sources' on success
-     "
-    (interactive)
-    (require 'secrets nil t)
-    (with-demoted-errors (secrets-open-session)) ;; Allow a failed connection
-    (if (memq "secrets:Secrets" auth-sources)
-        auth-sources
-      (if (not secrets-enabled)
-          (progn
-            (warn "There is no service providing secrets, some services will not be available until such a service is started, restart emacs once such a service is started")
-            nil)
-        (secrets-unlock-collection "Secrets")
-        (setq auth-sources (cons "secrets:Secrets" auth-sources))
-        (message "Secrets have been configured")
-        )
+
+    (bind-keys
+     :map ch/code-prefix-map
+     (";" . hl-todo-insert)
+     (":" . hl-todo-occur)
+     :repeat-map hl-todo-repeat-map
+     ("n"           . hl-todo-next)
+     ("p"           . hl-todo-previous)
+     ("o"           . hl-todo-occur)
+     )
+
+    (:set hl-todo-color-background nil
+          hl-todo-highlight-punctuation ":"
+          hl-todo-require-punctuation t ;; To stop highlighting in org-mode
+          hl-todo-wrap-movement t
+          hl-todo-keyword-faces
+          `(("TODO" .   ,(catppuccin-color 'blue))
+            ("NEXT" .   ,(catppuccin-color 'teal))
+            ("HOLD" .   ,(catppuccin-color 'lavender))
+            ("REVIEW" . ,(catppuccin-color 'sapphire))
+            ("DONE" .   ,(catppuccin-color 'green))
+            ("FAIL" .   ,(catppuccin-color 'red))
+            ("PASS" .   ,(catppuccin-color 'green))
+            ("NOTE" .   ,(catppuccin-color 'mauve))
+            ("HACK" .   ,(catppuccin-color 'maroon))
+            ("WARN" .   ,(catppuccin-color 'peach))
+            ("XXXX*" .  ,(catppuccin-color 'red))))
+    (:once "hl-todo-flymake"
+      (:with-mode prog-mode
+        (:set-local (append flymake-diagnostic-functions) #'hl-todo-flymake))
+      ;; Eglot is convinced that no one else's diagnostics could possibly matter
+      (:with-mode eglot-managed-mode
+        (:set-local (append flymake-diagnostic-functions) #'hl-todo-flymake))
+      )
+    (:once "magit"
+      (:hook
+       '(magit-log-wash-summary-hook magit-revision-wash-message-hook)
+       #'hl-todo-search-and-highlight t)
       )
     )
-
-  ;; Helper function to get secrets from environment or authsource
-  (defun get-secret (title &optional &key attr env-var fallback)
-    "Get secret from environment variable or authsource for the given title (if secrets are set up),
-    If ENV-VAR is provided, check that environment variable first, then auth-source.
-    If FALLBACK is provided, use it when secret is not found."
-    (when (setup-secrets)
-      (let ((secret (or (when env-var (getenv env-var))
-                        (let ((auth-info (auth-source-search :Title title :max 1)))
-                          (if auth-info
-                              (auth-info-password (car auth-info))
-                            (message "No secret found for %s in authsource" title)
-                            nil)))))
-        (when secret
-          (when env-var
-            (setenv env-var secret)))
-        (or secret fallback))))
-
-  (defun get-secret-attr (title attr &optional &key fallback)
-    "Get attribute from secrets-service for the given title (if secrets are set up),
-    If FALLBACK is provided, use it when ATTR is not found."
-    (when (setup-secrets)
-      (let ((secret (let ((auth-info (auth-source-search :Title title :max 1)))
-                      (if secrets-enabled
-                          (secrets-get-attribute "Secrets" title attr)
-                        (message "No Attribute %s found for %s in authsource" attr title)
-                        nil))))
-        (or secret fallback))))
-
-  (setup secrets
-    (:load-after auth-source)
-    (:when-loaded (setup-secrets))
-    ;; Keybinding for secrets UI
-    (bind-keys :map ch/apps-prefix-map ("s" . secrets-show-secrets))
-    )
-
-  ;; Authsource configuration for secure credential management
-  (setup auth-source
-    (setopt auth-sources '("~/.authinfo" "~/.authinfo.gpg" "~/.netrc")
-            auth-source-cache-expiry 300 ;; Five minutes of caching
-            auth-source-debug t
-            auth-source-secrets-save-function 'auth-source-secrets-save))
 #+end_src
-* Applications
-:PROPERTIES:
-:header-args:emacs-lisp: :tangle ./emacs-temp/init.el :results silent :comments both
-:END:
 
-Basic utilities that enhance the Emacs experience.
+**** Navigate and Modify Surrounding Characters - [[https://github.com/Fuco1/smartparens][smartparens]]
 
-** Popup OS Level Windows - [[elisp:(consult-gh "alphapapa/yequake")][yequake]]
+#+begin_src emacs-lisp
+  (defun my-add-space-after-sexp-insertion (id action _context)
+    (when (eq action 'insert)
+      (save-excursion
+        (forward-char (sp-get-pair id :cl-l))
+        (when (or (eq (char-syntax (following-char)) ?w)
+                  (looking-at (sp--get-opening-regexp)))
+          (insert " ")))))
+
+  (defun my-add-space-before-sexp-insertion (id action _context)
+    (when (eq action 'insert)
+      (save-excursion
+        (backward-char (length id))
+        (when (or (eq (char-syntax (preceding-char)) ?w)
+                  (and (looking-back (sp--get-closing-regexp))
+                       (not (eq (char-syntax (preceding-char)) ?'))))
+          (insert " ")))))
+
+  ;; [[https://github.com/Fuco1/smartparens/issues/1036#issuecomment-738977046][Source]]
+  (defun ch/minibuffer-enable-eval-sp ()
+    "Enable `smartparens-strict-mode' in the minibuffer"
+    (setq-local comment-start ";")
+    (sp-update-local-pairs 'emacs-lisp-mode)
+    (smartparens-strict-mode 1))
+
+  ;; Much of this came from the [[https://github.com/Fuco1/.emacs.d/blob/a04d23b19f19a248852796921a9698bd30c7f51e/files/smartparens.el][Maintainers Config]]
+  (setup (:package smartparens)
+    (:require-incrementally)
+    (:once-loaded (smartparens-global-mode))
+    (:hook 'eval-expression-minibuffer-setup-hook #'ch/minibuffer-enable-eval-sp)
+    ;; load default config
+    (:require smartparens-config)
+    (:when-loaded
+      (bind-keys
+       :map smartparens-mode-map
+       ("C-x C-t"                        . sp-transpose-hybrid-sexp)
+       ("C-M-t"                          . sp-transpose-sexp)
+       ("C-M-;"                          . sp-comment)
+       ("C-S-a"                          . sp-beginning-of-sexp)
+       ("C-S-e"                          . sp-end-of-sexp)
+       ("C-M-h"                          . sp-mark-sexp)
+       ("C-M-d"                          . sp-kill-sexp)
+       ("C-M-["                          . sp-up-sexp)
+       ("C-M-]"                          . sp-down-sexp)
+       ("M-<delete>"                     . sp-unwrap-sexp)
+       ("M-<backspace>"                  . sp-backward-unwrap-sexp)
+       ("C-<right>"                      . sp-forward-slurp-sexp)
+       ("C-<left>"                       . sp-forward-barf-sexp)
+       ("C-M-<left>"                     . sp-backward-slurp-sexp)
+       ("C-M-<right>"                    . sp-backward-barf-sexp)
+       ("C-{"                            . sp-select-previous-thing)
+       ("C-}"                            . sp-select-next-thing)
+       ("M-i"                            . sp-change-enclosing)
+       ("M-S-i"                          . sp-change-inner)
+       :map emacs-lisp-mode-map
+       ("C-M-;"                              . sp-comment)
+       :map smartparens-strict-mode-map
+       ("<remap> <c-electric-backspace>" . sp-backward-delete-char)))
+
+    (setopt sp-base-key-bindings 'sp)
+
+    (:when-loaded
+      ;; TODO: Define these on a mode-by-mode basis
+      ;; ==== Pair Management =====
+
+      (sp-with-modes '(minibuffer-mode)
+        (sp-local-pair "'" nil :actions nil)
+        (sp-local-pair "(" nil :wrap "C-("))
+
+      (sp-with-modes 'org-mode
+        (sp-local-pair "=" "=" :wrap "C-="))
+
+  ;;; tex-mode latex-mode
+      (sp-with-modes '(tex-mode plain-tex-mode latex-mode)
+        (sp-local-tag "i" "\"<" "\">"))
+
+  ;;; lisp modes
+      (sp-with-modes sp--lisp-modes
+        (sp-local-pair "(" nil
+                       :wrap "C-("
+                       :pre-handlers '(my-add-space-before-sexp-insertion)
+                       :post-handlers '(my-add-space-after-sexp-insertion)))
+
+  ;;; C++
+      (sp-with-modes '(malabar-mode c++-mode java-mode)
+        (sp-local-pair "{" nil :post-handlers '(("||\n[i]" "RET"))))
+      (sp-local-pair 'c++-mode "/*" "*/" :post-handlers '((" | " "SPC")
+                                                          ("* ||\n[i]" "RET")))
+
+      (sp-with-modes '(js2-mode typescript-mode java-mode)
+        (sp-local-pair "/**" "*/" :post-handlers '(("| " "SPC")
+                                                   ("* ||\n[i]" "RET"))))
+      (sp-with-modes 'typescript-mode
+        (sp-local-pair "<" ">" :actions '(navigate)))
+      )
+    )
+#+end_src
+
+*** Popup OS Level Windows - [[elisp:(consult-gh "alphapapa/yequake")][yequake]]
 
 Popup Emacs windows
 
@@ -1380,7 +1129,7 @@ Popup Emacs windows
     )
 #+end_src
 
-** Use Emacs to Edit Text Not in Emacs - [[elisp:(consult-gh "tecosaur/emacs-everywhere")][emacs-everywhere]]
+*** Use Emacs to Edit Text Not in Emacs - [[elisp:(consult-gh "tecosaur/emacs-everywhere")][emacs-everywhere]]
 
 #+begin_src emacs-lisp
   (setup (:package emacs-everywhere)
@@ -1446,6 +1195,109 @@ Popup Emacs windows
      )
     )
 #+end_src
+
+** Encryption and Secrets
+
+Let's teach emacs how to keep a secret (or really rather how to access one).
+
+*** TODO File and Text Encryption
+Encrypt/decrypt files and text using gpg.
+
+**** epg-config
+EasyPG, GPG Support made easy
+#+begin_src emacs-lisp
+  (setup epg-config
+    (setopt epg-pinentry-mode 'loopback))
+#+end_src
+
+* Tools
+:PROPERTIES:
+:header-args:emacs-lisp: :tangle ./emacs-temp/init.el :results silent :comments both
+:END:
+
+Basic utilities that enhance the Emacs experience.
+** Search and Browse the Web - [[elisp:(find-library "browse-url.el")][browse-url.el]]
+#+begin_src emacs-lisp
+  (defcustom ch/search-web-handler "https://duckduckgo.com/html/?q="
+    "How to search. Could be a string that accepts the search query at the end (URL-encoded)
+  or a function that accepts the text (unencoded)."
+    :type '(choice (string :tag "Prefix URL to search engine.")
+                   (function :tag "Handler function.")))
+
+  (defcustom ch/browse-url-browser-function-choices
+    (list #'browse-url-default-browser
+          #'browse-url-xdg-open
+          #'browse-url-firefox
+          #'browse-url-chromium
+          #'browse-url-emacs
+          #'browse-url-eww
+          #'browse-url-chrome
+          )
+    "Choices that'll be used by `ch/browse-url-choose-browser-function'."
+    )
+
+  (defun ch/browse-url-choose-browser-function (url &rest args)
+    "Ask the user to choose between an internal and external web browser, the choice then persisting."
+    (interactive "sURL: ")
+    (apply (consult--read
+            (mapcar (lambda (fn) (propertize (symbol-name fn) 'consult--candidate fn))
+                    ch/browse-url-browser-function-choices)
+            :prompt "Choose a browser: "
+            :sort nil
+            :lookup #'consult--lookup-candidate
+            :default (symbol-name 'browse-url-default-browser)
+            )
+           url args))
+
+  (defun ch/open-url-or-search-web (&optional text-or-url)
+    (interactive (list (if (region-active-p)
+                           (buffer-substring (region-beginning) (region-end))
+                         (or
+                          (and (derived-mode-p 'org-mode)
+                               (let ((elem (org-element-context)))
+                                 (and (eq (org-element-type elem) 'link)
+                                      (buffer-substring-no-properties
+                                       (org-element-begin elem)
+                                       (org-element-end elem)))))
+                          (thing-at-point 'url)
+                          (thing-at-point 'email)
+                          (thing-at-point 'filename)
+                          (thing-at-point 'word)))))
+    (catch 'done
+      (let (links)
+        (with-temp-buffer
+          (insert text-or-url)
+          (org-mode)
+          (goto-char (point-min))
+          ;; We add all the links to a list first because following them may change the point
+          (while (re-search-forward org-any-link-re nil t)
+            (cl-pushnew (match-string-no-properties 0) links))
+          (when links
+            (dolist (link links)
+              (org-link-open-from-string link))
+            (throw 'done links))
+          ;; Try emails
+          (while (re-search-forward thing-at-point-email-regexp nil t)
+            (cl-pushnew (match-string-no-properties 0) links))
+          (when links
+            (compose-mail (string-join links ", "))
+            (throw 'done links)))
+        ;; Open filename if specified, or do a web search
+        (cond
+         ((ffap-guesser) (find-file-at-point))
+         ((functionp ch/search-web-handler)
+          (funcall ch/search-web-handler text-or-url))
+         ((stringp ch/search-web-handler)
+          (browse-url (concat ch/search-web-handler (url-hexify-string text-or-url))))))))
+
+  (setup browse-url
+    (keymap-global-set "C-," #'ch/open-url-or-search-web)
+    (setopt browse-url-function #'ch/browse-url-choose-browser-function
+            browse-url-secondary-browser-function #'browse-url-default-browser
+            )
+    )
+#+end_src
+
 ** Emacs Calculator - [[info:calc][Calc]]
 #+begin_src emacs-lisp
   (setup calc
@@ -1587,160 +1439,28 @@ Popup Emacs windows
     )
 #+end_src
 
-* TODO Editing Tools
-:PROPERTIES:
-:header-args:emacs-lisp: :tangle ./emacs-temp/init.el :results silent :comments both
-:END:
-
-** Navigate and Modify Surrounding Characters - [[https://github.com/Fuco1/smartparens][smartparens]]
-
+** Show Git Edit Marks in Gutter - [[https://github.com/emacsorphanage/git-gutter][git-gutter]]
 #+begin_src emacs-lisp
-  (defun my-add-space-after-sexp-insertion (id action _context)
-    (when (eq action 'insert)
-      (save-excursion
-        (forward-char (sp-get-pair id :cl-l))
-        (when (or (eq (char-syntax (following-char)) ?w)
-                  (looking-at (sp--get-opening-regexp)))
-          (insert " ")))))
-
-  (defun my-add-space-before-sexp-insertion (id action _context)
-    (when (eq action 'insert)
-      (save-excursion
-        (backward-char (length id))
-        (when (or (eq (char-syntax (preceding-char)) ?w)
-                  (and (looking-back (sp--get-closing-regexp))
-                       (not (eq (char-syntax (preceding-char)) ?'))))
-          (insert " ")))))
-
-  ;; [[https://github.com/Fuco1/smartparens/issues/1036#issuecomment-738977046][Source]]
-  (defun ch/minibuffer-enable-eval-sp ()
-    "Enable `smartparens-strict-mode' in the minibuffer"
-    (setq-local comment-start ";")
-    (sp-update-local-pairs 'emacs-lisp-mode)
-    (smartparens-strict-mode 1))
-
-  ;; Much of this came from the [[https://github.com/Fuco1/.emacs.d/blob/a04d23b19f19a248852796921a9698bd30c7f51e/files/smartparens.el][Maintainers Config]]
-  (setup (:package smartparens)
-    (:require-incrementally)
-    (:once-loaded (smartparens-global-mode))
-    (:hook 'eval-expression-minibuffer-setup-hook #'ch/minibuffer-enable-eval-sp)
-    ;; load default config
-    (:require smartparens-config)
-    (:when-loaded
-      (bind-keys
-       :map smartparens-mode-map
-       ("C-x C-t"                        . sp-transpose-hybrid-sexp)
-       ("C-M-t"                          . sp-transpose-sexp)
-       ("C-M-;"                          . sp-comment)
-       ("C-S-a"                          . sp-beginning-of-sexp)
-       ("C-S-e"                          . sp-end-of-sexp)
-       ("C-M-h"                          . sp-mark-sexp)
-       ("C-M-d"                          . sp-kill-sexp)
-       ("C-M-["                          . sp-up-sexp)
-       ("C-M-]"                          . sp-down-sexp)
-       ("M-<delete>"                     . sp-unwrap-sexp)
-       ("M-<backspace>"                  . sp-backward-unwrap-sexp)
-       ("C-<right>"                      . sp-forward-slurp-sexp)
-       ("C-<left>"                       . sp-forward-barf-sexp)
-       ("C-M-<left>"                     . sp-backward-slurp-sexp)
-       ("C-M-<right>"                    . sp-backward-barf-sexp)
-       ("C-{"                            . sp-select-previous-thing)
-       ("C-}"                            . sp-select-next-thing)
-       ("M-i"                            . sp-change-enclosing)
-       ("M-S-i"                          . sp-change-inner)
-       :map emacs-lisp-mode-map
-       ("C-M-;"                              . sp-comment)
-       :map smartparens-strict-mode-map
-       ("<remap> <c-electric-backspace>" . sp-backward-delete-char)))
-
-    (setopt sp-base-key-bindings 'sp)
-
-    (:when-loaded
-      ;; TODO: Define these on a mode-by-mode basis
-      ;; ==== Pair Management =====
-
-      (sp-with-modes '(minibuffer-mode)
-        (sp-local-pair "'" nil :actions nil)
-        (sp-local-pair "(" nil :wrap "C-("))
-
-      (sp-with-modes 'org-mode
-        (sp-local-pair "=" "=" :wrap "C-="))
-
-  ;;; tex-mode latex-mode
-      (sp-with-modes '(tex-mode plain-tex-mode latex-mode)
-        (sp-local-tag "i" "\"<" "\">"))
-
-  ;;; lisp modes
-      (sp-with-modes sp--lisp-modes
-        (sp-local-pair "(" nil
-                       :wrap "C-("
-                       :pre-handlers '(my-add-space-before-sexp-insertion)
-                       :post-handlers '(my-add-space-after-sexp-insertion)))
-
-  ;;; C++
-      (sp-with-modes '(malabar-mode c++-mode java-mode)
-        (sp-local-pair "{" nil :post-handlers '(("||\n[i]" "RET"))))
-      (sp-local-pair 'c++-mode "/*" "*/" :post-handlers '((" | " "SPC")
-                                                          ("* ||\n[i]" "RET")))
-
-      (sp-with-modes '(js2-mode typescript-mode java-mode)
-        (sp-local-pair "/**" "*/" :post-handlers '(("| " "SPC")
-                                                   ("* ||\n[i]" "RET"))))
-      (sp-with-modes 'typescript-mode
-        (sp-local-pair "<" ">" :actions '(navigate)))
+  (setup (:package git-gutter)
+    (global-git-gutter-mode 1)
+    (defhydra git-gutter-hydra (:hint nil)
+      "Git Gutter: "
+      ("n"  git-gutter:next-hunk "Next" :column "Navigation")
+      ("p"  git-gutter:previous-hunk "Previous")
+      ("e"  git-gutter:end-of-hunk "Jump to End of Hunk")
+      ("="  git-gutter:popup-hunk "Popup")
+      ("s"  git-gutter:stage-hunk "Stage" :column "Edit")
+      ("v"  git-gutter:revert-hunk "Revert")
+      ("h"  git-gutter:mark-hunk "Mark")
+      ("." git-gutter:set-start-revision "Set Base Revision to Diff Against" :column "Misc")
+      ("%"  git-gutter:statistic "Show Stats")
+      ("q"  nil "quit" :exit t)
       )
+    (bind-key "=" #'git-gutter-hydra/body 'ch/code-prefix-map)
     )
 #+end_src
 
-** TODO Keeping Track of Comment TODOs - [[elisp:(consult-gh "tarsius/hl-todo")][hl-todo]]
 
-#+begin_src emacs-lisp
-  ;; Highlight TODO/WARN/NOTE keywords in comments
-  (setup (:package hl-todo)
-    (:require catppuccin-theme)
-    (:hook '(text-mode-hook prog-mode-hook) #'hl-todo-mode)
-
-
-    (bind-keys
-     :map ch/code-prefix-map
-     (";" . hl-todo-insert)
-     (":" . hl-todo-occur)
-     :repeat-map hl-todo-repeat-map
-     ("n"           . hl-todo-next)
-     ("p"           . hl-todo-previous)
-     ("o"           . hl-todo-occur)
-     )
-
-    (:set hl-todo-color-background nil
-          hl-todo-highlight-punctuation ":"
-          hl-todo-require-punctuation t ;; To stop highlighting in org-mode
-          hl-todo-wrap-movement t
-          hl-todo-keyword-faces
-          `(("TODO" .   ,(catppuccin-color 'blue))
-            ("NEXT" .   ,(catppuccin-color 'teal))
-            ("HOLD" .   ,(catppuccin-color 'lavender))
-            ("REVIEW" . ,(catppuccin-color 'sapphire))
-            ("DONE" .   ,(catppuccin-color 'green))
-            ("FAIL" .   ,(catppuccin-color 'red))
-            ("PASS" .   ,(catppuccin-color 'green))
-            ("NOTE" .   ,(catppuccin-color 'mauve))
-            ("HACK" .   ,(catppuccin-color 'maroon))
-            ("WARN" .   ,(catppuccin-color 'peach))
-            ("XXXX*" .  ,(catppuccin-color 'red))))
-    (:once "hl-todo-flymake"
-      (:with-mode prog-mode
-        (:set-local (append flymake-diagnostic-functions) #'hl-todo-flymake))
-      ;; Eglot is convinced that no one else's diagnostics could possibly matter
-      (:with-mode eglot-managed-mode
-        (:set-local (append flymake-diagnostic-functions) #'hl-todo-flymake))
-      )
-    (:once "magit"
-      (:hook
-       '(magit-log-wash-summary-hook magit-revision-wash-message-hook)
-       #'hl-todo-search-and-highlight t)
-      )
-    )
-#+end_src
 
 ** Syntax Checking and Diagnostics - [[info:flymake][Flymake]]
 
@@ -1764,7 +1484,7 @@ Flymake provides a framework for a variety of checks to run and expose errors.
     )
 #+end_src
 
-** Spell Checking - [[elisp:(consult-gh "minad/jinx")][Jinx]] :@spelling:
+** Spell Checking - [[elisp:(consult-gh "minad/jinx")][Jinx]]
 
 Spell checking configuration with [[https://github.com/minad/jinx?tab=readme-ov-file][minad/jinx: 🪄 Enchanted Spell Checker]] using
 Hunspell as the back-end.
@@ -1811,8 +1531,7 @@ server) but that will make offline search possible.
             synosaurus-backend #'synosaurus-backend-wordnet))
 #+end_src
 
-** Code Tools
-*** Send HTTP Requests from Org-Mode - [[https://github.com/federicotdn/verb][verb]]
+** Send HTTP Requests from Org-Mode - [[https://github.com/federicotdn/verb][verb]]
 
 #+begin_src emacs-lisp
   (setup (:package verb)
@@ -1823,28 +1542,8 @@ server) but that will make offline search possible.
     )
 #+end_src
 
-*** Show Git Edit Marks in Gutter - [[https://github.com/emacsorphanage/git-gutter][git-gutter]]
-#+begin_src emacs-lisp
-  (setup (:package git-gutter)
-    (global-git-gutter-mode 1)
-    (defhydra git-gutter-hydra (:hint nil)
-      "Git Gutter: "
-      ("n"  git-gutter:next-hunk "Next" :column "Navigation")
-      ("p"  git-gutter:previous-hunk "Previous")
-      ("e"  git-gutter:end-of-hunk "Jump to End of Hunk")
-      ("="  git-gutter:popup-hunk "Popup")
-      ("s"  git-gutter:stage-hunk "Stage" :column "Edit")
-      ("v"  git-gutter:revert-hunk "Revert")
-      ("h"  git-gutter:mark-hunk "Mark")
-      ("." git-gutter:set-start-revision "Set Base Revision to Diff Against" :column "Misc")
-      ("%"  git-gutter:statistic "Show Stats")
-      ("q"  nil "quit" :exit t)
-      )
-    (bind-key "=" #'git-gutter-hydra/body 'ch/code-prefix-map)
-    )
-#+end_src
 
-*** Activate Development Environments in Directories - [[https://github.com/purcell/envrc][envrc]]
+** Activate Development Environments in Directories - [[https://github.com/purcell/envrc][envrc]]
 
 Support for ~direnv~, which operates buffer-locally, should be installed alongside
 inheritenv.
@@ -1857,6 +1556,7 @@ inheritenv.
       (:hook-into 'after-init-hook)))
 #+end_src
 
+** Debugging
 *** Emacs GDB Interface - [[info:emacs#GDB Graphical Interface][gdb]]
 #+begin_src emacs-lisp
   (setup comint
@@ -1915,7 +1615,7 @@ inheritenv.
     )
 #+end_src
 
-*** Major Mode Dependent REPL Support - [[https://github.com/emacsmirror/repl-toggle][repl-toggle]]
+** Major Mode Dependent REPL Support - [[https://github.com/emacsmirror/repl-toggle][repl-toggle]]
 
 #+begin_src emacs-lisp
   (setup (:package repl-toggle)
@@ -1926,79 +1626,7 @@ inheritenv.
     )
 #+end_src
 
-*** File Folding - [[info:emacs#Hideshow][Hideshow]]
-#+begin_src emacs-lisp
-  (defun ch/hs-toggle-all (&optional e)
-    "Toggle hiding/showing of all blocks.
-  See `hs-hide-all' and `hs-show-all'.
-  Argument E should be the event that triggered this action."
-    (interactive (list last-nonmenu-event))
-    (hs-life-goes-on
-     (when e (posn-set-point (event-end e)))
-     (if (hs-already-hidden-p)
-         (hs-show-all)
-       (hs-hide-all))))
-
-  (setup hideshow
-    (:hook #'hs-minor-mode '(prog-mode-hook
-                             conf-mode-hook
-                             ))
-    (:bind ch/code-prefix-map
-           "t"   #'hs-toggle-hiding
-           "C-t" #'ch/hs-toggle-all
-           "M-t" #'hs-hide-level
-           )
-    (:set hs-isearch-open 't
-          hs-set-up-overlay #'ignore ;; TODO: Could be nice to have a little display
-          hs-hide-comments-when-hiding-all 't
-          )
-    )
-#+end_src
-
-*** Completion at Point Function Utils - [[https://github.com/minad/cape][cape]]
-
-Backends for completion at point are provided by cape in the form of completion
-at point functions.
-
-#+begin_src emacs-lisp
-  (defcustom ch/early-capfs
-    (list
-     #'cape-elisp-block
-     #'cape-history)
-    "List of `completion-at-point-functions' which will be added in
-  `ch/setup-capfs', these will run before anything else, so they should be
-  the most conditional completions."
-    )
-  (defcustom ch/default-capfs
-    (list
-     (cape-capf-super
-      'cape-keyword
-      'cape-dict
-      :with
-      'cape-dabbrev)
-     #'cape-file
-     )
-    "A list of `completion-at-point-functions' which will be added in `ch/setup-capfs'."
-    )
-  (defun ch/setup-capfs ()
-    (setq completion-at-point-functions (-concat ch/early-capfs ch/default-capfs completion-at-point-functions))
-    )
-
-  (setup (:package cape)
-    (:autoload ch/setup-capfs)
-    (:require-once "corfu")
-    (:hook '(prog-mode-hook conf-mode-hook text-mode-hook) #'ch/setup-capfs)
-    (:set cape-dict-file (getenv "WORDLIST")
-          cape-file-directory-must-exist nil
-          cape-file-directory (lambda () default-directory)
-          corfu-auto-trigger ""
-          cape-file-prefix '("file:"))
-    (:once-loaded
-      (:bind global-map "C-c <tab>" #'cape-prefix-map))
-    )
-#+end_src
-
-*** In-Buffer Completion Interface -
+** In-Buffer Completion Interface -
 
 In-buffer completion with pop-ups
 
@@ -2052,6 +1680,49 @@ In-buffer completion with pop-ups
       )
     )
 #+end_src
+*** Completion at Point Function Utils - [[https://github.com/minad/cape][cape]]
+
+Backends for completion at point are provided by cape in the form of completion
+at point functions.
+
+#+begin_src emacs-lisp
+  (defcustom ch/early-capfs
+    (list
+     #'cape-elisp-block
+     #'cape-history)
+    "List of `completion-at-point-functions' which will be added in
+  `ch/setup-capfs', these will run before anything else, so they should be
+  the most conditional completions."
+    )
+  (defcustom ch/default-capfs
+    (list
+     (cape-capf-super
+      'cape-keyword
+      'cape-dict
+      :with
+      'cape-dabbrev)
+     #'cape-file
+     )
+    "A list of `completion-at-point-functions' which will be added in `ch/setup-capfs'."
+    )
+  (defun ch/setup-capfs ()
+    (setq completion-at-point-functions (-concat ch/early-capfs ch/default-capfs completion-at-point-functions))
+    )
+
+  (setup (:package cape)
+    (:autoload ch/setup-capfs)
+    (:require-once "corfu")
+    (:hook '(prog-mode-hook conf-mode-hook text-mode-hook) #'ch/setup-capfs)
+    (:set cape-dict-file (getenv "WORDLIST")
+          cape-file-directory-must-exist nil
+          cape-file-directory (lambda () default-directory)
+          corfu-auto-trigger ""
+          cape-file-prefix '("file:"))
+    (:once-loaded
+      (:bind global-map "C-c <tab>" #'cape-prefix-map))
+    )
+#+end_src
+
 ** Go to file line org-protocol :ARCHIVE:
 
 #+begin_src emacs-lisp
@@ -2087,7 +1758,7 @@ In-buffer completion with pop-ups
                      :protocol "open-file"
                      :function org-protocol-open-file))))
 #+end_src
-** TODO [[https://github.com/jkitchin/org-ref][org-ref]] :ARCHIVE:
+** [[https://github.com/jkitchin/org-ref][org-ref]] :ARCHIVE:
 :LOGBOOK:
 - Note taken on [2025-11-14 Fri 20:50] \\
   Currently won't build
@@ -2270,11 +1941,6 @@ as follows:
     (setf (alist-get 'notes embark-exporters-alist) #'embark-export-dired)
     )
 #+end_src
-* TODO Communications
-
-Various clients for different communications protocols, I have plans to bridge
-several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/news.r.html][bitlbee]].
-
 ** IRC Client - [[info:erc][ERC]]
 #+begin_src emacs-lisp
   (setup erc
@@ -2283,7 +1949,7 @@ several additional IM protocols to IRC via [[https://www.bitlbee.org/main.php/ne
     )
 #+end_src
 
-** TODO Matrix Client - [[elisp:(consult-gh "alphapapa/ement.el")][Ement.el]] :@matrix:
+** TODO Matrix Client - [[elisp:(consult-gh "alphapapa/ement.el")][Ement.el]]
 #+begin_src emacs-lisp
   (setup (:package ement)
     (bind-keys :map ch/apps-prefix-map ("M" . ement-connect))
