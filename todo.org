@@ -21,7 +21,7 @@ created: [2026-06-23 Tue 08:56]
 * TODO Phase 1b: finish the base layer
 ** TODO Verify tangle order via =project-nix-chk= + =nix run= (maps defined before first use)
 ** TODO Include completion stack (=corfu=, =vertico=, =orderless=, =marginalia=, =embark=, =consult=)
-** TODO Move =Package Management= out of the central README into base
+** DONE Move =Package Management= out of the central README into =features/base/package=
 
 * DONE Phase 1c: personal-only config -> =ch=
 ** DONE Set up the =ch= namespace (=modules/ch/=) with =user-info= + =secrets=
