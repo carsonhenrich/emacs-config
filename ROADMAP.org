@@ -42,6 +42,8 @@ the keymaps after the central README and was reverted).
 - [X] Install =setup= / =once= / =bind= via =<features/lib/setup>=.
 - [] Include the completion stack as base features once =:early:= ordering is proven.
 - [] =Package Management= + =User Information= remain in the central README (chunk to move next).
+- [X] Move personal config into the =ch= namespace: =User Information=
+  (=ch/user-info=) and =Authsource/@secrets= (=ch/secrets=).
 - [] Verify tangle order via =project-nix-chk= and a live =nix run=.
 
 ** Phase 2 - Finish extracting the central README into features
@@ -57,7 +59,7 @@ with Carson before extracting it*.
 - [] =UI= -> =features/ui/=: =avy=, =ace-window=, =nerd-icons=, modeline
   (=doom-modeline=), theme (=catppuccin=), in-buffer UX (writeroom, hideshow,
   smartparens, hl-todo), =yequake=, =emacs-everywhere=.
-- [] Encryption & Secrets (:@secrets:) -> =ch= namespace (personal-only).
+- [] Encryption & Secrets (:@secrets:) -> =ch= namespace (done: =ch/secrets=).
 - [] Communication -> =ement= (:@matrix:), IRC (=erc=).
 - [] After each move: run =project-nix-upd= + =project-docgen=, verify
   =project-nix-chk=.
@@ -95,9 +97,7 @@ with Carson before extracting it*.
    *currently* treated as base; once the prerequisite system lands, nothing is
    assumed.
 2. Personal-only config lives in the =ch= namespace, *not* reusable features.
-   Example already in the codebase: ~User Information~ in
-   =modules/emacs/default/README.org= (and other personal bits that stayed in
-   =features= when they should have moved out).
+   Now live: =ch/user-info= and =ch/secrets= (authsource)=.
 3. Org-mode config lives in =modules/features/modes/org/= (already extracted);
    the old "Separate out Org Mode Config" entry in ~todo.org~ was stale and is removed.
 4. Tangle order: the config's own =READMEs= tangle before feature =READMEs=, so

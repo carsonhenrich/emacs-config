@@ -160,12 +160,18 @@ defined ahead of their many consumers.
 
 ### Personal-only config → the `ch` namespace
 
-`den.namespace "ch"` (registered in `modules/flake/dendritic.nix`, currently
-unused) is reserved for config that is "truly not going to be useful unless you
-are me" — e.g. `user-full-name`/`user-mail-address`, `authsource`, and
-`:@secrets:`. Such config must NOT go into reusable `features/**` modules. Some
-already slipped in (see `User Information` in `modules/emacs/default/README.org`
-and personal bits inside features); it should be migrated out.
+`den.namespace "ch"` (registered in `modules/flake/dendritic.nix`) is reserved
+for config that is "truly not going to be useful unless you are me" — e.g.
+`user-full-name`/`user-mail-address`, `authsource`, and `:@secrets:`. Such
+config must NOT go into reusable `features/**` modules. The pattern is now live:
+
+- `modules/ch/user-info/` → `ch.user-info = { READMEs = [ ./README.org ]; }`
+- `modules/ch/secrets/` → `ch.secrets = { READMEs = [ ./README.org ]; }`
+
+These use *direct* nesting (`ch.<name>`), not the deprecated
+`provides` indirection, and are included via `<ch/user-info>` / `<ch/secrets>`.
+Move any remaining personal bits (e.g. hard-coded `~/.authinfo`, nerd-icons
+theme choices) here rather than into a feature.
 
 ## Commands (devenv scripts)
 

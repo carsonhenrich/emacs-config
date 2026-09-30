@@ -31,6 +31,8 @@ in
       <features/base/directories>
       <features/base/utilities>
       <features/base/package>
+      <ch/user-info>
+      <ch/secrets>
       <features/modes/C>
       <features/modes/config>
       <features/modes/data>

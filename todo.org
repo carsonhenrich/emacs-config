@@ -23,13 +23,17 @@ created: [2026-06-23 Tue 08:56]
 ** TODO Include completion stack (=corfu=, =vertico=, =orderless=, =marginalia=, =embark=, =consult=)
 ** TODO Move =Package Management= out of the central README into base
 
-* TODO Phase 1c: personal-only config -> =ch=
-** TODO Move =User Information= (=user-full-name=, =user-mail-address=) into =ch=
-** TODO Move =Authsource= & :@secrets: into =ch=
+* DONE Phase 1c: personal-only config -> =ch=
+** DONE Set up the =ch= namespace (=modules/ch/=) with =user-info= + =secrets=
+** DONE Move =User Information= (=user-full-name=, =user-mail-address=) into =ch/user-info=
+** DONE Move =Authsource= & :@secrets: into =ch/secrets=
 :LOGBOOK:
 - Note taken on [today] \\
-  Personal-only config lives in =den.namespace "ch"= (registered in
-  =modules/flake/dendritic.nix=, currently unused), not in reusable features.
+  Personal-only config lives in =den.namespace "ch"=. Created
+  =modules/ch/{user-info,secrets}/= (each =default.nix= + =README.org=, direct
+  nesting =ch.<name> = { READMEs = [...] }=) and included them via
+  =<ch/user-info>= / =<ch/secrets>=. =Package Management= remains in the central
+  file (it is not personal).
 :END:
 
 * TODO Phase 2: Extract the central README into features
