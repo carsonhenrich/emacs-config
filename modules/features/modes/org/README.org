@@ -265,15 +265,15 @@ programming.
           (?E . " "))
         )
   (:once "catppuccin-theme"
-	  (:set
-	   org-modern-todo-faces
-       `(("TODO"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'sapphire))
-		 ("NEXT"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'teal))
-		 ("HOLD"   :background ,(catppuccin-color 'surface2) :foreground ,(catppuccin-color 'lavender))
-		 ("DONE"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'green))
-		 ("KILL"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'red))
-		 )
-	   ))
+	(:set
+	 org-modern-todo-faces
+     `(("TODO"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'sapphire))
+	   ("NEXT"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'teal))
+	   ("HOLD"   :background ,(catppuccin-color 'surface2) :foreground ,(catppuccin-color 'lavender))
+	   ("DONE"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'green))
+	   ("KILL"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'red))
+	   )
+	 ))
   )
 
 ;; Org modern indent - pretty code blocks in org-indent-mode
@@ -427,12 +427,6 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
 (setup (:package org-super-agenda)
   (:hook-into 'org-agenda-mode-hook)
   (:set
-   org-agenda-category-icon-alist
-   `(("journal" ,(list (nerd-icons-faicon "nf-fa-book" :height 1.0)) nil nil :ascent center)
-     ("calendar" ,(list (nerd-icons-faicon "nf-fa-calendar" :height 1.0)) nil nil :ascent center)
-     ("habit" ,(list (nerd-icons-faicon "nf-fa-repeat" :height 1.0)) nil nil :ascent center)
-     ("meta" ,(list (nerd-icons-faicon "nf-fa-share_nodes" :height 1.0)) nil nil :ascent center)
-     ("inbox" ,(list (nerd-icons-faicon "nf-fa-inbox" :height 1.0)) nil nil :ascent center))
    org-agenda-prefix-format '((agenda . "%-1i %?-12t%?-12s%?-6e") (todo . "  %-5e %-1i") (tags . "%-1i") (search . "%-1i"))
    org-agenda-custom-commands
    `(("a" "Agenda" agenda ""
@@ -462,6 +456,14 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
       (,(expand-file-name "org-tasks-export.html" org-directory))
       ))
    )
+  (:once "nerd-icons"
+	(:set org-agenda-category-icon-alist
+		  `(("journal" ,(list (nerd-icons-faicon "nf-fa-book" :height 1.0)) nil nil :ascent center)
+			("calendar" ,(list (nerd-icons-faicon "nf-fa-calendar" :height 1.0)) nil nil :ascent center)
+			("habit" ,(list (nerd-icons-faicon "nf-fa-repeat" :height 1.0)) nil nil :ascent center)
+			("meta" ,(list (nerd-icons-faicon "nf-fa-share_nodes" :height 1.0)) nil nil :ascent center)
+			("inbox" ,(list (nerd-icons-faicon "nf-fa-inbox" :height 1.0)) nil nil :ascent center))
+		  ))
   )
 #+end_src
 ** Setup Org-Agenda

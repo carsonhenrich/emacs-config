@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Eww
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Eww
+
+Built-in web browser and shr HTML renderer.
+#+begin_src emacs-lisp
+  ;; [[https://sachachua.com/blog/2025/07/emacs-open-urls-or-search-the-web-plus-browse-url-handlers/][Source]]
+  (defun ch/eww-rename-buffer ()
+    (when (eq major-mode 'eww-mode)
+      (when-let ((string (or (plist-get eww-data :title)
+                             (plist-get eww-data :url))))
+        (format "*%s - %s*" (or (nerd-icons-mdicon "nf-md-web") "eww") string))))
+
+  (setup eww
+    (bind-keys :map ch/apps-prefix-map ("b" . browse-url))
+    (setopt eww-search-prefix "https://duckduckgo.com/html/?q="
+            eww-auto-rename-buffer 'ch/eww-rename-buffer))
+  (setup shr
+    ;; I don't want your website's colors I want my colorscheme
+    (setq shr-color-visible-luminance-min 80
+          shr-color-visible-distance-min 5
+          shr-use-colors nil)
+    (advice-add #'shr-colorize-region :around
+                (defun shr-no-colourise-region (&rest ignore)))
+    )
+#+end_src

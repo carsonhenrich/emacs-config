@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Envrc
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Envrc
+
+Buffer-local direnv support.
+#+begin_src emacs-lisp
+  (setup (:package envrc
+                   inheritenv)
+    (:nixpkgs direnv)
+    (:with-mode envrc-global-mode
+      (:hook-into 'after-init-hook)))
+#+end_src

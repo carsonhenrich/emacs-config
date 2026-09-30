@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Repl Toggle
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Repl Toggle
+
+Toggle a REPL per major mode.
+#+begin_src emacs-lisp
+  (setup (:package repl-toggle)
+    (:set rtog/fullscreen nil)
+    (:bind (global-map "C-c C-z" 'nil) ;; Unbind the default key
+           (ch/code-prefix-map "." #'rtog/toggle-repl)
+           )
+    )
+#+end_src

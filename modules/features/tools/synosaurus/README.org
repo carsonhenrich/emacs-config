@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Synosaurus
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Synosaurus
+
+Thesaurus lookup.
+#+begin_src emacs-lisp
+  (setup (:package synosaurus popup)
+    (:nixpkgs "wordnet")
+    (bind-keys
+     :map ch/search-prefix-map
+     ("t" . synosaurus-lookup)
+     ("M-t" . synosaurus-choose-and-insert)
+     ("C-t" . synosaurus-choose-and-replace)
+     )
+    (setopt synosaurus-choose-method 'popup
+            synosaurus-backend #'synosaurus-backend-wordnet))
+#+end_src

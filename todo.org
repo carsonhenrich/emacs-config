@@ -38,12 +38,17 @@ created: [2026-06-23 Tue 08:56]
 :END:
 
 * TODO Phase 2: Extract the central README =Tools= section into features
+** DONE Extract =tools/=: browse-url, calc, eww, flymake, jinx, dictionary, synosaurus, verb, envrc, gdb, dape, repl-toggle
+** DONE Extract =git-gutter= -> =features/ui/git-gutter=
+** DONE Extract =erc= + =ement= -> =features/workstation/=
+** TODO Decide handling of :ARCHIVE: sections (org-protocol, org-ref, Denote) + =Context= doc
 :LOGBOOK:
 - Note taken on [today] \\
   =git-gutter= goes to =features/ui/= (status display), not =tools=.
-  Remaining: browse-url, calc, eww, shr, git-gutter, flymake, jinx, word-search,
-  synosaurus, verb, envrc, gdb, dape, repl-toggle, erc, ement (plus :ARCHIVE:
-  org-protocol / org-ref / Denote).
+  The central README now holds only the =* Context of an Earlier Configuration=
+  documentation + =* Tools= :ARCHIVE: sections (org-protocol, org-ref, Denote).
+  Those :ARCHIVE: blocks are excluded from tangling (broken/WIP) - decide whether
+  to delete, preserve, or move them.
 :END:
 
 * TODO Phase 3: Feature prerequisite system

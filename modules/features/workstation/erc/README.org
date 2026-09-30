@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: ERC
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* ERC
+
+IRC client.
+#+begin_src emacs-lisp
+  (setup erc
+    (:require doom-modeline)
+    (bind-keys :map ch/apps-prefix-map ("i" . erc))
+    )
+#+end_src

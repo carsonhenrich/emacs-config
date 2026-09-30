@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Git Gutter
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Git Gutter
+
+Show git diff markers in the gutter.
+#+begin_src emacs-lisp
+  (setup (:package git-gutter)
+    (global-git-gutter-mode 1)
+    (defhydra git-gutter-hydra (:hint nil)
+      "Git Gutter: "
+      ("n"  git-gutter:next-hunk "Next" :column "Navigation")
+      ("p"  git-gutter:previous-hunk "Previous")
+      ("e"  git-gutter:end-of-hunk "Jump to End of Hunk")
+      ("="  git-gutter:popup-hunk "Popup")
+      ("s"  git-gutter:stage-hunk "Stage" :column "Edit")
+      ("v"  git-gutter:revert-hunk "Revert")
+      ("h"  git-gutter:mark-hunk "Mark")
+      ("." git-gutter:set-start-revision "Set Base Revision to Diff Against" :column "Misc")
+      ("%"  git-gutter:statistic "Show Stats")
+      ("q"  nil "quit" :exit t)
+      )
+    (bind-key "=" #'git-gutter-hydra/body 'ch/code-prefix-map)
+    )
+#+end_src

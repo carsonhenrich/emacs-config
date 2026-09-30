@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Dictionary
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Dictionary
+
+Word search via dict server.
+#+begin_src emacs-lisp
+  (setup dictionary
+    (setopt dictionary-server nil
+            dictionary-default-strategy "re") ;; Try local first
+    (bind-keys :map ch/search-prefix-map ("d" . dictionary-search))
+    )
+#+end_src

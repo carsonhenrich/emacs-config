@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Flymake
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Flymake
+
+Built-in syntax checking and diagnostics.
+#+begin_src emacs-lisp
+  (setup flymake
+    (:autoload
+        flymake-show-project-diagnostics
+      flymake-goto-next-error
+      flymake-goto-prev-error
+      )
+    (:set flymake-show-diagnostics-at-end-of-line 't
+          ;;              (prepend eldoc-documentation-functions) #'flymake-eldoc-function
+          )
+    (:bind ch/code-prefix-map
+           "e"   #'flymake-show-project-diagnostics
+           "M-n" #'flymake-goto-next-error
+           "M-p" #'flymake-goto-prev-error
+           )
+    )
+#+end_src

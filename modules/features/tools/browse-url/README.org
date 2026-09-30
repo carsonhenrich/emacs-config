@@ -1,0 +1,89 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Browse URL
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Browse URL
+
+Open URLs and search the web.
+#+begin_src emacs-lisp
+  (defcustom ch/search-web-handler "https://duckduckgo.com/html/?q="
+    "How to search. Could be a string that accepts the search query at the end (URL-encoded)
+  or a function that accepts the text (unencoded)."
+    :type '(choice (string :tag "Prefix URL to search engine.")
+                   (function :tag "Handler function.")))
+
+  (defcustom ch/browse-url-browser-function-choices
+    (list #'browse-url-default-browser
+          #'browse-url-xdg-open
+          #'browse-url-firefox
+          #'browse-url-chromium
+          #'browse-url-emacs
+          #'browse-url-eww
+          #'browse-url-chrome
+          )
+    "Choices that'll be used by `ch/browse-url-choose-browser-function'."
+    )
+
+  (defun ch/browse-url-choose-browser-function (url &rest args)
+    "Ask the user to choose between an internal and external web browser, the choice then persisting."
+    (interactive "sURL: ")
+    (apply (consult--read
+            (mapcar (lambda (fn) (propertize (symbol-name fn) 'consult--candidate fn))
+                    ch/browse-url-browser-function-choices)
+            :prompt "Choose a browser: "
+            :sort nil
+            :lookup #'consult--lookup-candidate
+            :default (symbol-name 'browse-url-default-browser)
+            )
+           url args))
+
+  (defun ch/open-url-or-search-web (&optional text-or-url)
+    (interactive (list (if (region-active-p)
+                           (buffer-substring (region-beginning) (region-end))
+                         (or
+                          (and (derived-mode-p 'org-mode)
+                               (let ((elem (org-element-context)))
+                                 (and (eq (org-element-type elem) 'link)
+                                      (buffer-substring-no-properties
+                                       (org-element-begin elem)
+                                       (org-element-end elem)))))
+                          (thing-at-point 'url)
+                          (thing-at-point 'email)
+                          (thing-at-point 'filename)
+                          (thing-at-point 'word)))))
+    (catch 'done
+      (let (links)
+        (with-temp-buffer
+          (insert text-or-url)
+          (org-mode)
+          (goto-char (point-min))
+          ;; We add all the links to a list first because following them may change the point
+          (while (re-search-forward org-any-link-re nil t)
+            (cl-pushnew (match-string-no-properties 0) links))
+          (when links
+            (dolist (link links)
+              (org-link-open-from-string link))
+            (throw 'done links))
+          ;; Try emails
+          (while (re-search-forward thing-at-point-email-regexp nil t)
+            (cl-pushnew (match-string-no-properties 0) links))
+          (when links
+            (compose-mail (string-join links ", "))
+            (throw 'done links)))
+        ;; Open filename if specified, or do a web search
+        (cond
+         ((ffap-guesser) (find-file-at-point))
+         ((functionp ch/search-web-handler)
+          (funcall ch/search-web-handler text-or-url))
+         ((stringp ch/search-web-handler)
+          (browse-url (concat ch/search-web-handler (url-hexify-string text-or-url))))))))
+
+  (setup browse-url
+    (keymap-global-set "C-," #'ch/open-url-or-search-web)
+    (setopt browse-url-function #'ch/browse-url-choose-browser-function
+            browse-url-secondary-browser-function #'browse-url-default-browser
+            )
+    )
+#+end_src

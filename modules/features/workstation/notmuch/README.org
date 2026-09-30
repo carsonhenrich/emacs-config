@@ -293,47 +293,6 @@ For example, if you wanted to remove an \"inbox\" tag and add a
           ("flagged" . notmuch-search-flagged-face)
           ("trash" . notmuch-search-trash-face)
           )
-		notmuch-tag-formats
-		`(;; Don't Display
-          ("in_.*") ;; WARN:
-          ("in/.*")
-          ("lists/.*")
-          ;; Stars
-          ("blue_star"     (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "blue")))
-          ("green_star"    (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "green")))
-          ("orange_star"   (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "orange")))
-          ("purple_star"   (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "purple")))
-          ("red_star"      (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "red")))
-          ("yellow_star"   (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "yellow")))
-          ;; Circles
-          ("blue_circle"   (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "blue")))
-          ("green_circle"  (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "green")))
-          ("orange_circle" (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "orange")))
-          ("purple_circle" (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "purple")))
-          ("red_circle"    (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "red")))
-          ("yellow_circle" (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "yellow")))
-          ;; Special
-          ("new"           (propertize (nerd-icons-mdicon "nf-md-plus_box")             'face '(:foreground "red")))
-          ("trash"         (propertize (nerd-icons-faicon "nf-fa-trash")                'face '(:foreground "grey")))
-          ("spam"          (propertize (nerd-icons-faicon "nf-fa-poop")                 'face '(:foreground "brown")))
-          ("unread"        (propertize (nerd-icons-mdicon "nf-md-email")                'face '(:foreground "DarkRed")))
-          ("inbox"         (propertize (nerd-icons-mdicon "nf-md-inbox_full")           'face '(:foreground "orange")))
-          ("important"     (propertize (nerd-icons-faicon "nf-fa-exclamation_triangle") 'face '(:foreground "gold")))
-          ("flagged"       (propertize (nerd-icons-mdicon "nf-md-flag")                 'face '(:foreground "tomato")))
-          ("attachment"    (propertize (nerd-icons-faicon "nf-fa-paperclip")            'face '(:foreground "azure4")))
-          ("sent"          (propertize (nerd-icons-mdicon "nf-md-email_send")           'face '(:foreground "green3")))
-          ("passed"        (propertize (nerd-icons-faicon "nf-fa-mail_forward")         'face '(:foreground "green3")))
-          ("replied"       (propertize (nerd-icons-faicon "nf-fa-mail_reply")           'face '(:foreground "green3")))
-          ;; Categories
-          ("personal"      (propertize (nerd-icons-faicon "nf-fa-person")               'face '(:foreground "DarkOliveGreen")))
-          ("updates"       (propertize (nerd-icons-mdicon "nf-md-update")               'face '(:foreground "DarkOliveGreen")))
-          ("forums"        (propertize (nerd-icons-mdicon "nf-md-forum")                'face '(:foreground "DarkOliveGreen")))
-          ("social"        (propertize (nerd-icons-mdicon "nf-md-account_group")        'face '(:foreground "DarkOliveGreen")))
-          ("promotions"    (propertize (nerd-icons-mdicon "nf-md-shopping")             'face '(:foreground "DarkOliveGreen")))
-          ;; Other
-          ("lists"         (propertize (nerd-icons-faicon "nf-fa-list")                 'face '(:foreground "medium slate blue")))
-          ("to-me"         (propertize (nerd-icons-mdicon "nf-md-home_import_outline")  'face '(:foreground "medium violet red")))
-          )
 		notmuch-tagging-keys
 		'(("a" notmuch-archive-tags "Archive")
           ("r" notmuch-show-mark-read-tags "Mark read")
@@ -352,6 +311,50 @@ For example, if you wanted to remove an \"inbox\" tag and add a
           (:name "trash" :query "tag:trash" :key "t")
           )
 		)
+  (:once "nerd-icons"
+	(:set notmuch-tag-formats
+		  `(;; Don't Display
+			("in_.*") ;; WARN:
+			("in/.*")
+			("lists/.*")
+			;; Stars
+			("blue_star"     (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "blue")))
+			("green_star"    (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "green")))
+			("orange_star"   (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "orange")))
+			("purple_star"   (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "purple")))
+			("red_star"      (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "red")))
+			("yellow_star"   (propertize (nerd-icons-faicon "nf-fa-star")                 'face '(:foreground "yellow")))
+			;; Circles
+			("blue_circle"   (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "blue")))
+			("green_circle"  (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "green")))
+			("orange_circle" (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "orange")))
+			("purple_circle" (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "purple")))
+			("red_circle"    (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "red")))
+			("yellow_circle" (propertize (nerd-icons-faicon "nf-fa-circle")               'face '(:foreground "yellow")))
+			;; Special
+			("new"           (propertize (nerd-icons-mdicon "nf-md-plus_box")             'face '(:foreground "red")))
+			("trash"         (propertize (nerd-icons-faicon "nf-fa-trash")                'face '(:foreground "grey")))
+			("spam"          (propertize (nerd-icons-faicon "nf-fa-poop")                 'face '(:foreground "brown")))
+			("unread"        (propertize (nerd-icons-mdicon "nf-md-email")                'face '(:foreground "DarkRed")))
+			("inbox"         (propertize (nerd-icons-mdicon "nf-md-inbox_full")           'face '(:foreground "orange")))
+			("important"     (propertize (nerd-icons-faicon "nf-fa-exclamation_triangle") 'face '(:foreground "gold")))
+			("flagged"       (propertize (nerd-icons-mdicon "nf-md-flag")                 'face '(:foreground "tomato")))
+			("attachment"    (propertize (nerd-icons-faicon "nf-fa-paperclip")            'face '(:foreground "azure4")))
+			("sent"          (propertize (nerd-icons-mdicon "nf-md-email_send")           'face '(:foreground "green3")))
+			("passed"        (propertize (nerd-icons-faicon "nf-fa-mail_forward")         'face '(:foreground "green3")))
+			("replied"       (propertize (nerd-icons-faicon "nf-fa-mail_reply")           'face '(:foreground "green3")))
+			;; Categories
+			("personal"      (propertize (nerd-icons-faicon "nf-fa-person")               'face '(:foreground "DarkOliveGreen")))
+			("updates"       (propertize (nerd-icons-mdicon "nf-md-update")               'face '(:foreground "DarkOliveGreen")))
+			("forums"        (propertize (nerd-icons-mdicon "nf-md-forum")                'face '(:foreground "DarkOliveGreen")))
+			("social"        (propertize (nerd-icons-mdicon "nf-md-account_group")        'face '(:foreground "DarkOliveGreen")))
+			("promotions"    (propertize (nerd-icons-mdicon "nf-md-shopping")             'face '(:foreground "DarkOliveGreen")))
+			;; Other
+			("lists"         (propertize (nerd-icons-faicon "nf-fa-list")                 'face '(:foreground "medium slate blue")))
+			("to-me"         (propertize (nerd-icons-mdicon "nf-md-home_import_outline")  'face '(:foreground "medium violet red")))
+			)
+		  )
+	)
   )
 #+end_src
 

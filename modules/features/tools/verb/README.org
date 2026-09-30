@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Verb
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Verb
+
+HTTP requests from Org documents.
+#+begin_src emacs-lisp
+  (setup (:package verb)
+    (:load-after org-mode)
+    (:minor-match-file "*.verb.org")
+    (bind-key "C-c C-r" verb-command-map org-mode-map)
+    (:org-babel-lang verb "verb" "api")
+    )
+#+end_src

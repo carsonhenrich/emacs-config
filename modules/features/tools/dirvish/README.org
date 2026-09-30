@@ -39,10 +39,6 @@ my file explorer is too good to give up.
 
    dirvish-mode-line-format '(:left (sort symlink) :right (omit yank index))
    dirvish-attributes '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg)
-   dirvish-path-separators (list
-                            (format "  %s " (nerd-icons-codicon "nf-cod-home"))
-                            (format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
-                            (format " %s " (nerd-icons-faicon "nf-fa-angle_right")))
    dirvish-emerge-groups '(("Directories"  (predicate .  directories))
                            ("Symlinks"     (predicate .  symlinks))
                            ("Plaintext"    (extensions "md" "txt" "org"))
@@ -60,7 +56,13 @@ my file explorer is too good to give up.
              ("d" "~/Downloads/"      "Downloads")
              ("D" "~/Desktop/"        "Desktop")))
    )
-
+  (:once "nerd-icons"
+	(:set dirvish-path-separators
+		  (list
+		   (format "  %s " (nerd-icons-codicon "nf-cod-home"))
+		   (format "  %s " (nerd-icons-codicon "nf-cod-root_folder"))
+		   (format " %s " (nerd-icons-faicon "nf-fa-angle_right"))))
+	)
   (:once-loaded
 	(dirvish-override-dired-mode)
 	(dirvish-peek-mode)

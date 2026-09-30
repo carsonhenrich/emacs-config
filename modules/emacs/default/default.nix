@@ -64,6 +64,18 @@ in
       <features/tools/magit>
       <features/tools/tempel>
       <features/tools/vterm>
+      <features/tools/browse-url>
+      <features/tools/calc>
+      <features/tools/eww>
+      <features/tools/flymake>
+      <features/tools/jinx>
+      <features/tools/dictionary>
+      <features/tools/synosaurus>
+      <features/tools/verb>
+      <features/tools/envrc>
+      <features/tools/gdb>
+      <features/tools/dape>
+      <features/tools/repl-toggle>
       <features/ui/consult>
       <features/ui/dashboard>
       <features/ui/embark>
@@ -87,6 +99,7 @@ in
       <features/ui/smartparens>
       <features/ui/stripe-buffer>
       <features/ui/focus>
+      <features/ui/git-gutter>
       <features/ui/golden-ratio>
       <features/ui/transpose-frame>
       <features/ui/activities>
@@ -103,6 +116,8 @@ in
       <features/workstation/khalel>
       <features/workstation/notmuch>
       <features/workstation/org-msg>
+      <features/workstation/erc>
+      <features/workstation/ement>
     ];
 
     # packagesFromTarball = [
@@ -146,32 +161,29 @@ in
           let
             libExt = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
           in
-          {
-            nativeBuildInputs = (o.nativeBuildInputs or [ ]) ++ [
-              pkgs.pkg-config
-            ];
+            {
+              nativeBuildInputs = (o.nativeBuildInputs or [ ]) ++ [
+                pkgs.pkg-config
+              ];
 
-            buildInputs = (o.buildInputs or [ ]) ++ [ pkgs.enchant_2 ];
+              buildInputs = (o.buildInputs or [ ]) ++ [ pkgs.enchant_2 ];
 
-            postBuild = ''
+              postBuild = ''
               NIX_CFLAGS_COMPILE="$($PKG_CONFIG --cflags enchant-2) $NIX_CFLAGS_COMPILE"
               $CC -shared -o jinx-mod${libExt} jinx-mod.c -lenchant-2
             '';
 
-            postInstall =
-              (o.postInstall or "")
-              + "\n"
-              + ''
+              postInstall =
+                (o.postInstall or "")
+                + "\n"
+                + ''
                 outd=$(echo $out/share/emacs/site-lisp/)
                 install -m444 --target-directory=$outd jinx-mod${libExt}
                 rm $outd/jinx-mod.c $outd/emacs-module.h
               '';
-          }
+            }
         );
       };
-    READMEs = [
-      ./README.org
-    ];
 
     emacsTwist =
       { pkgs, ... }:

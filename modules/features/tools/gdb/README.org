@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: GDB
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* GDB
+
+GDB graphical interface.
+#+begin_src emacs-lisp
+  (setup comint
+    (:local-hook kill-buffer-hook #'comint-write-input-ring))
+
+  (setup gdb-mi
+    (:nixpkgs "gdb")
+    (bind-keys :map ch/code-prefix-map ("C-D" . gdb))
+    (setopt gdb-many-windows t
+            gdb-restore-window-configuration-after-quit t)
+    (with-eval-after-load 'golden-ratio
+      (setopt golden-ratio-exclude-modes
+              (append '(debugger-mode
+                        gdb-frames-mode
+                        gdb-locals-mode
+                        gdb-memory-mode
+                        gdb-parent-mode
+                        gdb-script-mode
+                        gdb-threads-mode
+                        gdb-registers-mode
+                        gdb-breakpoints-mode
+                        gdb-disassembly-mode
+                        gdb-inferior-io-mode
+                        gdb-rules-buffer-mode)
+                      golden-ratio-exclude-modes)
+              ))
+    )
+#+end_src

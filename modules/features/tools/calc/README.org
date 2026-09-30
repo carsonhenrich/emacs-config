@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Calc
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Calc
+
+Emacs calculator.
+#+begin_src emacs-lisp
+  (setup calc
+    (setopt calc-make-windows-dedicated t)
+    (bind-keys
+     :map ch/apps-prefix-map
+     ("="   . quick-calc)
+     ("C-=" . calc)
+     ))
+#+end_src

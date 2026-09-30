@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Ement
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Ement
+
+Matrix client.
+#+begin_src emacs-lisp
+  (setup (:package ement)
+    (bind-keys :map ch/apps-prefix-map ("M" . ement-connect))
+    )
+#+end_src
