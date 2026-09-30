@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Projects
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Projects
+
+Project management (binds =consult-ripgrep= for grep).
+
+#+begin_src emacs-lisp
+  (setup project
+    (bind-keys
+     :map project-prefix-map
+     ("b" . project-switch-to-buffer)
+     ("k" . project-kill-buffers)
+     ("C-b" . project-list-buffers)
+     ("f" . project-find-file)
+     ("r" . project-dired)
+     ("d" . project-find-dir)
+     ("g" . consult-ripgrep)
+     ("o" . project-any-command)
+     ("p" . project-switch-project)
+     ("c" . project-compile)
+     ("s" . project-shell)
+     ("x" . project-execute-extended-command)
+     ("%" . project-query-replace-regexp)
+     ("!" . project-shell-command)
+     ("&" . project-async-shell-command)
+     )
+    (setopt project-switch-use-entire-map nil
+            project-kill-buffers-display-buffer-list t
+            project-buffers-viewer #'project-list-buffers-ibuffer
+            project-switch-commands
+            '((project-dired        "Project Root")
+              (project-find-file    "Find File")
+              (project-find-dir     "Find Dir")
+              (consult-ripgrep      "Grep")
+              (project-any-command  "Other")
+              )
+            )
+    )
+#+end_src

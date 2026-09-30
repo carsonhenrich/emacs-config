@@ -31,6 +31,11 @@ in
       <features/base/directories>
       <features/base/utilities>
       <features/base/package>
+      <features/base/files>
+      <features/base/buffers>
+      <features/base/persistence>
+      <features/base/interface>
+      <features/base/window>
       <ch/user-info>
       <ch/secrets>
       <features/modes/C>
@@ -63,6 +68,30 @@ in
       <features/ui/dashboard>
       <features/ui/embark>
       <features/ui/helpful>
+      <features/ui/vertico>
+      <features/ui/marginalia>
+      <features/ui/corfu>
+      <features/ui/avy>
+      <features/ui/isearch>
+      <features/ui/project>
+      <features/ui/nerd-icons>
+      <features/ui/doom-modeline>
+      <features/ui/theme>
+      <features/ui/mixed-pitch>
+      <features/ui/hl-line>
+      <features/ui/rainbow-delimiters>
+      <features/ui/writeroom>
+      <features/ui/line-numbers>
+      <features/ui/hideshow>
+      <features/ui/hl-todo>
+      <features/ui/smartparens>
+      <features/ui/stripe-buffer>
+      <features/ui/focus>
+      <features/ui/golden-ratio>
+      <features/ui/transpose-frame>
+      <features/ui/activities>
+      <features/ui/yequake>
+      <features/tools/emacs-everywhere>
       <features/workstation/beancount>
       <features/workstation/calibredb>
       <features/workstation/elfeed>

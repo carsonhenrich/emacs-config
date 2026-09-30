@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Focus
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Focus
+
+Dim unfocused regions and toggle read-only.
+#+begin_src emacs-lisp
+  (setup (:package focus)
+    (bind-keys
+     :map ch/settings-prefix-map
+     ("f" . focus-mode)
+     ("F" . focus-read-only-mode)
+     )
+    )
+#+end_src

@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Hideshow
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Hideshow
+
+Code folding.
+#+begin_src emacs-lisp
+  (defun ch/hs-toggle-all (&optional e)
+    "Toggle hiding/showing of all blocks.
+  See `hs-hide-all' and `hs-show-all'.
+  Argument E should be the event that triggered this action."
+    (interactive (list last-nonmenu-event))
+    (hs-life-goes-on
+     (when e (posn-set-point (event-end e)))
+     (if (hs-already-hidden-p)
+         (hs-show-all)
+       (hs-hide-all))))
+
+  (setup hideshow
+    (:hook #'hs-minor-mode '(prog-mode-hook
+                             conf-mode-hook
+                             ))
+    (:bind ch/code-prefix-map
+           "t"   #'hs-toggle-hiding
+           "C-t" #'ch/hs-toggle-all
+           "M-t" #'hs-hide-level
+           )
+    (:set hs-isearch-open 't
+          hs-set-up-overlay #'ignore ;; TODO: Could be nice to have a little display
+          hs-hide-comments-when-hiding-all 't
+          )
+    )
+#+end_src

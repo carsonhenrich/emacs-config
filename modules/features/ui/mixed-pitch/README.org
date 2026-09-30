@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Mixed Pitch
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Mixed Pitch
+
+Variable-pitch text in prose modes.
+#+begin_src emacs-lisp
+  (setup (:package mixed-pitch)
+    (:hook-into 'text-mode-hook)
+    (:set mixed-pitch-variable-pitch-cursor nil))
+#+end_src

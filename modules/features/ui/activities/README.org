@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Activities
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Activities
+
+Save and restore window/buffer activities.
+#+begin_src emacs-lisp
+  (setup (:package activities)
+    (activities-mode)
+    (activities-tabs-mode)
+    (setopt activities-bookmark-store t)
+    ;; Prevent `edebug' default bindings from interfering.
+    (bind-keys
+     :map ch/activities-prefix-map
+     ("n" . activities-new)
+     ("d" . activities-define)
+     ("r" . activities-resume)
+     ("s" . activities-suspend)
+     ("k" . activities-kill)
+     ("C-k" . activities-discard)
+     ("RET" . activities-switch)
+     ("b" . activities-switch-buffer)
+     ("v" . activities-revert)
+     ("l" . activities-list)
+     )
+    )
+#+end_src

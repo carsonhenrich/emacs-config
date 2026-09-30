@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Theme
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Theme
+
+Catppuccin (and dank-emacs fallback).
+#+begin_src emacs-lisp
+  ;; Basic theme configuration
+  (defun ch/catppuccin-flavor-cycle ()
+    "Cycle through the flavors of catppuccin."
+    (interactive)
+    (setopt catppuccin-flavor
+            (car (nth (mod ( + 1 (-find-index #'(lambda (x) (equal (car x) catppuccin-flavor)) catppuccin-flavor-alist))
+                           (length catppuccin-flavor-alist))
+                      catppuccin-flavor-alist)
+                 ))
+    (catppuccin-reload))
+
+  (setup (:require dank-emacs)
+    (load-theme 'dank-emacs :no-confirm))
+
+  (setup (:package catppuccin-theme)
+    ;; (:only-if (not (and (featurep 'dank-emacs-theme) (load-theme 'dank-emacs :no-confirm)))
+    (:require)
+    (:set catppuccin-flavor 'mocha)
+    (:once-loaded (load-theme 'catppuccin :no-confirm))
+    (:hook 'server-after-make-frame-hook #'catppuccin-reload)
+    (:bind ch/settings-prefix-map "c" #'ch/catppuccin-flavor-cycle)
+    )
+#+end_src

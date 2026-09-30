@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Transpose Frame
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Transpose Frame
+
+Mirror, rotate, and transpose window layouts.
+#+begin_src emacs-lisp
+  (setup (:package transpose-frame)
+    (:bind window-prefix-map
+           "t" #'transpose-frame
+           "v" #'flip-frame
+           "h" #'flop-frame
+           "r" #'rotate-frame-clockwise
+           "R" #'rotate-frame-anticlockwise
+           )
+
+    (defvar-keymap window-layout-repeat-map
+      :parent window-prefix-map
+      :doc "Mirror, Rotate, and Transpose Windows"
+      :repeat t
+      "t"         #'transpose-frame
+      "v"         #'flip-frame
+      "h"         #'flop-frame
+      "r"         #'rotate-frame-clockwise
+      "R"         #'rotate-frame-anticlockwise
+      )
+    )
+#+end_src

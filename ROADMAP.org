@@ -40,10 +40,15 @@ the keymaps after the central README and was reverted).
   - [X] =features/base/utilities= ( CSV, =ch/fetch-url=, misc )
 - [X] Include them in =emacsConfigs.default= before =modes/=.
 - [X] Install =setup= / =once= / =bind= via =<features/lib/setup>=.
-- [] Include the completion stack as base features once =:early:= ordering is proven.
+- [X] Extract the base UI into =features/ui/=: =corfu= (+=cape=), =vertico=
+  (+=orderless=), =marginalia=, =avy= (+=ace-window=), =isearch=, =project=,
+  =nerd-icons=, =doom-modeline=, =theme=, =mixed-pitch=, =hl-line=,
+  =rainbow-delimiters=, =writeroom=, =line-numbers=, =hideshow=, =hl-todo=,
+  =smartparens= (joining the already-extracted =embark=, =consult=).
 - [X] Move =Package Management= into =features/base/package=.
 - [X] Move personal config into the =ch= namespace: =User Information=
   (=ch/user-info=) and =Authsource/@secrets= (=ch/secrets=).
+- [] Adapt extracted config to setup.el forms (=:bind= / =:set= / =:once=).
 - [] Verify tangle order via =project-nix-chk= and a live =nix run=.
 
 ** Phase 2 - Finish extracting the central README into features

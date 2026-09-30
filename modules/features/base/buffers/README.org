@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Buffers
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Buffers
+
+Buffer defaults and ibuffer.
+#+begin_src emacs-lisp
+  ;; Buffer configuration
+  (setup buffer.c
+    (setopt tab-width 4
+            fill-column 80)
+    )
+
+  ;; Interactive Buffer list
+  (setup ibuffer
+    (bind-keys ("<remap> <list-buffers>" . ibuffer-other-window))
+    )
+#+end_src

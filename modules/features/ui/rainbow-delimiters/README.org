@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Rainbow Delimiters
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Rainbow Delimiters
+
+Color-matched delimiters in code.
+#+begin_src emacs-lisp
+  (setup (:package rainbow-delimiters)
+    (:hook-into 'prog-mode-hook))
+#+end_src

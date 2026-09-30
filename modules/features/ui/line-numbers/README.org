@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Line Numbers
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Line Numbers
+
+Cycle through line-number display styles.
+#+begin_src emacs-lisp
+  (defcustom ch/display-line-numbers-types
+    (list 'relative 'absolute 'visual 'none)
+    "The line number display types that `ch/display-line-numbers-cycle' will
+  cycle through")
+
+  (defun ch/display-line-numbers-cycle (&optional mode)
+    "Cycle through `ch/display-line-numbers-types' assign to `display-line-numbers-type' and return the value assigned"
+    (interactive "*")
+    (if (eq 'none
+            (setq display-line-numbers-type
+                  (if mode mode
+                    (let* ((pos (+ 1 (seq-position ch/display-line-numbers-types display-line-numbers-type)))
+                           (new (nth pos (-cycle ch/display-line-numbers-types))))
+                      new))))
+        (display-line-numbers-mode -1)
+      (display-line-numbers-mode 1))
+    display-line-numbers-type)
+
+  (setup display-line-numbers
+    (:hook-into 'prog-mode-hook)
+    (bind-keys :map ch/settings-prefix-map ("l" . ch/display-line-numbers-cycle))
+    (setopt display-line-numbers-type 'absolute
+            ch/display-line-numbers-types (list 'absolute 'relative 'none)))
+#+end_src

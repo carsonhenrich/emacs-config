@@ -20,8 +20,9 @@ created: [2026-06-23 Tue 08:56]
 
 * TODO Phase 1b: finish the base layer
 ** TODO Verify tangle order via =project-nix-chk= + =nix run= (maps defined before first use)
-** TODO Include completion stack (=corfu=, =vertico=, =orderless=, =marginalia=, =embark=, =consult=)
-** DONE Move =Package Management= out of the central README into =features/base/package=
+** DONE Extract the base UI into =features/ui/= (corfu, vertico, orderless, marginalia, avy, isearch, project, nerd-icons, doom-modeline, theme, mixed-pitch, hl-line, rainbow-delimiters, writeroom, line-numbers, hideshow, hl-todo, smartparens, stripe-buffer, focus)
+** DONE Extract built-in base config into =features/base/= (=keymaps=, =directories=, =utilities=, =package=, =files=, =buffers=, =persistence=, =interface=, =window=) and packages golden-ratio/transpose-frame/activities/yequake into =ui=, emacs-everywhere into =tools=
+** TODO Adapt extracted config to setup.el forms (=:bind=, =:set=, =:once=, etc.)
 
 * DONE Phase 1c: personal-only config -> =ch=
 ** DONE Set up the =ch= namespace (=modules/ch/=) with =user-info= + =secrets=
@@ -36,10 +37,14 @@ created: [2026-06-23 Tue 08:56]
   file (it is not personal).
 :END:
 
-* TODO Phase 2: Extract the central README into features
-** TODO =Tools= -> =features/tools/= (browse-url, calc, eww, flymake, jinx, dape, repl-toggle, git-gutter, erc, ...)
-** TODO =UI= -> =features/ui/= (avy, ace-window, modeline, theme, yequake, ...)
-** TODO Communication -> =ement= (:@matrix:), IRC
+* TODO Phase 2: Extract the central README =Tools= section into features
+:LOGBOOK:
+- Note taken on [today] \\
+  =git-gutter= goes to =features/ui/= (status display), not =tools=.
+  Remaining: browse-url, calc, eww, shr, git-gutter, flymake, jinx, word-search,
+  synosaurus, verb, envrc, gdb, dape, repl-toggle, erc, ement (plus :ARCHIVE:
+  org-protocol / org-ref / Denote).
+:END:
 
 * TODO Phase 3: Feature prerequisite system
 ** TODO Design README/feature prerequisite declaration

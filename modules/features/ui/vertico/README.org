@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Vertico
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Vertico
+
+Minibuffer completion: vertico, orderless matching, and minibuffer ergonomics.
+
+#+begin_src emacs-lisp
+  ;; Builtin Minibuffer Configuration
+  (defun ch/switch-to-minibuffer ()
+    "switch to minibuffer window or other window."
+    (interactive)
+    (if (and (active-minibuffer-window) (not (minibufferp (current-buffer))))
+        (select-window (active-minibuffer-window))
+      (other-window 1)))
+
+  (defun ch/switch-to-minibuffer-reverse ()
+    "switch to minibuffer window or other window."
+    (interactive)
+    (if (and (active-minibuffer-window) (not (minibufferp (current-buffer))))
+        (select-window (active-minibuffer-window))
+      (other-window -1)))
+
+  (setup minibuf.c
+    ;; Simple function to focus the minibuffer, from [[https://www.emacswiki.org/emacs/MiniBuffer#minibuffer][Emacs Wiki]].
+    (:bind (minibuffer-local-map "M-s" #'ch/search-prefix-map)
+           (global-map
+            "M-o" #'ch/switch-to-minibuffer
+            "M-O" #'ch/switch-to-minibuffer-reverse
+            )
+           )
+    (:hook 'minibuffer-setup-hook #'cursor-intangible-mode)
+    (:set enable-recursive-minibuffers t
+          history-length t
+          history-delete-duplicates t
+          ;; Make minibuffer prompt intangible
+          minibuffer-prompt-properties
+          '(read-only t
+                      intangible t
+                      cursor-intangible t
+                      face minibuffer-prompt
+                      )
+          )
+    )
+
+  ;; Basic completion settings
+  (setup completion
+    (:set completion-in-region-function 'completion--in-region
+          read-buffer-completion-ignore-case t
+          read-file-name-completion-ignore-case t
+          )
+    )
+
+  (defun orderless-fast-dispatch (word index total)
+    (and (= index 0) (= total 1) (length< word 4)
+         (cons 'orderless-literal-prefix word))
+    )
+
+  ;; Orderless - flexible completion style
+  (setup (:package orderless)
+    (:set completion-category-defaults nil
+          completion-styles '(partial-completion orderless initials basic)
+          completion-pcm-leading-wildcard t
+          completion-category-overrides '((file (styles partial-completion)))
+          )
+    (:once-loaded
+      (orderless-define-completion-style orderless-fast
+        (orderless-style-dispatchers '(orderless-fast-dispatch))
+        (orderless-matching-styles '(orderless-literal orderless-regexp)))
+      )
+    )
+
+  ;; Vertico - VERTical Interactive COmpletion in the minibuffer
+  (setup (:package vertico)
+    (:require)
+    (:once-loaded (vertico-mode))
+    (:set vertico-scroll-margin 2
+          vertico-count 20
+          vertico-resize t
+          vertico-cycle t
+          )
+    )
+#+end_src

@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: hl-todo
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* hl-todo
+
+Highlight TODO/WARN/NOTE keywords.
+#+begin_src emacs-lisp
+  ;; Highlight TODO/WARN/NOTE keywords in comments
+  (setup (:package hl-todo)
+    
+    (:hook '(text-mode-hook prog-mode-hook) #'hl-todo-mode)
+
+
+    (bind-keys
+     :map ch/code-prefix-map
+     (";" . hl-todo-insert)
+     (":" . hl-todo-occur)
+     :repeat-map hl-todo-repeat-map
+     ("n"           . hl-todo-next)
+     ("p"           . hl-todo-previous)
+     ("o"           . hl-todo-occur)
+     )
+
+    (:set hl-todo-color-background nil
+          hl-todo-highlight-punctuation ":"
+          hl-todo-require-punctuation t ;; To stop highlighting in org-mode
+          hl-todo-wrap-movement t)
+    (:once "catppuccin-theme"
+      (:set hl-todo-keyword-faces
+          `(("TODO" .   ,(catppuccin-color 'blue))
+            ("NEXT" .   ,(catppuccin-color 'teal))
+            ("HOLD" .   ,(catppuccin-color 'lavender))
+            ("REVIEW" . ,(catppuccin-color 'sapphire))
+            ("DONE" .   ,(catppuccin-color 'green))
+            ("FAIL" .   ,(catppuccin-color 'red))
+            ("PASS" .   ,(catppuccin-color 'green))
+            ("NOTE" .   ,(catppuccin-color 'mauve))
+            ("HACK" .   ,(catppuccin-color 'maroon))
+            ("WARN" .   ,(catppuccin-color 'peach))
+            ("XXXX*" .  ,(catppuccin-color 'red)))))
+    (:once "hl-todo-flymake"
+      (:with-mode prog-mode
+        (:set-local (append flymake-diagnostic-functions) #'hl-todo-flymake))
+      ;; Eglot is convinced that no one else's diagnostics could possibly matter
+      (:with-mode eglot-managed-mode
+        (:set-local (append flymake-diagnostic-functions) #'hl-todo-flymake))
+      )
+    (:once "magit"
+      (:hook
+       '(magit-log-wash-summary-hook magit-revision-wash-message-hook)
+       #'hl-todo-search-and-highlight t)
+      )
+    )
+#+end_src

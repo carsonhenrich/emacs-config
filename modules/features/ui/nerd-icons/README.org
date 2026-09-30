@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Nerd Icons
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Nerd Icons
+
+Icon fonts and preferred font setup.
+#+begin_src emacs-lisp
+  ;; Enhanced font configuration for GUI
+  (setup font-gui
+    (:when-loaded
+      ;; Override default fonts with Nerd Font variants
+      (let ((faces '((default      . "IosevkaTermSlab Nerd Font Mono")
+                     (fixed-pitch    . "IosevkaTermSlab Nerd Font Mono")
+                     (variable-pitch . "Liberation Sans")
+                     )))
+        (dolist (face faces)
+          (when (find-font (font-spec :name (cdr face)))
+            (set-face-attribute (car face) nil :font (cdr face)))))))
+
+  ;; Additional utilities for dashboard
+  (setup (:package nerd-icons)
+    (setopt nerd-icons-font-family "IosevkaTermSlab Nerd Font Mono"))
+#+end_src

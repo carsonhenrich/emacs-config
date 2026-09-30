@@ -1,0 +1,106 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Smartparens
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Smartparens
+
+Structural editing and pair management.
+#+begin_src emacs-lisp
+  (defun my-add-space-after-sexp-insertion (id action _context)
+    (when (eq action 'insert)
+      (save-excursion
+        (forward-char (sp-get-pair id :cl-l))
+        (when (or (eq (char-syntax (following-char)) ?w)
+                  (looking-at (sp--get-opening-regexp)))
+          (insert " ")))))
+
+  (defun my-add-space-before-sexp-insertion (id action _context)
+    (when (eq action 'insert)
+      (save-excursion
+        (backward-char (length id))
+        (when (or (eq (char-syntax (preceding-char)) ?w)
+                  (and (looking-back (sp--get-closing-regexp))
+                       (not (eq (char-syntax (preceding-char)) ?'))))
+          (insert " ")))))
+
+  ;; [[https://github.com/Fuco1/smartparens/issues/1036#issuecomment-738977046][Source]]
+  (defun ch/minibuffer-enable-eval-sp ()
+    "Enable `smartparens-strict-mode' in the minibuffer"
+    (setq-local comment-start ";")
+    (sp-update-local-pairs 'emacs-lisp-mode)
+    (smartparens-strict-mode 1))
+
+  ;; Much of this came from the [[https://github.com/Fuco1/.emacs.d/blob/a04d23b19f19a248852796921a9698bd30c7f51e/files/smartparens.el][Maintainers Config]]
+  (setup (:package smartparens)
+    (:require-incrementally)
+    (:once-loaded (smartparens-global-mode))
+    (:hook 'eval-expression-minibuffer-setup-hook #'ch/minibuffer-enable-eval-sp)
+    ;; load default config
+    (:require smartparens-config)
+    (:when-loaded
+      (bind-keys
+       :map smartparens-mode-map
+       ("C-x C-t"                        . sp-transpose-hybrid-sexp)
+       ("C-M-t"                          . sp-transpose-sexp)
+       ("C-M-;"                          . sp-comment)
+       ("C-S-a"                          . sp-beginning-of-sexp)
+       ("C-S-e"                          . sp-end-of-sexp)
+       ("C-M-h"                          . sp-mark-sexp)
+       ("C-M-d"                          . sp-kill-sexp)
+       ("C-M-["                          . sp-up-sexp)
+       ("C-M-]"                          . sp-down-sexp)
+       ("M-<delete>"                     . sp-unwrap-sexp)
+       ("M-<backspace>"                  . sp-backward-unwrap-sexp)
+       ("C-<right>"                      . sp-forward-slurp-sexp)
+       ("C-<left>"                       . sp-forward-barf-sexp)
+       ("C-M-<left>"                     . sp-backward-slurp-sexp)
+       ("C-M-<right>"                    . sp-backward-barf-sexp)
+       ("C-{"                            . sp-select-previous-thing)
+       ("C-}"                            . sp-select-next-thing)
+       ("M-i"                            . sp-change-enclosing)
+       ("M-S-i"                          . sp-change-inner)
+       :map emacs-lisp-mode-map
+       ("C-M-;"                              . sp-comment)
+       :map smartparens-strict-mode-map
+       ("<remap> <c-electric-backspace>" . sp-backward-delete-char)))
+
+    (setopt sp-base-key-bindings 'sp)
+
+    (:when-loaded
+      ;; TODO: Define these on a mode-by-mode basis
+      ;; ==== Pair Management =====
+
+      (sp-with-modes '(minibuffer-mode)
+        (sp-local-pair "'" nil :actions nil)
+        (sp-local-pair "(" nil :wrap "C-("))
+
+      (sp-with-modes 'org-mode
+        (sp-local-pair "=" "=" :wrap "C-="))
+
+  ;;; tex-mode latex-mode
+      (sp-with-modes '(tex-mode plain-tex-mode latex-mode)
+        (sp-local-tag "i" "\"<" "\">"))
+
+  ;;; lisp modes
+      (sp-with-modes sp--lisp-modes
+        (sp-local-pair "(" nil
+                       :wrap "C-("
+                       :pre-handlers '(my-add-space-before-sexp-insertion)
+                       :post-handlers '(my-add-space-after-sexp-insertion)))
+
+  ;;; C++
+      (sp-with-modes '(malabar-mode c++-mode java-mode)
+        (sp-local-pair "{" nil :post-handlers '(("||\n[i]" "RET"))))
+      (sp-local-pair 'c++-mode "/*" "*/" :post-handlers '((" | " "SPC")
+                                                          ("* ||\n[i]" "RET")))
+
+      (sp-with-modes '(js2-mode typescript-mode java-mode)
+        (sp-local-pair "/**" "*/" :post-handlers '(("| " "SPC")
+                                                   ("* ||\n[i]" "RET"))))
+      (sp-with-modes 'typescript-mode
+        (sp-local-pair "<" ">" :actions '(navigate)))
+      )
+    )
+#+end_src

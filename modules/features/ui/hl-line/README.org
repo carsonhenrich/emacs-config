@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: hl-line
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* hl-line
+
+Highlight the current line.
+#+begin_src emacs-lisp
+  (setup hl-line
+    (:once 'after-init-hook (global-hl-line-mode))
+    )
+#+end_src

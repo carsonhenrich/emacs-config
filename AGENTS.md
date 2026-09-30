@@ -253,6 +253,14 @@ Namespace convention maps directory → attribute path:
 `features.ui.{consult,...}`, `features.lib.*`, `features.startup`,
 `features.workstation.{genai.{gptel,...},notmuch,...}`.
 
+**Feature naming/grouping.** A feature is named after *what it configures*
+(usually the primary package), and should NOT slavishly mirror the central
+README's headline grouping. Example: the central `In-Buffer Interface` headline
+wrapped unrelated packages, so it was split into `ui/mixed-pitch`,
+`ui/hl-line`, `ui/rainbow-delimiters`, `ui/writeroom`, `ui/line-numbers`,
+`ui/hideshow`, `ui/hl-todo`, `ui/smartparens`. Use `ui/doom-modeline` (not
+`ui/modeline`). When a headline groups unrelated concerns, split it out.
+
 A feature's `provides` attribute can contribute:
 
 - `READMEs` — list of org files; default is a plain list. Can also be a function
@@ -318,6 +326,19 @@ see everywhere:
 Common keys: `:bind`, `:set`, `:set-local`, `:hook`, `:hook-into`,
 `:require`, `:require-incrementally`, `:with-feature` (conditional on another
 feature), `:if`, `:once`, `:once-loaded`, `:match-file`, `:mode-remap`.
+
+**Prefer setup.el keyword forms.** Where possible, express config through the
+`setup` keywords rather than raw ELisp:
+
+- `:bind` (and `:unbind`/`:bind-into`) instead of `bind-keys` / `bind-key`.
+- `:set` / `:set-local` instead of bare `setopt` / `setq`.
+- `:once` / `:once-loaded` / `:once-x-require` instead of `with-eval-after-load`
+  / `eval-after-load` / `add-hook` for load-time behavior.
+- `:hook` / `:hook-into` instead of `add-hook`.
+
+Top-level `defun` / `defcustom` stay as-is (they are definitions, not config).
+This convention is applied as an ongoing refactor, not a hard rewrite of
+working code — adapt opportunistically and carefully.
 
 Org headline tagging conventions:
 
