@@ -107,6 +107,7 @@ in
       <features/tools/emacs-everywhere>
       <features/workstation/beancount>
       <features/workstation/calibredb>
+      <features/workstation/emms>
       <features/workstation/elfeed>
       <features/workstation/genai/aidermacs>
       <features/workstation/genai/agent-shell>
@@ -162,27 +163,27 @@ in
           let
             libExt = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
           in
-            {
-              nativeBuildInputs = (o.nativeBuildInputs or [ ]) ++ [
-                pkgs.pkg-config
-              ];
+          {
+            nativeBuildInputs = (o.nativeBuildInputs or [ ]) ++ [
+              pkgs.pkg-config
+            ];
 
-              buildInputs = (o.buildInputs or [ ]) ++ [ pkgs.enchant_2 ];
+            buildInputs = (o.buildInputs or [ ]) ++ [ pkgs.enchant_2 ];
 
-              postBuild = ''
+            postBuild = ''
               NIX_CFLAGS_COMPILE="$($PKG_CONFIG --cflags enchant-2) $NIX_CFLAGS_COMPILE"
               $CC -shared -o jinx-mod${libExt} jinx-mod.c -lenchant-2
             '';
 
-              postInstall =
-                (o.postInstall or "")
-                + "\n"
-                + ''
+            postInstall =
+              (o.postInstall or "")
+              + "\n"
+              + ''
                 outd=$(echo $out/share/emacs/site-lisp/)
                 install -m444 --target-directory=$outd jinx-mod${libExt}
                 rm $outd/jinx-mod.c $outd/emacs-module.h
               '';
-            }
+          }
         );
       };
 
