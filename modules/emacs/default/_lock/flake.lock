@@ -16,6 +16,22 @@
         "type": "github"
       }
     },
+    "acp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789391914,
+        "narHash": "sha256-Gz8u3p+eaO2d/lD3u5i85ucNijwSATyfdndY+iJxKgg=",
+        "owner": "xenodium",
+        "repo": "acp.el",
+        "rev": "242cef63d76cc1073485847f67a21f6d8406d158",
+        "type": "github"
+      },
+      "original": {
+        "owner": "xenodium",
+        "repo": "acp.el",
+        "type": "github"
+      }
+    },
     "activities": {
       "flake": false,
       "locked": {
@@ -30,6 +46,22 @@
         "owner": "alphapapa",
         "ref": "stable",
         "repo": "activities.el",
+        "type": "github"
+      }
+    },
+    "agent-shell": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791044833,
+        "narHash": "sha256-55kk8MtNEspKXBEYzjV1Cvd3FTre+c9lTVzEb7Rz/iQ=",
+        "owner": "xenodium",
+        "repo": "agent-shell",
+        "rev": "6cb9d9adc9f002a363353303047fab33d920db56",
+        "type": "github"
+      },
+      "original": {
+        "owner": "xenodium",
+        "repo": "agent-shell",
         "type": "github"
       }
     },
@@ -919,26 +951,25 @@
       "locked": {
         "lastModified": 1776179141,
         "narHash": "sha256-2kPMcz1sJkywios1Em0c52HxXSVhrhikIthWimK3VHE=",
-        "owner": "emacsmirror",
-        "repo": "emms",
+        "ref": "refs/heads/master",
         "rev": "6f704fd3c12f35e059700aaeb43ae64c35ad81b2",
-        "type": "github"
+        "revCount": 1744,
+        "type": "git",
+        "url": "https://git.savannah.gnu.org/git/emms.git"
       },
       "original": {
-        "owner": "emacsmirror",
-        "ref": "master",
-        "repo": "emms",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.savannah.gnu.org/git/emms.git"
       }
     },
     "empv": {
       "flake": false,
       "locked": {
-        "lastModified": 1788564471,
-        "narHash": "sha256-NGIuCXXUD0bx+fHgOeKEy3fHTCjSDLSdAxxwPiIoJbw=",
+        "lastModified": 1790261391,
+        "narHash": "sha256-farD+D3jXRsnJqsgFxwLRRcsMrADlhfKCydKkT5uijE=",
         "owner": "isamert",
         "repo": "empv.el",
-        "rev": "876f9d39077216d5bcec9d96e1f5dfad8be2a60d",
+        "rev": "30ee88712364cd347e6e5880d85acbac275d66ce",
         "type": "github"
       },
       "original": {
@@ -2552,7 +2583,9 @@
     "root": {
       "inputs": {
         "ace-window": "ace-window",
+        "acp": "acp",
         "activities": "activities",
+        "agent-shell": "agent-shell",
         "aidermacs": "aidermacs",
         "aio": "aio",
         "anzu": "anzu",
@@ -2713,6 +2746,7 @@
         "rust-mode": "rust-mode",
         "s": "s",
         "setup": "setup",
+        "shell-maker": "shell-maker",
         "shrink-path": "shrink-path",
         "smartparens": "smartparens",
         "sql-indent": "sql-indent",
@@ -2788,6 +2822,22 @@
       "original": {
         "type": "git",
         "url": "https://codeberg.org/pkal/setup.el"
+      }
+    },
+    "shell-maker": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790869411,
+        "narHash": "sha256-xSNKAA7p2hUGlxwkcN229LBaV3UcNnz56WECgJV4ViY=",
+        "owner": "xenodium",
+        "repo": "shell-maker",
+        "rev": "dcc05a8cf24eb62f2f611fd2d009a161fada5f6e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "xenodium",
+        "repo": "shell-maker",
+        "type": "github"
       }
     },
     "shrink-path": {

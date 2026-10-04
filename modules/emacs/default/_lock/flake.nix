@@ -7,11 +7,23 @@
       repo = "ace-window";
       type = "github";
     };
+    acp = {
+      flake = false;
+      owner = "xenodium";
+      repo = "acp.el";
+      type = "github";
+    };
     activities = {
       flake = false;
       owner = "alphapapa";
       ref = "stable";
       repo = "activities.el";
+      type = "github";
+    };
+    agent-shell = {
+      flake = false;
+      owner = "xenodium";
+      repo = "agent-shell";
       type = "github";
     };
     aidermacs = {
@@ -344,10 +356,8 @@
     };
     emms = {
       flake = false;
-      owner = "emacsmirror";
-      ref = "master";
-      repo = "emms";
-      type = "github";
+      type = "git";
+      url = "https://git.savannah.gnu.org/git/emms.git";
     };
     empv = {
       flake = false;
@@ -968,6 +978,12 @@
       flake = false;
       type = "git";
       url = "https://codeberg.org/pkal/setup.el";
+    };
+    shell-maker = {
+      flake = false;
+      owner = "xenodium";
+      repo = "shell-maker";
+      type = "github";
     };
     shrink-path = {
       flake = false;

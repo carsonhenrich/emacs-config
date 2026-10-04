@@ -36,7 +36,7 @@
           git
           direnv
           devenv
-          (inputs.jailed-agents.lib.${system}.makeJailedCrush {
+          (inputs.jailed-agents.lib.${system}.makeJailedOpencode {
             extraPkgs = [
             ];
           })

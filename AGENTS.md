@@ -330,13 +330,25 @@ feature), `:if`, `:once`, `:once-loaded`, `:match-file`, `:mode-remap`.
 **Prefer setup.el keyword forms.** Where possible, express config through the
 `setup` keywords rather than raw ELisp:
 
-- `:bind` (and `:unbind`/`:bind-into`) instead of `bind-keys` / `bind-key`.
-- `:set` / `:set-local` instead of bare `setopt` / `setq`.
+- `:bind` (and `:unbind`) instead of `bind-keys` / `bind-key`.
+- `:set` / `:set-local` instead of bare `setopt` / `setq` (only *inside* a
+  `(setup …)` body; top-level `setq`/`setopt` and those in `defun`s stay put).
 - `:once` / `:once-loaded` / `:once-x-require` instead of `with-eval-after-load`
   / `eval-after-load` / `add-hook` for load-time behavior.
 - `:hook` / `:hook-into` instead of `add-hook`.
 
-Top-level `defun` / `defcustom` stay as-is (they are definitions, not config).
+**Converting `bind-keys`/`bind-key` → `:bind`** (the two use *different*
+syntax, so this is a translation, not a rename):
+
+| `bind-keys` (use-package style) | `:bind` (repelliuss/bind) |
+| --- | --- |
+| `bind-keys :map M …`) | `:bind M …` |
+| `bind-keys :map M :repeat-map R ("k" . cmd) …` | `:bind M :repeat R "k" #'cmd …` |
+| dotted `("k" . cmd)` | space-separated `"k" #'cmd` |
+| `bind-key "k" cmd 'M` | `:bind M "k" #'cmd` |
+| `bind-key "k" cmd` | `:bind global-map "k" #'cmd` |
+
+`top-level `defun` / `defcustom` stay as-is (they are definitions, not config).
 This convention is applied as an ongoing refactor, not a hard rewrite of
 working code — adapt opportunistically and carefully.
 
