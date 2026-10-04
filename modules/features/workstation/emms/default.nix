@@ -7,6 +7,17 @@
           inherit (prev.emms) src;
         };
       };
+    inputOverrides = {
+      emms = _: _: {
+        origin = {
+          # git.savannah.org is unstable
+          type = "github";
+          owner = "emacsmirror";
+          repo = "emms";
+          ref = "master";
+        };
+      };
+    };
     READMEs = [
       ./README.org
     ];
