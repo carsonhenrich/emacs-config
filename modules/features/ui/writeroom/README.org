@@ -34,9 +34,11 @@ Distraction-free writing (visual-fill-column).
      )
 
     (setopt writeroom-maximize-window nil
-            writeroom-width 84
+            writeroom-width 120
             writeroom-global-effects nil
             visual-fill-column-enable-sensible-window-split t
             )
     )
 #+end_src
+
+#+RESULTS:

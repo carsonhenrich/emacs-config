@@ -36,15 +36,14 @@ Packages and configuration which allows for better ergonomics of using and bindi
 ;; Which-key for keybinding hints
 (setup which-key
   (:hook-into 'after-init-hook)
-  (bind-keys
-   :map help-map
-   ("C-b" . describe-bindings)
-   ("b" . which-key-show-top-level))
+  (:bind help-map
+                 "C-b" #'describe-bindings
+                 "b" #'which-key-show-top-level)
   (with-eval-after-load 'golden-ratio
-    (add-to-list 'golden-ratio-inhibit-functions
-                 (lambda ()
+        (add-to-list 'golden-ratio-inhibit-functions
+                                 (lambda ()
                    (and which-key--buffer
-                        (window-live-p (get-buffer-window which-key--buffer))))))
+                                                (window-live-p (get-buffer-window which-key--buffer))))))
   (setopt which-key-idle-delay 0.3
           which-key-min-display-lines 3
           which-key-max-display-columns 5

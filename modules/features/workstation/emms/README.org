@@ -21,10 +21,10 @@
 (setup (:package emms org-emms)
   (:nixpkgs "exiftool")
   (:autoload emms)
+  (:hook 'emms-info-functions #'emms-info-exiftool)
   (:bind ch/apps-prefix-map "p" #'emms)
   (:set (append emms-player-list) 'emms-player-mpv
 		(append emms-player-base-format-list) "m4b"
-		emms-info-functions (list #'emms-info-exiftool)
 		emms-mode-line-length-limit 20
 		emms-browser-thumbnail-small-size 64
 		emms-browser-thumbnail-medium-size 128
@@ -47,6 +47,8 @@
 	)
   )
 #+end_src
+
+#+RESULTS:
 
 * TODO Setup [[https://github.com/emacsmirror/empv][EMPV]]
 #+begin_src emacs-lisp

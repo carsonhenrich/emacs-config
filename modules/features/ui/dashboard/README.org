@@ -8,7 +8,6 @@
   (:once 'server-after-make-frame-hook)
   (:bind ch/apps-prefix-map "d" #'dashboard-open)
   (:hook #'writeroom-mode)
-  (:set-local writeroom-width 120)
   (:set dashboard-items '((agenda . 15)(bookmarks . 5)(recents . 5)(projects . 5))
         dashboard-icon-type 'nerd-icons
         dashboard-navigation-cycle 't

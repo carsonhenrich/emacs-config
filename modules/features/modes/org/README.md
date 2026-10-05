@@ -259,14 +259,17 @@ Comprehensive Org mode setup for note-taking, task management, and literate prog
           (?C . " ")
           (?D . " ")
           (?E . " "))
-        org-modern-todo-faces
-        `(("TODO"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'sapphire))
-          ("NEXT"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'teal))
-          ("HOLD"   :background ,(catppuccin-color 'surface2) :foreground ,(catppuccin-color 'lavender))
-          ("DONE"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'green))
-          ("KILL"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'red))
-          )
         )
+  (:once "catppuccin-theme"
+        (:set
+         org-modern-todo-faces
+     `(("TODO"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'sapphire))
+           ("NEXT"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'teal))
+           ("HOLD"   :background ,(catppuccin-color 'surface2) :foreground ,(catppuccin-color 'lavender))
+           ("DONE"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'green))
+           ("KILL"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'red))
+           )
+         ))
   )
 
 ;; Org modern indent - pretty code blocks in org-indent-mode
@@ -364,35 +367,11 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
 ## Setup org-habit
 
 ```emacs-lisp
-;; TODO: Is this necessary?
-;; (set-face-attribute 'org-habit-alert-face nil
-;;                     :background (catppuccin-color 'peach)
-;;                     :foreground (catppuccin-color 'base))
-;; (set-face-attribute 'org-habit-alert-future-face nil
-;;                     :background (catppuccin-color 'peach)
-;;                     :foreground (catppuccin-color 'base))
-;; (set-face-attribute 'org-habit-clear-face nil
-;;                     :background (catppuccin-color 'surface0)
-;;                     :foreground (catppuccin-color 'base))
-;; (set-face-attribute 'org-habit-clear-future-face nil
-;;                     :background (catppuccin-color 'surface0)
-;;                     :foreground (catppuccin-color 'base))
-;; (set-face-attribute 'org-habit-overdue-face nil
-;;                     :background (catppuccin-color 'red)
-;;                     :foreground (catppuccin-color 'base))
-;; (set-face-attribute 'org-habit-overdue-future-face nil
-;;                     :background (catppuccin-color 'red)
-;;                     :foreground (catppuccin-color 'base))
-;; (set-face-attribute 'org-habit-ready-face nil
-;;                     :background (catppuccin-color 'green)
-;;                     :foreground (catppuccin-color 'base))
-;; (set-face-attribute 'org-habit-ready-future-face nil
-;;                     :background (catppuccin-color 'teal)
-;;                     :foreground (catppuccin-color 'base))
 (setup org-habit
-  (setopt org-habit-today-glyph ?!
-          org-habit-completed-glyph ?+
-          )
+  (:set org-habit-today-glyph ?!
+        org-habit-completed-glyph ?+
+                org-habit-graph-column (- 120 28)
+        )
   )
 ```
 
@@ -423,14 +402,9 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
 
 ```emacs-lisp
 (setup (:package org-super-agenda)
-  (:hook-into 'org-agenda-mode-hook)
+  (:hook 'org-agenda-mode-hook #'org-super-agenda-mode -100)
+  (:hook #'writeroom-mode)
   (:set
-   org-agenda-category-icon-alist
-   `(("journal" ,(list (nerd-icons-faicon "nf-fa-book" :height 1.0)) nil nil :ascent center)
-     ("calendar" ,(list (nerd-icons-faicon "nf-fa-calendar" :height 1.0)) nil nil :ascent center)
-     ("habit" ,(list (nerd-icons-faicon "nf-fa-repeat" :height 1.0)) nil nil :ascent center)
-     ("meta" ,(list (nerd-icons-faicon "nf-fa-share_nodes" :height 1.0)) nil nil :ascent center)
-     ("inbox" ,(list (nerd-icons-faicon "nf-fa-inbox" :height 1.0)) nil nil :ascent center))
    org-agenda-prefix-format '((agenda . "%-1i %?-12t%?-12s%?-6e") (todo . "  %-5e %-1i") (tags . "%-1i") (search . "%-1i"))
    org-agenda-custom-commands
    `(("a" "Agenda" agenda ""
@@ -460,6 +434,14 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
       (,(expand-file-name "org-tasks-export.html" org-directory))
       ))
    )
+  (:once "nerd-icons"
+        (:set org-agenda-category-icon-alist
+                  `(("journal" ,(nerd-icons-faicon "nf-fa-book" :height 1.0) nil nil :ascent center)
+                        ("calendar" ,(nerd-icons-faicon "nf-fa-calendar" :height 1.0) nil nil :ascent center)
+                        ("habit" ,(nerd-icons-faicon "nf-fa-repeat" :height 1.0) nil nil :ascent center)
+                        ("meta" ,(nerd-icons-faicon "nf-fa-share_nodes" :height 1.0) nil nil :ascent center)
+                        ("inbox" ,(nerd-icons-faicon "nf-fa-inbox" :height 1.0) nil nil :ascent center))
+                  ))
   )
 ```
 
@@ -468,17 +450,15 @@ When NO-UPDATE is non-nil, don't redo the agenda buffer."
 ```emacs-lisp
 (setup org-agenda
   (:require-once "org-mode")
-  (:hook  #'+org-habit-resize-graph-h
-                  #'writeroom-mode
-                  #'toggle-truncate-lines
-                  #'mixed-pitch-mode)
+  (:hook #'toggle-truncate-lines
+                 #'mixed-pitch-mode)
+  (:hook 'org-agenda-finalize-hook  #'+org-habit-resize-graph-h 90)
   (:bind global-map "C-c a" #'org-agenda)
   (:when-loaded
         (:bind "V" #'org-revert-all-org-buffers
                    "C-c M-w" #'org-agenda-refile-copy
                    ))
 
-  (:set-local writeroom-width 120)
   (:set org-agenda-bulk-custom-functions (append org-agenda-bulk-custom-functions
                                                                                                  '((?Q org-agenda-set-property)
                                                                                                    (?R ch/org-agenda-mark-as-reviewed-bulk)

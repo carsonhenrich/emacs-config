@@ -1,4 +1,4 @@
-#+title: mu4e
+#+title: Mu4e
 
 * Capture Emails to Agenda
 Function for correctly storing a link to an email courtesy of [[https://stackoverflow.com/questions/17254967/using-org-capture-templates-with-mu4e][emacs - Using org-capture-templates with mu4e - Stack Overflow]]
@@ -347,28 +347,28 @@ it does not already exist."
 
 
 (setup mu4e-view
-  (add-hook 'mu4e-view-mode-hook #'toggle-word-wrap)
-  (add-hook 'mu4e-view-mode-hook #'writeroom-mode 100) ;; Make sure it comes after the set width
-  (:set-local writeroom-width 120)
-  (bind-keys
-   :map mu4e-view-mode-map
-   ("s" . mu4e-search-edit)
-   ("S" . mu4e-search)
-   ("i" . ch/mu4e-toggle-include-related)
-   ("RET" . browse-url-at-point )
-   ("C-c C-o" . browse-url-at-point )
-   ("C-c C-v" . ch/mu4e-view-split-cycle)
-   ("J" . mu4e-search-maildir)
-   ("U" . mu4e-update-mail-and-index)
-   ("I" . mu4e-update-index)
-   ("m" . mu4e-view-mark-for-something)
-   ("M" . mu4e-view-mark-for-move)
-   ("'" . link-hint-open-link)
-   ("X" . mu4e-mark-resolve-deferred-marks)
-   )
-  (setopt mu4e-view-auto-mark-as-read t)
+  (:hook 'toggle-word-wrap
+		 writeroom-mode)
+  (:once-loaded
+	(:bind "s"       #'mu4e-search-edit
+		   "S"       #'mu4e-search
+		   "i"       #'ch/mu4e-toggle-include-related
+		   "RET"     #'browse-url-at-point
+		   "C-c C-o" #'browse-url-at-point
+		   "C-c C-v" #'ch/mu4e-view-split-cycle
+		   "J"       #'mu4e-search-maildir
+		   "U"       #'mu4e-update-mail-and-index
+		   "I"       #'mu4e-update-index
+		   "m"       #'mu4e-view-mark-for-something
+		   "M"       #'mu4e-view-mark-for-move
+		   "'"       #'link-hint-open-link
+		   "X"       #'mu4e-mark-resolve-deferred-marks
+		   ))
+  (:set mu4e-view-auto-mark-as-read t)
   )
 #+end_src
+
+#+RESULTS:
 
 ** mu4e-context
 #+begin_src emacs-lisp

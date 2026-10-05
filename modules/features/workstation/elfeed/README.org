@@ -10,14 +10,15 @@ in emacs.
 (setup (:package elfeed)
   (:autoload elfeed)
   (:hook 'elfeed-search-mode #'toggle-hide-cursor)
-  (:with-mode 'elfeed-show-mode
-	(:set-local writeroom-width 120)
-	(:hook #'toggle-word-wrap)
-	(:hook #'writeroom-mode)
-	)
+  (:hook 'elfeed-show-mode-hook
+		 '(toggle-word-wrap
+		   writeroom-mode
+		   ))
   (:bind ch/apps-prefix-map "n" #'elfeed) ;; N for News
-  )
+)
 #+end_src
+
+#+RESULTS:
 
 * Setup [[https://github.com/jeetelongname/elfeed-goodies][jeetelongname/elfeed-goodies]]
 #+begin_src emacs-lisp
@@ -51,13 +52,13 @@ that elfeed will download.
     (:hook 'elfeed-new-entry-hook #'ime-elfeed-media-tagger)
     (:hook 'elfeed-search-mode-hook #'elfeed-update)
 
-  )
+	)
   (:once "org"
-   (:set rmh-elfeed-org-tree-id "elfeed"
-        rmh-elfeed-org-ignore-tag org-archive-tag
-        rmh-elfeed-org-files `(,(expand-file-name "elfeed.org" org-directory))
-	  )
-   )
+	(:set rmh-elfeed-org-tree-id "elfeed"
+          rmh-elfeed-org-ignore-tag org-archive-tag
+          rmh-elfeed-org-files `(,(expand-file-name "elfeed.org" org-directory))
+		  )
+	)
   (:once-loaded (elfeed-org))
   )
 #+end_src

@@ -14,13 +14,12 @@ An interface for downloading, searching, and accessing media from RSS/Atom feeds
 (setup (:package elfeed)
   (:autoload elfeed)
   (:hook 'elfeed-search-mode #'toggle-hide-cursor)
-  (:with-mode 'elfeed-show-mode
-        (:set-local writeroom-width 120)
-        (:hook #'toggle-word-wrap)
-        (:hook #'writeroom-mode)
-        )
+  (:hook 'elfeed-show-mode-hook
+                 '(toggle-word-wrap
+                   writeroom-mode
+                   ))
   (:bind ch/apps-prefix-map "n" #'elfeed) ;; N for News
-  )
+)
 ```
 
 # Setup [jeetelongname/elfeed-goodies](https://github.com/jeetelongname/elfeed-goodies)<a id="sec-2"></a>
@@ -55,13 +54,13 @@ Use an org files defined in [rmh-elfeed-org-files](help:rmh-elfeed-org-files) to
     (:hook 'elfeed-new-entry-hook #'ime-elfeed-media-tagger)
     (:hook 'elfeed-search-mode-hook #'elfeed-update)
 
-  )
+        )
   (:once "org"
-   (:set rmh-elfeed-org-tree-id "elfeed"
-        rmh-elfeed-org-ignore-tag org-archive-tag
-        rmh-elfeed-org-files `(,(expand-file-name "elfeed.org" org-directory))
-          )
-   )
+        (:set rmh-elfeed-org-tree-id "elfeed"
+          rmh-elfeed-org-ignore-tag org-archive-tag
+          rmh-elfeed-org-files `(,(expand-file-name "elfeed.org" org-directory))
+                  )
+        )
   (:once-loaded (elfeed-org))
   )
 ```
