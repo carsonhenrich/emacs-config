@@ -951,15 +951,16 @@
       "locked": {
         "lastModified": 1776179141,
         "narHash": "sha256-2kPMcz1sJkywios1Em0c52HxXSVhrhikIthWimK3VHE=",
-        "ref": "refs/heads/master",
+        "owner": "emacsmirror",
+        "repo": "emms",
         "rev": "6f704fd3c12f35e059700aaeb43ae64c35ad81b2",
-        "revCount": 1744,
-        "type": "git",
-        "url": "https://git.savannah.gnu.org/git/emms.git"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "https://git.savannah.gnu.org/git/emms.git"
+        "owner": "emacsmirror",
+        "ref": "master",
+        "repo": "emms",
+        "type": "github"
       }
     },
     "empv": {
@@ -2117,18 +2118,18 @@
     "org": {
       "flake": false,
       "locked": {
-        "lastModified": 1789151664,
-        "narHash": "sha256-FZasd1AP9b+EgX/pre+CB23u58G+wXYxtVuhykAMYJo=",
-        "ref": "bugfix",
-        "rev": "9b0a23e0b0cdf4bab11e60a0c17b197cf08ef7bb",
-        "revCount": 28673,
-        "type": "git",
-        "url": "https://git.savannah.gnu.org/git/emacs/org-mode.git"
+        "lastModified": 1791128814,
+        "narHash": "sha256-McXNLjBbkVK8fECCwZjQoFSX+sPdVQCroDf5DXnV/tc=",
+        "owner": "elpa-mirrors",
+        "repo": "org-mode",
+        "rev": "f7d225282283923eb41c90c9d03faf91b7abf425",
+        "type": "github"
       },
       "original": {
+        "owner": "elpa-mirrors",
         "ref": "bugfix",
-        "type": "git",
-        "url": "https://git.savannah.gnu.org/git/emacs/org-mode.git"
+        "repo": "org-mode",
+        "type": "github"
       }
     },
     "org-appear": {
@@ -2305,6 +2306,38 @@
         "owner": "alphapapa",
         "repo": "org-super-agenda",
         "type": "github"
+      }
+    },
+    "org-transclusion": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1776420198,
+        "narHash": "sha256-LA/j1j5+e0jUo4DYqocROB1oLJVEPrHBsSow8/sc1lQ=",
+        "owner": "nobiot",
+        "repo": "org-transclusion",
+        "rev": "feda2f03db0b86bbcf109dbf729a1eee43dedbb3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nobiot",
+        "repo": "org-transclusion",
+        "type": "github"
+      }
+    },
+    "org-transclusion-http": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1719781744,
+        "narHash": "sha256-ihl6GHpVyQ9xPDoc0OP0J2FUJyHHrF5v87pLjwJqerI=",
+        "owner": "~ushin",
+        "repo": "org-transclusion-http",
+        "rev": "4e3e5da22d22ab831f70c824cca77c357d2d7901",
+        "type": "sourcehut"
+      },
+      "original": {
+        "owner": "~ushin",
+        "repo": "org-transclusion-http",
+        "type": "sourcehut"
       }
     },
     "orglink": {
@@ -2726,6 +2759,8 @@
         "org-noter": "org-noter",
         "org-roam": "org-roam",
         "org-super-agenda": "org-super-agenda",
+        "org-transclusion": "org-transclusion",
+        "org-transclusion-http": "org-transclusion-http",
         "orglink": "orglink",
         "ox-gfm": "ox-gfm",
         "ox-pandoc": "ox-pandoc",

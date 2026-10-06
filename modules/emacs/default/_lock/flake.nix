@@ -356,8 +356,10 @@
     };
     emms = {
       flake = false;
-      type = "git";
-      url = "https://git.savannah.gnu.org/git/emms.git";
+      owner = "emacsmirror";
+      ref = "master";
+      repo = "emms";
+      type = "github";
     };
     empv = {
       flake = false;
@@ -790,9 +792,10 @@
     };
     org = {
       flake = false;
+      owner = "elpa-mirrors";
       ref = "bugfix";
-      type = "git";
-      url = "https://git.savannah.gnu.org/git/emacs/org-mode.git";
+      repo = "org-mode";
+      type = "github";
     };
     org-appear = {
       flake = false;
@@ -858,6 +861,18 @@
       owner = "alphapapa";
       repo = "org-super-agenda";
       type = "github";
+    };
+    org-transclusion = {
+      flake = false;
+      owner = "nobiot";
+      repo = "org-transclusion";
+      type = "github";
+    };
+    org-transclusion-http = {
+      flake = false;
+      owner = "~ushin";
+      repo = "org-transclusion-http";
+      type = "sourcehut";
     };
     orglink = {
       flake = false;

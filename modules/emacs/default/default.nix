@@ -124,22 +124,8 @@ in
 
     # packagesFromTarball = [
     #   "async"
-    #   "auctex"
-    #   "cape"
-    #   "consult"
-    #   "consult-denote"
-    #   "corfu"
-    #   "denote"
-    #   "denote-journal"
-    #   "denote-org"
-    #   "jinx"
-    #   "marginalia"
-    #   "org-modern"
-    #   "org-transclusion"
     #   "persist"
     #   "plz"
-    #   "tempel"
-    #   "vertico"
     # ];
 
     localRegistry = {

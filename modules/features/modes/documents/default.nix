@@ -5,6 +5,10 @@
       auctex = overrideFromNixpkgs "auctex" { };
     };
 
+    # packagesFromTarball = [
+    #   "auctex"
+    # ];
+
     READMEs = [
       ./README.org
     ];

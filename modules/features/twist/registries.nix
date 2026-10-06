@@ -105,16 +105,23 @@
               path = inputs.epkgs.outPath + "/.gitmodules";
               exclude = packagesFromTarball;
             }
+            # {
+            #   name = "gnu-archive";
+            #   type = "archive";
+            #   url = "https://elpa.gnu.org/devel/";
+            # }
             {
-              name = "nongnu-archive";
-              type = "archive";
-              url = "https://elpa.nongnu.org/nongnu/";
+              name = "gnu-backup";
+              type = "elpa";
+              path = inputs.gnu-elpa.outPath + "/elpa-packages";
+              core-src = config.environmentArgs.emacsPackage.src;
             }
-            {
-              name = "gnu-archive";
-              type = "archive";
-              url = "https://elpa.gnu.org/packages/";
-            }
+            # {
+            #   name = "nongnu-archive";
+            #   type = "archive";
+            #   url = "https://elpa.nongnu.org/nongnu-devel/";
+            # }
+
           ];
         };
     };

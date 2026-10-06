@@ -4,12 +4,8 @@
       org-pandoc-import = "(org-pandoc-import :fetcher github :repo \"tecosaur/org-pandoc-import\")";
       org-modern-indent = "(org-modern-indent :fetcher github :repo \"jdtsmith/org-modern-indent\")";
       consult-org-clock = "(consult-org-clock :fetcher github :repo \"overideal/consult-org-clock\")";
+      org-ql = " (org-ql :fetcher github :repo \"alphapapa/org-ql\" :files (:defaults (:exclude \"helm-org-ql.el\")))";
     };
-
-    # packagesFromTarball = [
-    #   "org-modern"
-    #   "org-transclusion"
-    # ];
 
     inputOverrides.org = _: _: {
       origin = {
@@ -20,6 +16,15 @@
         ref = "bugfix";
       };
     };
+
+    # packagesFromTarball = [
+    #   # "denote"
+    #   # "denote-journal"
+    #   # "denote-org"
+    #   # "consult-denote"
+    #   "org-modern"
+    #   "org-transclusion"
+    # ];
 
     READMEs = [
       ./README.org
