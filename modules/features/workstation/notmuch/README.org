@@ -1,6 +1,14 @@
 #+title: Notmuch.el
 #+author: Carson Henrich <carson03henrich@gmail.com>
 
+* Set notmuch.el as Mail Client :early:
+Done as part of the early config to ensure it happens before anything (namely
+[[file:~/Src/emacs-config/modules/features/workstation/org-msg/][org-msg]]) can depend upon it.
+
+#+begin_src emacs-lisp
+(setq mail-user-agent 'notmuch-user-agent)
+#+end_src
+
 * [[https://www.reddit.com/r/emacs/comments/1knr564/display_html_emails_in_xwidgeteaf_with_notmuch_no/][View HTML MIME Parts in Xwidgets]]
 #+begin_src emacs-lisp
 (defun ch/notmuch-display-email-in-xwidget ()
