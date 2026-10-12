@@ -6,6 +6,7 @@ Major modes and tools for file formats often used to transmit data.
 (setup json-ts-mode
   (:nixpkgs "vscode-langservers-extracted"
             "jq")
+  (:org-babel-lang nil "json")
   (:match-file "*.json"
                "*.lock"
                )
