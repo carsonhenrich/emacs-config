@@ -175,6 +175,7 @@ programming.
         org-pretty-entities-include-sub-superscripts nil
         org-id-method 'ts
         org-export-with-toc nil
+		org-export-with-sub-superscripts '{}
         )
 
   (:once "org-capture"
@@ -846,4 +847,51 @@ and determine which entries are offered."
     (:once "marginalia"
       (add-to-list 'marginalia-prompt-categories '("onotes" . notes))))
   )
+#+end_src
+* Setup Org-Transclusion
+#+begin_src emacs-lisp
+(setup (:package org-transclusion
+				 org-transclusion-http)
+  (:require-incrementally)
+  (:hook 'org-transclusion-after-add-functions
+		 #'(lambda (beg end)
+			 (org-latex-preview '(16))
+			 (org-display-inline-images 'includeLinked 'refresh beg end)))
+
+  (:bind org-mode-map
+	"C-c i" #'org-transclusion-transient-menu
+    "C-c I"   #'org-transclusion-mode)
+  (:set
+   org-transclusion-add-all-on-activate 't
+   org-transclusion-include-first-section 't
+   ;;org-transclusion-open-source-display-action-list
+
+   org-transclusion-exclude-elements '(property-drawer clock comment comment-block) ;; See `org-element-all-elements'
+   org-transclusion-extensions '(org-transclusion-http
+								 org-transclusion-indent-mode
+								 org-transclusion-html
+								 org-transclusion-font-lock
+								 org-transclusion-src-lines
+								 )
+   )
+  (:once-loaded
+	(org-transclusion-font-lock-mode +1)
+	(org-transclusion-html-mode +1)
+	(org-transclusion-src-lines-mode +1)
+	(org-transclusion-indent-mode +1)
+	)
+  )
+#+end_src
+
+* Setup Org-ql
+#+begin_src emacs-lisp
+(setup (:package org-roam-ql)
+  )
+
+(setup (:package websocket))
+(setup (:package org-roam-ui)
+    (:set org-roam-ui-sync-theme t
+          org-roam-ui-follow t
+          org-roam-ui-update-on-save t
+          org-roam-ui-open-on-start t))
 #+end_src

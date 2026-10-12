@@ -856,6 +856,18 @@
       repo = "org-roam";
       type = "github";
     };
+    org-roam-ql = {
+      flake = false;
+      owner = "ahmed-shariff";
+      repo = "org-roam-ql";
+      type = "github";
+    };
+    org-roam-ui = {
+      flake = false;
+      owner = "org-roam";
+      repo = "org-roam-ui";
+      type = "github";
+    };
     org-super-agenda = {
       flake = false;
       owner = "alphapapa";
@@ -1006,6 +1018,12 @@
       repo = "shrink-path.el";
       type = "gitlab";
     };
+    simple-httpd = {
+      flake = false;
+      owner = "skeeto";
+      repo = "emacs-web-server";
+      type = "github";
+    };
     smartparens = {
       flake = false;
       owner = "Fuco1";
@@ -1119,6 +1137,12 @@
       flake = false;
       owner = "akermu";
       repo = "emacs-libvterm";
+      type = "github";
+    };
+    websocket = {
+      flake = false;
+      owner = "ahyatt";
+      repo = "emacs-websocket";
       type = "github";
     };
     whisper = {

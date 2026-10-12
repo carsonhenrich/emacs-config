@@ -2292,6 +2292,38 @@
         "type": "github"
       }
     },
+    "org-roam-ql": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1784663751,
+        "narHash": "sha256-oIdaB7aoep9/BLp6FFYXp4v++fQFIa0Co05g1GAyMjA=",
+        "owner": "ahmed-shariff",
+        "repo": "org-roam-ql",
+        "rev": "7d2494296a774ec86c60f74a4fe004e2bd0bbd23",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ahmed-shariff",
+        "repo": "org-roam-ql",
+        "type": "github"
+      }
+    },
+    "org-roam-ui": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767738267,
+        "narHash": "sha256-omEOMoUTX6BFIG1u5twemZSjJTWCFN2VEOp4W0nPSZI=",
+        "owner": "org-roam",
+        "repo": "org-roam-ui",
+        "rev": "2894dcbf56d2eca8d3cae2b1ae183f51724b5db6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "org-roam",
+        "repo": "org-roam-ui",
+        "type": "github"
+      }
+    },
     "org-super-agenda": {
       "flake": false,
       "locked": {
@@ -2758,6 +2790,8 @@
         "org-nix-shell": "org-nix-shell",
         "org-noter": "org-noter",
         "org-roam": "org-roam",
+        "org-roam-ql": "org-roam-ql",
+        "org-roam-ui": "org-roam-ui",
         "org-super-agenda": "org-super-agenda",
         "org-transclusion": "org-transclusion",
         "org-transclusion-http": "org-transclusion-http",
@@ -2783,6 +2817,7 @@
         "setup": "setup",
         "shell-maker": "shell-maker",
         "shrink-path": "shrink-path",
+        "simple-httpd": "simple-httpd",
         "smartparens": "smartparens",
         "sql-indent": "sql-indent",
         "stripe-buffer": "stripe-buffer",
@@ -2802,6 +2837,7 @@
         "vertico": "vertico",
         "visual-fill-column": "visual-fill-column",
         "vterm": "vterm",
+        "websocket": "websocket",
         "whisper": "whisper",
         "whisper-live": "whisper-live",
         "with-editor": "with-editor",
@@ -2889,6 +2925,22 @@
         "owner": "bennya",
         "repo": "shrink-path.el",
         "type": "gitlab"
+      }
+    },
+    "simple-httpd": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788549943,
+        "narHash": "sha256-jEC42wJkk6YMnNuSc1R14fiXiutxeSGwit7iB+7tAOg=",
+        "owner": "skeeto",
+        "repo": "emacs-web-server",
+        "rev": "0c17124cefddf2d50defcec5f2bd25fa6d1db756",
+        "type": "github"
+      },
+      "original": {
+        "owner": "skeeto",
+        "repo": "emacs-web-server",
+        "type": "github"
       }
     },
     "smartparens": {
@@ -3194,6 +3246,22 @@
       "original": {
         "owner": "akermu",
         "repo": "emacs-libvterm",
+        "type": "github"
+      }
+    },
+    "websocket": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1772330265,
+        "narHash": "sha256-m4+0bhOJLZ2qnQMC9gF5XkfK1sdjU982twH+9sSqJEA=",
+        "owner": "ahyatt",
+        "repo": "emacs-websocket",
+        "rev": "2195e1247ecb04c30321702aa5f5618a51c329c5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ahyatt",
+        "repo": "emacs-websocket",
         "type": "github"
       }
     },
