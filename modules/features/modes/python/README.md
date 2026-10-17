@@ -3,8 +3,12 @@
 
 ```emacs-lisp
 (setup python-mode
-  (:nixpkgs "pyright"
-            "python312Packages.debugpy")
+  (:nixpkgs "python314Packages.debugpy"
+                        "python314Packages.python-lsp-server"
+                        "python314Packages.ruff"
+                        "ty"
+                        "pyrefly"
+                        )
   (:match-file "*.py")
   (:mode-repl run-python)
   (:org-babel-lang python "py" "python")
