@@ -1,12 +1,14 @@
 { __findFile, inputs, ... }: {
   features.workstation.provides.emms = {
-    packageOverrides =
-      { overrideFromNixpkgs, ... }:
-      final: prev: {
+
+    packageOverrides = _: [
+      (overrideFromNixpkgs: final: prev: {
         emms = overrideFromNixpkgs "emms" {
           inherit (prev.emms) src;
         };
-      };
+      })
+    ];
+
     inputOverrides = {
       emms = _: _: {
         origin = {

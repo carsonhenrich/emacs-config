@@ -1,8 +1,7 @@
 _: {
   features.tools.provides.vterm = {
-    packageOverrides =
-      { pkgs, overrideFromNixpkgs, ... }:
-      final: prev: {
+    packageOverrides = { pkgs, ... }: [
+      (overrideFromNixpkgs: final: prev: {
         vterm = prev.vterm.overrideAttrs (o: {
           nativeBuildInputs = with pkgs; [
             cmake
@@ -21,7 +20,8 @@ _: {
             rm -rf {CMake*,build,*.c,*.h,Makefile,*.cmake}
           '';
         });
-      };
+      })
+    ];
 
     READMEs = [
       ./README.org

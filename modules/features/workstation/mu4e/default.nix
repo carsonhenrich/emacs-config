@@ -14,7 +14,7 @@ _: {
       };
     };
 
-    packageOverrides = _: final: prev: {
+    packageOverrides = _: _: final: prev: {
       mu4e-query-fragments = prev.mu4e-query-fragments.overrideAttrs (o: {
         buildInputs = o.buildInputs ++ (with final; [ mu4e ]);
       });

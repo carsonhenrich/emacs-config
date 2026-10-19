@@ -40,19 +40,7 @@
         {
           packageOverrides =
             with lib;
-            composeManyExtensions (
-              map (
-                entry:
-                entry {
-                  inherit
-                    config
-                    pkgs
-                    emacsConfig
-                    overrideFromNixpkgs
-                    ;
-                }
-              ) packageOverrides
-            );
+            composeManyExtensions (map (entry: entry overrideFromNixpkgs) packageOverrides);
         };
     };
 }
