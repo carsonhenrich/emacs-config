@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Dank Theme
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+* Setup dank-emacs
+#+begin_src emacs-lisp
+(when (f-dir? (expand-file-name "themes" user-emacs-directory))
+  (progn
+	(setopt custom-theme-directory (expand-file-name "themes" user-emacs-directory))
+	(load-theme 'dank-emacs :no-confirm))
+  )
+(defun ch/reload-dank-theme ()
+  "Reload the dank-emacs theme."
+  (interactive "*")
+  (load-theme 'dank-emacs :no-confirm)
+  )
+
+(bind ch/settings-prefix-map
+	  "c" #'ch/reload-dank-theme)
+#+end_src
+
+#+RESULTS:

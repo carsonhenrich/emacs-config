@@ -1,12 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
 # SPDX-License-Identifier: AGPL-3.0-or-later
-#+title: Theme
+#+title: Catppuccin Theme
 #+author: Carson Henrich <carson03henrich@gmail.com>
 #+language: en
 
-* Theme
-
-Catppuccin (and dank-emacs fallback).
+* ch/catppuccin-flavor-cycle
 #+begin_src emacs-lisp
   ;; Basic theme configuration
   (defun ch/catppuccin-flavor-cycle ()
@@ -18,11 +16,11 @@ Catppuccin (and dank-emacs fallback).
                       catppuccin-flavor-alist)
                  ))
     (catppuccin-reload))
+#+end_src
 
-  (setup (:require dank-emacs)
-    (load-theme 'dank-emacs :no-confirm))
-
-  (setup (:package catppuccin-theme)
+* Setup catppuccin-theme
+#+begin_src emacs-lisp
+(setup (:package catppuccin-theme)
     ;; (:only-if (not (and (featurep 'dank-emacs-theme) (load-theme 'dank-emacs :no-confirm)))
     (:require)
     (:set catppuccin-flavor 'mocha)

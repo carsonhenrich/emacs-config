@@ -88,7 +88,7 @@ in
       <features/ui/project>
       <features/ui/nerd-icons>
       <features/ui/doom-modeline>
-      <features/ui/theme>
+      <features/ui/dank-theme>
       <features/ui/mixed-pitch>
       <features/ui/hl-line>
       <features/ui/rainbow-delimiters>

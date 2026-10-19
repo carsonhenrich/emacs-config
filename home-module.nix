@@ -106,7 +106,7 @@ in
   config = lib.mkIf cfg.enable {
     programs.emacs-twist = {
       emacsclient.enable = true;
-      directory = ".local/share/emacs";
+      directory = ".config/emacs";
       earlyInitFile = pkgs.writeText "early-init.el" (filterReadme [
         archiveFilter
         earlySelector
