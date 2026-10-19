@@ -37,7 +37,7 @@ let
 
   emacsType =
     system:
-    schemaLib.mkInstanceType den.schema.emacsConfig {
+    schemaLib.mkInstanceType {
       strict = false;
       extraModules = [
         (resolvedCtxModule "emacsConfig")
@@ -127,7 +127,7 @@ let
 
         })
       ];
-    };
+    } den.schema.emacsConfig;
 in
 {
   options.den.emacsConfigurations = emacsConfigsOption;
@@ -152,7 +152,7 @@ in
         den.policies.system-to-emacs-outputs
       ];
       emacsConfig = {
-        imports = [ den.schema.conf ];
+        inherits = [ den.schema.conf ];
         includes = [
           <features/twist>
         ];

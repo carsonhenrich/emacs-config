@@ -198,50 +198,51 @@ Structured Query Languages.
 #+RESULTS:
 ** Setup Sql-mode
 #+begin_src emacs-lisp
-(setup sql
-  (:nixpkgs "sqls")
-  (:require-incrementally)
-  (:match-file "*.sql")
-  (:org-babel-lang sql "sql")
-  (:set sql-product 'postgres
-        (append display-buffer-alist)
-        '("\\*sqls\\*"
-          (display-buffer-reuse-window display-buffer-at-bottom)
-          (reusable-frames . visible)
-          (window-height . 0.3)))
-  (:once-loaded
-    (eglot-sqls-setup)
-	(:bind "C-c C-t" #'sql-list-table
-           "C-c ." #'sql-product-interactive)
-    (:set (append* sql-connection-alist)
-          (mapcar (lambda (label)
-                    (let ((item (secrets-get-attributes "Secrets" label)))
-                      `(,label (sql-driver ,(alist-get :db_driver item))
-                               (sql-product ',(intern (alist-get :db_product item)))
-                               (sql-port ,(string-to-number (alist-get :db_port item)))
-                               (sql-server ,(alist-get :db_host item))
-                               (sql-user ,(alist-get :db_username item))
-                               (sql-password ,(alist-get :db_password item))
-                               (sql-database ,(alist-get :db_database item)))))
-                  (split-string (get-secret-attr "EMACS_DB_CONNECTION_LABELS" :Notes))
-                  ))
-    (:once "eglot"
-      (:set
-       eglot-sync-connect t
-       eglot-connect-timeout 30
-       )
+  (setup sql
+    (:nixpkgs "sqls")
+    (:require-incrementally)
+    (:match-file "*.sql")
+    (:org-babel-lang sql "sql")
+    (:set sql-product 'postgres
+          (append display-buffer-alist)
+          '("\\*sqls\\*"
+            (display-buffer-reuse-window display-buffer-at-bottom)
+            (reusable-frames . visible)
+            (window-height . 0.3)))
+    (:once-loaded
+      (eglot-sqls-setup)
+  	(:bind "C-c C-t" #'sql-list-table
+             "C-c ." #'sql-product-interactive)
+      (:set (append* sql-connection-alist)
+            (mapcar (lambda (label)
+                      (let ((item (secrets-get-attributes "Secrets" label)))
+                        `(,label (sql-driver ,(alist-get :db_driver item))
+                                 (sql-product ',(intern (alist-get :db_product item)))
+                                 (sql-port ,(string-to-number (alist-get :db_port item)))
+                                 (sql-server ,(alist-get :db_host item))
+                                 (sql-user ,(alist-get :db_username item))
+                                 (sql-password ,(alist-get :db_password item))
+                                 (sql-database ,(alist-get :db_database item)))))
+                    (split-string (get-secret-attr "EMACS_DB_CONNECTION_LABELS" :Notes))
+                    ))
+      (:once "eglot"
+        (:set
+         eglot-sync-connect t
+         eglot-connect-timeout 30
+         )
+        )
       )
     )
-  )
 
-(setup (:package sql-indent)
-  (:hook 'sql-mode-hook #'sqlind-minor-mode))
+  (setup (:package sql-indent)
+    (:hook 'sql-mode-hook #'sqlind-minor-mode))
 
-(setup (:package flymake-sqlfluff)
-  (:nixpkgs sqlfluff)
-  (:hook 'sql-mode #'flymake-sqlfluff-load)
-  (:set flymake-sqlfluff-dialect (symbol-name sql-product))
-  )
+  ;; WARN: 2026/10/19 Can not currently build sqlfluff
+  ;; (setup (:package flymake-sqlfluff)
+  ;;   (:nixpkgs sqlfluff)
+  ;;   (:hook 'sql-mode #'flymake-sqlfluff-load)
+  ;;   (:set flymake-sqlfluff-dialect (symbol-name sql-product))
+  ;;   )
 #+end_src
 
 #+RESULTS:

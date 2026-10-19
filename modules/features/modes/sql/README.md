@@ -231,9 +231,10 @@ Okay I know this file is called SQL and well technically these are all Structure
 (setup (:package sql-indent)
   (:hook 'sql-mode-hook #'sqlind-minor-mode))
 
-(setup (:package flymake-sqlfluff)
-  (:nixpkgs sqlfluff)
-  (:hook 'sql-mode #'flymake-sqlfluff-load)
-  (:set flymake-sqlfluff-dialect (symbol-name sql-product))
-  )
+;; WARN: 2026/10/19 Can not currently build sqlfluff
+;; (setup (:package flymake-sqlfluff)
+;;   (:nixpkgs sqlfluff)
+;;   (:hook 'sql-mode #'flymake-sqlfluff-load)
+;;   (:set flymake-sqlfluff-dialect (symbol-name sql-product))
+;;   )
 ```

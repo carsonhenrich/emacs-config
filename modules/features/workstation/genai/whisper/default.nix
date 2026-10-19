@@ -1,6 +1,6 @@
 _: {
   features.workstation.provides.genai.provides.whisper = {
-    packageOverrides = { pkgs, ... }: { overrideFromNixpkgs, ... }: final: prev: {
+    packageOverrides = { pkgs, ... }: overrideFromNixpkgs: final: prev: {
       whisper-live = prev.whisper-live.overrideAttrs (o: {
         buildInputs = o.buildInputs ++ (with final; [ request ]);
       });
