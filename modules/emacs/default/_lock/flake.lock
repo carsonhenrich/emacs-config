@@ -242,22 +242,6 @@
         "type": "github"
       }
     },
-    "catppuccin-theme": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1786959690,
-        "narHash": "sha256-U8qRwCG7ryq7ODRx51m/uEaOKVXzuwR2k+NRIIL/Ois=",
-        "owner": "catppuccin",
-        "repo": "emacs",
-        "rev": "56c3cbe1fee8b04dd7331738df1a0b9bdc6f71bd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "catppuccin",
-        "repo": "emacs",
-        "type": "github"
-      }
-    },
     "cdlatex": {
       "flake": false,
       "locked": {
@@ -1104,22 +1088,6 @@
       "original": {
         "owner": "purcell",
         "repo": "flymake-haskell-multi",
-        "type": "github"
-      }
-    },
-    "flymake-sqlfluff": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1718110665,
-        "narHash": "sha256-l7BDXyPyTy6Hnl1Iem6pEpTp+amIeKQKzk3oaaJg5cQ=",
-        "owner": "erickgnavar",
-        "repo": "flymake-sqlfluff",
-        "rev": "0a836d7a919723ae5897fce01c3c7d651a30e8c6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "erickgnavar",
-        "repo": "flymake-sqlfluff",
         "type": "github"
       }
     },
@@ -2662,7 +2630,6 @@
         "bind": "bind",
         "calibredb": "calibredb",
         "cape": "cape",
-        "catppuccin-theme": "catppuccin-theme",
         "cdlatex": "cdlatex",
         "closql": "closql",
         "compat": "compat",
@@ -2716,7 +2683,6 @@
         "fish-mode": "fish-mode",
         "flymake-easy": "flymake-easy",
         "flymake-haskell-multi": "flymake-haskell-multi",
-        "flymake-sqlfluff": "flymake-sqlfluff",
         "focus": "focus",
         "forge": "forge",
         "fullframe": "fullframe",

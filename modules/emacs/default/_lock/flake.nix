@@ -92,12 +92,6 @@
       repo = "cape";
       type = "github";
     };
-    catppuccin-theme = {
-      flake = false;
-      owner = "catppuccin";
-      repo = "emacs";
-      type = "github";
-    };
     cdlatex = {
       flake = false;
       owner = "cdominik";
@@ -413,12 +407,6 @@
       flake = false;
       owner = "purcell";
       repo = "flymake-haskell-multi";
-      type = "github";
-    };
-    flymake-sqlfluff = {
-      flake = false;
-      owner = "erickgnavar";
-      repo = "flymake-sqlfluff";
       type = "github";
     };
     focus = {
@@ -1189,5 +1177,5 @@
       type = "github";
     };
   };
-  outputs = { ... }: { };
+  outputs = _: { };
 }
