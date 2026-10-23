@@ -61,11 +61,11 @@ mode, edited from emacs, and capture new events.
          "[[elisp:(khalel-run-vdirsyncer)][Sync Khal with Remote Calendars]]\n")
         )
 
-  (:once "org-id"
-    ;; do not store the ids in `org-id-locations-file'
-    (advice-add 'org-id-add-location
-                :around #'khalel--ignore-khal-captures-in-org-id-locations-file-a)
-    )
+  ;; (:once "org-id"
+  ;;   ;; do not store the ids in `org-id-locations-file'
+  ;;   (advice-add 'org-id-add-location
+  ;;               :around #'khalel--ignore-khal-captures-in-org-id-locations-file-a)
+  ;;   )
   (:once "org-capture"
     (:set
 	 (append org-agenda-files) (expand-file-name "calendar.org" calendar-directory))

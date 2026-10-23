@@ -52,6 +52,7 @@ in
       <features/modes/markdown>
       <features/modes/nix>
       <features/modes/org>
+      <features/modes/org/org-roam>
       <features/modes/python>
       <features/modes/rust>
       <features/modes/shell>

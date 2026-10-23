@@ -10,6 +10,13 @@ programming.
 
 * Core Org Mode Setup
 #+begin_src emacs-lisp
+;; NOTE: remember that `insert-for-yank' and `yank-transform-functions' exist
+(defun ch/org-insert-string-as-quote (string)
+  (save-excursion
+	(if (string-empty-p string) (insert "\n")  (format "#+begin_quote\n%s\n#+end_quote\n" string))
+	)
+  )
+
 ;; Org mode configuration
 (defun ch/fix-org-block-background ()
   "Setup blocks to match the background"
@@ -645,65 +652,6 @@ running a code block, especially useful for =mermaid= blocks.
   (:load-after org))
 #+end_src
 
-* Org-Roam
-#+begin_src emacs-lisp
-;; NOTE: remember that `insert-for-yank' and `yank-transform-functions' exist
-(defun ch/org-insert-string-as-quote (string)
-  (save-excursion
-	(if (string-empty-p string) (insert "\n")  (format "#+begin_quote\n%s\n#+end_quote\n" string))
-	)
-  )
-
-(defcustom ch/org-roam-file-header
-  (concat "#+title: ${title}\n"
-          "#+created: %U\n"
-          )
-  "Base file header which will be used for all captures with org-roam")
-
-(setup (:package org-roam)
-  (:require-incrementally)
-  (:bind ch/notes-prefix-map
-         "l" #'org-roam-buffer-toggle
-         "f" #'org-roam-node-find
-         "g" #'org-roam-graph
-         "i" #'org-roam-node-insert
-         "c" #'org-roam-capture
-		 "w" #'org-roam-refile
-         )
-  (:set
-   org-roam-directory (file-truename org-directory)
-   (append* org-agenda-files) (mapcar (lambda (path) (expand-file-name path org-roam-directory)) '("inbox.org"
-																								   "documents"
-																								   "articles"
-																								   "articles/journal" ;; TODO:
-																								   "references"))
-   org-roam-node-display-template (concat (propertize "${type:10} " 'face 'org-level-1) (propertize "${todo:8} " 'face 'org-todo) "${title:*} " (propertize "${tags:30}" 'face 'org-tag))
-   org-roam-db-node-include-function (lambda () (not (-intersection '("ARCHIVED") (org-get-tags))))
-   org-roam-capture-templates
-   `(("a" "article" plain "%?"
-      :if-new (file+head "articles/${slug}.org" ,(concat ch/org-roam-file-header "#+filetags: :articles:\n"))
-      :unnarrowed t)
-	 ("r" "reference" plain "%?"
-      :if-new (file+head "references/${title}.org" ,(concat ch/org-roam-file-header "#+filetags: :references:\n"))
-	  :unnarrowed t)
-	 ("d" "document" plain "%?"
-	  :if-new (file+head "documents/${title}.org" ,(concat ch/org-roam-file-header "#+filetags: :documents:\n"))
-	  :unnarrowed t))
-   )
-  (:once-loaded
-	(org-roam-db-autosync-mode)
-	(require 'org-roam-protocol)
-	(cl-defmethod org-roam-node-type ((node org-roam-node))
-	  "Return the TYPE of NODE."
-	  (condition-case nil
-		  (file-name-nondirectory
-		   (directory-file-name
-			(file-name-directory
-			 (file-relative-name (org-roam-node-file node) org-roam-directory))))
-		(error ""))))
-  )
-#+end_src
-
 * Setup [[elisp:(consult-gh "tarsius/orglink")][tarsius/orglink]]
 Org links in non-org files.
 
@@ -841,12 +789,12 @@ and determine which entries are offered."
    consult-notes-use-rg t
    (append embark-keymap-alist) '(notes . consult-notes-map))
   (setf (alist-get 'notes embark-exporters-alist) #'embark-export-dired)
-
-  (:once-loaded
-    (consult-notes-org-roam-mode)
-    (:once "marginalia"
-      (add-to-list 'marginalia-prompt-categories '("onotes" . notes))))
-  )
+  (:once "org-roam"
+	(:once-loaded
+      (consult-notes-org-roam-mode)
+      (:once "marginalia"
+		(add-to-list 'marginalia-prompt-categories '("onotes" . notes))))
+	))
 #+end_src
 * Setup Org-Transclusion
 #+begin_src emacs-lisp
@@ -859,8 +807,8 @@ and determine which entries are offered."
 			 (org-display-inline-images 'includeLinked 'refresh beg end)))
 
   (:bind org-mode-map
-	"C-c i" #'org-transclusion-transient-menu
-    "C-c I"   #'org-transclusion-mode)
+		 "C-c i" #'org-transclusion-transient-menu
+		 "C-c I"   #'org-transclusion-mode)
   (:set
    org-transclusion-add-all-on-activate 't
    org-transclusion-include-first-section 't
@@ -883,15 +831,3 @@ and determine which entries are offered."
   )
 #+end_src
 
-* Setup Org-ql
-#+begin_src emacs-lisp
-(setup (:package org-roam-ql)
-  )
-
-(setup (:package websocket))
-(setup (:package org-roam-ui)
-    (:set org-roam-ui-sync-theme t
-          org-roam-ui-follow t
-          org-roam-ui-update-on-save t
-          org-roam-ui-open-on-start t))
-#+end_src

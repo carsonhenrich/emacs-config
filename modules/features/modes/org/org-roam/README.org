@@ -1,0 +1,97 @@
+#+title: Org-Roam Configuration
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+#+OPTIONS: toc:nil
+
+* Setup Org-Roam
+#+begin_src emacs-lisp
+(defcustom ch/org-roam-file-header
+  (concat ":PROPERTIES:\n"
+		  ":CREATED: %U\n"
+		  ":END:\n"
+		  "#+title: ${title}\n"
+          )
+  "Base file header which will be used for all captures with org-roam")
+
+(setup (:package org-roam)
+  (:require-incrementally)
+  (:hook 'org-mode-hook '(lambda () (when (f-parent-of? org-directory default-directory)
+									  (org-roam--register-completion-functions-h))))
+  (:bind ch/notes-prefix-map
+         "l" #'org-roam-buffer-toggle
+         "f" #'org-roam-node-find
+         "g" #'org-roam-graph
+         "i" #'org-roam-node-insert
+         "c" #'org-roam-capture
+		 "w" #'org-roam-refile
+         )
+  (:set
+   org-roam-directory (file-truename org-directory)
+   (append* org-agenda-files) (mapcar (lambda (path) (expand-file-name path org-roam-directory)) '("inbox.org"
+																								   "documents"
+																								   "articles"
+																								   "articles/journal" ;; TODO:
+																								   "references"))
+   org-roam-node-display-template (concat (propertize "${type:10} " 'face 'org-level-1) (propertize "${todo:8} " 'face 'org-todo) "${title:*} " (propertize "${tags:30}" 'face 'org-tag))
+   org-roam-db-node-include-function (lambda () (not (-intersection '("ARCHIVED") (org-get-tags))))
+   org-roam-extract-new-file-path "%<%Y%m%d%H%M%S>-${slug}.org"
+   org-roam-capture-ref-templates
+   `(("r" "reference" plain "%(ch/org-insert-string-as-quote \"%i\")%?"
+      :if-new (file+head ,(concat "references/" org-roam-extract-new-file-path) ,(concat ch/org-roam-file-header "#+filetags: :references:\n"))
+	  :unnarrowed t))
+   org-roam-capture-templates
+   `(("a" "article" plain "%(ch/org-insert-string-as-quote \"%i\")%?"
+      :if-new (file+head ,(concat "articles/" org-roam-extract-new-file-path) ,(concat ch/org-roam-file-header "#+filetags: :articles:\n"))
+      :unnarrowed t)
+	 ("r" "reference" plain "%(ch/org-insert-string-as-quote \"%i\")%?"
+      :if-new (file+head ,(concat "references/" org-roam-extract-new-file-path) ,(concat ch/org-roam-file-header "#+filetags: :references:\n"))
+	  :unnarrowed t)
+	 ("d" "document" plain "%(ch/org-insert-string-as-quote \"%i\")%?"
+	  :if-new (file+head ,(concat "documents/" org-roam-extract-new-file-path) ,(concat ch/org-roam-file-header "#+filetags: :documents:\n"))
+	  :unnarrowed t))
+   )
+  (:once-loaded
+	(org-roam-db-autosync-mode)
+	(require 'org-roam-protocol)
+	(cl-defmethod org-roam-node-type ((node org-roam-node))
+	  "Return the TYPE of NODE."
+	  (condition-case nil
+		  (file-name-nondirectory
+		   (directory-file-name
+			(file-name-directory
+			 (file-relative-name (org-roam-node-file node) org-roam-directory))))
+		(error ""))))
+  )
+#+end_src
+
+#+RESULTS:
+
+* Setup org-roam-ql
+#+begin_src emacs-lisp
+(defun ch/org-roam-ql-extract-created (node)
+  (alist-get "CREATED" (org-roam-node-properties node) nil nil #'string-equal))
+
+(defun ch/org-roam-ql-sort-created (node other)
+  (org-time<
+   (ch/org-roam-ql-extract-created node)
+   (ch/org-roam-ql-extract-created other))
+  )
+
+(setup (:package org-roam-ql)
+  (:require-once "org-roam")
+  (:once-loaded
+	(org-roam-ql-register-dblock-column 'created #'ch/org-roam-ql-extract-created)
+	(org-roam-ql-register-sort-fn "created" #'ch/org-roam-ql-sort-created)
+	)
+  )
+
+(setup (:package websocket))
+
+(setup (:package org-roam-ui)
+  (:set org-roam-ui-sync-theme t
+        org-roam-ui-follow t
+        org-roam-ui-update-on-save t
+        org-roam-ui-open-on-start t))
+#+end_src
+
+#+RESULTS:
