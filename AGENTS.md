@@ -183,8 +183,6 @@ enter the shell with `direnv` / `devenv`). Inside the shell:
 | `project-nix-chk` | `nix -L flake check --show-trace` — run all checks/tests/linters |
 | `project-nix-upd` | regenerate `flake.nix` then `nix flake update` |
 | `project-fmt` | `treefmt` — format everything (nixfmt, deadnix, nixf-diagnose, statix, prettier, shfmt) |
-| `project-docview` | serve/preview the generated Markdown via `grip -b` |
-| `project-docgen` | `org2gfm` — translate `*.org` to GitHub Markdown |
 
 Underlying formatters (from `modules/flake/treefmt.nix`): `nixfmt` for `*.nix`,
 `deadnix`, `nixf-diagnose`, `statix`, `prettier` for css/html/js/json/md/... and
@@ -214,7 +212,7 @@ modules/
   flake/                         # flake-file modules (loaded via import-tree)
     dendritic.nix                # namespaces: ch, emacsConfigs, features; den wiring
     flake-parts.nix, emacsConfig.nix, treefmt.nix, pre-commit.nix,
-    devenv.nix, home-manager.nix, nix-project.nix
+    devenv.nix, home-manager.nix
   emacs/
     default/                     # the only emacsConfig today (x86_64-linux);
                                  #   LEGACY central config being split into features
@@ -382,7 +380,6 @@ There is no `.github/` CI. Enforcement is entirely via `git-hooks.nix`
 
 - `ripsecrets`, `trim-trailing-whitespace`, `keep-sorted` (pre-commit)
 - `treefmt` — runs the formatter set (`nixfmt`, `deadnix`, `statix`, etc.)
-- `org2gfm` — regenerate `*.md` from the corresponding `*.org` (after `treefmt`)
 - `conform` (pre-push) — conventional commit policy
 - `reuse` (pre-push) — SPDX header validation
 
@@ -398,13 +395,8 @@ move genai to features`, `fix(typescript): fix ob-typescript mode recognition`.
 
 ## style details
 
-- `README.md` files alongside `README.org` come from `org2gfm`; they are generated
-  (commit both). Edit the `.org`; the `.md` regenerates.
-- Missing internal link: `modules/emacs/default/README.org` references
-  `docs/internal/links.org` via `#+setupfile:`; that file does not exist (only
-  `docs/links.org` does).
-- `treefmt` deliberately formats `*.nix` (nixfmt) but not `.org`, `.el`, or
-  `*.md`. Indentation in nix config is 2 spaces.
+- `treefmt` deliberately formats `*.nix` (nixfmt) but not `.org`, or `.el.` Indentation
+  in nix config is 2 spaces.
 
 ## Conventions to follow (as an agent)
 

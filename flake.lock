@@ -664,37 +664,6 @@
         "type": "github"
       }
     },
-    "nix-project": {
-      "inputs": {
-        "devshell": "devshell",
-        "flake-compat": "flake-compat_3",
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs-master": "nixpkgs-master",
-        "nixpkgs-stable-darwin": "nixpkgs-stable-darwin",
-        "nixpkgs-stable-linux": "nixpkgs-stable-linux",
-        "nixpkgs-unstable": "nixpkgs-unstable",
-        "ox-gfm": "ox-gfm",
-        "sops-nix": "sops-nix",
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1788885975,
-        "narHash": "sha256-mxSvm9eve/Jx4MPZtTQiKC6fmULDMdovyel8J0+j87A=",
-        "owner": "shajra",
-        "repo": "nix-project",
-        "rev": "ea50f4da24c650c197e0c5d55160aa5f9ad5ea40",
-        "type": "github"
-      },
-      "original": {
-        "owner": "shajra",
-        "repo": "nix-project",
-        "type": "github"
-      }
-    },
     "nix2container": {
       "inputs": {
         "nixpkgs": [
@@ -963,7 +932,6 @@
         "jailed-agents": "jailed-agents",
         "melpa": "melpa",
         "mk-shell-bin": "mk-shell-bin",
-        "nix-project": "nix-project",
         "nix2container": "nix2container",
         "nixpkgs": "nixpkgs_6",
         "nixpkgs-lib": [
