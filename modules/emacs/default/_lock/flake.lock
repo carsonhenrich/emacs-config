@@ -65,22 +65,6 @@
         "type": "github"
       }
     },
-    "aidermacs": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1788878772,
-        "narHash": "sha256-e14LkLYGWTR7fVnvDGzQ4fCxtZvQyZqV7eOfXt8DADU=",
-        "owner": "MatthewZMD",
-        "repo": "aidermacs",
-        "rev": "b9a2512e54d8366a0b0472c418d1d2610c98c3ae",
-        "type": "github"
-      },
-      "original": {
-        "owner": "MatthewZMD",
-        "repo": "aidermacs",
-        "type": "github"
-      }
-    },
     "aio": {
       "flake": false,
       "locked": {
@@ -815,22 +799,6 @@
       "original": {
         "owner": "karthink",
         "repo": "elfeed-tube",
-        "type": "github"
-      }
-    },
-    "elisp-dev-mcp": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787645421,
-        "narHash": "sha256-UFDq/bddNLhLAoc+V3vphEPMFhobYTakteEr6WbFsYE=",
-        "owner": "laurynas-biveinis",
-        "repo": "elisp-dev-mcp",
-        "rev": "1056379d74c8fd71b1c1457d1f3fb09b2ec375b8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "laurynas-biveinis",
-        "repo": "elisp-dev-mcp",
         "type": "github"
       }
     },
@@ -1619,38 +1587,6 @@
         "type": "github"
       }
     },
-    "mcp": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1781516451,
-        "narHash": "sha256-50hvuP9q9fYV0lUCGXcQb5wPqkNAyHPFupOIA+Vu+w8=",
-        "owner": "lizqwerscott",
-        "repo": "mcp.el",
-        "rev": "2d172809cbdb2a40d86b28ad73bd65547cefe0e1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lizqwerscott",
-        "repo": "mcp.el",
-        "type": "github"
-      }
-    },
-    "mcp-server-lib": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787645831,
-        "narHash": "sha256-cWXTvRS4Ch8fGQrhvPudRUBm9HOqQIjULvPMGV4HtUs=",
-        "owner": "laurynas-biveinis",
-        "repo": "mcp-server-lib.el",
-        "rev": "714f04fff23daff2cb236baff9a3579b958db462",
-        "type": "github"
-      },
-      "original": {
-        "owner": "laurynas-biveinis",
-        "repo": "mcp-server-lib.el",
-        "type": "github"
-      }
-    },
     "mermaid-mode": {
       "flake": false,
       "locked": {
@@ -1664,22 +1600,6 @@
       "original": {
         "owner": "abrochard",
         "repo": "mermaid-mode",
-        "type": "github"
-      }
-    },
-    "minuet": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787712071,
-        "narHash": "sha256-NJTMyzWyGoh7N2RrKJ0QqtzsAcSehdeA6bo6ltxmaVE=",
-        "owner": "milanglacier",
-        "repo": "minuet-ai.el",
-        "rev": "2614e70f5e3f52a621c8ea12bacb24ebd6a69e13",
-        "type": "github"
-      },
-      "original": {
-        "owner": "milanglacier",
-        "repo": "minuet-ai.el",
         "type": "github"
       }
     },
@@ -2086,11 +2006,11 @@
     "org": {
       "flake": false,
       "locked": {
-        "lastModified": 1791128814,
-        "narHash": "sha256-McXNLjBbkVK8fECCwZjQoFSX+sPdVQCroDf5DXnV/tc=",
+        "lastModified": 1792222005,
+        "narHash": "sha256-1aghPu96zgkqDMIDieOsNGn8YscWpXsP3BbVnIrCrvs=",
         "owner": "elpa-mirrors",
         "repo": "org-mode",
-        "rev": "f7d225282283923eb41c90c9d03faf91b7abf425",
+        "rev": "47b724f8cedb7e847f016fb66c409a401756f583",
         "type": "github"
       },
       "original": {
@@ -2343,11 +2263,11 @@
     "orglink": {
       "flake": false,
       "locked": {
-        "lastModified": 1785538656,
-        "narHash": "sha256-80iuQWRCrLvt8wUn8uXp7VBLOEEd9D23XFWmhGvKj6w=",
+        "lastModified": 1790870731,
+        "narHash": "sha256-y51AMyALn2IL9ckBahR30LeRSqVXqsjkzQ3XOuUPM4g=",
         "owner": "tarsius",
         "repo": "orglink",
-        "rev": "2e66d4cae10e54a49380fd7b552b641ebd731a15",
+        "rev": "5205d2ba94cf00ab4645fa8521d75a74d60cfe2e",
         "type": "github"
       },
       "original": {
@@ -2619,7 +2539,6 @@
         "acp": "acp",
         "activities": "activities",
         "agent-shell": "agent-shell",
-        "aidermacs": "aidermacs",
         "aio": "aio",
         "anzu": "anzu",
         "async": "async",
@@ -2666,7 +2585,6 @@
         "elfeed-score": "elfeed-score",
         "elfeed-tube": "elfeed-tube",
         "elfeed-tube-mpv": "elfeed-tube-mpv",
-        "elisp-dev-mcp": "elisp-dev-mcp",
         "elisp-refs": "elisp-refs",
         "emacs-everywhere": "emacs-everywhere",
         "emacsql": "emacsql",
@@ -2716,10 +2634,7 @@
         "magit-section": "magit-section",
         "marginalia": "marginalia",
         "markdown-mode": "markdown-mode",
-        "mcp": "mcp",
-        "mcp-server-lib": "mcp-server-lib",
         "mermaid-mode": "mermaid-mode",
-        "minuet": "minuet",
         "mixed-pitch": "mixed-pitch",
         "mpv": "mpv",
         "mpvi": "mpvi",

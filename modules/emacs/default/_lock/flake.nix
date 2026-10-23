@@ -26,12 +26,6 @@
       repo = "agent-shell";
       type = "github";
     };
-    aidermacs = {
-      flake = false;
-      owner = "MatthewZMD";
-      repo = "aidermacs";
-      type = "github";
-    };
     aio = {
       flake = false;
       owner = "skeeto";
@@ -304,12 +298,6 @@
       flake = false;
       owner = "karthink";
       repo = "elfeed-tube";
-      type = "github";
-    };
-    elisp-dev-mcp = {
-      flake = false;
-      owner = "laurynas-biveinis";
-      repo = "elisp-dev-mcp";
       type = "github";
     };
     elisp-refs = {
@@ -607,28 +595,10 @@
       repo = "markdown-mode";
       type = "github";
     };
-    mcp = {
-      flake = false;
-      owner = "lizqwerscott";
-      repo = "mcp.el";
-      type = "github";
-    };
-    mcp-server-lib = {
-      flake = false;
-      owner = "laurynas-biveinis";
-      repo = "mcp-server-lib.el";
-      type = "github";
-    };
     mermaid-mode = {
       flake = false;
       owner = "abrochard";
       repo = "mermaid-mode";
-      type = "github";
-    };
-    minuet = {
-      flake = false;
-      owner = "milanglacier";
-      repo = "minuet-ai.el";
       type = "github";
     };
     mixed-pitch = {
