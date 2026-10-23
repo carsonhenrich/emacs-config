@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 _: {
-  features.workstation.provides.erc = {
+  features.workstation.erc = {
     READMEs = [
       ./README.org
     ];

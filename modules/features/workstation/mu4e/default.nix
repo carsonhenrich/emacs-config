@@ -1,5 +1,5 @@
 _: {
-  features.workstation.provides.mu4e = {
+  features.workstation.mu4e = {
     READMEs = [
       ./README.org
     ];

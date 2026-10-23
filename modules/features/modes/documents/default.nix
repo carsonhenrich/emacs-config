@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.modes.provides.documents = {
+  features.modes.documents = {
     packageOverrides = _: [
       (overrideFromNixpkgs: final: prev: {
         pdf-tools = overrideFromNixpkgs "pdf-tools" { };

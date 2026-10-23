@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.modes.provides.elisp = {
+  features.modes.elisp = {
     READMEs = [
       ./README.org
     ];

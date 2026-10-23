@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.workstation.provides.khalel = {
+  features.workstation.khalel = {
     READMEs = [
       ./README.org
     ];

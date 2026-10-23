@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.modes.provides.markdown = {
+  features.modes.markdown = {
     READMEs = [
       ./README.org
     ];

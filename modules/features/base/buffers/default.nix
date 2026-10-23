@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 _: {
-  features.base.provides.buffers = {
+  features.base.buffers = {
     READMEs = [
       ./README.org
     ];

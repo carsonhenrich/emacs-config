@@ -1,5 +1,5 @@
 _: {
-  features.modes.provides.javascript.READMEs = [
+  features.modes.javascript.READMEs = [
     ./README.org
   ];
 }

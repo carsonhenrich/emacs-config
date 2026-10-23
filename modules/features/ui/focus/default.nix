@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 _: {
-  features.ui.provides.focus = {
+  features.ui.focus = {
     READMEs = [
       ./README.org
     ];

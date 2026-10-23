@@ -35,7 +35,7 @@
     };
   };
 
-  features.twist.provides.registries =
+  features.twist.quirk_registries =
     {
       emacsConfig,
       ...

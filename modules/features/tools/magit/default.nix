@@ -5,7 +5,7 @@
   ...
 }:
 {
-  features.tools.provides.magit = {
+  features.tools.magit = {
     READMEs =
       { emacsConfig, ... }:
       [

@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.modes.provides.diagrams = {
+  features.modes.diagrams = {
     READMEs = [
       ./README.org
     ];

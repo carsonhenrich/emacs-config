@@ -1,5 +1,5 @@
 _: {
-  features.ui.provides.helpful = {
+  features.ui.helpful = {
     READMEs = [
       ./README.org
     ];

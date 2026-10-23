@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.lib.provides.general-minimal = {
+  features.lib.general-minimal = {
     READMEs = [
       ./README.org
     ];

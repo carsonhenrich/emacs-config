@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 _: {
-  features.ui.provides.git-gutter = {
+  features.ui.git-gutter = {
     READMEs = [
       ./README.org
     ];

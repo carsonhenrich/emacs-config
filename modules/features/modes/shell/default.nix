@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.modes.provides.shell = {
+  features.modes.shell = {
     READMEs = [
       ./README.org
     ];

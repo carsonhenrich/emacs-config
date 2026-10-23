@@ -1,5 +1,5 @@
 _: {
-  features.ui.provides.dashboard = {
+  features.ui.dashboard = {
     READMEs = [
       ./README.org
     ];

@@ -1,5 +1,5 @@
 _: {
-  features.workstation.provides.elfeed.READMEs = [
+  features.workstation.elfeed.READMEs = [
     ./README.org
   ];
 }

@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.modes.provides.java = {
+  features.modes.java = {
     READMEs = [
       ./README.org
     ];

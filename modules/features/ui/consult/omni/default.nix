@@ -1,5 +1,5 @@
 _: {
-  features.ui.provides.consult.provides.omni = {
+  features.ui.consult.omni = {
     READMEs = [
       ./README.org
     ];

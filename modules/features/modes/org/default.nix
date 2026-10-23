@@ -1,5 +1,5 @@
 { __findFile, ... }: {
-  features.modes.provides.org = {
+  features.modes.org = {
     localRegistry = {
       org-pandoc-import = "(org-pandoc-import :fetcher github :repo \"tecosaur/org-pandoc-import\")";
       org-modern-indent = "(org-modern-indent :fetcher github :repo \"jdtsmith/org-modern-indent\")";

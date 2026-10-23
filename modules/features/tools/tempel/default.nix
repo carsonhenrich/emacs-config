@@ -1,6 +1,6 @@
 { __findFile, ... }:
 {
-  features.tools.provides.tempel = {
+  features.tools.tempel = {
     localRegistry = {
       eglot-tempel = "(eglot-tempel :fetcher github :repo \"fejfighter/eglot-tempel\")";
     };

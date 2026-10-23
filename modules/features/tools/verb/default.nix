@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 _: {
-  features.tools.provides.verb = {
+  features.tools.verb = {
     READMEs = [
       ./README.org
     ];

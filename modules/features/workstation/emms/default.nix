@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.workstation.provides.emms = {
+  features.workstation.emms = {
 
     packageOverrides = _: [
       (overrideFromNixpkgs: final: prev: {

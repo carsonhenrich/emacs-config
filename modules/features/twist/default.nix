@@ -1,13 +1,13 @@
 { __findFile, ... }: {
   features.twist = {
     includes = [
-      <features/twist/makeApps>
-      <features/twist/READMEs>
-      <features/twist/runWithTempDir>
-      <features/twist/inputOverrides>
-      <features/twist/packageOverrides>
-      <features/twist/registries>
       <features/twist/emacsConfigOptions>
+      <features/twist/makeApps>
+      <features/twist/runWithTempDir>
+      <features/twist/quirk_READMEs>
+      <features/twist/quirk_inputOverrides>
+      <features/twist/quirk_packageOverrides>
+      <features/twist/quirk_registries>
     ];
   };
 }

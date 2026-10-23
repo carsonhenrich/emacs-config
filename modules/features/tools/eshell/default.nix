@@ -1,5 +1,5 @@
 _: {
-  features.tools.provides.eshell.READMEs = [
+  features.tools.eshell.READMEs = [
     ./README.org
   ];
 }

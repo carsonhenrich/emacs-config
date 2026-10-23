@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.workstation.provides.beancount = {
+  features.workstation.beancount = {
     localRegistry = {
       beancount = "(beancount :fetcher github :repo \"beancount/beancount-mode\")";
     };

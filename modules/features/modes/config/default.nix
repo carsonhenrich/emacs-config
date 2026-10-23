@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.modes.provides.config = {
+  features.modes.config = {
     READMEs = [
       ./README.org
     ];

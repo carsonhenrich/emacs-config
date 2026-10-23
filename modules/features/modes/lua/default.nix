@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.modes.provides.lua = {
+  features.modes.lua = {
     READMEs = [
       ./README.org
     ];

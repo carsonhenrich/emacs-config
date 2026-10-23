@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.modes.provides.python = {
+  features.modes.python = {
     READMEs = [
       ./README.org
     ];

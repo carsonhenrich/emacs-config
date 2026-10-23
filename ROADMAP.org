@@ -90,7 +90,7 @@ with Carson before extracting it*.
 - [ ] The pinned =den= input is out of date; current den has ~breaking changes~.
 - [ ] den now ~deprecates~ the =provides= indirection: bracket paths such as
   =<features/modes/rust>= emit ="uses 'provides.X' - migrate to direct nesting"=.
-- [ ] Migrate =features.<ns>.provides.<name>= -> direct nesting
+- [X] Migrate =features.<ns>.provides.<name>= -> direct nesting
   =features.<ns>.<name>= across all =default.nix= files before upgrading.
 
 * Decisions

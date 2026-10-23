@@ -1,5 +1,5 @@
 _: {
-  features.workstation.provides.calibredb.READMEs = [
+  features.workstation.calibredb.READMEs = [
     ./README.org
   ];
 }

@@ -1,5 +1,5 @@
 _: {
-  features.ui.provides.consult = {
+  features.ui.consult = {
     # packagesFromTarball = [
     #   "consult"
     # ];

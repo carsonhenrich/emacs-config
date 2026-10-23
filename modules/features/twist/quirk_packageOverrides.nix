@@ -6,7 +6,7 @@
     packageOverrides.description = "A set of functions keyed by package name for overridding the derivation of each elisp package";
   };
 
-  features.twist.provides.packageOverrides =
+  features.twist.quirk_packageOverrides =
     {
       emacsConfig,
       ...

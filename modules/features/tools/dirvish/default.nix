@@ -1,5 +1,5 @@
 _: {
-  features.tools.provides.dirvish.READMEs = [
+  features.tools.dirvish.READMEs = [
     ./README.org
   ];
 }

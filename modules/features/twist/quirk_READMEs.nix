@@ -19,7 +19,7 @@ in
     READMEs.description = "A list of files from which we will extract configurations";
   };
 
-  features.twist.provides.READMEs.emacsTwist =
+  features.twist.quirk_READMEs.emacsTwist =
     {
       config,
       pkgs,

@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 _: {
-  features.ui.provides.stripe-buffer = {
+  features.ui.stripe-buffer = {
     READMEs = [
       ./README.org
     ];

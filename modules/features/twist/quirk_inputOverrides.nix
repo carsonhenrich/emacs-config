@@ -5,7 +5,7 @@ _: {
     inputOverrides.description = "A set of functions keyed by package name for overridding the input to each package";
   };
 
-  features.twist.provides.inputOverrides =
+  features.twist.quirk_inputOverrides =
     {
       emacsConfig,
       ...

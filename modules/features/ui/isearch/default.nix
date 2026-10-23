@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 _: {
-  features.ui.provides.isearch = {
+  features.ui.isearch = {
     READMEs = [
       ./README.org
     ];

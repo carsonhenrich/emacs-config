@@ -1,5 +1,5 @@
 _: {
-  features.modes.provides.sql.READMEs = [
+  features.modes.sql.READMEs = [
     ./README.org
   ];
 }

@@ -1,6 +1,6 @@
 { __findFile, lib, ... }:
 {
-  features.lib.provides.tree-sitter-grammars = {
+  features.lib.tree-sitter-grammars = {
     emacsTwist =
       { pkgs, ... }:
       let

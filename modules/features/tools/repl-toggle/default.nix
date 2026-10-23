@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 _: {
-  features.tools.provides.repl-toggle = {
+  features.tools.repl-toggle = {
     READMEs = [
       ./README.org
     ];

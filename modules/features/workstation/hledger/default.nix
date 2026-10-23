@@ -1,5 +1,5 @@
 _: {
-  features.workstation.provides.hleger = {
+  features.workstation.hleger = {
     READMEs = [
       ./README.org
     ];

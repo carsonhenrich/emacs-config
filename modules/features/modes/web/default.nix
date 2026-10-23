@@ -1,5 +1,5 @@
 { __findFile, ... }: {
-  features.modes.provides.web = {
+  features.modes.web = {
     READMEs = [
       ./README.org
     ];

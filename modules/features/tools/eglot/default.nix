@@ -5,7 +5,7 @@
   ...
 }:
 {
-  features.tools.provides.eglot = {
+  features.tools.eglot = {
     READMEs =
       { emacsConfig, ... }:
       [

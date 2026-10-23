@@ -1,5 +1,5 @@
 { __findFile, ... }: {
-  features.modes.provides.rust = {
+  features.modes.rust = {
     READMEs = [
       ./README.org
     ];

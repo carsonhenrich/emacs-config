@@ -5,7 +5,7 @@
   ...
 }:
 {
-  features.lib.provides.setup = {
+  features.lib.setup = {
     includes = [
       <features/lib/general-minimal>
       <features/lib/once>

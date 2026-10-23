@@ -1,5 +1,5 @@
 { __findFile, inputs, ... }: {
-  features.modes.provides.go = {
+  features.modes.go = {
     READMEs = [
       ./README.org
     ];

@@ -7,7 +7,7 @@
   ...
 }:
 {
-  features.workstation.provides.notmuch.READMEs =
+  features.workstation.notmuch.READMEs =
     { emacsConfig, ... }:
     [
       ./README.org

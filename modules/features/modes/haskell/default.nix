@@ -1,5 +1,5 @@
 { __findFile, ... }: {
-  features.modes.provides.haskell = {
+  features.modes.haskell = {
     READMEs = [
       ./README.org
     ];

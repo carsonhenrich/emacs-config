@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 _: {
-  features.base.provides.window = {
+  features.base.window = {
     READMEs = [
       ./README.org
     ];

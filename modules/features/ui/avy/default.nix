@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 _: {
-  features.ui.provides.avy = {
+  features.ui.avy = {
     READMEs = [
       ./README.org
     ];

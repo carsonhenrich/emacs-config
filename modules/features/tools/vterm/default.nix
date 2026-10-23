@@ -1,5 +1,5 @@
 _: {
-  features.tools.provides.vterm = {
+  features.tools.vterm = {
     packageOverrides = { pkgs, ... }: [
       (overrideFromNixpkgs: final: prev: {
         vterm = prev.vterm.overrideAttrs (o: {
