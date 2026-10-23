@@ -8,12 +8,10 @@
 (setup (:package nix-mode)
   ;; See [[https://nix-community.github.io/nixd/md_nixd_2docs_2configuration.html#autotoc_md15][nixd: Configuration]] for configuring nixd
   (:nixpkgs "nil"
-			;; TODO: Override this package
-			;; WARN: "nixd" v2.9.1 segfault issue
 			"nixpkgs-fmt"
 			)
   (:match-file "*.nix")
-  (:eglot-server "nil");; WARN: "nixd" v2.9.1 segfault issue
+  (:eglot-server "nil")
   (:mode-repl nix-repl)
   (:org-babel-lang nix "nix")
   )
