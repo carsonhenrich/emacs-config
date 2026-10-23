@@ -109,11 +109,8 @@ in
       <features/workstation/calibredb>
       <features/workstation/emms>
       <features/workstation/elfeed>
-      <features/workstation/genai/aidermacs>
       <features/workstation/genai/agent-shell>
       <features/workstation/genai/gptel>
-      <features/workstation/genai/mcp>
-      <features/workstation/genai/minuet>
       <features/workstation/genai/whisper>
       <features/workstation/khalel>
       <features/workstation/notmuch>
