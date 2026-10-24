@@ -17,13 +17,6 @@ programming.
 	)
   )
 
-;; Org mode configuration
-(defun ch/fix-org-block-background ()
-  "Setup blocks to match the background"
-  (set-face-background 'org-block (face-background 'default))
-  (set-face-background 'org-block-begin-line (face-background 'default))
-  (set-face-background 'org-block-end-line (face-background 'default)))
-
 (advice-add 'consult-org-clock-goto :before (lambda (&optional _select) (other-window-prefix)) '((name . other-window-prefix-wrapped)))
 
 (defun ch/org-clock-add-note (&optional select)
@@ -45,9 +38,7 @@ programming.
 (setup (:package org
                  org-contrib
                  )
-  (:hook #'ch/fix-org-block-background
-         #'stripe-table-mode
-         )
+  (:hook #'stripe-table-mode)
   (:hook '(org-clock-goto-hook org-agenda-after-show-hook)
          '(org-narrow-to-subtree org-show-all)
          )

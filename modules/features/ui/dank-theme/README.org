@@ -6,19 +6,24 @@
 
 * Setup dank-emacs
 #+begin_src emacs-lisp
-(when (f-dir? (expand-file-name "themes" user-emacs-directory))
-  (progn
-	(setopt custom-theme-directory (expand-file-name "themes" user-emacs-directory))
-	(load-theme 'dank-emacs :no-confirm))
-  )
 (defun ch/reload-dank-theme ()
   "Reload the dank-emacs theme."
   (interactive "*")
   (load-theme 'dank-emacs :no-confirm)
+  (custom-theme-set-faces
+   'dank-emacs
+   (`(org-table ((t (:foreground ,(face-attribute 'org-block :foreground) :background ,(face-attribute 'org-block :background) :inherit fixed-pitch))))
+	)
+   )
   )
 
-(bind ch/settings-prefix-map
-	  "c" #'ch/reload-dank-theme)
+(when (f-dir? (expand-file-name "themes" user-emacs-directory))
+  (progn
+	(setopt custom-theme-directory (expand-file-name "themes" user-emacs-directory))
+	(ch/reload-dank-theme))
+  )
+
+(bind ch/settings-prefix-map "c" #'ch/reload-dank-theme)
 #+end_src
 
 #+RESULTS:
