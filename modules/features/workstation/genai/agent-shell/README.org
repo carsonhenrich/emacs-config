@@ -5,6 +5,7 @@
 #+begin_src emacs-lisp
 ;; MCP.el configuration for tool integration
 (setup (:package agent-shell)
+  (:require-incrementally)
   (:hook #'agent-shell-completion-mode)
   (:bind ch/code-prefix-map
 		 (:autoload "RET" #'agent-shell))
@@ -74,25 +75,32 @@
   )
 #+end_src
 
+#+RESULTS:
+
 * Setup [[https://github.com/cmacrae/agent-shell-sidebar][cmacrae/agent-shell-sidebar]]
 
 #+begin_src emacs-lisp
 (setup (:package agent-shell-sidebar)
   ;; (:require-once "agent-shell")
-  (:once-loaded
-	(:bind ch/code-prefix-map
-		   "z" #'agent-shell-sidebar-toggle
-		   "Z" #'agent-shell-sidebar-toggle-focus
-		   )
-	)
+
+  (:bind ch/code-prefix-map
+		 (:autoload
+			 "z" #'agent-shell-sidebar-toggle
+			 "Z" #'agent-shell-sidebar-toggle-focus
+			 )
+		 )
   (:set agent-shell-sidebar-locked t
 		agent-shell-sidebar-width "25%"
 		agent-shell-sidebar-minimum-width 80
 		agent-shell-sidebar-maximum-width "50%"
 		agent-shell-sidebar-position 'right
 		agent-shell-sidebar-locked t
-		agent-shell-sidebar-default-config (agent-shell-opencode-make-agent-config)
 		)
+  (:once-loaded
+	(:set agent-shell-sidebar-default-config
+		  (agent-shell-opencode-make-agent-config)
+		  )
+	)
   )
 #+end_src
 
