@@ -38,8 +38,6 @@
 		agent-shell-busy-submit-override-function #'agent-shell-busy-submit-queue
 		agent-shell-confirm-interrupt 't
 		agent-shell-context-sources '(files region error line)
-		agent-shell-display-action '(display-buffer-same-window-unless-one-window)
-		agent-shell-file-display-action '((display-buffer-reuse-window display-buffer-same-window))
 		agent-shell-header-style 'graphical
 		agent-shell-highlight-blocks 't
 		agent-shell-inhibit-system-sleep 't
@@ -47,7 +45,7 @@
 		agent-shell-prefer-viewport-interaction 'nil
 		agent-shell-prompt-queue-merge 't
 		agent-shell-screenshot-command '("/usr/bin/import")
-		agent-shell-preferred-agent-config 'opencode
+		;; agent-shell-preferred-agent-config 'opencode
 		agent-shell-opencode-acp-command '("jailed-opencode" "acp")
 		agent-shell-opencode-authentication '((:none . t))
 		agent-shell-opencode-default-config-options 'nil
@@ -70,7 +68,6 @@
 		agent-shell-user-message-expand-by-default 't
 		agent-shell-viewport-dismiss-on-send 'nil
 		agent-shell-write-inhibit-minor-modes '(aggressive-indent-mode auto-fill-mode)
-		agent-shell-mcp-servers '()
 		)
   )
 #+end_src
@@ -118,7 +115,7 @@
 (setup (:package agent-shell-org-transcript)
   (:require-once "agent-shell")
   (:once "org-roam"
-	(:set agent-shell-org-transcript-directory (expand-file-name "/agent-transcripts/" org-roam-directory)))
+	(:set agent-shell-org-transcript-directory (expand-file-name "/agents/transcripts/" org-roam-directory)))
   )
 
 (setup (:package agent-shell-org-config)
@@ -130,17 +127,111 @@
 	agent-shell-org-config-list-skills
 	agent-shell-org-config-refresh-agents
 	)
-  (:set agent-shell-org-config-runtime "docker"
+  (:set agent-shell-org-config-runtime "podman"
 		agent-shell-org-config-runtime-args '("run" "--rm")
 		agent-shell-org-config-mount-options ""
 		agent-shell-org-config-project-mount "/workspace"
 		agent-shell-org-config-environment '(("INSIDE_CONTAINER" . "1"))
 		agent-shell-org-config-acp-command '("opencode" "--acp")
-		agent-shell-org-config-build-on-launch t
+		agent-shell-org-config-build-on-launch 'missing
 		agent-shell-org-config-delete-session t      ; drop session dirs on exit
 		agent-shell-org-config-offer-project-declaration t)
   )
 #+end_src
+
+#+RESULTS:
+
+** Build Agent Docker Image from Nix
+#+begin_src emacs-lisp
+(defcustom agent-shell-org-config-nix-block "default.nix"
+  "Name of the source block holding the nix source."
+  :type 'string)
+
+(defun agent-shell-org-config--nix-source (file title)
+  "Return the nix source of the agent note FILE, titled TITLE."
+  (or (agent-shell-org-config--block-value
+	   file agent-shell-org-config-nix-block)
+	  (user-error "Note `%s' has no `%s' block")))
+
+(defun agent-shell-org-config--make-context-nix (source)
+  "Return a fresh build context directory holding SOURCE."
+  (let ((context (file-name-as-directory (make-temp-file "agent-build-" t))))
+	(with-temp-file (expand-file-name "default.nix" context)
+	  (insert source))
+	context))
+
+(defun agent-shell-org-config--build-nix-asynchronously (image source)
+  "Build IMAGE from SOURCE in a compilation buffer."
+  (let* ((context (agent-shell-org-config--make-context-nix source))
+		 (default-directory context)
+         (command (format "nix-build . --arg image \\\"%s\\\" && %s load < ./result" image agent-shell-org-config-runtime))
+         (buffer (compilation-start
+                  command nil
+                  (lambda (_) agent-shell-org-config--build-buffer)))
+         (process (get-buffer-process buffer))
+         (watcher (lambda (process _event)
+                    (unless (process-live-p process)
+                      (delete-directory context t)
+                      (unless (and (eq (process-status process) 'exit)
+                                   (zerop (process-exit-status process)))
+                        (message "Build of %s failed, see %s"
+                                 image agent-shell-org-config--build-buffer))))))
+    (with-current-buffer buffer
+      (setq-local compilation-scroll-output t))
+    (if (process-sentinel process)
+        (add-function :after (process-sentinel process) watcher)
+      (set-process-sentinel process watcher))))
+
+(defun agent-shell-org-config--build-nix-synchronously (image source)
+  "Build IMAGE from SOURCE, blocking until it is done."
+  (let ((context (agent-shell-org-config--make-context-nix source))
+        (buffer (get-buffer-create agent-shell-org-config--build-buffer)))
+    (unwind-protect
+        (progn
+          (with-current-buffer buffer
+            (let ((inhibit-read-only t))
+              (erase-buffer)))
+          (display-buffer buffer)
+          (message "Building %s..." image)
+          (let ((default-directory context))
+            (unless (zerop (call-process "nix-build" nil buffer t "." "--arg" "image" (format "\"%s\"" image) ))
+              (user-error "Build of %s failed, see %s"
+                          image agent-shell-org-config--build-buffer)))
+          (message "Building %s...done" image))
+      (delete-directory context t))))
+
+(defun agent-shell-org-config-build-nix (node)
+  "Build the container image of the agent defined by NODE via nix.
+The build runs asynchronously in a compilation buffer.
+
+With a prefix argument, or NO-CACHE non-nil, build without reusing
+cached layers.  Needed when a step fetches something that changes
+without the Dockerfile changing, such as installing the latest
+release of a package."
+  (interactive  (list (agent-shell-org-config--read-node)))
+  (let* ((file (org-roam-node-file node))
+		 (title (org-roam-node-title node)))
+	(agent-shell-org-config--build-nix-asynchronously
+	 (agent-shell-org-config--image-name title)
+	 (agent-shell-org-config--nix-source file title)
+	 )))
+
+(defun agent-shell-org-config--ensure-image-nix (image file title)
+  "Make sure IMAGE exists, building it from the agent note FILE titled TITLE.
+Honors `agent-shell-org-config-build-on-launch'."
+  (pcase agent-shell-org-config-build-on-launch
+    ('nil nil)
+    ('missing (unless (agent-shell-org-config--image-exists-p image)
+                (agent-shell-org-config--build-nix-synchronously
+                 image (agent-shell-org-config--nix-source file title))))
+    (_ (agent-shell-org-config--build-nix-synchronously
+        image (agent-shell-org-config--nix-source file title)))))
+
+(advice-add 'agent-shell-org-config--ensure-image :override #'agent-shell-org-config--ensure-image-nix)
+#+end_src
+
+#+RESULTS:
+
 
 * Setup [[https://github.com/ultronozm/agent-shell-links.el][ultronozm/agent-shell-links.el]]
 
