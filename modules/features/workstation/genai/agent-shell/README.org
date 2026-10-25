@@ -5,7 +5,7 @@
 #+begin_src emacs-lisp
 ;; MCP.el configuration for tool integration
 (setup (:package agent-shell)
-  (:require-incrementally)
+  (:require-incrementally t)
   (:hook #'agent-shell-completion-mode)
   (:bind ch/code-prefix-map
 		 (:autoload "RET" #'agent-shell))

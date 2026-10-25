@@ -12,10 +12,9 @@
   (load-theme 'dank-emacs :no-confirm)
   (custom-theme-set-faces
    'dank-emacs
-   (`(org-table ((t (:foreground ,(face-attribute 'org-block :foreground) :background ,(face-attribute 'org-block :background) :inherit fixed-pitch))))
+   `(org-table ((t (:foreground ,(face-attribute 'org-block :foreground) :background ,(face-attribute 'org-block :background) :inherit fixed-pitch))))
 	)
    )
-  )
 
 (when (f-dir? (expand-file-name "themes" user-emacs-directory))
   (progn
@@ -25,3 +24,5 @@
 
 (bind ch/settings-prefix-map "c" #'ch/reload-dank-theme)
 #+end_src
+
+#+RESULTS:

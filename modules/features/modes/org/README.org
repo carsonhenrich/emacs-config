@@ -38,7 +38,6 @@ programming.
 (setup (:package org
                  org-contrib
                  )
-  (:hook #'stripe-table-mode)
   (:hook '(org-clock-goto-hook org-agenda-after-show-hook)
          '(org-narrow-to-subtree org-show-all)
          )
