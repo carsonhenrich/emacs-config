@@ -74,5 +74,118 @@
   )
 #+end_src
 
+* Setup [[https://github.com/cmacrae/agent-shell-sidebar][cmacrae/agent-shell-sidebar]]
+
+#+begin_src emacs-lisp
+(setup (:package agent-shell-sidebar)
+  ;; (:require-once "agent-shell")
+  (:once-loaded
+	(:bind ch/code-prefix-map
+		   "z" #'agent-shell-sidebar-toggle
+		   "Z" #'agent-shell-sidebar-toggle-focus
+		   )
+	)
+  (:set agent-shell-sidebar-locked t
+		agent-shell-sidebar-width "25%"
+		agent-shell-sidebar-minimum-width 80
+		agent-shell-sidebar-maximum-width "50%"
+		agent-shell-sidebar-position 'right
+		agent-shell-sidebar-locked t
+		agent-shell-sidebar-default-config (agent-shell-opencode-make-agent-config)
+		)
+  )
+#+end_src
+
 #+RESULTS:
 
+* Setup [[https://github.com/eddof13/ob-agent-shell][eddof13/ob-agent-shell]], [[https://github.com/lllShamanlll/agent-shell-org-transcript][lllShamanlll/agent-shell-org-transcript]], and [[https://github.com/lllShamanlll/agent-shell-org-config][lllShamanlll/agent-shell-org-config]]
+
+#+begin_src emacs-lisp
+(setup (:package ob-agent-shell)
+  (:require-once "org-mode")
+  (:with-mode text-mode
+	(:org-babel-lang agent-shell "agent-shell" "agent"))
+  )
+
+(setup (:package agent-shell-org-transcript)
+  (:require-once "agent-shell")
+  (:once "org-roam"
+	(:set agent-shell-org-transcript-directory (expand-file-name "/agent-transcripts/" org-roam-directory)))
+  )
+
+(setup (:package agent-shell-org-config)
+  (:require-once "agent-shell")
+  (:autoload agent-shell-org-config-declare-project
+	agent-shell-org-config-new-shell
+	agent-shell-org-config-build
+	agent-shell-org-config-run-debug
+	agent-shell-org-config-list-skills
+	agent-shell-org-config-refresh-agents
+	)
+  (:set agent-shell-org-config-runtime "docker"
+		agent-shell-org-config-runtime-args '("run" "--rm")
+		agent-shell-org-config-mount-options ""
+		agent-shell-org-config-project-mount "/workspace"
+		agent-shell-org-config-environment '(("INSIDE_CONTAINER" . "1"))
+		agent-shell-org-config-acp-command '("opencode" "--acp")
+		agent-shell-org-config-build-on-launch t
+		agent-shell-org-config-delete-session t      ; drop session dirs on exit
+		agent-shell-org-config-offer-project-declaration t)
+  )
+#+end_src
+
+* Setup [[https://github.com/ultronozm/agent-shell-links.el][ultronozm/agent-shell-links.el]]
+
+#+begin_src emacs-lisp
+(setup (:package agent-shell-links)
+  (:require-incrementally)
+  (:once-loaded
+	(agent-shell-links-bookmark-setup)
+	(:once "ol"
+	  (org-link-set-parameters
+	   "agent"
+	   :follow #'agent-shell-links-org-follow
+	   :store #'agent-shell-links-org-store)))
+  )
+#+end_src
+
+* Setup [[https://github.com/tychoish/agent-shell-queue][tychoish/agent-shell-queue]] :ARCHIVE:
+
+#+begin_src emacs-lisp
+;; Optional: Completion capf setup for capture and edit buffers
+(defun ch/agent-shell-queue-completion-setup ()
+  "Enable completion in queue capture buffers."
+  (when (fboundp 'corfu-mode)
+	(corfu-mode +1))
+  (setq-local corfu-auto-prefix 2)
+  (setq-local completion-at-point-functions
+			  (append '(cape-dabbrev agent-shell-queue-capture--slash-command-capf)
+					  (remq t completion-at-point-functions))))
+
+(setup (:package agent-shell-queue)
+  (:require-once  "agent-shell")
+  (:once-loaded (require 'agent-shell-queue-org))
+  (:bind global-map
+		 (:autoload
+			 "C-c q q" #'agent-shell-queue-buffer-open
+			 "C-c q c" #'agent-shell-queue-capture
+			 "C-c q m" #'agent-shell-menu-dispatch
+			 )
+		 )
+  (:hook '(agent-shell-queue-capture-mode-hook agent-shell-queue-edit-mode-hook)
+		 #'ch/agent-shell-queue-completion-setup)
+  (:set
+   ;; Serialization format ('org, 'json, 'yaml, or 'plist)
+   agent-shell-queue-serialization-format 'org
+   agent-shell-queue-default-pause-delay 30.0
+   agent-shell-queue-archive-enabled t
+   agent-shell-queue-write-log-enabled t
+   ;; Backup & save hygiene
+   agent-shell-queue-safe-save t
+   agent-shell-queue-safe-save-max-files 50
+   ;; UI & Display defaults
+   agent-shell-queue-pick-buffer-function #'agent-shell-menu--pick-buffer
+   agent-shell-queue-show-ordinal-column nil
+   )
+  )
+#+end_src

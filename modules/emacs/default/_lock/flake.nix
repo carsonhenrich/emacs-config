@@ -26,6 +26,30 @@
       repo = "agent-shell";
       type = "github";
     };
+    agent-shell-links = {
+      flake = false;
+      owner = "ultronozm";
+      repo = "agent-shell-links.el";
+      type = "github";
+    };
+    agent-shell-org-config = {
+      flake = false;
+      owner = "lllShamanlll";
+      repo = "agent-shell-org-config";
+      type = "github";
+    };
+    agent-shell-org-transcript = {
+      flake = false;
+      owner = "lllShamanlll";
+      repo = "agent-shell-org-transcript";
+      type = "github";
+    };
+    agent-shell-sidebar = {
+      flake = false;
+      owner = "cmacrae";
+      repo = "agent-shell-sidebar";
+      type = "github";
+    };
     aio = {
       flake = false;
       owner = "skeeto";
@@ -670,6 +694,12 @@
       flake = false;
       type = "git";
       url = "https://depp.brause.cc/nov.el.git";
+    };
+    ob-agent-shell = {
+      flake = false;
+      owner = "eddof13";
+      repo = "ob-agent-shell";
+      type = "github";
     };
     ob-browser = {
       flake = false;

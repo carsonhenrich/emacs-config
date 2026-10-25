@@ -65,6 +65,70 @@
         "type": "github"
       }
     },
+    "agent-shell-links": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1783527621,
+        "narHash": "sha256-l0k7m9AJarHRZJ3taM2wwrlQfrsaSuzBCSqjLiTzCUA=",
+        "owner": "ultronozm",
+        "repo": "agent-shell-links.el",
+        "rev": "acf70666c81b465a67580fc38d225169d959bef9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ultronozm",
+        "repo": "agent-shell-links.el",
+        "type": "github"
+      }
+    },
+    "agent-shell-org-config": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789551661,
+        "narHash": "sha256-ZVodcUqCL8WbMBsJcGavKJnOOw7IGSNaRo7Y9KcVrAQ=",
+        "owner": "lllShamanlll",
+        "repo": "agent-shell-org-config",
+        "rev": "04cba88bbcaa871e205fa365053875f307e0954f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lllShamanlll",
+        "repo": "agent-shell-org-config",
+        "type": "github"
+      }
+    },
+    "agent-shell-org-transcript": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787119100,
+        "narHash": "sha256-mS/3zsVx/oeeQihJ8G4pwlTzPWFBt+YAz/pDmVFE8DU=",
+        "owner": "lllShamanlll",
+        "repo": "agent-shell-org-transcript",
+        "rev": "a9347383d843efc106007b9e69f289d8978ff968",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lllShamanlll",
+        "repo": "agent-shell-org-transcript",
+        "type": "github"
+      }
+    },
+    "agent-shell-sidebar": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1762354342,
+        "narHash": "sha256-Yp+iDtOdDTtcsLn/VxRx6Mh4VOYGAZUXL7XcLHFkACk=",
+        "owner": "cmacrae",
+        "repo": "agent-shell-sidebar",
+        "rev": "10fee0b1463cdf210b0908c23e940a44c8d4a8e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cmacrae",
+        "repo": "agent-shell-sidebar",
+        "type": "github"
+      }
+    },
     "aio": {
       "flake": false,
       "locked": {
@@ -1795,6 +1859,22 @@
         "url": "https://depp.brause.cc/nov.el.git"
       }
     },
+    "ob-agent-shell": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791389553,
+        "narHash": "sha256-xLSXIBq66CGX/d3jIPCBdpJecJy35K5rvhSW/BCbEoY=",
+        "owner": "eddof13",
+        "repo": "ob-agent-shell",
+        "rev": "494608c80da381de93f0f9ef1fcabbf8aa371343",
+        "type": "github"
+      },
+      "original": {
+        "owner": "eddof13",
+        "repo": "ob-agent-shell",
+        "type": "github"
+      }
+    },
     "ob-browser": {
       "flake": false,
       "locked": {
@@ -2539,6 +2619,10 @@
         "acp": "acp",
         "activities": "activities",
         "agent-shell": "agent-shell",
+        "agent-shell-links": "agent-shell-links",
+        "agent-shell-org-config": "agent-shell-org-config",
+        "agent-shell-org-transcript": "agent-shell-org-transcript",
+        "agent-shell-sidebar": "agent-shell-sidebar",
         "aio": "aio",
         "anzu": "anzu",
         "async": "async",
@@ -2647,6 +2731,7 @@
         "notmuch-bookmarks": "notmuch-bookmarks",
         "notmuch-indicator": "notmuch-indicator",
         "nov": "nov",
+        "ob-agent-shell": "ob-agent-shell",
         "ob-browser": "ob-browser",
         "ob-duckdb": "ob-duckdb",
         "ob-go": "ob-go",

@@ -25,5 +25,3 @@
 
 (bind ch/settings-prefix-map "c" #'ch/reload-dank-theme)
 #+end_src
-
-#+RESULTS:
