@@ -45,8 +45,6 @@
 		agent-shell-prefer-viewport-interaction 'nil
 		agent-shell-prompt-queue-merge 't
 		agent-shell-screenshot-command '("/usr/bin/import")
-		;; agent-shell-preferred-agent-config 'opencode
-		agent-shell-opencode-acp-command '("jailed-opencode" "acp")
 		agent-shell-opencode-authentication '((:none . t))
 		agent-shell-opencode-default-config-options 'nil
 		agent-shell-opencode-default-model-id 'nil
@@ -94,9 +92,7 @@
 		agent-shell-sidebar-locked t
 		)
   (:once-loaded
-	(:set agent-shell-sidebar-default-config
-		  (agent-shell-opencode-make-agent-config)
-		  )
+	(:set agent-shell-sidebar-default-config nil)
 	)
   )
 #+end_src
@@ -115,7 +111,7 @@
 (setup (:package agent-shell-org-transcript)
   (:require-once "agent-shell")
   (:once "org-roam"
-	(:set agent-shell-org-transcript-directory (expand-file-name "/agents/transcripts/" org-roam-directory)))
+	(:set agent-shell-org-transcript-directory (expand-file-name "agents/transcripts/" org-roam-directory)))
   )
 
 (setup (:package agent-shell-org-config)
@@ -127,12 +123,17 @@
 	agent-shell-org-config-list-skills
 	agent-shell-org-config-refresh-agents
 	)
-  (:set agent-shell-org-config-runtime "podman"
-		agent-shell-org-config-runtime-args '("run" "--rm")
+  (:set acp-logging-enabled t
+        agent-shell-org-config-tag "agent_shell"
+		agent-shell-text-file-capabilities nil
+		agent-shell-org-config-skill-tag "agent_skill"
+        agent-shell-org-config-project-tag "agent_project"
+        agent-shell-org-config-runtime "podman"
+		agent-shell-org-config-runtime-args '("run" "-i" "--rm" )
 		agent-shell-org-config-mount-options ""
 		agent-shell-org-config-project-mount "/workspace"
-		agent-shell-org-config-environment '(("INSIDE_CONTAINER" . "1"))
-		agent-shell-org-config-acp-command '("opencode" "--acp")
+		agent-shell-org-config-environment '(("DEVCONTAINER" . "1"))
+		agent-shell-org-config-acp-command '("opencode" "acp")
 		agent-shell-org-config-build-on-launch 'missing
 		agent-shell-org-config-delete-session t      ; drop session dirs on exit
 		agent-shell-org-config-offer-project-declaration t)
@@ -147,6 +148,11 @@
   "Name of the source block holding the nix source."
   :type 'string)
 
+(defcustom agent-shell-org-config-build-context-dir nil
+  "Directory which source blocks will be tangled while building the agent-shell-org-config docker image."
+  :type 'directory
+  :local 't)
+
 (defun agent-shell-org-config--nix-source (file title)
   "Return the nix source of the agent note FILE, titled TITLE."
   (or (agent-shell-org-config--block-value
@@ -160,9 +166,25 @@
 	  (insert source))
 	context))
 
-(defun agent-shell-org-config--build-nix-asynchronously (image source)
-  "Build IMAGE from SOURCE in a compilation buffer."
-  (let* ((context (agent-shell-org-config--make-context-nix source))
+(defun agent-shell-org-config--tangle-context (file &optional target-file lang-re)
+  "Return a fresh build context directory holding the bodies of source code
+blocks in FILE.
+
+Source code blocks are extracted with org-babel-tangle.
+
+Optional argument TARGET-FILE can be used to specify a default
+export file for all source blocks.
+
+Optional argument LANG-RE can be used to limit the exported
+source code blocks by languages matching a regular expression.
+."
+  (let ((agent-shell-org-config-build-context-dir (file-name-as-directory (make-temp-file "agent-build-" t))))
+	(org-babel-tangle-file file target-file lang-re)
+	agent-shell-org-config-build-context-dir))
+
+(defun agent-shell-org-config--build-nix-asynchronously (image file)
+  "Build IMAGE from FILE in a compilation buffer."
+  (let* ((context (agent-shell-org-config--tangle-context file))
 		 (default-directory context)
          (command (format "nix-build . --arg image \\\"%s\\\" && %s load < ./result" image agent-shell-org-config-runtime))
          (buffer (compilation-start
@@ -183,8 +205,8 @@
       (set-process-sentinel process watcher))))
 
 (defun agent-shell-org-config--build-nix-synchronously (image source)
-  "Build IMAGE from SOURCE, blocking until it is done."
-  (let ((context (agent-shell-org-config--make-context-nix source))
+  "Build IMAGE from FILE, blocking until it is done."
+  (let ((context (agent-shell-org-config--tangle-context file))
         (buffer (get-buffer-create agent-shell-org-config--build-buffer)))
     (unwind-protect
         (progn
@@ -213,7 +235,7 @@ release of a package."
 		 (title (org-roam-node-title node)))
 	(agent-shell-org-config--build-nix-asynchronously
 	 (agent-shell-org-config--image-name title)
-	 (agent-shell-org-config--nix-source file title)
+	 file
 	 )))
 
 (defun agent-shell-org-config--ensure-image-nix (image file title)
@@ -223,15 +245,14 @@ Honors `agent-shell-org-config-build-on-launch'."
     ('nil nil)
     ('missing (unless (agent-shell-org-config--image-exists-p image)
                 (agent-shell-org-config--build-nix-synchronously
-                 image (agent-shell-org-config--nix-source file title))))
+                 image file)))
     (_ (agent-shell-org-config--build-nix-synchronously
-        image (agent-shell-org-config--nix-source file title)))))
+        image file))))
 
 (advice-add 'agent-shell-org-config--ensure-image :override #'agent-shell-org-config--ensure-image-nix)
 #+end_src
 
 #+RESULTS:
-
 
 * Setup [[https://github.com/ultronozm/agent-shell-links.el][ultronozm/agent-shell-links.el]]
 
