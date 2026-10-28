@@ -82,6 +82,7 @@
 		 (:autoload
 			 "z" #'agent-shell-sidebar-toggle
 			 "C-z" #'agent-shell-sidebar-toggle-focus
+			 "M-z" #'agent-shell-sidebar-change-provider
 			 )
 		 )
   (:set agent-shell-sidebar-locked t
@@ -123,6 +124,7 @@
 	agent-shell-org-config-list-skills
 	agent-shell-org-config-refresh-agents
 	)
+
   (:set acp-logging-enabled t
 		agent-shell-agent-configs () ;; agent-shell-org-config will provide all configs
         agent-shell-org-config-tag "agent_shell"
@@ -138,6 +140,7 @@
 		agent-shell-org-config-build-on-launch 'missing
 		agent-shell-org-config-delete-session t      ; drop session dirs on exit
 		agent-shell-org-config-offer-project-declaration t)
+  (:once-loaded (agent-shell-org-config-refresh-agents))
   )
 #+end_src
 
