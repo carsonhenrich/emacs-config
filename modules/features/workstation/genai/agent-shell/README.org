@@ -81,7 +81,7 @@
   (:bind ch/code-prefix-map
 		 (:autoload
 			 "z" #'agent-shell-sidebar-toggle
-			 "Z" #'agent-shell-sidebar-toggle-focus
+			 "C-z" #'agent-shell-sidebar-toggle-focus
 			 )
 		 )
   (:set agent-shell-sidebar-locked t
@@ -124,6 +124,7 @@
 	agent-shell-org-config-refresh-agents
 	)
   (:set acp-logging-enabled t
+		agent-shell-agent-configs () ;; agent-shell-org-config will provide all configs
         agent-shell-org-config-tag "agent_shell"
 		agent-shell-text-file-capabilities nil
 		agent-shell-org-config-skill-tag "agent_skill"
