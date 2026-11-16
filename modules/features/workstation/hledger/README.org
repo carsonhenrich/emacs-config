@@ -46,9 +46,8 @@ Does not use the arguments ARGS."
 	)
   )
 (setup (:package hledger-mode)
-  (:nixpkgs hledger)
   (:hook hl-todo-mode)
-  (:nixpkgs "hledger-lsp")
+  (:nixpkgs "hledger" "hledger-lsp")
   (:eglot-server "hledger-lsp")
   (:match-file "*.journal"
                "*.hledger"

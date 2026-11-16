@@ -32,7 +32,7 @@ can be (on occasion) without it.
 
 #+begin_src emacs-lisp
 (setup (:package magit transient)
-  (:nixpkgs git)
+  (:nixpkgs "git")
   (:autoload
 	  magit-status
     magit-dispatch
@@ -91,7 +91,7 @@ structural diffs.
 
 #+begin_src emacs-lisp
 (setup (:package magit-difftastic)
-  (:nixpkgs difftastic)
+  (:nixpkgs "difftastic")
   (:once 'magit-mode-hook)
   )
 #+end_src

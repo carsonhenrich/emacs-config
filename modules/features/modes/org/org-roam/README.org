@@ -27,14 +27,15 @@
          )
   (:set
    org-roam-directory (file-truename org-directory)
+   org-roam-node-display-template (concat (propertize "${type:10} " 'face 'org-level-1) (propertize "${todo:8} " 'face 'org-todo) "${title:*} " (propertize "${tags:30}" 'face 'org-tag))
+   org-roam-db-node-include-function (lambda () (not (-intersection '("ARCHIVED") (org-get-tags))))
+   org-roam-extract-new-file-path "%<%Y%m%d%H%M%S>-${slug}.org"
+   org-roam-protocol-store-links 't
    (append* org-agenda-files) (mapcar (lambda (path) (expand-file-name path org-roam-directory)) '("inbox.org"
 																								   "documents"
 																								   "articles"
 																								   "articles/journal" ;; TODO:
 																								   "references"))
-   org-roam-node-display-template (concat (propertize "${type:10} " 'face 'org-level-1) (propertize "${todo:8} " 'face 'org-todo) "${title:*} " (propertize "${tags:30}" 'face 'org-tag))
-   org-roam-db-node-include-function (lambda () (not (-intersection '("ARCHIVED") (org-get-tags))))
-   org-roam-extract-new-file-path "%<%Y%m%d%H%M%S>-${slug}.org"
    org-roam-capture-ref-templates
    `(("r" "reference" plain "%(ch/org-insert-string-as-quote \"%i\")%?"
       :if-new (file+head ,(concat "references/" org-roam-extract-new-file-path) ,(concat ch/org-roam-file-header "#+filetags: :references:\n"))

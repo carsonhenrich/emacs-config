@@ -74,7 +74,7 @@ as well.
   (:org-babel-lang latex "latex" "tex"))
 (setup org-cdlatex
   (:package cdlatex auctex)
-  (:nixpkgs auctex)
+  (:nixpkgs "auctex")
   (:hook-into 'org-mode-hook)
   (:hook-local 'completion-at-point-functions  #'cape-tex)
 

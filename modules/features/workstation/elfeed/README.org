@@ -70,7 +70,7 @@ all without ever needing to log in.
 
 #+begin_src emacs-lisp
 (setup (:package elfeed-tube)
-  (:nixpkgs yt-dlp)
+  (:nixpkgs "yt-dlp")
   (:load-after elfeed)
   (setopt elfeed-tube-auto-save-p nil
           elfeed-tube-captions-languages '("en" "english (auto generated)")

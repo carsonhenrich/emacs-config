@@ -7,7 +7,7 @@
 #+begin_src emacs-lisp
 (setup text-mode
   (:require ispell)
-  (:nixpkgs harper)
+  (:nixpkgs "harper")
   (:set-local golden-ratio-max-width 120)
   (:eglot-server
    '(text-mode :language-id "plaintext") "harper-ls" "--stdio"

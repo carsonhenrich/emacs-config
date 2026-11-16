@@ -10,7 +10,7 @@ Buffer-local direnv support.
 #+begin_src emacs-lisp
   (setup (:package envrc
                    inheritenv)
-    (:nixpkgs direnv)
+    (:nixpkgs "direnv")
     (:with-mode envrc-global-mode
       (:hook-into 'after-init-hook)))
 #+end_src

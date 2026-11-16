@@ -3,7 +3,7 @@
 * Setup [[https://github.com/natrys/whisper.el][whisper.el]]
 #+begin_src emacs-lisp
 (setup (:package whisper)
-  (:nixpkgs whisper-cpp cmake ffmpeg)
+  (:nixpkgs "whisper-cpp" "cmake" "ffmpeg")
   (:bind ch/settings-prefix-map
          "C->" #'whisper-run
          "M->" #'whisper-file
