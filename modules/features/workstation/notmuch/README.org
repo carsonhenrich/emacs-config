@@ -414,9 +414,8 @@ fan letters, respectively.
   )
 #+end_src
 
-* Capture Emails to Agenda
-Function for correctly storing a link to an email courtesy of [[https://stackoverflow.com/questions/17254967/using-org-capture-templates-with-mu4e][emacs - Using org-capture-templates with mu4e - Stack Overflow]]
 
+* Setup [[https://github.com/tarsius/ol-notmuch][tarsius/ol-notmuch]]
 #+begin_src emacs-lisp
 (defun ch/org-capture-template-mail ()
   "The base template used by task templates"
@@ -434,9 +433,6 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
 		  "%(ch/org-insert-string-as-quote \"%i\")\n"
 		  ))
 #+end_src
-
-
-* Setup [[https://github.com/tarsius/ol-notmuch][tarsius/ol-notmuch]]
 
 #+begin_src emacs-lisp
 (setup (:package ol-notmuch)
@@ -464,3 +460,4 @@ Function for correctly storing a link to an email courtesy of [[https://stackove
 :PROPERTIES:
 :CREATED:  [2026-07-07 Tue 10:37]
 :END:
+

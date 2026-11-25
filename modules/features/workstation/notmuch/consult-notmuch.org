@@ -21,12 +21,13 @@
 
 #+begin_src emacs-lisp
 (setup (:package consult-notmuch)
- (bind-keys
-   :map ch/apps-prefix-map
-   ("C-m" . consult-notmuch-address)
-   :map ch/search-prefix-map
-   ("m" . consult-notmuch)
-   ("M-m"  . consult-notmuch-tree))
+  (:bind
+   (ch/apps-prefix-map
+	"C-m" #'consult-notmuch-address)
+   (ch/search-prefix-map
+	"m" #'consult-notmuch
+	"M-m" #'consult-notmuch-tree)
+   )
   (setopt
    consult-notmuch-newest-first t
    consult-notmuch-result-format notmuch-search-result-format
