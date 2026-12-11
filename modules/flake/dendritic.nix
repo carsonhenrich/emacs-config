@@ -24,7 +24,6 @@
     (inputs.den.namespace "emacsConfigs" true) # Ready to use Emacs Configurations
     (inputs.den.namespace "features" true) # Reuseable elements of an Emacs Configuation
     inputs.den.flakeModules.dendritic
-    inputs.flake-aspects.flakeModule
     inputs.flake-file.flakeModules.dendritic
     # keep-sorted end
   ];
