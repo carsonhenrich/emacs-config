@@ -15,6 +15,18 @@ into reusable per-feature modules under `modules/features/**`. Read
 "[Migration status & module design philosophy](#migration-status--module-design-philosophy)"
 before doing any structural work.
 
+## Project documents
+
+- `ROADMAP.org`: goals and ordered milestones, each with a "done when", and
+  the decisions waiting for the user.
+- `docs/backlog.org`: open items sorted by milestone. Some facts in this file
+  are known to be out of date; they are listed there (M1, "`AGENTS.md` is out
+  of date").
+- `docs/specs/`: items an agent can execute alone, each with a check it can
+  run.
+- `docs/research/den-usage.org`: audit of the den patterns used here, with
+  ranked leads and the value-dump check that the specs use.
+
 ---
 
 ## Non-negotiable gotchas (read first)
