@@ -6,6 +6,8 @@
 created: [2026-06-23 Tue 08:56]
 #+OPTIONS: toc:t
 
+Superseded by [[file:docs/backlog.org][docs/backlog.org]], which holds every item below; delete this file once agreed.
+
 * DONE Phase 1: Extract the base layer into features
 ** DONE Split =Lib= + keymaps into =features/base/= (keymaps / directories / utilities)
 ** DONE Tag ~ch/…~ prefix maps =:early:= so they precede the central README
