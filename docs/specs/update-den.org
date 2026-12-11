@@ -1,0 +1,206 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Spec: den is updated to 0.20 with no change to the configuration
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+Status: ready · Branch: =chore/update-den= (from =lsp=, or from whatever
+branch carries the =twist= input fix if it has been merged; see "Stop and
+ask if")
+
+* Goal
+
+The =den= input is locked to =e52998ab8ecf49f7490686b76fb8e18319b633d9=
+(release 0.20, the revision henix runs), and the evaluated =emacsTwist=
+configuration is *exactly what it was on den =0f7675b=*. This is a dependency
+update that must be a pure no-op for the configuration.
+
+* Why
+
+den is one release behind, and every later den cleanup (backlog M2) starts
+here. The audit (=docs/research/den-usage.org=, lead 1) found that the update
+is not a lock bump:
+
+1. evaluation fails because of a duplicate module in the custom entity kind;
+2. once that is fixed, one package override silently disappears.
+
+The second failure is the dangerous one, so the definition of done is a
+value comparison, not "it evaluates".
+
+* Current state (surveyed 2026-12-11 at =lsp= = =4d43e7d=)
+
+- =flake.lock= locks den =0f7675b0b789eabe1a62f8a31b5323a7ad3ca5c4=
+  (2026-10-21). The input is declared as =den.url = lib.mkDefault
+  "github:denful/den"= in =modules/flake/dendritic.nix:16=, so =flake.nix=
+  does not need regenerating. Don't run =write-flake=: its output has
+  drifted from the checked-in =flake.nix= and would change other inputs.
+- *Failure 1.* With den at =e52998a=, evaluation fails with:
+  #+begin_example
+  error: gen-merge: The option `den.emacsConfigurations.x86_64-linux.default.__scopeName'
+  in `<unknown-file>' is already declared in `<unknown-file>': both declarations state `default'
+  #+end_example
+  =modules/flake/emacsConfig.nix:43= lists =(resolvedCtxModule
+  "emacsConfig")= in =extraModules=. At =e52998a=,
+  =den.lib.schema.mkInstanceType= adds that module itself
+  (=den:nix/lib/schema.nix:77-90=). *Probed:* deleting line 43 leaves the
+  value dump identical on the old den and makes the new den evaluate.
+  After deleting it, check whether =resolvedCtxModule= is still used in the
+  =inherit= list at line 12; if not, remove it there too.
+- *Failure 2.* On =e52998a= with line 43 gone, the dump differs in one
+  place: =consult-gh-forge= is missing from =packageOverrides=. Everything
+  else is identical, including the tangled init files.
+  - The override is gated in =modules/features/tools/magit/default.nix:38=
+    by =emacsConfig.hasAspect.forClass "emacsTwist" features.ui.consult=,
+    inside the function-valued =packageOverrides=.
+  - A =builtins.trace= at that spot printed =true= on =0f7675b= and
+    =false= on =e52998a=, with =emacsConfig.aspects= at 111 entries both
+    times.
+  - The same test inside the =READMEs= functions of =tools/magit=,
+    =tools/eglot= and =workstation/notmuch= stays =true=. Those functions
+    are applied by the =quirk_READMEs= class module
+    (=features/twist/quirk_READMEs.nix:38=), and =inputOverrides= are
+    applied the same way (=quirk_inputOverrides.nix:32=).
+    =quirk_packageOverrides.nix:43= is different: it calls each entry with
+    =overrideFromNixpkgs= only, so the outer ={ pkgs, emacsConfig, ... }:=
+    function must have been applied earlier, by den. Not traced further.
+- No other feature gates =packageOverrides= on =hasAspect= (=grep -rn
+  hasAspect modules=).
+
+* Method
+
+Three commits, in this order, each checked before the next:
+
+1. *Remove the duplicate module* (line 43, and the =inherit= entry if it
+   becomes unused). Check against the old den: the dump must be identical to
+   the baseline.
+2. *Bump the lock*: =nix flake lock --override-input den
+   github:denful/den/e52998ab8ecf49f7490686b76fb8e18319b633d9= in the
+   scratch clone (see Verification), then copy =flake.lock= back. Only
+   the =den= node may change: check with =git diff flake.lock=. If other
+   nodes change, stop.
+3. *Make the override survive.* The likely fix is to have
+   =quirk_packageOverrides= apply function-valued entries itself with the
+   class module's arguments, as =quirk_READMEs= and =quirk_inputOverrides=
+   do. That way magit's =hasAspect= test runs where it still works. If
+   den keeps applying the function before the consumer sees it, look at how
+   den treats function-valued quirk emissions at =e52998a= before trying a
+   different shape. Do not change what =magit= overrides, only where the
+   test is evaluated.
+
+* Out of scope
+
+- Rebuilding the =emacsConfig= kind from den's public recipe (backlog M2,
+  "needs design"), even though it is the root cause.
+- Replacing =hasAspect= gating with =meta.guard= (backlog M2; it depends on
+  include order in this repo).
+- Updating den past =e52998a=, or updating any other input.
+- The =flake-aspects= and =<den/unfree>= removals
+  (=docs/specs/remove-dead-den-wiring.org=).
+
+* Verification (definition of done)
+
+Evaluate *committed revisions* from a scratch clone. The sandbox puts a
+placeholder at =.gitmodules= in worktrees, and =nix eval .= fails on it.
+Until the =twist= input fix is merged, the =twist= override is required: the
+locked input is a path on the user's laptop. Once the fix is in, drop the
+override from =OV=.
+
+Write the dump expression to =$TMPDIR/dump.nix=:
+
+#+begin_src nix
+flake:
+let
+  np = builtins.getFlake "github:NixOS/nixpkgs/5adc50831c259f87faeb09ddf930d43597197473";
+  e = flake.debug.config.den.emacsConfigurations.x86_64-linux.default;
+  pkgs = np.legacyPackages.x86_64-linux;
+  c = (np.lib.evalModules {
+    modules = [ { _module.args.pkgs = pkgs; } e.mainModule ];
+  }).config;
+  a = c.environmentArgs;
+in {
+  initFiles = map (f: f.drvPath) a.initFiles;
+  registries = map (r: removeAttrs r [ "core-src" ] // { path = toString r.path; }) a.registries;
+  inputOverrides = builtins.attrNames a.inputOverrides;
+  extraPackages = a.extraPackages;
+  extraSiteStartElisp = builtins.hashString "sha256" a.extraSiteStartElisp;
+  emacs = a.emacsPackage.drvPath;
+  packageOverrides = builtins.attrNames (c.packageOverrides { } {
+    consult-gh-forge.overrideAttrs = _: "x"; magit-delta.overrideAttrs = _: "x";
+    forge.overrideAttrs = _: "x"; consult-omni.overrideAttrs = _: "x";
+  });
+}
+#+end_src
+
+Then, from the worktree:
+
+#+begin_src sh
+clone="$TMPDIR/ec-check"
+[ -d "$clone" ] || git clone -q "$PWD" "$clone"
+git -C "$clone" fetch -q "$PWD" "+refs/heads/*:refs/remotes/wt/*"   # after every commit
+OV=(--override-input twist github:emacs-twist/twist.nix)
+dump() { ( ulimit -v 8000000; nix eval --impure --json \
+  "git+file://$clone?rev=$(git rev-parse "$1")#." "${OV[@]}" "${@:2}" \
+  --apply "import $TMPDIR/dump.nix" 2>/dev/null ); }
+
+base=$(git merge-base HEAD lsp)
+dump "$base" > "$TMPDIR/before.json"
+dump HEAD    > "$TMPDIR/after.json"
+cmp "$TMPDIR/before.json" "$TMPDIR/after.json" && echo IDENTICAL
+jq -r '.nodes.den.locked.rev' flake.lock
+#+end_src
+
+Each =dump= takes about 20 s. Baseline values at =4d43e7d= (abridged):
+=packageOverrides= = =auctex consult-gh-forge emms forge jinx magit-delta
+pdf-tools vterm whisper-live=, init files =…mf7l83m8…-early-init.el.drv= and
+=…afiqsmnz…-init.el.drv=.
+
+Test the check before relying on it: it printed =IDENTICAL= for a
+comment-only commit on 2026-12-11. For commit 1, also compare with the old
+den forced: append =--override-input den
+github:denful/den/0f7675b0b789eabe1a62f8a31b5323a7ad3ca5c4= to both =dump=
+calls.
+
+Done when:
+
+- [ ] =IDENTICAL= after each of the three commits (commit 2 is expected to
+  fail it on =consult-gh-forge=; commit it anyway, and commit 3 must
+  restore it).
+- [ ] =flake.lock= locks den =e52998ab…=, and =git diff lsp -- flake.lock=
+  touches only the =den= node.
+- [ ] Evaluation prints no den warnings (=nix eval … 2>&1 | grep -i warn=,
+  ignoring Nix's channel-path warning).
+- [ ] =nix fmt= leaves the tree unchanged.
+
+* Commits
+
+Small Conventional Commits on =chore/update-den=, e.g.:
+
+- =refactor: drop duplicate resolvedCtxModule from emacsConfig kind=
+- =build: update den to 0.20=
+- =fix: apply packageOverrides functions in the class module=
+
+Stage files by name: the sandbox leaves placeholder files (=.bashrc=,
+=.mcp.json=, =.claude/=, =.gitmodules=, …) in the worktree that must never be
+committed. Push the branch and open a pull request against =lsp= only if the
+task you were given says so.
+
+* Stop and ask if
+
+- The dump differs in a way you can't trace to one of the three changes
+  within a couple of attempts. Report the differing keys; don't make it pass
+  by changing what a feature does.
+- Fixing failure 2 seems to need changes in more than
+  =features/twist/quirk_packageOverrides.nix= and the =packageOverrides=
+  definitions that call it.
+- Locking den changes any other node in =flake.lock=.
+- The =twist= input fix has been merged and conflicts with your
+  =flake.lock= change. Rebase onto it rather than resolving the lock file
+  by hand, and say so.
+- Evaluation fails for a reason outside this change (network, sandbox).
+  Report the blocked host or path.
+
+* Report
+
+Commits, the =cmp= result after each, the =git diff --stat lsp -- flake.lock=
+output, what you found about why =hasAspect= changed (even partial), and
+anything else noticed.

@@ -1,0 +1,169 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Spec: the flake-aspects module and the unfree battery are no longer wired in
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+Status: ready · Branch: =refactor/remove-dead-den-wiring= (from =lsp=)
+
+* Goal
+
+=modules/flake/dendritic.nix= no longer imports
+=inputs.flake-aspects.flakeModule=, and =emacsConfigs.default= no longer
+includes =(<den/unfree> [ "copilot-language-server" ])=. This is a *pure
+refactor*: the evaluated =emacsTwist= configuration is identical before and
+after.
+
+* Why
+
+=AGENTS.md= and henix's rules agree that the repository is the example, and
+agents copy what they find. Both pieces look meaningful and do nothing:
+
+- den bundles its own aspect types and has not depended on flake-aspects
+  since 0.14 (=den:docs/src/content/docs/whats-changed.mdx= at den
+  =e52998a=: "Den no longer depends on =flake-aspects=, so remove that
+  input");
+- den's =unfree= battery emits only for the =nixos=, =darwin= and
+  =homeManager= classes
+  (=den:modules/aspects/batteries/unfree/unfree.nix=, =validClasses=), so
+  it gives =emacsTwist= nothing. Nothing else in the repository mentions
+  =copilot= (=grep -rn copilot modules=).
+
+Audit: =docs/research/den-usage.org=, lead 5.
+
+* Current state (surveyed 2026-12-11 at =lsp= = =4d43e7d=)
+
+- =modules/flake/dendritic.nix:27=: =inputs.flake-aspects.flakeModule=,
+  inside a =keep-sorted= block.
+- =modules/flake/dendritic.nix:15=: the input declaration
+  =flake-aspects.url = lib.mkDefault "github:denful/flake-aspects";=. *Leave
+  it* (see "Out of scope").
+- =modules/emacs/default/default.nix:24-27=: the =<den/unfree>= include, the
+  first entry of =emacsConfigs.default.includes=.
+- *Probed:* both removals together leave the value dump identical. The
+  aspect inventory drops from 111 to 110 nodes, the missing node being
+  =den/provides/unfree(copilot-language-server)=.
+- *Probed:* =nix flake show --impure= lists the same outputs before and
+  after, except that the top-level =aspects= output disappears. The
+  flake-aspects module exported it. =grep -rn 'flake\.aspects\|config\.aspects'
+  modules= finds no reader, and henix consumes only
+  =emacsTwistConfigurations.default= (=~/henix/modules/features/programs/emacs.nix=).
+  The output is dropped knowingly.
+- =nix flake show --all-systems= fails before any change (devenv's
+  =containers.nix=: "attribute 'armv6l-linux' missing"), so the check uses
+  the current system only. =--impure= is needed because devenv reads the
+  working directory.
+
+* Method
+
+- Two commits, one per removal, so the check can blame either.
+- Keep the =keep-sorted= block sorted (it stays sorted when you delete a
+  line).
+- After the =<den/unfree>= removal the =includes= list starts with
+  =<features/lib/setup>=. Don't reorder anything else: include order is
+  significant for tangling.
+
+* Out of scope
+
+- *Removing the =flake-aspects= input itself.* That means regenerating
+  =flake.nix= with =nix run .#write-flake --impure=, whose output has
+  drifted from the checked-in file: it also rewrites the header, the
+  =import-tree= URL and the nixpkgs URL (=.tar.xz= → =.tar.zst=). A
+  following =nix flake lock= then re-locks =nixpkgs= and =import-tree=. That
+  is tracked in =docs/backlog.org= (M1, "=write-flake= output has drifted").
+- Any other den change (=docs/specs/update-den.org=,
+  =docs/specs/plain-twist-aspects.org=).
+- Deciding whether to add Copilot support. If it is wanted, it needs a
+  feature, not this include.
+
+* Verification (definition of done)
+
+Evaluate *committed revisions* from a scratch clone. The sandbox puts a
+placeholder at =.gitmodules= in worktrees, and =nix eval .= fails on it.
+Until the =twist= input fix is merged, the =twist= override is required: the
+locked input is a path on the user's laptop. Once the fix is in, drop the
+override from =OV=.
+
+Write the dump expression to =$TMPDIR/dump.nix=:
+
+#+begin_src nix
+flake:
+let
+  np = builtins.getFlake "github:NixOS/nixpkgs/5adc50831c259f87faeb09ddf930d43597197473";
+  e = flake.debug.config.den.emacsConfigurations.x86_64-linux.default;
+  pkgs = np.legacyPackages.x86_64-linux;
+  c = (np.lib.evalModules {
+    modules = [ { _module.args.pkgs = pkgs; } e.mainModule ];
+  }).config;
+  a = c.environmentArgs;
+in {
+  initFiles = map (f: f.drvPath) a.initFiles;
+  registries = map (r: removeAttrs r [ "core-src" ] // { path = toString r.path; }) a.registries;
+  inputOverrides = builtins.attrNames a.inputOverrides;
+  extraPackages = a.extraPackages;
+  extraSiteStartElisp = builtins.hashString "sha256" a.extraSiteStartElisp;
+  emacs = a.emacsPackage.drvPath;
+  packageOverrides = builtins.attrNames (c.packageOverrides { } {
+    consult-gh-forge.overrideAttrs = _: "x"; magit-delta.overrideAttrs = _: "x";
+    forge.overrideAttrs = _: "x"; consult-omni.overrideAttrs = _: "x";
+  });
+}
+#+end_src
+
+Then, from the worktree, after each commit:
+
+#+begin_src sh
+clone="$TMPDIR/ec-check"
+[ -d "$clone" ] || git clone -q "$PWD" "$clone"
+git -C "$clone" fetch -q "$PWD" "+refs/heads/*:refs/remotes/wt/*"
+OV=(--override-input twist github:emacs-twist/twist.nix)
+ev() { ( ulimit -v 8000000; nix eval --impure --json \
+  "git+file://$clone?rev=$(git rev-parse "$1")#$2" "${OV[@]}" --apply "$3" 2>/dev/null ); }
+dump() { ev "$1" . "import $TMPDIR/dump.nix"; }
+ids()  { ev "$1" debug.config.den.emacsConfigurations.x86_64-linux.default \
+  'e: map (a: a.identity) e.aspects'; }
+
+base=$(git merge-base HEAD lsp)
+cmp <(dump "$base") <(dump HEAD) && echo IDENTICAL
+diff <(ids "$base" | jq -r '.[]') <(ids HEAD | jq -r '.[]')
+show() { ( ulimit -v 8000000; nix flake show --impure \
+  "git+file://$clone?rev=$(git rev-parse "$1")" "${OV[@]}" 2>/dev/null | tail -n +2 ); }
+diff <(show "$base") <(show HEAD)
+git grep -n 'flake-aspects.flakeModule\|den/unfree' -- modules
+#+end_src
+
+The check printed =IDENTICAL= for a comment-only commit on 2026-12-11.
+
+Done when:
+
+- [ ] =IDENTICAL= after each commit.
+- [ ] The identity diff is exactly
+  =< den/provides/unfree(copilot-language-server)= after the second commit,
+  and empty after the =flake-aspects= commit on its own.
+- [ ] The =flake show= diff is empty after the =unfree= commit, and after
+  the flake-aspects commit it is exactly one removed line, the top-level
+  =aspects= output (=├───aspects: unknown=).
+- [ ] The =git grep= prints nothing.
+- [ ] =nix fmt= leaves the tree unchanged.
+
+* Commits
+
+Conventional Commits on =refactor/remove-dead-den-wiring=, e.g.
+=refactor: drop unused unfree battery include= and =refactor: stop importing
+the flake-aspects flake module=. Stage files by name: the sandbox leaves
+placeholder files (=.bashrc=, =.mcp.json=, =.claude/=, =.gitmodules=, …) in
+the worktree that must never be committed. Push the branch and open a pull
+request against =lsp= only if the task you were given says so.
+
+* Stop and ask if
+
+- The dump differs, =nix flake show= fails, or its diff holds more than the
+  =aspects= line. Report which output and the error. A failure after the
+  flake-aspects commit means something did use the module; say what.
+- Evaluation fails for a reason outside this change (network, sandbox).
+  Report the blocked host or path.
+
+* Report
+
+Commits, the verification output after each commit, and anything unrelated
+you noticed.
