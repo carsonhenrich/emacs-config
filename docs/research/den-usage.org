@@ -1,0 +1,441 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Research: den usage in emacs-config
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+#+OPTIONS: toc:2
+
+Surveyed 2026-12-11 on =lsp= at =4d43e7d=, by an agent working alone in the
+guest. Modelled on henix's =docs/research/den-usage.md= and
+=docs/research/conditional-aspects.md=. Nothing in this report is merged
+code. The probe commits lived in a scratch clone and are gone.
+
+* How to read this
+
+- *den revisions.* emacs-config locks den =0f7675b= (2026-10-21, release
+  0.19; the commit =9f1a19a= "match den 0.19.0" agrees). henix locks
+  =e52998a= (2026-11-29, release 0.20). They are about five weeks and one
+  release apart. Both lock flake-aspects =e5bbf7b=.
+- *Citations.* =den:= paths are relative to the den source. Doc pages are
+  under =den:docs/src/content/docs/= and are cited as e.g.
+  =guides/custom-entity-kinds.mdx=. Unless a citation says otherwise, it is
+  the *locked* revision =0f7675b=. A page that exists only at =e52998a=
+  (=whats-changed.mdx=, =explanation/crossing-scopes.mdx=) is marked
+  "(e52998a)".
+- *Evidence.* *Verified* means I quoted den's docs or source, or probed it
+  with =nix eval= (see [[*What I ran][What I ran]]). *Inferred* means I read it but didn't
+  probe it.
+- *The check used throughout* is a value dump of the evaluated =emacsTwist=
+  class: tangled =init.el= / =early-init.el= drvPaths, registries,
+  input-override and package-override names, =extraPackages=, a hash of
+  =extraSiteStartElisp= and the Emacs drvPath. See [[*The value dump][The value dump]]. It
+  stays the same on a no-op commit (verified), so a pure refactor must leave
+  it byte-identical.
+
+* Summary
+
+1. *Updating den to henix's revision breaks evaluation*, and after a
+   one-line fix it *silently drops a package override*. The cause is the
+   custom =emacsConfig= entity kind, which copies den internals.
+2. *The entity kind is a hand copy of den's private =host.nix=.* den
+   documents a three-step public recipe for custom kinds that would avoid
+   most of that copying.
+3. *Cross-feature gating* (=hasAspect= inside =READMEs= / =packageOverrides=)
+   works today, but its behaviour changes between den revisions, and den's
+   own mechanism (=meta.guard=) depends on include order in this repo,
+   though den documents that it does not. It needs investigation before any
+   rule is written.
+4. *Five function aspects* in =features/twist= take an =emacsConfig= they
+   don't use at aspect level. Four become plain attrsets with an identical
+   dump.
+5. *Dead den wiring:* the =flake-aspects= input and module, and
+   =<den/unfree>=, which does nothing for the =emacsTwist= class. Removing
+   both leaves an identical dump.
+
+Also: four features are included nowhere, =home-module.nix= is dead, and
+=AGENTS.md= still describes =provides= nesting and file names that no longer
+exist.
+
+* Leads, ranked
+
+Ranked by value over risk. "Size" is the size of the change, not of the
+investigation.
+
+** 1. Update den 0.19 → 0.20, and fix what it breaks
+
+- *Why here:* den is one release behind henix. =AGENTS.md= gotcha 7 and
+  Phase 5 of the old roadmap assumed the blocker was =provides=. That was
+  removed in =ef13b2c= (=grep -rn provides modules --include=*.nix= finds
+  nothing). The real blockers are below.
+- *What happens* (*verified*, by overriding the =den= input to =e52998a=):
+  1. Evaluation fails:
+     #+begin_example
+     error: gen-merge: The option `den.emacsConfigurations.x86_64-linux.default.__scopeName'
+     in `<unknown-file>' is already declared in `<unknown-file>': both declarations state `default'
+     #+end_example
+     =modules/flake/emacsConfig.nix:43= passes
+     =(resolvedCtxModule "emacsConfig")= as an =extraModule=. At =e52998a=,
+     =den.lib.schema.mkInstanceType= injects that same module itself
+     (=den:nix/lib/schema.nix:77-90=, "Injected at the boundary, where the
+     kind name is known, so a custom kind's registry gets them exactly as
+     host, user and home do"). Deleting line 43 makes it evaluate on both
+     revisions, with an identical dump on =0f7675b=.
+  2. With that line gone, the dump on =e52998a= differs from the baseline in
+     one place: =consult-gh-forge= disappears from the package overrides. The
+     tangled init files are identical.
+     =modules/features/tools/magit/default.nix:38= gates that override on
+     =emacsConfig.hasAspect.forClass "emacsTwist" features.ui.consult=. A
+     =builtins.trace= probe there printed =forClass=true bare=true= on
+     =0f7675b= and =forClass=false bare=false= on =e52998a=, while
+     =emacsConfig.aspects= still had 111 entries. The same test inside a
+     =READMEs= function, which the =quirk_READMEs= class module applies, is
+     still =true= (the init files keep =consult-gh.org=). So a quirk value
+     that den itself applies sees an =emacsConfig= whose =hasAspect= answers
+     =false=. I did not trace why in den.
+- *den:* =whats-changed.mdx= (e52998a), §0.20: the release is about hosts
+  and users (=admits=, user content no longer leaking into hosts), which
+  emacs-config doesn't have. Its tip: "Move straight to the latest release,
+  fix whatever fails to evaluate, then clear the warnings."
+- *henix:* henix runs =e52998a= without these problems, because it has no
+  custom entity kind.
+- *Check:* the value dump is identical before and after, on the old den and
+  on the new one.
+- *Value:* high. Every later den fix needs this. *Risk:* medium. The second
+  failure is silent, and only a value check catches it. *Size:* small, plus
+  an investigation of the =hasAspect= change.
+- *Spec:* =docs/specs/update-den.org=.
+
+** 2. Build the =emacsConfig= kind from den's public recipe
+
+- *Where:* =modules/flake/emacsConfig.nix=.
+  - Line 12 imports =${inputs.den}/nix/lib/entities/_types.nix=, a private
+    file (leading underscore), for =strOpt=, =lookupAspect=,
+    =mainModuleOption=, =resolveResultOption=, =pathSetByScopeOption= and
+    =resolvedCtxModule=.
+  - Lines 38-130 mirror den's own =den:nix/lib/entities/host.nix= option for
+    option: per-system registry, =aspect=, =instantiate=, =intoAttr=,
+    =mainModule=, =__resolveResult= and =__pathSetByScope=.
+  - It differs from the original in two ways:
+    - it hard-codes =strict = false= (line 41) where den uses
+      =den.schema.<kind>.isStrict=;
+    - it leaves out =schemaLib.strictCompatModules=.
+- *den:* =guides/custom-entity-kinds.mdx= gives the public recipe:
+  1. =den.schema.<kind>.inherits = [ den.schema.conf ]=;
+  2. a registry built with =den.lib.schema.mkInstanceType { strict =
+     den.schema.<kind>.isStrict; }=;
+  3. a policy with =den.lib.policy.resolve.to=.
+
+  Content is collected with =policy.instantiate= and a custom spec (=name=,
+  =class=, =instantiate=, =intoAttr=; see =reference/policies.mdx=
+  §policy.instantiate), as in the terranix demo. At =e52998a= there is also
+  =den.lib.schema.mkInstanceRegistry=. *Verified* (quoted).
+- *Inferred:* the private options (=mainModule=, =__resolveResult=,
+  =__pathSetByScope=) may be what makes =policy.instantiate emacsConfig=
+  work, and the =hasAspect= difference in lead 1 may come from them too.
+  Whether the public recipe can produce an =emacsConfig= that
+  =policy.instantiate= accepts is unprobed. That is the first thing a spec
+  would have to establish.
+- *henix:* has no custom kind, so it learned nothing here. Its general
+  lesson applies, though: copies of den code go stale (henix lead 2, its
+  copies of =define-user= and =user-shell=).
+- *Check:* value dump and aspect identities unchanged, on both den
+  revisions.
+- *Value:* high for maintenance; it is what breaks on den updates. *Risk:*
+  medium. *Size:* medium. Needs design before a spec.
+
+** 3. Cross-feature gating: =hasAspect= in quirk values versus =meta.guard=
+
+- *Where:* three features choose extra =.org= files with a function-valued
+  =READMEs= that calls =emacsConfig.hasAspect.forClass "emacsTwist"
+  features.ui.consult=:
+  - =tools/magit/default.nix:14=, and the same test again on
+    =packageOverrides=, line 38;
+  - =tools/eglot/default.nix:14=;
+  - =workstation/notmuch/default.nix:16=.
+
+  =AGENTS.md= presents this as /the/ mechanism.
+- *den:* =explanation/structural-introspection.mdx= §"Where you may call
+  it": =hasAspect= is safe inside class-module bodies and in policy guards.
+  Never use it to choose =includes=. =READMEs= functions are applied inside
+  the =quirk_READMEs= class module, so they are in the safe zone.
+  =reference/aspects.mdx= §meta.guard: conditional aspects, with *deferred
+  re-evaluation*: "A guard on an aspect that a /later/ include pulls in still
+  passes (the classic 'order shouldn't matter' case)." *Verified* (quoted).
+- *henix:* settled on =meta.guard= written on the guarded aspect (copy
+  =features/programs/mosh.nix=), with a named payload and plain-attrset
+  includers. On henix's host scopes, order did not matter.
+- *Probed here* (*verified*, scratch commits). I rewrote magit as a plain
+  aspect with a nested =consult-gh= child carrying =meta.guard = {
+  hasAspect, ... }: hasAspect <features/ui/consult>= and a named payload
+  holding =READMEs= and =packageOverrides=.
+  - With =meta.guard = _: true= the dump is *identical* to the baseline. So
+    quirks inside a guarded payload are collected.
+  - With the real guard, the payload is *dropped* on both den revisions.
+    The node shows up as =features/tools/magit/consult-gh= without its
+    =-guarded= child.
+  - Guarding on =<features/lib/setup>=, which comes /before/ magit in
+    =emacsConfigs.default.includes=, passes. Guarding on
+    =<features/tools/magit>= itself or on =<emacsConfigs/default>= fails.
+  - Moving =<features/ui/consult>= above =<features/tools/magit>= in the
+    include list makes the real guard pass, on both revisions.
+
+  So in emacs-config the guard sees only what has already resolved, and the
+  deferred retry documented above doesn't happen. Possibly that's because
+  =emacsConfig= is a custom kind (lead 2); I didn't trace it.
+- *Decide:* not yet. Today's mechanism works, and the =meta.guard=
+  replacement depends on include order. Two things to do first:
+  1. find out whether the order dependence is a den bug or comes from the
+     hand-built entity kind;
+  2. find out why =hasAspect= in den-applied quirk values changes in 0.20
+     (lead 1).
+
+  Until then, a safe interim rule: call =hasAspect= only where a class
+  module applies the value (as =READMEs= does), not in values den applies.
+- *Value:* high. This is the repo's core "dynamic modules" goal, and the
+  prerequisite system (old Phase 3) would build on it. *Risk:* high, because
+  failures are silent. *Size:* research first.
+
+** 4. Write aspects as plain attrsets (=features/twist=)
+
+- *Where:* each of these is a function aspect ={ emacsConfig, ... }: { … }=
+  that doesn't use =emacsConfig= at aspect level:
+  - =twist/quirk_inputOverrides.nix:8=;
+  - =twist/quirk_packageOverrides.nix:9=;
+  - =twist/quirk_registries.nix:38=;
+  - =twist/emacsConfigOptions.nix:206=, which uses it only inside its
+    =emacsTwist= class module;
+  - =twist/runWithTempDir.nix:9=, which uses it to build a =packages= value.
+
+  =tools/tempel/default.nix:12= has a =READMEs= function that ignores its
+  =emacsConfig=.
+- *den:* =explanation/parametric.mdx=: the caution about anonymous
+  functions ("Named aspects produce better error traces"). Also
+  =explanation/class-modules.mdx= (the flat form: class modules take entity
+  arguments directly). *Verified*:
+  - the aspect inventory lists =features/twist/<name>/<anon>:0= for all five;
+  - converting the first four (dropping the wrapper, and moving
+    =emacsConfig= into the =emacsTwist= module's arguments for
+    =emacsConfigOptions=) leaves the dump identical;
+  - after the conversion, only =runWithTempDir/<anon>:0= remains.
+- *henix:* "Write aspects as plain attrsets." There, a function aspect
+  reached from two scopes doubled its list options. emacs-config has one
+  scope per config, so nothing is doubled today (the dump shows no
+  duplicates), but the rule keeps the repo copyable.
+- *Value:* low to medium (consistency, cleaner traces). *Risk:* low.
+  *Size:* small.
+- *Spec:* =docs/specs/plain-twist-aspects.org=.
+
+** 5. Remove dead den wiring: =flake-aspects= and =<den/unfree>=
+
+- *Where:*
+  - =modules/flake/dendritic.nix:15= declares a =flake-aspects= input, and
+    line 27 imports =inputs.flake-aspects.flakeModule=;
+  - =modules/emacs/default/default.nix:24-26= includes
+    =(<den/unfree> [ "copilot-language-server" ])=.
+- *den:*
+  - =whats-changed.mdx= (e52998a) §0.14: "Den no longer depends on
+    =flake-aspects=, so remove that input."
+  - =den:modules/aspects/batteries/unfree/unfree.nix=: the battery emits
+    only for =validClasses = [ "nixos" "darwin" "homeManager" ]=, so it
+    contributes nothing to =emacsTwist=.
+  - =grep -rn copilot modules= finds no other use, and the =emacsTwist=
+    nixpkgs instance (=twist/emacsConfigOptions.nix:21=) sets no =config=
+    at all.
+
+  *Verified:* removing the import and the include leaves the dump identical.
+  The aspect count drops from 111 to 110, the missing one being
+  =den/provides/unfree(copilot-language-server)=.
+- *Not verified:* whether anything outside the =emacsTwist= config (devenv,
+  checks) reads the =flake.aspects= option that the flake-aspects module
+  declares. =grep= finds no use.
+- *Value:* low. *Risk:* low. *Size:* small. Removing the input means
+  regenerating =flake.nix= and =flake.lock=, which needs the =twist= input
+  fix first (see [[*What got in the way][What got in the way]]).
+- *Spec:* =docs/specs/remove-dead-den-wiring.org=.
+
+** 6. Unused features and files
+
+- *Verified* (the aspect inventory compared with every =default.nix= under
+  =modules/features= and =modules/ch=). Four aspects are defined and
+  included nowhere:
+  - =features/workstation/mu4e=;
+  - =features/workstation/hledger=;
+  - =features/ui/catppuccin-theme=, which became unused when =dank-theme=
+    was split out (=a87cf88=);
+  - =features/ui/consult/omni=, a nested optional part. den sanctions that
+    shape ("Including a parent does not include its children"), but nobody
+    includes it.
+- *Verified* (=grep=): =home-module.nix= is referenced only by =AGENTS.md=,
+  and it destructures a =lib-makeConfig= that no longer exists.
+  =modules/flake/home-manager.nix:4= carries "TODO: Export a homeManager
+  Module".
+- *henix:* "Unused code is deleted, not kept around; git history is the
+  archive."
+- *Decide:* this is the user's call. Delete, include, or keep as a deliberate
+  library entry. A reusable feature library has a reason to keep features no
+  config of yours includes, but then something should build them (see the
+  "all features" composition in the roadmap).
+
+** 7. Structure of the =features/twist= glue
+
+- *Where:* =twist/default.nix= includes seven children, all always. They
+  are reached only through =den.schema.emacsConfig.includes=
+  (=modules/flake/emacsConfig.nix:157=). =quirk_registries.nix:74= notes
+  that "the localRegistry part really should be factored into its own
+  aspect".
+- *henix:* "Nested child aspects are for optional parts a host or user may
+  leave out." These children are not optional.
+- *den:* =guides/configure-aspects.mdx= §Nested aspects. *Inferred*: the
+  children could be plain top-level aspects listed in
+  =den.schema.emacsConfig.includes=, or one aspect per concern
+  (options / tangling / registries / overrides / apps).
+- *Value:* low. *Risk:* low. Leave it until the prerequisite design (lead 3)
+  shows what shape the glue needs.
+
+** 8. =AGENTS.md= describes den patterns that are gone
+
+- *Verified* by reading:
+  - gotcha 7 says the =provides= indirection is still in use. The feature
+    model section's example is =features.modes.provides.rust= and it speaks
+    of "a feature's =provides= attribute", yet no =.nix= file uses
+    =provides=;
+  - the twist glue section names =registries.nix=, =inputOverrides.nix=,
+    =packageOverrides.nix= and =READMEs.nix=; the files are =quirk_*.nix=;
+  - the conventions mention =project-docgen= and the table lists
+    =project-fmt=, but neither exists among the devenv scripts
+    (=modules/flake/devenv.nix:40-49= has only =project-nix-chk= and
+    =project-nix-upd=);
+  - the legacy =modules/emacs/default/README.org= that most of the file is
+    organised around was deleted in =7f441a9= (2026-09-30).
+- *henix:* keeps a short "The den model, briefly" section of settled rules.
+  emacs-config would need its own (one feature per package, plain
+  attrsets, how conditional parts are gated), but its gating rule depends
+  on lead 3.
+- *Rule changes are proposals*, so they are tracked in =docs/backlog.org=,
+  not made here.
+
+* Already fine
+
+- *No =provides= nesting.* Every aspect is directly nested
+  (=features.<ns>.<name>=, =ch.<name>=). *Verified* by =grep=.
+- *Quirks.* =den.quirks.{READMEs,localRegistry,packagesFromTarball,
+  inputOverrides,packageOverrides}= are declared, emitted as plain keys on
+  feature aspects, and consumed by naming the quirk in a class module's
+  arguments. That is exactly =guides/quirks.mdx= ("Quick start"). Same-scope
+  aggregation, no pipes needed.
+- *Namespaces and angle brackets.* =(inputs.den.namespace "features" true)=
+  and =__findFile = den.lib.__findFile= follow =guides/namespaces.mdx=.
+  =ch= is not exported (=false=), which fits "personal only".
+- *Outputs through a policy.* =den.policies.system-to-emacs-outputs= on
+  =den.schema.flake-system= uses =resolve.to= and =policy.instantiate=, as
+  =guides/custom-entity-kinds.mdx= step 3 and =guides/flake-outputs.mdx=
+  describe.
+- *Custom class.* =den.classes.emacsTwist = { }= is all a class needs here.
+- *No den warnings.* Evaluating the dump at =0f7675b= prints none (only
+  Nix's own channel-path warning).
+
+* Not worth it (looked at, judged irrelevant)
+
+- *Hosts, users, homes, =admits=, =mutual-provider=, =user-aspects=*: the
+  0.20 headline and henix's leads 1-3 and 8. emacs-config has no host or
+  user entities.
+- *Pipes across scopes, fleets, =policy.spawn=*: one scope per config, and
+  no cross-config data.
+- *Typed =settings=* (=guides/aspect-settings.mdx=): =environmentArgs=
+  already has typed options, declared as class-module options. Revisit only
+  if features need per-config knobs. That may come with the prerequisite
+  system.
+- *=den.ctx=, diagrams, terranix, microvm*: no open problem they address.
+
+* What I ran
+
+All in a scratch clone (=git clone= of this worktree into =$TMPDIR=),
+because the worktree itself does not evaluate in the sandbox (see below).
+Every command adds these overrides:
+
+#+begin_src sh
+OV="--override-input nixpkgs github:NixOS/nixpkgs/5adc50831c259f87faeb09ddf930d43597197473 \
+    --override-input twist github:emacs-twist/twist.nix"
+#+end_src
+
+The =nixpkgs= override is the /same revision/ as the lock, fetched from
+GitHub instead of =releases.nixos.org=. The =twist= override replaces a
+=git+file:///home/carsonhenrich/Src/twist.nix= input that doesn't exist in
+the guest with upstream twist.
+
+- Aspect inventory:
+  =nix eval --json .#debug.config.den.emacsConfigurations.x86_64-linux.default $OV --apply 'e: map (a: a.identity) e.aspects'=
+  gives 111 nodes, with =<anon>= children for the five twist aspects.
+- The value dump (next section) at =4d43e7d=. Then the same dump:
+  - after a comment-only commit (identical);
+  - after each probe (results above);
+  - with =--override-input den github:denful/den/e52998ab8ecf49f7490686b76fb8e18319b633d9=.
+- =hasAspect= read from outside:
+  =e.hasAspect.forClass "emacsTwist" c.den.ful.features.ui.consult= is
+  =true= on both revisions. From inside the den-applied =packageOverrides=
+  value it isn't (=builtins.trace= probe).
+- Diffs of the two den trees: =diff -rq= over =docs/src/content/docs=,
+  =nix= and =modules=, and =diff= of =nix/lib/schema.nix=.
+
+** The value dump
+
+Run with =nix eval --impure --json .#. $OV --apply "import $TMPDIR/dump.nix"=.
+
+#+begin_src nix
+flake:
+let
+  np = builtins.getFlake "github:NixOS/nixpkgs/5adc50831c259f87faeb09ddf930d43597197473";
+  e = flake.debug.config.den.emacsConfigurations.x86_64-linux.default;
+  pkgs = np.legacyPackages.x86_64-linux;
+  c = (np.lib.evalModules {
+    modules = [ { _module.args.pkgs = pkgs; } e.mainModule ];
+  }).config;
+  a = c.environmentArgs;
+in {
+  initFiles = map (f: f.drvPath) a.initFiles;
+  registries = map (r: removeAttrs r [ "core-src" ] // { path = toString r.path; }) a.registries;
+  inputOverrides = builtins.attrNames a.inputOverrides;
+  extraPackages = a.extraPackages;
+  extraSiteStartElisp = builtins.hashString "sha256" a.extraSiteStartElisp;
+  emacs = a.emacsPackage.drvPath;
+  # attrNames only: values are not forced, so the stub prev is enough
+  packageOverrides = builtins.attrNames (c.packageOverrides { } {
+    consult-gh-forge.overrideAttrs = _: "x"; magit-delta.overrideAttrs = _: "x";
+    forge.overrideAttrs = _: "x"; consult-omni.overrideAttrs = _: "x";
+  });
+}
+#+end_src
+
+Baseline at =4d43e7d= on den =0f7675b= (both den revisions give the same
+values once lead 1's line is removed, except =consult-gh-forge=):
+
+#+begin_example
+initFiles        …mf7l83m8…-early-init.el.drv  …afiqsmnz…-init.el.drv
+inputOverrides   emms org persist
+packageOverrides auctex consult-gh-forge emms forge jinx magit-delta pdf-tools vterm whisper-live
+extraPackages    setup
+emacs            …ikdydfp7…-emacs-pgtk-31.1.drv
+registries       local melpa gnu nongnu epkgs gnu-backup
+#+end_example
+
+The dump does not cover the built package set. With upstream twist,
+=emacsTwistConfigurations.default.packageInputs= fails with "Package
+once-setup is not found", and evaluating the full =drvPath= was killed
+(exit 137). The full drvPath comparison has to wait until the real =twist=
+input can be fetched.
+
+* What got in the way
+
+- *=.gitmodules= placeholder.* The sandbox mounts a character device at
+  =.gitmodules= in the worktree. =nix eval .= then fails with "parsing
+  .gitmodules file … Permission denied". The workaround is a clone in
+  =$TMPDIR=.
+- *=releases.nixos.org= is not on the guest's allow list*, so the locked
+  =nixpkgs= tarball can't be fetched. The workaround is the same revision
+  from GitHub.
+- *The =twist= input is a local path on the user's laptop*
+  (=git+file:///home/carsonhenrich/Src/twist.nix=). The workaround is
+  upstream twist, which evaluates the den structure but not the package set.
+  A second agent is fixing this input separately.
+- *Memory.* A full =drvPath= evaluation was killed. The guest has 11 GiB and
+  3 cores. Evaluations ran under =ulimit -v 8000000=.
