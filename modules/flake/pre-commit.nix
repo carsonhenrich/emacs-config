@@ -62,9 +62,24 @@
 
             };
 
+            # Upstream wires conform to the commit-msg stage. Here it runs on
+            # push, so `fixup!` and `WIP:` commits stay possible locally: it
+            # takes no file names and checks the commits being pushed.
             conform = {
               enable = true;
               stages = [ "pre-push" ];
+              pass_filenames = false;
+              always_run = true;
+              entry = toString (
+                pkgs.writeShellScript "conform-pre-push" ''
+                  if [ -n "''${PRE_COMMIT_FROM_REF:-}" ] && [ -n "''${PRE_COMMIT_TO_REF:-}" ]; then
+                    exec ${lib.getExe pkgs.conform} enforce \
+                      --revision-range "$PRE_COMMIT_FROM_REF..$PRE_COMMIT_TO_REF"
+                  fi
+                  # A first push has no range to compare: check the tip commit.
+                  exec ${lib.getExe pkgs.conform} enforce
+                ''
+              );
             };
 
             reuse = {
