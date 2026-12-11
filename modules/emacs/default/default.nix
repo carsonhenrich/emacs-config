@@ -22,9 +22,6 @@ in
 
   emacsConfigs.default = {
     includes = [
-      (<den/unfree> [
-        "copilot-language-server"
-      ])
       <features/lib/setup>
       <features/lib/tree-sitter-grammars>
       <features/base/keymaps>
