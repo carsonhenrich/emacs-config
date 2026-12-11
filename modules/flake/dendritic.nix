@@ -14,7 +14,7 @@
   flake-file.inputs = {
     flake-aspects.url = lib.mkDefault "github:denful/flake-aspects";
     den.url = lib.mkDefault "github:denful/den";
-    flake-file.url = lib.mkDefault "github:vic/flake-file";
+    flake-file.url = lib.mkDefault "github:denful/flake-file";
   };
 
   _module.args.__findFile = den.lib.__findFile;

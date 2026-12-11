@@ -23,7 +23,7 @@
     };
     fetch-url.url = "github:carsonhenrich/fetch-url";
     flake-aspects.url = "github:denful/flake-aspects";
-    flake-file.url = "github:vic/flake-file";
+    flake-file.url = "github:denful/flake-file";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs-lib";
@@ -41,7 +41,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:vic/import-tree";
-    jailed-agents.url = "git+file:/home/carsonhenrich/Src/jailed-agents";
     melpa = {
       url = "github:melpa/melpa";
       flake = false;
