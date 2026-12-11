@@ -10,7 +10,7 @@ Highlight TODO/WARN/NOTE keywords.
 #+begin_src emacs-lisp
   ;; Highlight TODO/WARN/NOTE keywords in comments
   (setup (:package hl-todo)
-    
+
     (:hook '(text-mode-hook prog-mode-hook) #'hl-todo-mode)
 
 

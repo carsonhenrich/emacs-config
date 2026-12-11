@@ -56,13 +56,7 @@
           default_stages = [ "pre-commit" ];
           hooks = {
             ripsecrets.enable = true;
-            trim-trailing-whitespace = {
-              enable = true;
-              # A whitespace-only line inside a tangled block: trimming it
-              # changes the generated init.el. Drop this once that change is
-              # accepted.
-              excludes = [ "modules/features/ui/hl-todo/README.org" ];
-            };
+            trim-trailing-whitespace.enable = true;
             keep-sorted = {
               enable = true;
 
