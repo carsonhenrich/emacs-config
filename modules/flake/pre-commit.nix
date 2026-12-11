@@ -85,6 +85,14 @@
             reuse = {
               enable = true;
               stages = [ "pre-push" ];
+              # At the locked nixpkgs, sphinxHook runs only the html builder,
+              # so reuse's `man` output is never written and the package
+              # fails to build (and is not in the binary cache). Drop the
+              # man page until nixpkgs is updated past the fix.
+              package = pkgs.reuse.overridePythonAttrs (old: {
+                outputs = lib.remove "man" old.outputs;
+                sphinxBuilders = [ "html" ];
+              });
             };
 
             # TODO: Would really love to setup hunspell with a project local
