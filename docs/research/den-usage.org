@@ -245,12 +245,18 @@ investigation.
   *Verified:* removing the import and the include leaves the dump identical.
   The aspect count drops from 111 to 110, the missing one being
   =den/provides/unfree(copilot-language-server)=.
-- *Not verified:* whether anything outside the =emacsTwist= config (devenv,
-  checks) reads the =flake.aspects= option that the flake-aspects module
-  declares. =grep= finds no use.
-- *Value:* low. *Risk:* low. *Size:* small. Removing the input means
-  regenerating =flake.nix= and =flake.lock=, which needs the =twist= input
-  fix first (see [[*What got in the way][What got in the way]]).
+- *Verified:* =nix flake show --impure= lists the same outputs before and
+  after, except that the top-level =aspects= output goes away. The
+  flake-aspects module exported it, and henix consumes only
+  =emacsTwistConfigurations.default=.
+- *Value:* low. *Risk:* low. *Size:* small.
+- *Removing the input declaration itself is blocked.*
+  =nix run .#write-flake --impure= doesn't reproduce the checked-in
+  =flake.nix=: it also rewrites the header (=vic/flake-file= →
+  =denful/flake-file=), the =import-tree= URL (=vic= → =denful=) and the
+  nixpkgs URL (=.tar.xz= → =.tar.zst=). A following =nix flake lock= then
+  re-locks =nixpkgs= and =import-tree=. *Verified* in a scratch clone. So
+  the spec removes the import and the include, and leaves the input.
 - *Spec:* =docs/specs/remove-dead-den-wiring.org=.
 
 ** 6. Unused features and files
@@ -430,9 +436,11 @@ input can be fetched.
   =.gitmodules= in the worktree. =nix eval .= then fails with "parsing
   .gitmodules file … Permission denied". The workaround is a clone in
   =$TMPDIR=.
-- *=releases.nixos.org= is not on the guest's allow list*, so the locked
-  =nixpkgs= tarball can't be fetched. The workaround is the same revision
-  from GitHub.
+- *=releases.nixos.org= was refused* at the start of the run, so the
+  locked =nixpkgs= tarball couldn't be fetched. The workaround is the same
+  revision from GitHub (same content, already in the store afterwards).
+  Later in the run the host answered (HTTP 200), so the network fix had been
+  deployed. The specs therefore override only =twist=.
 - *The =twist= input is a local path on the user's laptop*
   (=git+file:///home/carsonhenrich/Src/twist.nix=). The workaround is
   upstream twist, which evaluates the den structure but not the package set.

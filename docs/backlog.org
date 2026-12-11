@@ -23,7 +23,8 @@ audit.
   - the =twist= input is =git+file:///home/carsonhenrich/Src/twist.nix=,
     which exists only on the laptop (being fixed on a separate branch);
   - =nixpkgs= is locked to a =releases.nixos.org= tarball, which the
-    guest's network policy refuses (a fix is to be deployed on the host);
+    guest's network policy refused at first (the host was reachable later the
+    same night, so the fix seems deployed);
   - the sandbox puts a placeholder device at =.gitmodules= in worktrees, so
     =nix eval .= fails with "parsing .gitmodules file … Permission denied".
     Agents evaluate from a clone in =$TMPDIR= until this is fixed.
@@ -34,6 +35,16 @@ audit.
   =<script> <base> HEAD=". Open question: it covers the =default= config
   only, and not the built package set. The full =drvPath= needs the real
   =twist= input and more memory than the guest had (exit 137 at 8 GiB).
+- *=write-flake= output has drifted from =flake.nix=.* Regenerating also
+  rewrites:
+  - the header (=vic/flake-file= → =denful/flake-file=);
+  - the =import-tree= URL (=vic= → =denful=);
+  - the nixpkgs URL (=.tar.xz= → =.tar.zst=).
+
+  =nix flake lock= then re-locks =nixpkgs= and =import-tree=. Until someone
+  regenerates and checks it once on purpose, no change can add or drop an
+  input without dragging those along. It blocks removing the =flake-aspects=
+  input (M2).
 - *Hooks and REUSE headers* (being fixed on a separate branch). 54 tracked
   =.nix= files have no SPDX header in their first three lines, though
   =AGENTS.md= calls the header mandatory.
@@ -65,7 +76,8 @@ audit.
    *Spec:* =docs/specs/update-den.org=.
 2. *Remove dead den wiring* (lead 5): the =flake-aspects= input and module,
    and the =<den/unfree>= include, which is a no-op for =emacsTwist=.
-   Verified to leave the dump identical. *Spec:*
+   Verified to leave the dump identical. The input declaration stays until
+   the =write-flake= drift (M1) is sorted. *Spec:*
    =docs/specs/remove-dead-den-wiring.org=.
 3. *Plain-attrset aspects in =features/twist=* (lead 4): four function
    aspects lose their unused ={ emacsConfig, ... }:= wrapper. Verified to
