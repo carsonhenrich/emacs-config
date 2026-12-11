@@ -53,6 +53,9 @@
               # Allow for __findFile an 'unused' and overriding input
               "sema-primop-overridden"
               "sema-unused-def-lambda-noarg-formal"
+              # Module functions name the _module.args they want passed on
+              # through `@args` (quirk_READMEs.nix), so these are not unused.
+              "sema-unused-def-lambda-witharg-formal"
             ];
           };
           statix.enable = true;
@@ -64,16 +67,17 @@
           "*.lisp"
           "*.md"
           "*.org"
+          "*.toml" # no TOML formatter is configured
           "*/.gitignore"
           "*/flake.lock"
           ".*"
           ".*/*"
           ".devenv/*"
           ".direnv/*"
+          "LICENSES/*"
           "flake.lock"
           "flake.nix"
           "secrets/*"
-          "LICENSES/*"
           # keep-sorted end
         ];
       };

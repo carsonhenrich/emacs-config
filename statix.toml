@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Unlicense
 
 disabled = [
-  "repeated_keys" # XXX See https://github.com/oppiliappan/statix/issues/99 
+  "repeated_keys" # XXX See https://github.com/oppiliappan/statix/issues/99
 ]
 nix_version = '2.4'
 ignore = ['.direnv']
