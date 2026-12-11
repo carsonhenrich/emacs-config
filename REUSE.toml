@@ -9,3 +9,33 @@ SPDX-FileCopyrightText = "2024-2025 Carson Henrich <carson03henrich@gmail.com>"
 SPDX-License-Identifier = "Unlicense"
 path = ["**flake.lock", "nix/twist/.lock/*", "nix/twist/recipes/*"]
 precedence = "aggregate"
+
+# Generated files: flake-file writes flake.nix, emacs-twist writes the
+# package lock. Licensed like flake.lock above.
+[[annotations]]
+SPDX-FileCopyrightText = "2025-2026 Carson Henrich <carson03henrich@gmail.com>"
+SPDX-License-Identifier = "Unlicense"
+path = ["flake.nix", "modules/emacs/default/_lock/**"]
+precedence = "aggregate"
+
+# Org files are tangled into the Emacs configuration, so they are annotated
+# here instead of given a header. A header in the file itself wins.
+[[annotations]]
+SPDX-FileCopyrightText = "2025 Carson Henrich <carson03henrich@gmail.com>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+path = ["README.org"]
+precedence = "closest"
+
+[[annotations]]
+SPDX-FileCopyrightText = "2026 Carson Henrich <carson03henrich@gmail.com>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+path = ["docs/**.org", "modules/**.org"]
+precedence = "closest"
+
+# AGENTS.md quotes SPDX tags as examples, so it cannot carry a header of its
+# own without confusing the tooling. It has no licence of its own otherwise.
+[[annotations]]
+SPDX-FileCopyrightText = "2026 Carson Henrich <carson03henrich@gmail.com>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+path = ["AGENTS.md"]
+precedence = "aggregate"
