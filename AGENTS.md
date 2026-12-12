@@ -246,7 +246,6 @@ starts Emacs with a throwaway init directory (symlinked `init.el` /
 
 ```
 flake.nix                        # AUTO-GENERATED, do not edit
-home-module.nix                  # home-manager module exposing programs.emacs-twist
 modules/
   flake/                         # flake-file modules (loaded via import-tree)
     dendritic.nix                # namespaces: ch, emacsConfigs, features; den wiring
