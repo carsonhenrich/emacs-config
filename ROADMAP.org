@@ -92,13 +92,12 @@ moved are under [[*History: the migration phases][History]].
 ** M1. Agents can check a change (G4, G6)
 
 1. The flake evaluates in the agent guest with no input overrides: the
-   =twist= input is fetchable (being fixed on another branch), and the
-   guest can fetch =nixpkgs=.
+   =twist= input is fetchable (done in #4), and the guest can fetch
+   =nixpkgs=.
 2. A value-dump check, the one the den audit used, is committed as a script
    or a flake check. It compares the tangled init files, registries and
    overrides between two revisions.
-3. Hooks work in git worktrees, and the REUSE headers pass (being fixed on
-   another branch).
+3. Hooks work in git worktrees, and the REUSE headers pass (done in #4).
 4. =AGENTS.md= matches the repository (commands, file names, no legacy
    README).
 5. A smoke test: the =default= configuration starts in batch mode in a
