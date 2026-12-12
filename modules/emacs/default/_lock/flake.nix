@@ -669,8 +669,9 @@
     };
     notmuch = {
       flake = false;
-      type = "git";
-      url = "https://git.notmuchmail.org/git/notmuch";
+      owner = "notmuch";
+      repo = "notmuch";
+      type = "github";
     };
     notmuch-addr = {
       flake = false;

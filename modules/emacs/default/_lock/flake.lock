@@ -1784,15 +1784,15 @@
       "locked": {
         "lastModified": 1787492916,
         "narHash": "sha256-licaqx6DA6UT1AVfiumsDzLGuziXlVu19uspJpSpCL8=",
-        "ref": "refs/heads/master",
+        "owner": "notmuch",
+        "repo": "notmuch",
         "rev": "f5e58cdb9b93b10ac32379b36b452532a32b8ece",
-        "revCount": 7694,
-        "type": "git",
-        "url": "https://git.notmuchmail.org/git/notmuch"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "https://git.notmuchmail.org/git/notmuch"
+        "owner": "notmuch",
+        "repo": "notmuch",
+        "type": "github"
       }
     },
     "notmuch-addr": {
