@@ -36,16 +36,10 @@ the den audit. Updated 2026-12-12 with the user's review decisions.
   =<script> <base> HEAD=". Open question: it covers the =default= config
   only, and not the built package set. The full =drvPath= needs the real
   =twist= input and more memory than the guest had (exit 137 at 8 GiB).
-- *=write-flake= output has drifted from =flake.nix=.* Regenerating also
-  rewrites:
-  - the header (=vic/flake-file= → =denful/flake-file=);
-  - the =import-tree= URL (=vic= → =denful=);
-  - the nixpkgs URL (=.tar.xz= → =.tar.zst=).
-
-  =nix flake lock= then re-locks =nixpkgs= and =import-tree=. Until someone
-  regenerates and checks it once on purpose, no change can add or drop an
-  input without dragging those along. It blocks removing the =flake-aspects=
-  input (M2).
+- *=write-flake= reproduces =flake.nix=* (fixed in #4). On 2026-12-11 at
+  =582fb49=, =nix run .#write-flake --impure= left =flake.nix= unchanged
+  and =nix flake lock= moved no node, so a change can add or drop an input
+  without dragging others along.
 - *Hooks and REUSE headers*: fixed in #4. Conform checks the pushed range,
   =reuse= passes (hand-written =.nix= files carry the header, the rest is
   annotated in =REUSE.toml=), and an empty =.gitmodules= is tracked so the

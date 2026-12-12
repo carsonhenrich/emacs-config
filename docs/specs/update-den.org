@@ -192,9 +192,6 @@ task you were given says so.
   =features/twist/quirk_packageOverrides.nix= and the =packageOverrides=
   definitions that call it.
 - Locking den changes any other node in =flake.lock=.
-- The =twist= input fix has been merged and conflicts with your
-  =flake.lock= change. Rebase onto it rather than resolving the lock file
-  by hand, and say so.
 - Evaluation fails for a reason outside this change (network, sandbox).
   Report the blocked host or path.
 
