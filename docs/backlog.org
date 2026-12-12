@@ -1,0 +1,226 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Backlog
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+#+OPTIONS: toc:2
+
+Open items, sorted by the milestone they serve. Goals and milestones (M0 to
+M4, G1 to G6) are in =ROADMAP.org=. "Lead N" refers to
+=docs/research/den-usage.org=.
+
+An item becomes a spec in =docs/specs/= once an agent can execute it alone,
+with a check it can run. Items marked *Spec:* have one. Questions for the
+user are listed at the top of the roadmap.
+
+Started 2026-12-11 from the former =todo.org= (whose items are all here) and
+the den audit. Updated 2026-12-12 with the user's review decisions.
+
+* M1. Agents can check a change
+
+- *The flake does not evaluate in the agent guest.* Three causes, all found
+  during the audit:
+  - the =twist= input is =git+file:///home/carsonhenrich/Src/twist.nix=,
+    which exists only on the laptop (being fixed on a separate branch);
+  - =nixpkgs= is locked to a =releases.nixos.org= tarball, which the
+    guest's network policy refused at first (the host was reachable later the
+    same night, so the fix seems deployed);
+  - the sandbox puts a placeholder device at =.gitmodules= in worktrees, so
+    =nix eval .= fails with "parsing .gitmodules file … Permission denied".
+    Agents evaluate from a clone in =$TMPDIR= until this is fixed.
+- *Commit the value-dump check.* The audit's =dump.nix= (in
+  =docs/research/den-usage.org=, "The value dump") compares the tangled
+  init files, registries and override names between revisions in about
+  20 s. Make it a script or an app, so specs can say "run
+  =<script> <base> HEAD=". Open question: it covers the =default= config
+  only, and not the built package set. The full =drvPath= needs the real
+  =twist= input and more memory than the guest had (exit 137 at 8 GiB).
+- *=write-flake= output has drifted from =flake.nix=.* Regenerating also
+  rewrites:
+  - the header (=vic/flake-file= → =denful/flake-file=);
+  - the =import-tree= URL (=vic= → =denful=);
+  - the nixpkgs URL (=.tar.xz= → =.tar.zst=).
+
+  =nix flake lock= then re-locks =nixpkgs= and =import-tree=. Until someone
+  regenerates and checks it once on purpose, no change can add or drop an
+  input without dragging those along. It blocks removing the =flake-aspects=
+  input (M2).
+- *Hooks and REUSE headers* (being fixed on a separate branch). 54 tracked
+  =.nix= files have no SPDX header in their first three lines, though
+  =AGENTS.md= calls the header mandatory.
+- *=AGENTS.md= is out of date* (lead 8):
+  - gotcha 7 and the feature model section describe =provides= nesting,
+    which is gone;
+  - the twist glue section names files that are now =quirk_*.nix=;
+  - =project-docgen= and =project-fmt= are mentioned, but only
+    =project-nix-chk= and =project-nix-upd= exist;
+  - most of the file is organised around the deleted legacy README;
+  - "Testing the config" names apps (=emacs-temp-base=) that =makeApps=
+    now names =emacsConfig_<name>-<app>=.
+
+  Fixing facts is a docs change. New rules are a separate item (M2).
+- *=README.org= points at =docs/internal/links.org=*, but the file is
+  =docs/links.org=.
+- *A smoke test that starts the configuration.* The value dump proves that
+  a refactor changed nothing, not that Emacs starts. Proposed: start the
+  =default= configuration in batch mode with the =runWithTempDir= wrapper,
+  fail on any error, and print every warning logged while loading (the
+  =*Warnings*= buffer and =*Messages*=). Open questions for a spec:
+  - batch mode skips GUI-only code (=:gui:= headlines, frame setup), so
+    which warnings it can't see;
+  - whether to build the full package set in the check, which needs the real
+    =twist= input and more memory than the guest had.
+
+  M4 extends it to per-feature configurations.
+- *=lsp= is 285 commits ahead of =main=, 76 of them =fixup!= commits*
+  (counted 2026-12-11 with =git log origin/main..lsp=). Autosquash with the
+  =ready-branch= skill before =lsp= goes to =main=.
+
+* M2. den is current and the code is a good example
+
+** Ready
+
+1. *Update den 0.19 → 0.20* (lead 1). Remove the duplicate
+   =resolvedCtxModule= (=modules/flake/emacsConfig.nix:43=), then make the
+   =consult-gh-forge= override survive. On 0.20, =emacsConfig.hasAspect=
+   answers =false= inside the den-applied =packageOverrides= value.
+   *Spec:* =docs/specs/update-den.org=.
+2. *Remove dead den wiring* (lead 5): the =flake-aspects= input and module,
+   and the =<den/unfree>= include, which is a no-op for =emacsTwist=.
+   Verified to leave the dump identical. The input declaration stays until
+   the =write-flake= drift (M1) is sorted. *Spec:*
+   =docs/specs/remove-dead-den-wiring.org=.
+3. *Plain-attrset aspects in =features/twist=* (lead 4): four function
+   aspects lose their unused ={ emacsConfig, ... }:= wrapper. Verified to
+   leave the dump identical. *Spec:* =docs/specs/plain-twist-aspects.org=.
+4. *Delete dead code* (lead 6, decided 2026-12-12): the unused features
+   =workstation/mu4e=, =workstation/hledger=, =ui/catppuccin-theme= and
+   =ui/consult/omni=, =home-module.nix=, and the =:ARCHIVE:= headlines in
+   =tools/magit/README.org:83= and =workstation/genai/agent-shell/README.org:276=.
+   Verified to leave the dump, the aspect inventory and the flake outputs
+   identical. *Spec:* =docs/specs/remove-dead-code.org=.
+
+** Needs design
+
+- *Build the =emacsConfig= kind from den's public recipe* (lead 2).
+  =modules/flake/emacsConfig.nix= imports den's private
+  =nix/lib/entities/_types.nix= and copies =host.nix=. That is what broke on
+  the den update. First question for a spec: can a kind built with
+  =den.lib.schema.mkInstanceType { strict = den.schema.emacsConfig.isStrict; }=
+  and a custom =policy.instantiate= spec replace it, without the private
+  options?
+- *How a feature gates its optional parts* (lead 3). Today the code calls
+  =hasAspect= inside =READMEs= / =packageOverrides= functions (=tools/magit=,
+  =tools/eglot=, =workstation/notmuch=). den's =meta.guard= carries quirks
+  correctly, but in this repo it only sees aspects included /earlier/ in
+  =emacsConfigs.default.includes=, which contradicts den's documented
+  deferred re-evaluation. Research spec to write:
+  1. a minimal reproduction with a custom entity kind;
+  2. whether it is a den bug;
+  3. why =hasAspect= changes in den-applied quirk values on 0.20.
+
+  The outcome is the rule M3 builds on.
+- *A "den model" section for =AGENTS.md=*: features, namespaces, quirks,
+  the =emacsConfig= kind. The henix rules the user adopted are already in
+  =AGENTS.md= ("den rules", 2026-12-12). The gating rule waits for the item
+  above.
+- *Structure of the =features/twist= glue* (lead 7): seven always-included
+  children under one parent. Revisit after the gating design.
+- *Adapt extracted config to setup.el forms* (=:bind= / =:set= / =:once=
+  instead of =bind-keys= / =setopt= / =with-eval-after-load=). From the former
+  =todo.org= Phase 1b and the old roadmap. Ongoing and opportunistic. A spec
+  would need a check that tangled output keeps the same behaviour, which
+  needs the M4 launch test.
+
+** Waiting
+
+- *Report den's =meta.guard= order dependence upstream.* The user wants
+  more research first (2026-12-12): the research item under "Needs design"
+  must produce a minimal reproduction before anything goes to den.
+
+* M3. Feature prerequisites
+
+From the former =todo.org= Phase 3 and the old roadmap Phase 3. Needs
+design. Depends on the gating rule (M2).
+
+- Design how a feature or =README= declares prerequisites.
+- Implement build-time behaviour: error / warn / ignore / auto-include /
+  auto-exclude.
+- Make =setup= / =once= / =bind= declared prerequisites, retiring the
+  implicit assumption.
+- *Order tangling by prerequisites* (the user's direction, 2026-12-12). The
+  prerequisite system places a feature's config after the config it needs,
+  by sorting a DAG. Prior art: home-manager's =lib.hm.dag= (=entryAnywhere=,
+  =entryAfter=, =entryBefore=, =topoSort=), which orders activation scripts
+  the same way. Questions for the design:
+  - what a DAG node is: a feature, a =README=, or a headline;
+  - whether the =:early:= tag and include order are still needed afterwards;
+  - what a cycle does at build time (error, with the cycle printed).
+- =ui/consult/omni= has a TODO for the same need: "Make the exclude(s) below
+  dynamic on the aspects included in the configuration".
+
+* M4. Hardening and reference compositions
+
+From the former =todo.org= Phases 1b and 4, and the old roadmap Phase 4.
+
+- *A "base only" and an "all features" composition* that build in
+  =nix flake check=.
+- *Verify tangle order with a launch*: the =ch/…= maps are defined before
+  first use. Today this is checked only by reading =init.el=. The M1 smoke
+  test covers it once it runs in =nix flake check=.
+- *Per-feature test configurations* (the user's direction, 2026-12-12). For
+  each feature, build a minimal configuration with only that feature and its
+  declared prerequisites, start it, and fail on errors or warnings. This
+  locates a broken feature without bisecting the full config, and it proves
+  that features don't depend on each other except where a dependency is
+  declared. Needs M3's declarations; until then, base plus the feature is an
+  approximation. Open question: how long building one configuration per
+  feature (about 95) takes, and whether they can share one package set.
+- *Wire tangle and prerequisite checks into =project-nix-chk=.*
+- *The commented-out =checks= block* in =modules/emacs/default/default.nix=
+  (=depsCheck=, elisp packages build) is a starting point.
+
+* Not in a milestone
+
+From the removed M5 ("usable by others", dropped 2026-12-12 because it
+couldn't be tested as written). Pick these up when they are needed.
+
+- *Export a home-manager module* (TODO in =modules/flake/home-manager.nix=).
+- *Document consuming =features= from another flake.*
+
+* TODOs left in the code
+
+Found 2026-12-11 with =grep -rn 'TODO\|FIXME\|HACK\|WARN:' modules --include=*.nix=.
+Each one either becomes real work or the comment goes.
+
+- *Inputs:* =modules/emacs/default/default.nix= "Move this input"
+  (=fetch-url=).
+- *twist options* (=features/twist/emacsConfigOptions.nix=):
+  - =registries= should be a submodule (line 37);
+  - =wantExtraOutputs= does not behave as described (line 133);
+  - =persistMetadata= / =defaultMainIsAscii= defaults need testing for IFD
+    (lines 148, 159);
+  - try twist.el hot reloading (=exportManifest=, line 175).
+- *=features/lib/tree-sitter-grammars.nix:7=*: "Switch to
+  =pkgs.tree-sitter-grammars.allGrammars=". It already uses that; the
+  comment looks stale.
+- *=features/twist/quirk_packageOverrides.nix:23=*: =overrideFromNixpkgs=
+  is a self-described hack (it flattens nixpkgs' ELPA layout).
+- *=modules/flake/pre-commit.nix:75=*: hunspell with a project-local
+  dictionary as a commit hook.
+
+* Done (from the former =todo.org=)
+
+Kept as the record of =todo.org=, deleted on 2026-12-12.
+
+- Phase 1: base layer split into =features/base/=; =ch/…= maps tagged
+  =:early:=; base features included before =modes=; =setup= / =once= /
+  =bind= installed via =<features/lib/setup>=. The first attempt used an
+  =emacsConfigs.base= sibling aspect, which tangled the keymaps /after/ the
+  central README, so it was reverted.
+- Phase 1b: base UI extracted into =features/ui/=; built-in base config into
+  =features/base/=.
+- Phase 1c: the =ch= namespace with =user-info= and =secrets=.
+- Phase 2: =tools/= extracted; =git-gutter= to =ui/=; =erc= and =ement= to
+  =workstation/=; the central README deleted (=7f441a9=).
+- Phase 5 prerequisite: =provides= migrated to direct nesting (=ef13b2c=).

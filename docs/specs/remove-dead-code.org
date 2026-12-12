@@ -1,0 +1,175 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Spec: unused features, home-module.nix and :ARCHIVE: headlines are deleted
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+Status: ready · Branch: =refactor/remove-dead-code= (from =lsp=)
+
+* Goal
+
+Code that no configuration uses is gone:
+
+- the four features that no config includes: =workstation/mu4e=,
+  =workstation/hledger=, =ui/catppuccin-theme= and =ui/consult/omni=;
+- =home-module.nix=;
+- the two =:ARCHIVE:= headlines left in feature READMEs.
+
+This is a *pure deletion*: the evaluated =emacsTwist= configuration, the
+aspect inventory and the flake outputs are identical before and after.
+
+* Why
+
+Decided by the user in the review of the project-management PR
+(2026-12-12): "Remove the dead code." and "Get rid of the ARCHIVE
+headlines." henix's rule, adopted for this repository (=AGENTS.md=), is
+"unused code is deleted, not kept around; git history is the archive". Agents
+copy what they find, and an archived block or an unincluded feature looks
+like a working example. Audit: =docs/research/den-usage.org=, lead 6.
+
+* Current state (surveyed 2026-12-12 at =lsp= = =4d43e7d=)
+
+- Defined and included nowhere (the aspect inventory has 111 nodes, none of
+  them these):
+  - =modules/features/workstation/mu4e/= (=default.nix=, =README.org=);
+  - =modules/features/workstation/hledger/= (same);
+  - =modules/features/ui/catppuccin-theme/= (same);
+  - =modules/features/ui/consult/omni/= (same). It is a nested child of
+    =features.ui.consult= by name only: =ui/consult/default.nix= does not
+    mention it.
+- =home-module.nix= at the root. Only =AGENTS.md= mentions it. It
+  destructures a =lib-makeConfig= that no longer exists.
+- =:ARCHIVE:= headlines, excluded from tangling:
+  - =modules/features/tools/magit/README.org:83=, "Setup magit-difftastic",
+    up to the next top-level headline (line 101);
+  - =modules/features/workstation/genai/agent-shell/README.org:276=, "Setup
+    tychoish/agent-shell-queue", to the end of the file.
+- =magit/README.org= also sets ="Catppuccin Latte"= for =magit-delta=. That
+  is a delta theme name, not the =catppuccin-theme= feature. Leave it.
+- *Probed:* all of the above deleted in one scratch commit. The value dump
+  was identical, the aspect identity lists were identical (111 lines each),
+  and =nix flake show --impure= printed the same outputs. The init files'
+  =drvPath= did not change, so tangling does not depend on archived text.
+
+* Method
+
+Three commits, one per kind of deletion, so the check can blame each:
+
+1. =git rm -r= the four feature directories.
+2. =git rm home-module.nix=, and delete its line in =AGENTS.md='s "Code
+   organization" tree.
+3. Delete each =:ARCHIVE:= headline with its whole subtree, from the
+   headline line up to (not including) the next headline of the same or a
+   higher level, or to the end of the file. Leave exactly one blank line
+   between the remaining sections, and don't touch anything else in
+   those files.
+
+If =REUSE.toml= or another file lists a deleted path, stop (see "Stop and
+ask if").
+
+* Out of scope
+
+- Unused /parts/ of included features, packages nobody calls, or
+  commented-out code. Report what you notice; don't delete it.
+- =modules/emacs/default/_lock/=: none of the deleted packages are in it.
+  If =lock= or =update= wants to change it afterwards, that is a separate
+  change.
+- The commented-out =checks= block in =modules/emacs/default/default.nix=.
+  It is a starting point for M4, not dead code.
+- The den wiring removals (=docs/specs/remove-dead-den-wiring.org=).
+
+* Verification (definition of done)
+
+Evaluate *committed revisions* from a scratch clone. The sandbox puts a
+placeholder at =.gitmodules= in worktrees, and =nix eval .= fails on it.
+Until the =twist= input fix is merged, the =twist= override is required: the
+locked input is a path on the user's laptop. Once the fix is in, drop the
+override from =OV=.
+
+Write the dump expression to =$TMPDIR/dump.nix=. It is the same as in
+=docs/specs/update-den.org= and =docs/research/den-usage.org= ("The value
+dump"):
+
+#+begin_src nix
+flake:
+let
+  np = builtins.getFlake "github:NixOS/nixpkgs/5adc50831c259f87faeb09ddf930d43597197473";
+  e = flake.debug.config.den.emacsConfigurations.x86_64-linux.default;
+  pkgs = np.legacyPackages.x86_64-linux;
+  c = (np.lib.evalModules {
+    modules = [ { _module.args.pkgs = pkgs; } e.mainModule ];
+  }).config;
+  a = c.environmentArgs;
+in {
+  initFiles = map (f: f.drvPath) a.initFiles;
+  registries = map (r: removeAttrs r [ "core-src" ] // { path = toString r.path; }) a.registries;
+  inputOverrides = builtins.attrNames a.inputOverrides;
+  extraPackages = a.extraPackages;
+  extraSiteStartElisp = builtins.hashString "sha256" a.extraSiteStartElisp;
+  emacs = a.emacsPackage.drvPath;
+  packageOverrides = builtins.attrNames (c.packageOverrides { } {
+    consult-gh-forge.overrideAttrs = _: "x"; magit-delta.overrideAttrs = _: "x";
+    forge.overrideAttrs = _: "x"; consult-omni.overrideAttrs = _: "x";
+  });
+}
+#+end_src
+
+Then, from the worktree, after each commit:
+
+#+begin_src sh
+clone="$TMPDIR/ec-check"
+[ -d "$clone" ] || git clone -q "$PWD" "$clone"
+git -C "$clone" fetch -q "$PWD" "+refs/heads/*:refs/remotes/wt/*"
+OV=(--override-input twist github:emacs-twist/twist.nix)
+ev() { ( ulimit -v 8000000; nix eval --impure --json \
+  "git+file://$clone?rev=$(git rev-parse "$1")#$2" "${OV[@]}" --apply "$3" 2>/dev/null ); }
+dump() { ev "$1" . "import $TMPDIR/dump.nix"; }
+ids()  { ev "$1" debug.config.den.emacsConfigurations.x86_64-linux.default \
+  'e: map (a: a.identity) e.aspects'; }
+show() { ( ulimit -v 8000000; nix flake show --impure \
+  "git+file://$clone?rev=$(git rev-parse "$1")" "${OV[@]}" 2>/dev/null | tail -n +2 ); }
+
+base=$(git merge-base HEAD lsp)
+cmp <(dump "$base") <(dump HEAD) && echo IDENTICAL
+diff <(ids "$base" | jq -r '.[]') <(ids HEAD | jq -r '.[]') && echo SAME-ASPECTS
+diff <(show "$base") <(show HEAD) && echo SAME-OUTPUTS
+git grep -n ':ARCHIVE:\|home-module\|features\.workstation\.\(mu4e\|hledger\)\|catppuccin-theme\|consult\.omni' -- modules AGENTS.md
+#+end_src
+
+=dump= takes about 20 s, =show= about a minute. The probe printed
+=IDENTICAL=, =SAME-ASPECTS= and =SAME-OUTPUTS= on 2026-12-12.
+
+Done when:
+
+- [ ] =IDENTICAL=, =SAME-ASPECTS= and =SAME-OUTPUTS= after each commit.
+- [ ] The =git grep= prints nothing at the end.
+- [ ] =git diff --stat lsp= shows only deletions, apart from the
+  =AGENTS.md= line.
+- [ ] =nix fmt= leaves the tree unchanged.
+
+* Commits
+
+Conventional Commits on =refactor/remove-dead-code=, e.g.:
+
+- =refactor: delete features no config includes=
+- =refactor: delete the unused home-module.nix=
+- =docs: delete archived setup blocks from feature readmes=
+
+Stage files by name (=git rm= stages its own deletions): the sandbox leaves
+placeholder files (=.bashrc=, =.mcp.json=, =.claude/=, =.gitmodules=, …) in
+the worktree that must never be committed. Push the branch and open a pull
+request against =lsp= only if the task you were given says so.
+
+* Stop and ask if
+
+- Any of the three checks differs. Report which one and the differing lines;
+  something did use the deleted code.
+- A file outside the deleted paths lists one of them (=REUSE.toml=, a
+  =keep-sorted= list, an import). Report it rather than editing it.
+- Evaluation fails for a reason outside this change (network, sandbox).
+  Report the blocked host or path.
+
+* Report
+
+Commits, the verification output after each commit, and any other dead code
+you noticed (not deleted).

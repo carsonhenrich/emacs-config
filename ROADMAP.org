@@ -3,7 +3,43 @@
 #+title: Roadmap
 #+author: Carson Henrich <carson03henrich@gmail.com>
 #+language: en
-#+OPTIONS: toc:t
+#+OPTIONS: toc:2
+
+Where this is going and in what order. Three documents, three jobs:
+
+- *This file*: goals and milestones. Changes rarely.
+- =docs/backlog.org=: the individual items, sorted by milestone.
+- =docs/specs/=: items written up so that an agent can execute them alone.
+  Research reports are in =docs/research/=.
+
+Status: *agreed 2026-12-12.* An agent drafted this on 2026-12-11, and the
+user settled its open questions in the pull request review. The North Star,
+the design goals and the old phases are the user's, and are kept below.
+
+* Decisions from the review
+
+The user settled these on 2026-12-12 (pull request #3). Each is carried into
+the backlog.
+
+1. *Goals G4 to G6* are confirmed.
+2. *Milestone order*: M1, then M2.
+3. *Unused features and =home-module.nix=*: delete them. *Spec:*
+   =docs/specs/remove-dead-code.org=.
+4. *henix's den rules*: adopt them where they make sense. Now in
+   =AGENTS.md= ("den rules"). The rule for conditional parts waits for the
+   gating research (backlog, M2).
+5. *=todo.org=*: deleted; its items are in the backlog.
+6. *=:ARCHIVE:= headlines*: delete them (same spec as item 3).
+7. *Report den's =meta.guard= order dependence upstream*: not yet. It needs
+   more research first (backlog, M2, "How a feature gates its optional
+   parts").
+
+8. *M5 ("usable by others") is removed* (2026-12-12). It couldn't be
+   tested as written, and the flexibility it stood for is already G1 and
+   G2, tested by M4's compositions and per-feature configurations. Its two
+   items are in the backlog under "Not in a milestone".
+
+Still open: nothing. New questions for the user go in this section.
 
 * North Star
 
@@ -12,86 +48,132 @@ A library of ~reusable~, ~selectively-includable~, ~self-sufficient~ and
 should be able to compose a working Emacs config by choosing features written
 here *or elsewhere*. Robust and maintainable without sacrificing flexibility.
 
-* Current State
+* Goals
 
-- One emacsConfig today: ~default~ (~x86_64-linux~) in =modules/emacs/default/=.
-- The base layer (=features/base/=) now holds =keymaps=, =directories=,
-  =utilities=; the legacy *central* literal file
-  =modules/emacs/default/README.org= (~83 KB) still holds:
-  - =Base Configuration= (: user info, package management, =UI=, encryption &
-    secrets).
-  - A large =Tools= section (browse-url, calc, eww, emms, flymake, jinx, dape,
-    corfu/cape, erc, envrc, ...).
-- ~40 features already migrated into =modules/features/**= ( =lib/=, =startup/=,
-  =modes/= (19), =tools/= (6), =ui/= (5), =workstation/= (~13), =base/= (3) ).
-- No feature/=README= prerequisite system yet (open problem).
+- *G1. Reusable, selectively-includable features.* Any user can pick
+  features from here or elsewhere and get a working configuration. (Stated:
+  =AGENTS.md= design goal 1.)
+- *G2. Dynamic, self-sufficient features.* A feature carries its own
+  =default.nix=, =README.org=, registry entries and overrides. It adapts to
+  which other features are present, and declares what it needs. (Stated:
+  design goals 2 and 3, and the prerequisite system.)
+- *G3. Personal config stays out of the library.* Anything only useful to
+  Carson lives in the =ch= namespace. (Stated: =AGENTS.md=, decision 2
+  below.)
+- *G4. A change is proven before it reaches Emacs.* A check an agent can run
+  shows that a refactor changed nothing, and that a feature still tangles,
+  builds and loads, alone and in the full configuration.
+- *G5. The configuration is a good example of den and setup.el.* No pattern
+  an agent should not copy; den kept current. (Mirrors henix's R4.)
+- *G6. Agents can work from this repository alone.* Goals, a backlog and
+  specs they can execute without the user in the loop.
 
-* Phases
+* Milestones
 
-** Phase 1 - Establish the base layer (=features/base/=)
+In order. Each has a test for "done". A later milestone may start early when
+it does not depend on an earlier one, but the order says what wins when two
+things compete for attention.
 
-Extract the minimal, assumed-always-present config into *features* so aspects can
-include and order them (an earlier =emacsConfigs.base= "sibling" approach tangled
-the keymaps after the central README and was reverted).
+** M0. The legacy README is gone: done
 
-- [X] Extract =Lib= + keymaps from the central README into =features/base/=:
-  - [X] =features/base/keymaps= ( =ch/…= prefix maps, tagged =:early:= )
-  - [X] =features/base/directories= ( XDG =defcustom=s )
-  - [X] =features/base/utilities= ( CSV, =ch/fetch-url=, misc )
-- [X] Include them in =emacsConfigs.default= before =modes/=.
-- [X] Install =setup= / =once= / =bind= via =<features/lib/setup>=.
-- [X] Extract the base UI into =features/ui/=: =corfu= (+=cape=), =vertico=
-  (+=orderless=), =marginalia=, =avy= (+=ace-window=), =isearch=, =project=,
-  =nerd-icons=, =doom-modeline=, =theme=, =mixed-pitch=, =hl-line=,
-  =rainbow-delimiters=, =writeroom=, =line-numbers=, =hideshow=, =hl-todo=,
-  =smartparens= (joining the already-extracted =embark=, =consult=).
-- [X] Move =Package Management= into =features/base/package=.
-- [X] Move personal config into the =ch= namespace: =User Information=
-  (=ch/user-info=) and =Authsource/@secrets= (=ch/secrets=).
-- [] Adapt extracted config to setup.el forms (=:bind= / =:set= / =:once=).
-- [] Verify tangle order via =project-nix-chk= and a live =nix run=.
+The old Phases 1 and 2. The base layer is in =features/base/= (=keymaps=,
+=directories=, =utilities=, =package=, =files=, =buffers=, =persistence=,
+=interface=, =window=), the base UI is in =features/ui/=, the tools are in
+=features/tools/=, personal config is in =ch/user-info= and =ch/secrets=,
+and =provides= nesting is gone (=ef13b2c=). The central
+=modules/emacs/default/README.org= was emptied into features and deleted in
+=7f441a9= (2026-09-30). 99 features exist (not counting the twist glue); 95 of them are included
+by =emacsConfigs.default=.
 
-** Phase 2 - Finish extracting the central README into features
+Carried forward into the backlog: adapting extracted config to setup.el
+forms, and verifying tangle order with a real launch. Details of what was
+moved are under [[*History: the migration phases][History]].
 
-Move each remaining chunk of =modules/emacs/default/README.org= into a
-=modules/features/<ns>/<name>/= feature (=default.nix= + =README.org=), per the
-"split it out" rule for cross-feature dependencies. The legacy README does *not*
-map 1:1 onto the feature tree, so *confirm the target feature(s) for each chunk
-with Carson before extracting it*.
+** M1. Agents can check a change (G4, G6)
 
-- [] =Tools= -> =features/tools/=: browse-url, calc, eww, word search, flymake,
-  jinx, synosaurus, verb, envrc, gdb/=dape=, repl-toggle, git-gutter, erc.
-- [] =UI= -> =features/ui/=: =avy=, =ace-window=, =nerd-icons=, modeline
-  (=doom-modeline=), theme (=catppuccin=), in-buffer UX (writeroom, hideshow,
-  smartparens, hl-todo), =yequake=, =emacs-everywhere=.
-- [] Encryption & Secrets (:@secrets:) -> =ch= namespace (done: =ch/secrets=).
-- [] Communication -> =ement= (:@matrix:), IRC (=erc=).
-- [] After each move: run =project-nix-upd= + =project-docgen=, verify
-  =project-nix-chk=.
+1. The flake evaluates in the agent guest with no input overrides: the
+   =twist= input is fetchable (being fixed on another branch), and the
+   guest can fetch =nixpkgs=.
+2. A value-dump check, the one the den audit used, is committed as a script
+   or a flake check. It compares the tangled init files, registries and
+   overrides between two revisions.
+3. Hooks work in git worktrees, and the REUSE headers pass (being fixed on
+   another branch).
+4. =AGENTS.md= matches the repository (commands, file names, no legacy
+   README).
+5. A smoke test: the =default= configuration starts in batch mode in a
+   temporary init directory (=runWithTempDir=), and the test fails on any
+   error and lists every warning Emacs logs while loading =early-init.el=
+   and =init.el=.
 
-** Phase 3 - Feature prerequisite system (open problem)
+The value dump proves that a refactor changed nothing. It says nothing about
+whether the configuration works, which is what the smoke test is for.
 
-- [] Design a way for a feature/=README= to declare prerequisites.
-- [] Define build-time behavior when prerequisites are unmet:
-  ~error~ / ~warn~ / ~ignore~ / ~auto-include~ / ~auto-exclude~.
-- [] Retire the implicit assumption of =setup=, =once=, =bind= by making them
-  declared prerequisites of the features that need them.
+*Done when* a spec's definition of done runs in the guest exactly as
+written, with no =--override-input=, and fails on a deliberate change; and
+the smoke test runs from one command and fails on a deliberately broken
+setup block.
 
-** Phase 4 - Hardening & ergonomics
+** M2. den is current and the code is a good example (G5)
 
-- [] A reference composition (e.g. "all features", "base only") that exercises
-  selective inclusion end-to-end.
-- [] Validation: extend =flake check= / =project-nix-chk= to catch a tangle or
-  a missing prerequisite at build time rather than first launch.
-- [] Extract personal-only config into the =ch= namespace (=den.namespace "ch"=).
+The old Phase 5, which turned out to be more than =provides=.
 
-** Phase 5 - Upgrade den (breaking changes)
+1. den updated to the current release. This needs the one-line entity fix,
+   and the silently dropped =consult-gh-forge= override must be solved first
+   (spec =docs/specs/update-den.org=).
+2. Dead den wiring removed (=flake-aspects=, =<den/unfree>=).
+3. Plain-attrset aspects in =features/twist=.
+4. The =emacsConfig= entity kind built from den's public recipe, not from a
+   copy of its private =host.nix=.
+5. A settled, tested rule for conditional parts of a feature (=hasAspect=
+   in quirk values or =meta.guard=), written into =AGENTS.md= with a
+   den-model section like henix's.
 
-- [ ] The pinned =den= input is out of date; current den has ~breaking changes~.
-- [ ] den now ~deprecates~ the =provides= indirection: bracket paths such as
-  =<features/modes/rust>= emit ="uses 'provides.X' - migrate to direct nesting"=.
-- [X] Migrate =features.<ns>.provides.<name>= -> direct nesting
-  =features.<ns>.<name>= across all =default.nix= files before upgrading.
+*Done when* den is at its latest release with no warnings, the value dump
+is unchanged by every step, and =docs/research/den-usage.org= has no open
+lead above "low".
+
+** M3. Feature prerequisites (G2)
+
+The old Phase 3, kept as it was:
+
+1. Design a way for a feature/=README= to declare prerequisites.
+2. Define build-time behaviour when prerequisites are unmet: ~error~ /
+   ~warn~ / ~ignore~ / ~auto-include~ / ~auto-exclude~.
+3. Retire the implicit assumption of =setup=, =once=, =bind= by making them
+   declared prerequisites of the features that need them.
+4. Order tangling from the declarations: a prerequisite's config is placed
+   before the config that needs it. This is a topological sort of a DAG,
+   as in home-manager's =lib.hm.dag= (=entryAfter= / =entryBefore=). It
+   could replace include order and the =:early:= workaround for load order
+   (Decision 4).
+
+Builds on M2 item 5: the gating mechanism decides what a prerequisite can
+be.
+
+*Done when* =setup=, =once= and =bind= are declared prerequisites, and
+removing one from a composition gives the chosen behaviour at build time,
+not an error at Emacs startup; and moving a feature anywhere in the include
+list leaves the tangled order valid.
+
+** M4. Hardening and reference compositions (G1, G4)
+
+The old Phase 4:
+
+1. A reference composition, e.g. "base only" and "all features", that
+   exercises selective inclusion end to end.
+2. Validation: =flake check= / =project-nix-chk= catches a tangle or a
+   missing prerequisite at build time rather than at first launch.
+3. The M1 smoke test runs on both compositions in =nix flake check=, with
+   warnings treated as failures.
+4. Per-feature tests: for each feature, a minimal configuration with only
+   that feature and its declared prerequisites (M3) starts without errors
+   or warnings. This locates a broken feature directly, and it proves that
+   features don't depend on each other except where a dependency is
+   declared.
+
+*Done when* both reference compositions and every per-feature
+configuration build and start cleanly in =nix flake check=.
 
 * Decisions
 
@@ -102,8 +184,53 @@ with Carson before extracting it*.
    *currently* treated as base; once the prerequisite system lands, nothing is
    assumed.
 2. Personal-only config lives in the =ch= namespace, *not* reusable features.
-   Now live: =ch/user-info= and =ch/secrets= (authsource)=.
+   Now live: =ch/user-info= and =ch/secrets= (authsource).
 3. Org-mode config lives in =modules/features/modes/org/= (already extracted);
-   the old "Separate out Org Mode Config" entry in ~todo.org~ was stale and is removed.
+   the old "Separate out Org Mode Config" entry in the former =todo.org= was
+   stale and is removed.
 4. Tangle order: the config's own =READMEs= tangle before feature =READMEs=, so
    anything needed at load time (the =ch/…= maps) must be tagged =:early:=.
+   Until M3 orders tangling from declared prerequisites.
+5. Dead code is deleted, not archived: unused features and =:ARCHIVE:=
+   headlines go, and git history is the archive (2026-12-12).
+
+* History: the migration phases
+
+The phases as they stood before this rework, kept for the record. Open items
+are now in the milestones above and in =docs/backlog.org=.
+
+** Phase 1 - Establish the base layer (=features/base/=): done
+
+Extract the minimal, assumed-always-present config into *features* so aspects can
+include and order them (an earlier =emacsConfigs.base= "sibling" approach tangled
+the keymaps after the central README and was reverted).
+
+- [X] Extract =Lib= + keymaps from the central README into =features/base/=
+  (=keymaps=, =directories=, =utilities=).
+- [X] Include them in =emacsConfigs.default= before =modes/=.
+- [X] Install =setup= / =once= / =bind= via =<features/lib/setup>=.
+- [X] Extract the base UI into =features/ui/=.
+- [X] Move =Package Management= into =features/base/package=.
+- [X] Move personal config into the =ch= namespace (=ch/user-info=,
+  =ch/secrets=).
+- [ ] Adapt extracted config to setup.el forms (=:bind= / =:set= / =:once=).
+  → backlog, M2.
+- [ ] Verify tangle order via =project-nix-chk= and a live =nix run=.
+  → backlog, M4.
+
+** Phase 2 - Finish extracting the central README into features: done
+
+Every remaining chunk (=Tools=, =UI=, secrets, communication) moved into
+features, and the central README was deleted in =7f441a9=.
+
+** Phase 3 - Feature prerequisite system → M3
+
+** Phase 4 - Hardening & ergonomics → M4
+
+The item "extract personal-only config into the =ch= namespace" is done
+(Phase 1).
+
+** Phase 5 - Upgrade den → M2
+
+=provides= was migrated to direct nesting (=ef13b2c=). The upgrade itself
+has other blockers, found by the audit.

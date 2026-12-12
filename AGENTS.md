@@ -15,6 +15,45 @@ into reusable per-feature modules under `modules/features/**`. Read
 "[Migration status & module design philosophy](#migration-status--module-design-philosophy)"
 before doing any structural work.
 
+## Project documents
+
+- `ROADMAP.org`: goals and ordered milestones, each with a "done when", and
+  the decisions waiting for the user.
+- `docs/backlog.org`: open items sorted by milestone. Some facts in this file
+  are known to be out of date; they are listed there (M1, "`AGENTS.md` is out
+  of date").
+- `docs/specs/`: items an agent can execute alone, each with a check it can
+  run.
+- `docs/research/den-usage.org`: audit of the den patterns used here, with
+  ranked leads and the value-dump check that the specs use.
+
+---
+
+## den rules
+
+Adopted from henix where they fit this repository (user decision,
+2026-12-12). They apply to new and changed code. Existing code that breaks
+them is tracked in `docs/backlog.org`.
+
+1. **Aspects are plain attrsets.** Write `features.<ns>.<name> = { … };`,
+   not `{ emacsConfig, ... }: { … }`. A class module (`emacsTwist = { pkgs,
+   emacsConfig, ... }: …`) takes the entity arguments it needs.
+2. **Nested child aspects are for optional parts only**, the ones a
+   configuration may leave out. Including a parent does not include its
+   children.
+3. **Unused code is deleted, not kept around; git history is the archive.**
+   No feature that no configuration includes (unless a reference composition
+   builds it), no `:ARCHIVE:` headlines, no commented-out setup blocks.
+4. **The repository is the example.** Agents copy what they find, so a
+   pattern that shouldn't be copied is fixed or put in the backlog, not
+   left.
+
+Interim rule for conditional parts, until the gating research in the
+backlog (M2) settles it: call `emacsConfig.hasAspect` only in values a class
+module applies (`READMEs`, `inputOverrides`), not in values den applies
+itself. On den 0.20 `hasAspect` answers `false` in the latter
+(`docs/research/den-usage.org`, leads 1 and 3).
+
 ---
 
 ## Non-negotiable gotchas (read first)
@@ -353,7 +392,8 @@ working code — adapt opportunistically and carefully.
 Org headline tagging conventions:
 
 - `:early:` — include in `early.el`.
-- `:ARCHIVE:` — exclude from tangling (untangled/experimental/broken blocks).
+- `:ARCHIVE:` — excluded from tangling. Don't add new ones: delete a broken
+  block instead (see "den rules", rule 3).
 - feature tags like `:gui:`, `:workstation:` — used for optional load groups
   (see the base README's roadmap).
 

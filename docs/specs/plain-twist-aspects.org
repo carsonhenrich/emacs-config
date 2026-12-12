@@ -1,0 +1,174 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#+title: Spec: the twist glue aspects are plain attrsets
+#+author: Carson Henrich <carson03henrich@gmail.com>
+#+language: en
+
+Status: ready · Branch: =refactor/plain-twist-aspects= (from =lsp=)
+
+* Goal
+
+Four aspects in =modules/features/twist/= stop being functions of
+=emacsConfig=: =quirk_inputOverrides=, =quirk_packageOverrides=,
+=quirk_registries= and =emacsConfigOptions=. =emacsConfig=, where it is
+needed, is taken by the =emacsTwist= class module instead. The =READMEs= of
+=tools/tempel= becomes a plain list. This is a *pure refactor*: the
+evaluated =emacsTwist= configuration is identical before and after, and the
+aspect inventory loses exactly the four =<anon>= nodes.
+
+* Why
+
+den wraps a directly declared function aspect in a named node plus an
+anonymous child (=features/twist/quirk_registries/<anon>:0=). den's docs
+prefer named, plain aspects for traces and debugging
+(=den:docs/src/content/docs/explanation/parametric.mdx=, "Avoid anonymous
+functions in includes"). Class modules can take entity arguments directly
+(=explanation/class-modules.mdx=). henix adopted "write aspects as plain
+attrsets" after a function aspect reached from two scopes doubled its
+values. emacs-config has one scope per config, so nothing is doubled today,
+but these are the files a new feature author copies. Audit:
+=docs/research/den-usage.org=, lead 4.
+
+* Current state (surveyed 2026-12-11 at =lsp= = =4d43e7d=)
+
+- Each of these is a function aspect whose argument is unused at aspect
+  level:
+  - =features/twist/quirk_inputOverrides.nix:8-13=: ={ emacsConfig, ... }:=
+    wraps the aspect. The =emacsTwist= module (line 14) already takes
+    =emacsConfig= itself;
+  - =features/twist/quirk_packageOverrides.nix:9-14=: same wrapper;
+    =emacsConfig= is not used at all;
+  - =features/twist/quirk_registries.nix:38-43=: same;
+  - =features/twist/emacsConfigOptions.nix:206=: ={ emacsConfig, ... }: {
+    emacsTwist = { pkgs, config, ... }: …=, using =emacsConfig.system=
+    only inside the class module (line 221).
+- =features/tools/tempel/default.nix:12=: =READMEs = { emacsConfig, ... }: [
+  ./README.org ];=, which never uses its argument.
+- The aspect inventory has 111 nodes, including =<anon>:0= children of the
+  four aspects above and of =features/twist/runWithTempDir=.
+- *Probed:* removing the three quirk wrappers and moving =emacsConfig= into
+  =emacsConfigOptions='s class-module arguments leaves the value dump
+  identical. Afterwards the only =<anon>= node left is
+  =features/twist/runWithTempDir/<anon>:0=. Adding the tempel change also
+  leaves the dump identical.
+
+* Method
+
+Target shape for =emacsConfigOptions=:
+
+#+begin_src nix
+features.twist.emacsConfigOptions = {
+  emacsTwist = { pkgs, config, emacsConfig, ... }: {
+    options = { … unchanged … };
+  };
+};
+#+end_src
+
+For the three quirk files, delete the wrapper and keep the =emacsTwist=
+module unchanged. Then run =nix fmt=: nixfmt reflows the attrset, and the
+diff must contain nothing else.
+
+* Out of scope
+
+- =features/twist/runWithTempDir.nix=. It uses =emacsConfig= to build a
+  =packages= value (=emacsConfig.intoAttr=, =emacsConfig.name=), not a class
+  module, and whether =packages= can take =emacsConfig= directly is
+  unprobed. Note in your report whether it looks possible.
+- =features/twist/makeApps.nix=. Its function is on the =apps= key, not on
+  the aspect.
+- The =READMEs= functions of =tools/magit=, =tools/eglot= and
+  =workstation/notmuch=. They use =emacsConfig= (cross-feature gating,
+  backlog M2).
+- Restructuring the twist glue, or any den update.
+
+* Verification (definition of done)
+
+Evaluate *committed revisions* from a scratch clone. The sandbox puts a
+placeholder at =.gitmodules= in worktrees, and =nix eval .= fails on it.
+Until the =twist= input fix is merged, the =twist= override is required: the
+locked input is a path on the user's laptop. Once the fix is in, drop the
+override from =OV=.
+
+Write the dump expression to =$TMPDIR/dump.nix=:
+
+#+begin_src nix
+flake:
+let
+  np = builtins.getFlake "github:NixOS/nixpkgs/5adc50831c259f87faeb09ddf930d43597197473";
+  e = flake.debug.config.den.emacsConfigurations.x86_64-linux.default;
+  pkgs = np.legacyPackages.x86_64-linux;
+  c = (np.lib.evalModules {
+    modules = [ { _module.args.pkgs = pkgs; } e.mainModule ];
+  }).config;
+  a = c.environmentArgs;
+in {
+  initFiles = map (f: f.drvPath) a.initFiles;
+  registries = map (r: removeAttrs r [ "core-src" ] // { path = toString r.path; }) a.registries;
+  inputOverrides = builtins.attrNames a.inputOverrides;
+  extraPackages = a.extraPackages;
+  extraSiteStartElisp = builtins.hashString "sha256" a.extraSiteStartElisp;
+  emacs = a.emacsPackage.drvPath;
+  packageOverrides = builtins.attrNames (c.packageOverrides { } {
+    consult-gh-forge.overrideAttrs = _: "x"; magit-delta.overrideAttrs = _: "x";
+    forge.overrideAttrs = _: "x"; consult-omni.overrideAttrs = _: "x";
+  });
+}
+#+end_src
+
+Then, from the worktree, after each commit:
+
+#+begin_src sh
+clone="$TMPDIR/ec-check"
+[ -d "$clone" ] || git clone -q "$PWD" "$clone"
+git -C "$clone" fetch -q "$PWD" "+refs/heads/*:refs/remotes/wt/*"
+OV=(--override-input twist github:emacs-twist/twist.nix)
+ev() { ( ulimit -v 8000000; nix eval --impure --json \
+  "git+file://$clone?rev=$(git rev-parse "$1")#$2" "${OV[@]}" --apply "$3" 2>/dev/null ); }
+dump() { ev "$1" . "import $TMPDIR/dump.nix"; }
+ids()  { ev "$1" debug.config.den.emacsConfigurations.x86_64-linux.default \
+  'e: map (a: a.identity) e.aspects'; }
+
+base=$(git merge-base HEAD lsp)
+cmp <(dump "$base") <(dump HEAD) && echo IDENTICAL
+diff <(ids "$base" | jq -r '.[]') <(ids HEAD | jq -r '.[]')
+#+end_src
+
+The check printed =IDENTICAL= for a comment-only commit on 2026-12-11.
+
+Done when:
+
+- [ ] =IDENTICAL= after each commit.
+- [ ] At the end, the identity diff is exactly these four removed lines
+  (plus =diff='s hunk headers):
+  #+begin_example
+  < features/twist/emacsConfigOptions/<anon>:0
+  < features/twist/quirk_inputOverrides/<anon>:0
+  < features/twist/quirk_packageOverrides/<anon>:0
+  < features/twist/quirk_registries/<anon>:0
+  #+end_example
+- [ ] =grep -n 'emacsConfig' modules/features/tools/tempel/default.nix=
+  prints nothing. The quirk wrappers span several lines, so the identity
+  diff above is their check.
+- [ ] =nix fmt= leaves the tree unchanged.
+
+* Commits
+
+Conventional Commits on =refactor/plain-twist-aspects=: one for the twist
+files (=refactor(twist): write glue aspects as plain attrsets=) and one for
+tempel. Stage files by name: the sandbox leaves placeholder files
+(=.bashrc=, =.mcp.json=, =.claude/=, =.gitmodules=, …) in the worktree that
+must never be committed. Push the branch and open a pull request against
+=lsp= only if the task you were given says so.
+
+* Stop and ask if
+
+- The dump differs after a commit, and you can't trace it to one file within
+  a couple of attempts. Report the differing keys.
+- The identity diff shows anything other than the four removed lines.
+- Evaluation fails for a reason outside this change (network, sandbox).
+  Report the blocked host or path.
+
+* Report
+
+Commits, the verification output after each commit, a note on whether
+=runWithTempDir= could become plain, and anything unrelated you noticed.
