@@ -266,7 +266,7 @@ modules/
     modes/                       # one dir per language/mode (rust, nix, org, go, ...)
     tools/                       # eglot, magit, dirvish, eshell, vterm, tempel
     ui/                          # consult, embark, dashboard, helpful
-    workstation/                 # email/news/finance/genai (beancount, mu4e, gptel, ...)
+    workstation/                 # email/news/finance/genai (beancount, notmuch, gptel, ...)
 ```
 
 ## The feature model (den "aspects")
