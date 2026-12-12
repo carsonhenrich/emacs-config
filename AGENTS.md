@@ -246,7 +246,6 @@ starts Emacs with a throwaway init directory (symlinked `init.el` /
 
 ```
 flake.nix                        # AUTO-GENERATED, do not edit
-home-module.nix                  # home-manager module exposing programs.emacs-twist
 modules/
   flake/                         # flake-file modules (loaded via import-tree)
     dendritic.nix                # namespaces: ch, emacsConfigs, features; den wiring
@@ -267,7 +266,7 @@ modules/
     modes/                       # one dir per language/mode (rust, nix, org, go, ...)
     tools/                       # eglot, magit, dirvish, eshell, vterm, tempel
     ui/                          # consult, embark, dashboard, helpful
-    workstation/                 # email/news/finance/genai (beancount, mu4e, gptel, ...)
+    workstation/                 # email/news/finance/genai (beancount, notmuch, gptel, ...)
 ```
 
 ## The feature model (den "aspects")

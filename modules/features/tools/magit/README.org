@@ -79,22 +79,3 @@ simplified display.
 #+end_src
 
 #+RESULTS:
-
-* Setup [[https://github.com/rschmukler/magit-difftastic][magit-difftastic]] :ARCHIVE:
-:LOGBOOK:
-- Note taken on [2026-09-14 Mon 00:21] \\
-  Errored, will try again eventually
-:END:
-
-Allows using [[https://difftastic.wilfred.me.uk/][difftastic]] for diffs in magit, allowing syntax highlighting and
-structural diffs.
-
-#+begin_src emacs-lisp
-(setup (:package magit-difftastic)
-  (:nixpkgs "difftastic")
-  (:once 'magit-mode-hook)
-  )
-#+end_src
-
-
-
