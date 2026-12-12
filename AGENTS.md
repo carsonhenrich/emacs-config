@@ -230,12 +230,13 @@ Underlying formatters (from `modules/flake/treefmt.nix`): `nixfmt` for `*.nix`,
 
 ### Testing the config without installing
 
-The build produces `nix run` apps via `modules/features/twist/makeApps.nix`
-(names look like `emacsConfig_<name>-<app>`). The config README also references:
+`modules/features/twist/makeApps.nix` turns emacs-twist's apps into flake
+apps named `emacsConfig_<name>-<app>`. For the `default` config these are the
+only two, and neither starts Emacs:
 
 ```sh
-nix run github:carsonhenrich/emacs-config#emacs-temp-base
-nix run github:carsonhenrich/emacs-config#emacs-temp-all-features
+nix run .#emacsConfig_default-lock    # write the package lock in _lock/
+nix run .#emacsConfig_default-update  # update the locked package revisions
 ```
 
 `modules/features/twist/runWithTempDir.nix` builds a `-withTempDir` wrapper that
@@ -436,6 +437,19 @@ move genai to features`, `fix(typescript): fix ob-typescript mode recognition`.
 
 - `treefmt` deliberately formats `*.nix` (nixfmt) but not `.org`, or `.el.` Indentation
   in nix config is 2 spaces.
+
+## Reporting and decisions
+
+- Decide what is cheap to undo and inside the task yourself. List those
+  choices under "Decided, say if you disagree".
+- Ask the rest at the end as numbered questions with lettered options,
+  option a being your recommendation, at most five questions. Repeat the
+  reply grammar in one line: `ok` accepts every a; `ok, 2b` changes one;
+  `1b 3c` answers those and accepts the rest.
+- Merging, pushing to `main` and other reserved actions are the user's step.
+  Name them as such; never offer them as something `ok` allows.
+- Open a report on a change with the one fact it is safe because of, and
+  whether you said it, pointed at it (file, line, commit) or ran it.
 
 ## Conventions to follow (as an agent)
 
