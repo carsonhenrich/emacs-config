@@ -12,37 +12,30 @@ Where this is going and in what order. Three documents, three jobs:
 - =docs/specs/=: items written up so that an agent can execute them alone.
   Research reports are in =docs/research/=.
 
-Status: *draft of 2026-12-11, proposed by an agent.* The North Star, the
-design goals and the old phases are the user's; they are kept below. Goals
-marked "(proposed)" were inferred, and the milestone order is a proposal.
-The user confirms, changes or strikes them.
+Status: *agreed 2026-12-12.* An agent drafted this on 2026-12-11, and the
+user settled its open questions in the pull request review. The North Star,
+the design goals and the old phases are the user's, and are kept below.
 
-* For the user to decide
+* Decisions from the review
 
-Collected here so nothing is decided by default. Each one is also an item in
+The user settled these on 2026-12-12 (pull request #3). Each is carried into
 the backlog.
 
-1. *Goals G4 to G6 (proposed).* Confirm, change or strike them.
-2. *Milestone order.* Proposed: M1 (agents can check a change) before M2 (den
-   current and clean), because M2's refactors are only safe with M1's check.
-   The alternative is M2 first, using the check with input overrides that
-   the audit used.
-3. *Unused features:* =workstation/mu4e=, =workstation/hledger=,
-   =ui/catppuccin-theme=, =ui/consult/omni=. Delete them, include them, or
-   keep them as library entries that the "all features" composition builds.
-   Same question for the dead =home-module.nix=.
-4. *den rules for =AGENTS.md=.* Adopt henix's rules where they fit
-   (plain-attrset aspects, nested children only for optional parts, unused
-   code deleted)? The rule for conditional parts waits for the gating
-   research (backlog, M2).
-5. *=todo.org=.* Its items are folded into the backlog. Delete it once you
-   agree.
-6. *=:ARCHIVE:= headlines* left in feature READMEs (=tools/magit=
-   magit-difftastic, =workstation/genai/agent-shell= agent-shell-queue): keep
-   or delete. This is what remains of the old "decide handling of :ARCHIVE:
-   sections" item; the central README's archived sections went with it.
-7. *Report den's include-order dependence of =meta.guard= upstream*, or dig
-   first (see =docs/research/den-usage.org=, lead 3).
+1. *Goals G4 to G6* are confirmed.
+2. *Milestone order*: M1, then M2.
+3. *Unused features and =home-module.nix=*: delete them. *Spec:*
+   =docs/specs/remove-dead-code.org=.
+4. *henix's den rules*: adopt them where they make sense. Now in
+   =AGENTS.md= ("den rules"). The rule for conditional parts waits for the
+   gating research (backlog, M2).
+5. *=todo.org=*: deleted; its items are in the backlog.
+6. *=:ARCHIVE:= headlines*: delete them (same spec as item 3).
+7. *Report den's =meta.guard= order dependence upstream*: not yet. It needs
+   more research first (backlog, M2, "How a feature gates its optional
+   parts").
+
+Still open: *M5 (usable by others)*, which is still marked "proposed" because
+the review didn't cover it. New questions for the user go in this section.
 
 * North Star
 
@@ -65,12 +58,11 @@ here *or elsewhere*. Robust and maintainable without sacrificing flexibility.
   below.)
 - *G4. A change is proven before it reaches Emacs.* A check an agent can run
   shows that a refactor changed nothing, and that a feature still tangles,
-  builds and loads. (proposed)
+  builds and loads, alone and in the full configuration.
 - *G5. The configuration is a good example of den and setup.el.* No pattern
-  an agent should not copy; den kept current. (proposed; mirrors henix's R4.)
+  an agent should not copy; den kept current. (Mirrors henix's R4.)
 - *G6. Agents can work from this repository alone.* Goals, a backlog and
-  specs they can execute without the user in the loop. (proposed; this
-  document is the start.)
+  specs they can execute without the user in the loop.
 
 * Milestones
 
@@ -105,9 +97,18 @@ moved are under [[*History: the migration phases][History]].
    another branch).
 4. =AGENTS.md= matches the repository (commands, file names, no legacy
    README).
+5. A smoke test: the =default= configuration starts in batch mode in a
+   temporary init directory (=runWithTempDir=), and the test fails on any
+   error and lists every warning Emacs logs while loading =early-init.el=
+   and =init.el=.
+
+The value dump proves that a refactor changed nothing. It says nothing about
+whether the configuration works, which is what the smoke test is for.
 
 *Done when* a spec's definition of done runs in the guest exactly as
-written, with no =--override-input=, and fails on a deliberate change.
+written, with no =--override-input=, and fails on a deliberate change; and
+the smoke test runs from one command and fails on a deliberately broken
+setup block.
 
 ** M2. den is current and the code is a good example (G5)
 
@@ -137,13 +138,19 @@ The old Phase 3, kept as it was:
    ~warn~ / ~ignore~ / ~auto-include~ / ~auto-exclude~.
 3. Retire the implicit assumption of =setup=, =once=, =bind= by making them
    declared prerequisites of the features that need them.
+4. Order tangling from the declarations: a prerequisite's config is placed
+   before the config that needs it. This is a topological sort of a DAG,
+   as in home-manager's =lib.hm.dag= (=entryAfter= / =entryBefore=). It
+   could replace include order and the =:early:= workaround for load order
+   (Decision 4).
 
 Builds on M2 item 5: the gating mechanism decides what a prerequisite can
 be.
 
 *Done when* =setup=, =once= and =bind= are declared prerequisites, and
 removing one from a composition gives the chosen behaviour at build time,
-not an error at Emacs startup.
+not an error at Emacs startup; and moving a feature anywhere in the include
+list leaves the tangled order valid.
 
 ** M4. Hardening and reference compositions (G1, G4)
 
@@ -153,11 +160,16 @@ The old Phase 4:
    exercises selective inclusion end to end.
 2. Validation: =flake check= / =project-nix-chk= catches a tangle or a
    missing prerequisite at build time rather than at first launch.
-3. A launch test: Emacs loads =init.el= in batch mode in a temporary init
-   directory (=runWithTempDir=) without errors.
+3. The M1 smoke test runs on both compositions in =nix flake check=, with
+   warnings treated as failures.
+4. Per-feature tests: for each feature, a minimal configuration with only
+   that feature and its declared prerequisites (M3) starts without errors
+   or warnings. This locates a broken feature directly, and it proves that
+   features don't depend on each other except where a dependency is
+   declared.
 
-*Done when* both reference compositions build and pass the launch test in
-=nix flake check=.
+*Done when* both reference compositions and every per-feature
+configuration build and start cleanly in =nix flake check=.
 
 ** M5. Usable by others (G1) (proposed)
 
@@ -180,9 +192,13 @@ The old Phase 4:
 2. Personal-only config lives in the =ch= namespace, *not* reusable features.
    Now live: =ch/user-info= and =ch/secrets= (authsource).
 3. Org-mode config lives in =modules/features/modes/org/= (already extracted);
-   the old "Separate out Org Mode Config" entry in ~todo.org~ was stale and is removed.
+   the old "Separate out Org Mode Config" entry in the former =todo.org= was
+   stale and is removed.
 4. Tangle order: the config's own =READMEs= tangle before feature =READMEs=, so
    anything needed at load time (the =ch/…= maps) must be tagged =:early:=.
+   Until M3 orders tangling from declared prerequisites.
+5. Dead code is deleted, not archived: unused features and =:ARCHIVE:=
+   headlines go, and git history is the archive (2026-12-12).
 
 * History: the migration phases
 
