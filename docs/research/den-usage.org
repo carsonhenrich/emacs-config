@@ -182,7 +182,9 @@ investigation.
   So in emacs-config the guard sees only what has already resolved, and the
   deferred retry documented above doesn't happen. Possibly that's because
   =emacsConfig= is a custom kind (lead 2); I didn't trace it.
-- *Decide:* not yet. Today's mechanism works, and the =meta.guard=
+- *Decided* (user, 2026-12-12): research further before reporting anything
+  to den.
+- *Not yet:* today's mechanism works, and the =meta.guard=
   replacement depends on include order. Two things to do first:
   1. find out whether the order dependence is a den bug or comes from the
      hand-built entity kind;
@@ -277,10 +279,10 @@ investigation.
   Module".
 - *henix:* "Unused code is deleted, not kept around; git history is the
   archive."
-- *Decide:* this is the user's call. Delete, include, or keep as a deliberate
-  library entry. A reusable feature library has a reason to keep features no
-  config of yours includes, but then something should build them (see the
-  "all features" composition in the roadmap).
+- *Decided* (user, 2026-12-12): delete them, together with the two
+  =:ARCHIVE:= headlines in feature READMEs. *Probed* on =4d43e7d=: deleting
+  all of it leaves the value dump, the aspect inventory and =nix flake
+  show= identical. Spec: =docs/specs/remove-dead-code.org=.
 
 ** 7. Structure of the =features/twist= glue
 

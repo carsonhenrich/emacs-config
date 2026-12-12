@@ -10,11 +10,11 @@ M5, G1 to G6) are in =ROADMAP.org=. "Lead N" refers to
 =docs/research/den-usage.org=.
 
 An item becomes a spec in =docs/specs/= once an agent can execute it alone,
-with a check it can run. Items marked *Spec:* have one. Items marked
-*Decide* wait for the user. They are also listed at the top of the roadmap.
+with a check it can run. Items marked *Spec:* have one. Questions for the
+user are listed at the top of the roadmap.
 
-Started 2026-12-11 from =todo.org= (whose items are all here) and the den
-audit.
+Started 2026-12-11 from the former =todo.org= (whose items are all here) and
+the den audit. Updated 2026-12-12 with the user's review decisions.
 
 * M1. Agents can check a change
 
@@ -61,6 +61,17 @@ audit.
   Fixing facts is a docs change. New rules are a separate item (M2).
 - *=README.org= points at =docs/internal/links.org=*, but the file is
   =docs/links.org=.
+- *A smoke test that starts the configuration.* The value dump proves that
+  a refactor changed nothing, not that Emacs starts. Proposed: start the
+  =default= configuration in batch mode with the =runWithTempDir= wrapper,
+  fail on any error, and print every warning logged while loading (the
+  =*Warnings*= buffer and =*Messages*=). Open questions for a spec:
+  - batch mode skips GUI-only code (=:gui:= headlines, frame setup), so
+    which warnings it can't see;
+  - whether to build the full package set in the check, which needs the real
+    =twist= input and more memory than the guest had.
+
+  M4 extends it to per-feature configurations.
 - *=lsp= is 285 commits ahead of =main=, 76 of them =fixup!= commits*
   (counted 2026-12-11 with =git log origin/main..lsp=). Autosquash with the
   =ready-branch= skill before =lsp= goes to =main=.
@@ -82,6 +93,12 @@ audit.
 3. *Plain-attrset aspects in =features/twist=* (lead 4): four function
    aspects lose their unused ={ emacsConfig, ... }:= wrapper. Verified to
    leave the dump identical. *Spec:* =docs/specs/plain-twist-aspects.org=.
+4. *Delete dead code* (lead 6, decided 2026-12-12): the unused features
+   =workstation/mu4e=, =workstation/hledger=, =ui/catppuccin-theme= and
+   =ui/consult/omni=, =home-module.nix=, and the =:ARCHIVE:= headlines in
+   =tools/magit/README.org:83= and =workstation/genai/agent-shell/README.org:276=.
+   Verified to leave the dump, the aspect inventory and the flake outputs
+   identical. *Spec:* =docs/specs/remove-dead-code.org=.
 
 ** Needs design
 
@@ -103,61 +120,62 @@ audit.
   3. why =hasAspect= changes in den-applied quirk values on 0.20.
 
   The outcome is the rule M3 builds on.
-- *Proposed den rules for =AGENTS.md=* (decide). Carry over from henix:
-  - aspects are plain attrsets unless they need context to choose
-    =includes=;
-  - nested child aspects are only for optional parts;
-  - unused code is deleted;
-  - the repository is the example.
-
-  Add a short "den model" section: features, namespaces, quirks, the
-  =emacsConfig= kind. The gating rule waits for the item above.
+- *A "den model" section for =AGENTS.md=*: features, namespaces, quirks,
+  the =emacsConfig= kind. The henix rules the user adopted are already in
+  =AGENTS.md= ("den rules", 2026-12-12). The gating rule waits for the item
+  above.
 - *Structure of the =features/twist= glue* (lead 7): seven always-included
   children under one parent. Revisit after the gating design.
 - *Adapt extracted config to setup.el forms* (=:bind= / =:set= / =:once=
-  instead of =bind-keys= / =setopt= / =with-eval-after-load=). From
+  instead of =bind-keys= / =setopt= / =with-eval-after-load=). From the former
   =todo.org= Phase 1b and the old roadmap. Ongoing and opportunistic. A spec
   would need a check that tangled output keeps the same behaviour, which
   needs the M4 launch test.
 
-** Decide
+** Waiting
 
-- *Unused features* (lead 6): =workstation/mu4e=, =workstation/hledger=,
-  =ui/catppuccin-theme=, =ui/consult/omni=. Delete, include, or keep as
-  library entries built by the "all features" composition (M4).
-- *=home-module.nix=* is unreferenced and uses a =lib-makeConfig= that no
-  longer exists. Delete it, or replace it under M5.
-- *=:ARCHIVE:= headlines* in =tools/magit/README.org:83= and
-  =workstation/genai/agent-shell/README.org:276=: keep or delete. From
-  =todo.org= Phase 2 ("Decide handling of :ARCHIVE: sections"). The
-  central README's archived sections (org-protocol, org-ref, Denote) and
-  its "Context" doc went with the README in =7f441a9=.
-- *Report den's =meta.guard= order dependence upstream*, once the research
-  item has a minimal reproduction.
+- *Report den's =meta.guard= order dependence upstream.* The user wants
+  more research first (2026-12-12): the research item under "Needs design"
+  must produce a minimal reproduction before anything goes to den.
 
 * M3. Feature prerequisites
 
-From =todo.org= Phase 3 and the old roadmap Phase 3. Needs design. Depends
-on the gating rule (M2).
+From the former =todo.org= Phase 3 and the old roadmap Phase 3. Needs
+design. Depends on the gating rule (M2).
 
 - Design how a feature or =README= declares prerequisites.
 - Implement build-time behaviour: error / warn / ignore / auto-include /
   auto-exclude.
 - Make =setup= / =once= / =bind= declared prerequisites, retiring the
   implicit assumption.
+- *Order tangling by prerequisites* (the user's direction, 2026-12-12). The
+  prerequisite system places a feature's config after the config it needs,
+  by sorting a DAG. Prior art: home-manager's =lib.hm.dag= (=entryAnywhere=,
+  =entryAfter=, =entryBefore=, =topoSort=), which orders activation scripts
+  the same way. Questions for the design:
+  - what a DAG node is: a feature, a =README=, or a headline;
+  - whether the =:early:= tag and include order are still needed afterwards;
+  - what a cycle does at build time (error, with the cycle printed).
 - =ui/consult/omni= has a TODO for the same need: "Make the exclude(s) below
   dynamic on the aspects included in the configuration".
 
 * M4. Hardening and reference compositions
 
-From =todo.org= Phases 1b and 4, and the old roadmap Phase 4.
+From the former =todo.org= Phases 1b and 4, and the old roadmap Phase 4.
 
 - *A "base only" and an "all features" composition* that build in
   =nix flake check=.
 - *Verify tangle order with a launch*: the =ch/…= maps are defined before
-  first use. Today this is checked only by reading =init.el=. Proposed
-  check: start Emacs in batch mode against the temp-dir wrapper
-  (=runWithTempDir=) and fail on any load error.
+  first use. Today this is checked only by reading =init.el=. The M1 smoke
+  test covers it once it runs in =nix flake check=.
+- *Per-feature test configurations* (the user's direction, 2026-12-12). For
+  each feature, build a minimal configuration with only that feature and its
+  declared prerequisites, start it, and fail on errors or warnings. This
+  locates a broken feature without bisecting the full config, and it proves
+  that features don't depend on each other except where a dependency is
+  declared. Needs M3's declarations; until then, base plus the feature is an
+  approximation. Open question: how long building one configuration per
+  feature (about 95) takes, and whether they can share one package set.
 - *Wire tangle and prerequisite checks into =project-nix-chk=.*
 - *The commented-out =checks= block* in =modules/emacs/default/default.nix=
   (=depsCheck=, elisp packages build) is a starting point.
@@ -188,9 +206,9 @@ Each one either becomes real work or the comment goes.
 - *=modules/flake/pre-commit.nix:75=*: hunspell with a project-local
   dictionary as a commit hook.
 
-* Done (from =todo.org=)
+* Done (from the former =todo.org=)
 
-Kept so the record survives =todo.org='s deletion.
+Kept as the record of =todo.org=, deleted on 2026-12-12.
 
 - Phase 1: base layer split into =features/base/=; =ch/…= maps tagged
   =:early:=; base features included before =modes=; =setup= / =once= /
