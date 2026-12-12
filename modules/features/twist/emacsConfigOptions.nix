@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Carson Henrich <carson03henrich@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 {
   inputs,
   den,
@@ -199,7 +203,7 @@ let
 in
 {
   flake-file.inputs = {
-    twist.url = "git+file:///home/carsonhenrich/Src/twist.nix";
+    twist.url = "github:carsonhenrich/twist.nix/henix";
     org-babel.url = "github:emacs-twist/org-babel";
   };
 

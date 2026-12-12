@@ -5,6 +5,10 @@
 { inputs, lib, ... }:
 {
   flake-file.inputs = {
+    # Declared here so flake-file's own defaults (which change between its
+    # revisions) do not leak into flake.nix and force a re-lock.
+    import-tree.url = "github:vic/import-tree";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz";
     nixpkgs-lib.follows = "nixpkgs";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";

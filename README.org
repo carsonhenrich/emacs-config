@@ -4,4 +4,4 @@
 #+setupfile: docs/internal/links.org
 
 This is my Emacs configuration provided
-* 
+*

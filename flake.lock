@@ -732,15 +732,16 @@
       "locked": {
         "lastModified": 1786136691,
         "narHash": "sha256-EKrCGmpnXspldAzqTajheMHqjIbn2j6+hbRyiLGnbiE=",
-        "ref": "refs/heads/main",
+        "owner": "carsonhenrich",
+        "repo": "twist.nix",
         "rev": "3788186b7bb0d7dbc96d47858d9370a69cd0d32b",
-        "revCount": 647,
-        "type": "git",
-        "url": "file:///home/carsonhenrich/Src/twist.nix"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:///home/carsonhenrich/Src/twist.nix"
+        "owner": "carsonhenrich",
+        "ref": "henix",
+        "repo": "twist.nix",
+        "type": "github"
       }
     },
     "yants": {
