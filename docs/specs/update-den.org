@@ -4,9 +4,8 @@
 #+author: Carson Henrich <carson03henrich@gmail.com>
 #+language: en
 
-Status: ready · Branch: =chore/update-den= (from =lsp=, or from whatever
-branch carries the =twist= input fix if it has been merged; see "Stop and
-ask if")
+Status: ready · Branch: =chore/update-den= (from =main=, which
+carries the =twist= input fix)
 
 * Goal
 
@@ -142,7 +141,7 @@ dump() { ( ulimit -v 8000000; nix eval --impure --json \
   "git+file://$clone?rev=$(git rev-parse "$1")#." "${OV[@]}" "${@:2}" \
   --apply "import $TMPDIR/dump.nix" 2>/dev/null ); }
 
-base=$(git merge-base HEAD lsp)
+base=$(git merge-base HEAD main)
 dump "$base" > "$TMPDIR/before.json"
 dump HEAD    > "$TMPDIR/after.json"
 cmp "$TMPDIR/before.json" "$TMPDIR/after.json" && echo IDENTICAL
@@ -165,7 +164,7 @@ Done when:
 - [ ] =IDENTICAL= after each of the three commits (commit 2 is expected to
   fail it on =consult-gh-forge=; commit it anyway, and commit 3 must
   restore it).
-- [ ] =flake.lock= locks den =e52998ab…=, and =git diff lsp -- flake.lock=
+- [ ] =flake.lock= locks den =e52998ab…=, and =git diff main -- flake.lock=
   touches only the =den= node.
 - [ ] Evaluation prints no den warnings (=nix eval … 2>&1 | grep -i warn=,
   ignoring Nix's channel-path warning).
@@ -181,7 +180,7 @@ Small Conventional Commits on =chore/update-den=, e.g.:
 
 Stage files by name: the sandbox leaves placeholder files (=.bashrc=,
 =.mcp.json=, =.claude/=, =.gitmodules=, …) in the worktree that must never be
-committed. Push the branch and open a pull request against =lsp= only if the
+committed. Push the branch and open a pull request against =main= only if the
 task you were given says so.
 
 * Stop and ask if
@@ -201,6 +200,6 @@ task you were given says so.
 
 * Report
 
-Commits, the =cmp= result after each, the =git diff --stat lsp -- flake.lock=
+Commits, the =cmp= result after each, the =git diff --stat main -- flake.lock=
 output, what you found about why =hasAspect= changed (even partial), and
 anything else noticed.

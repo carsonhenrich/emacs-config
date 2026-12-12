@@ -21,7 +21,8 @@ the den audit. Updated 2026-12-12 with the user's review decisions.
 - *The flake does not evaluate in the agent guest.* Three causes, all found
   during the audit:
   - the =twist= input is =git+file:///home/carsonhenrich/Src/twist.nix=,
-    which exists only on the laptop (being fixed on a separate branch);
+    which existed only on the laptop (fixed in #4: it is now
+    =github:carsonhenrich/twist.nix/henix=);
   - =nixpkgs= is locked to a =releases.nixos.org= tarball, which the
     guest's network policy refused at first (the host was reachable later the
     same night, so the fix seems deployed);
@@ -45,9 +46,10 @@ the den audit. Updated 2026-12-12 with the user's review decisions.
   regenerates and checks it once on purpose, no change can add or drop an
   input without dragging those along. It blocks removing the =flake-aspects=
   input (M2).
-- *Hooks and REUSE headers* (being fixed on a separate branch). 54 tracked
-  =.nix= files have no SPDX header in their first three lines, though
-  =AGENTS.md= calls the header mandatory.
+- *Hooks and REUSE headers*: fixed in #4. Conform checks the pushed range,
+  =reuse= passes (hand-written =.nix= files carry the header, the rest is
+  annotated in =REUSE.toml=), and an empty =.gitmodules= is tracked so the
+  flake evaluates from a worktree.
 - *=AGENTS.md= is out of date* (lead 8):
   - gotcha 7 and the feature model section describe =provides= nesting,
     which is gone;
@@ -55,8 +57,6 @@ the den audit. Updated 2026-12-12 with the user's review decisions.
   - =project-docgen= and =project-fmt= are mentioned, but only
     =project-nix-chk= and =project-nix-upd= exist;
   - most of the file is organised around the deleted legacy README;
-  - "Testing the config" names apps (=emacs-temp-base=) that =makeApps=
-    now names =emacsConfig_<name>-<app>=.
 
   Fixing facts is a docs change. New rules are a separate item (M2).
 - *=README.org= points at =docs/internal/links.org=*, but the file is
@@ -72,9 +72,22 @@ the den audit. Updated 2026-12-12 with the user's review decisions.
     =twist= input and more memory than the guest had.
 
   M4 extends it to per-feature configurations.
-- *=lsp= is 285 commits ahead of =main=, 76 of them =fixup!= commits*
-  (counted 2026-12-11 with =git log origin/main..lsp=). Autosquash with the
-  =ready-branch= skill before =lsp= goes to =main=.
+- *Decide before =main= moves to =lsp=: autosquash or not.* =lsp= is 288
+  commits ahead of =main=, 76 of them =fixup!= commits (counted 2026-12-11
+  with =git log origin/main..origin/lsp=). Either outcome has a cost:
+  - fast-forward =main= to =lsp= as it is: the =fixup!= commits stay on
+    =main= for good, and the conform hook fails on 121 legacy commits in
+    that range;
+  - autosquash first (the =ready-branch= skill): =lsp= is rewritten, so
+    moving =main= is no longer a fast-forward, and every branch cut from
+    the old =lsp= has to be rebased.
+  The user decides; settle it before the move.
+- *Three package pins sit on small self-hosted servers and are behind
+  upstream.* They may stop fetching the way notmuch did (fixed in #6):
+  auctex on Savannah, nov on =depp.brause.cc=, setup on Codeberg. On
+  2026-12-11 none of the locked revisions was the tip of its upstream branch
+  (=modules/emacs/default/_lock/flake.lock=). =auctex-14.1.2.tar= already
+  returns 404 on =elpa.gnu.org=; the fetcher falls back to =.tar.lz=.
 
 * M2. den is current and the code is a good example
 

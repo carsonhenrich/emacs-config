@@ -4,7 +4,7 @@
 #+author: Carson Henrich <carson03henrich@gmail.com>
 #+language: en
 
-Status: ready · Branch: =refactor/plain-twist-aspects= (from =lsp=)
+Status: ready · Branch: =refactor/plain-twist-aspects= (from =main=)
 
 * Goal
 
@@ -128,7 +128,7 @@ dump() { ev "$1" . "import $TMPDIR/dump.nix"; }
 ids()  { ev "$1" debug.config.den.emacsConfigurations.x86_64-linux.default \
   'e: map (a: a.identity) e.aspects'; }
 
-base=$(git merge-base HEAD lsp)
+base=$(git merge-base HEAD main)
 cmp <(dump "$base") <(dump HEAD) && echo IDENTICAL
 diff <(ids "$base" | jq -r '.[]') <(ids HEAD | jq -r '.[]')
 #+end_src
@@ -158,7 +158,7 @@ files (=refactor(twist): write glue aspects as plain attrsets=) and one for
 tempel. Stage files by name: the sandbox leaves placeholder files
 (=.bashrc=, =.mcp.json=, =.claude/=, =.gitmodules=, …) in the worktree that
 must never be committed. Push the branch and open a pull request against
-=lsp= only if the task you were given says so.
+=main= only if the task you were given says so.
 
 * Stop and ask if
 
