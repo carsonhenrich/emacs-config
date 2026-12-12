@@ -34,8 +34,12 @@ the backlog.
    more research first (backlog, M2, "How a feature gates its optional
    parts").
 
-Still open: *M5 (usable by others)*, which is still marked "proposed" because
-the review didn't cover it. New questions for the user go in this section.
+8. *M5 ("usable by others") is removed* (2026-12-12). It couldn't be
+   tested as written, and the flexibility it stood for is already G1 and
+   G2, tested by M4's compositions and per-feature configurations. Its two
+   items are in the backlog under "Not in a milestone".
+
+Still open: nothing. New questions for the user go in this section.
 
 * North Star
 
@@ -170,16 +174,6 @@ The old Phase 4:
 
 *Done when* both reference compositions and every per-feature
 configuration build and start cleanly in =nix flake check=.
-
-** M5. Usable by others (G1) (proposed)
-
-1. Export a home-manager module (the TODO in
-   =modules/flake/home-manager.nix=), replacing the dead =home-module.nix=.
-2. The exported =features= namespace documented for a consumer: how to
-   include a feature from another flake.
-
-*Done when* a flake outside this repository builds a configuration from
-=features= alone.
 
 * Decisions
 

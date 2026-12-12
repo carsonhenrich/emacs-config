@@ -6,7 +6,7 @@
 #+OPTIONS: toc:2
 
 Open items, sorted by the milestone they serve. Goals and milestones (M0 to
-M5, G1 to G6) are in =ROADMAP.org=. "Lead N" refers to
+M4, G1 to G6) are in =ROADMAP.org=. "Lead N" refers to
 =docs/research/den-usage.org=.
 
 An item becomes a spec in =docs/specs/= once an agent can execute it alone,
@@ -180,7 +180,10 @@ From the former =todo.org= Phases 1b and 4, and the old roadmap Phase 4.
 - *The commented-out =checks= block* in =modules/emacs/default/default.nix=
   (=depsCheck=, elisp packages build) is a starting point.
 
-* M5. Usable by others
+* Not in a milestone
+
+From the removed M5 ("usable by others", dropped 2026-12-12 because it
+couldn't be tested as written). Pick these up when they are needed.
 
 - *Export a home-manager module* (TODO in =modules/flake/home-manager.nix=).
 - *Document consuming =features= from another flake.*
