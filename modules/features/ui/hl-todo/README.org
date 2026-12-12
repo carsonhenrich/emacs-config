@@ -28,19 +28,6 @@ Highlight TODO/WARN/NOTE keywords.
           hl-todo-highlight-punctuation ":"
           hl-todo-require-punctuation t ;; To stop highlighting in org-mode
           hl-todo-wrap-movement t)
-    (:once "catppuccin-theme"
-      (:set hl-todo-keyword-faces
-          `(("TODO" .   ,(catppuccin-color 'blue))
-            ("NEXT" .   ,(catppuccin-color 'teal))
-            ("HOLD" .   ,(catppuccin-color 'lavender))
-            ("REVIEW" . ,(catppuccin-color 'sapphire))
-            ("DONE" .   ,(catppuccin-color 'green))
-            ("FAIL" .   ,(catppuccin-color 'red))
-            ("PASS" .   ,(catppuccin-color 'green))
-            ("NOTE" .   ,(catppuccin-color 'mauve))
-            ("HACK" .   ,(catppuccin-color 'maroon))
-            ("WARN" .   ,(catppuccin-color 'peach))
-            ("XXXX*" .  ,(catppuccin-color 'red)))))
     (:once "hl-todo-flymake"
       (:with-mode prog-mode
         (:set-local (append flymake-diagnostic-functions) #'hl-todo-flymake))

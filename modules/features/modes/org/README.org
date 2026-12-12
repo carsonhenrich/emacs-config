@@ -262,16 +262,6 @@ programming.
           (?D . " ")
           (?E . " "))
         )
-  (:once "catppuccin-theme"
-	(:set
-	 org-modern-todo-faces
-     `(("TODO"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'sapphire))
-	   ("NEXT"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'teal))
-	   ("HOLD"   :background ,(catppuccin-color 'surface2) :foreground ,(catppuccin-color 'lavender))
-	   ("DONE"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'green))
-	   ("KILL"   :background ,(catppuccin-color 'base)     :foreground ,(catppuccin-color 'red))
-	   )
-	 ))
   )
 
 ;; Org modern indent - pretty code blocks in org-indent-mode
