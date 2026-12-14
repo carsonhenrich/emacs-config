@@ -1,0 +1,3087 @@
+{
+  "ace-window": {
+    "author": "Oleh Krehel <ohwoeowho@gmail.com>",
+    "meta": {
+      "description": "Quickly switch windows.",
+      "homepage": "https://github.com/abo-abo/ace-window",
+      "maintainers": [
+        "Oleh Krehel <ohwoeowho@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-eGmOL272H5X7BmeXRCfMjB3ucf9GH2xThyozgkW62dA=",
+    "packageRequires": {
+      "avy": "0.5.0"
+    },
+    "version": "0.10.0"
+  },
+  "acp": {
+    "author": "Alvaro Ramirez https://xenodium.com",
+    "meta": {
+      "description": "An ACP (Agent Client Protocol) implementation",
+      "homepage": "https://github.com/xenodium/acp.el"
+    },
+    "narHash": "sha256-Gz8u3p+eaO2d/lD3u5i85ucNijwSATyfdndY+iJxKgg=",
+    "packageRequires": {
+      "emacs": "28.1"
+    },
+    "version": "0.15.2"
+  },
+  "activities": {
+    "author": "Adam Porter <adam@alphapapa.net>",
+    "meta": {
+      "description": "Save/restore sets of windows, tabs/frames, and their buffers",
+      "homepage": "https://github.com/alphapapa/activities.el",
+      "maintainers": [
+        "Adam Porter <adam@alphapapa.net>"
+      ]
+    },
+    "narHash": "sha256-jlJAdYZ6hiiwlQu/LmuXyVFmD6c3yHIS3tezVeUQGhk=",
+    "packageRequires": {
+      "emacs": "29.1",
+      "persist": "0.6"
+    },
+    "version": "0.7.2"
+  },
+  "agent-shell": {
+    "author": "Alvaro Ramirez https://xenodium.com",
+    "meta": {
+      "description": "Native agentic integrations for Claude Code, Gemini CLI, etc",
+      "homepage": "https://github.com/xenodium/agent-shell"
+    },
+    "narHash": "sha256-55kk8MtNEspKXBEYzjV1Cvd3FTre+c9lTVzEb7Rz/iQ=",
+    "packageRequires": {
+      "acp": "0.15.1",
+      "emacs": "29.1",
+      "shell-maker": "0.97.5"
+    },
+    "version": "0.83.4"
+  },
+  "agent-shell-links": {
+    "author": "Paul D. Nelson <ultrono@gmail.com>",
+    "meta": {
+      "description": "Bookmarks and Org links for agent-shell sessions",
+      "homepage": "https://github.com/ultronozm/agent-shell-links.el"
+    },
+    "narHash": "sha256-l0k7m9AJarHRZJ3taM2wwrlQfrsaSuzBCSqjLiTzCUA=",
+    "packageRequires": {
+      "agent-shell": "0.56.1",
+      "emacs": "29.1"
+    },
+    "version": "0.0.1"
+  },
+  "agent-shell-org-config": {
+    "author": "Aleksei Korolev <lllshamanlll@gmail.com>",
+    "meta": {
+      "description": "Define agent-shell agents in org-roam",
+      "homepage": "https://github.com/lllShamanlll/agent-shell-org-config"
+    },
+    "narHash": "sha256-ZVodcUqCL8WbMBsJcGavKJnOOw7IGSNaRo7Y9KcVrAQ=",
+    "packageRequires": {
+      "acp": "0.13.1",
+      "agent-shell": "0.62.1",
+      "emacs": "29.1",
+      "org-roam": "2.2.2"
+    },
+    "version": "0.1.0"
+  },
+  "agent-shell-org-transcript": {
+    "author": "Aleksei Korolev <lllshamanlll@gmail.com>",
+    "meta": {
+      "description": "Org-mode transcripts for agent-shell",
+      "homepage": "https://github.com/lllShamanlll/agent-shell-org-transcript"
+    },
+    "narHash": "sha256-mS/3zsVx/oeeQihJ8G4pwlTzPWFBt+YAz/pDmVFE8DU=",
+    "packageRequires": {
+      "agent-shell": "0.50.1",
+      "emacs": "29.1"
+    },
+    "version": "0.2.0"
+  },
+  "agent-shell-sidebar": {
+    "author": "Calum MacRae https://github.com/cmacrae",
+    "meta": {
+      "description": "Sidebar interface for agent-shell",
+      "homepage": "https://github.com/cmacrae/agent-shell-sidebar"
+    },
+    "narHash": "sha256-Yp+iDtOdDTtcsLn/VxRx6Mh4VOYGAZUXL7XcLHFkACk=",
+    "packageRequires": {
+      "agent-shell": "0.17.2",
+      "emacs": "29.1"
+    },
+    "version": "0.1.0"
+  },
+  "aio": {
+    "author": "Christopher Wellons <wellons@nullprogram.com>",
+    "meta": {
+      "description": "async/await for Emacs Lisp",
+      "homepage": "https://github.com/skeeto/emacs-aio"
+    },
+    "narHash": "sha256-RMPj0t81JC9j7GCgCfcgD1Cly+3x/qKsj3J9wKQCm7s=",
+    "packageRequires": {
+      "emacs": "26.1"
+    },
+    "version": "1.1"
+  },
+  "anzu": {
+    "author": "Syohei YOSHIDA <syohex@gmail.com>",
+    "meta": {
+      "description": "Show number of matches in mode-line while searching",
+      "maintainers": [
+        "LemonBreezes <look@strawberrytea.xyz>"
+      ]
+    },
+    "narHash": "sha256-xnBSzfxcrLIprMVtj2HYgEZIdWIVM0An5XS55G4ueOU=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "0.66"
+  },
+  "async": {
+    "author": "John Wiegley <jwiegley@gmail.com>",
+    "meta": {
+      "description": "Asynchronous processing in Emacs"
+    },
+    "narHash": "sha256-5nTkAnB6SOsFg9aXOxI5oON9RBByVO3Lq/vrmqHVgw4=",
+    "packageRequires": {
+      "cl-lib": "0.5",
+      "emacs": "24"
+    },
+    "version": "1.6"
+  },
+  "auctex": {
+    "author": null,
+    "meta": {
+      "description": "Integrated environment for *TeX*",
+      "homepage": "https://www.gnu.org/software/auctex/",
+      "maintainers": [
+        "auctex-devel@gnu.org"
+      ]
+    },
+    "narHash": "sha256-WU2ih+pWZSeDQYKGP7xdk9ByMXbfcwXEnB6tKei5vzM=",
+    "packageRequires": {
+      "emacs": "28.1"
+    },
+    "version": "14.2.0"
+  },
+  "auto-minor-mode": {
+    "author": "Joe Wreschnig <joe.wreschnig@gmail.com>",
+    "meta": {
+      "description": "Enable minor modes by file name and contents",
+      "homepage": "https://github.com/joewreschnig/auto-minor-mode"
+    },
+    "narHash": "sha256-CisO+Y1FoSvi6I/q6xq4t5pFn7hgDvWvNVleYcRK+Mk=",
+    "packageRequires": {
+      "emacs": "24.4"
+    },
+    "version": "20180527.1"
+  },
+  "avy": {
+    "author": "Oleh Krehel <ohwoeowho@gmail.com>",
+    "meta": {
+      "description": "Jump to arbitrary positions in visible text and select text quickly.",
+      "homepage": "https://github.com/abo-abo/avy"
+    },
+    "narHash": "sha256-p4IY1gksiC6YonDvaccISEbp6glz2AJoLgHzsc5fbvQ=",
+    "packageRequires": {
+      "cl-lib": "0.5",
+      "emacs": "24.1"
+    },
+    "version": "0.5.0"
+  },
+  "beancount": {
+    "author": "Martin Blais <blais@furius.ca>",
+    "meta": {
+      "description": "A major mode to edit Beancount input files."
+    },
+    "narHash": "sha256-WwV8yv0YvEcTPluLUbj399HQu2V7Bg+1tnDcsW4CHZc=",
+    "packageRequires": {},
+    "version": "0.9.0"
+  },
+  "bind": {
+    "author": "repelliuss <https://github.com/repelliuss>",
+    "meta": {
+      "description": "Bind commands to keys",
+      "maintainers": [
+        "repelliuss <repelliuss@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-hmGvOgt+IJhANLzpGR1TsvzUdB/+5u533mr6jZ8YGEM=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "0.9.1"
+  },
+  "calibredb": {
+    "author": "Damon Chan <elecming@gmail.com>",
+    "meta": {
+      "description": "Yet another calibre client",
+      "homepage": "https://github.com/chenyanming/calibredb.el"
+    },
+    "narHash": "sha256-mmZQfK0F0t/JMXlfympJQf5PSaL9DUBimq1ucDeNous=",
+    "packageRequires": {
+      "dash": "2.17.0",
+      "emacs": "29.1",
+      "esxml": "0.3.7",
+      "org": "9.3",
+      "request": "0.3.3",
+      "s": "1.12.0",
+      "transient": "0.1.0"
+    },
+    "version": "2.14.0"
+  },
+  "cape": {
+    "author": "Daniel Mendler <mail@daniel-mendler.de>",
+    "meta": {
+      "description": "Completion At Point Extensions",
+      "homepage": "https://github.com/minad/cape",
+      "maintainers": [
+        "Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-B1p9phUYk/xS9ukXsNaNmasJkVanECYJeaeNwGcFFnQ=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "29.1"
+    },
+    "version": "2.9"
+  },
+  "cdlatex": {
+    "author": "Carsten Dominik <carsten.dominik@gmail.com>",
+    "meta": {
+      "description": "Fast input methods for LaTeX environments and math"
+    },
+    "narHash": "sha256-PkF3pq8l22jvFBzzGKWgObH2vhepo71sgv/Bt4yzoaA=",
+    "packageRequires": {},
+    "version": "4.18e"
+  },
+  "closql": {
+    "author": "Jonas Bernoulli <emacs.closql@jonas.bernoulli.dev>",
+    "meta": {
+      "description": "Store EIEIO objects using EmacSQL",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-U24do72T2K7TLL/Mh1GkfEbTY5wO/+jkobjV3tnEBUo=",
+    "packageRequires": {
+      "compat": "31.0",
+      "cond-let": "1.1",
+      "emacs": "28.1",
+      "emacsql": "4.4",
+      "llama": "1.0"
+    },
+    "version": "2.4.1"
+  },
+  "compat": {
+    "author": "Philip Kaludercic <philipk@posteo.net>, Daniel Mendler <mail@daniel-mendler.de>",
+    "meta": {
+      "description": "Emacs Lisp Compatibility Library",
+      "homepage": "https://github.com/emacs-compat/compat",
+      "maintainers": [
+        "Philip Kaludercic <philipk@posteo.net>, Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-vgIrxiMH4QBSAmtZpSdCwgmjAl1FISnuawHf8NA14KQ=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "31.1.0.0"
+  },
+  "cond-let": {
+    "author": "Jonas Bernoulli <emacs.cond-let@jonas.bernoulli.dev>",
+    "meta": {
+      "description": "Additional and improved binding conditionals",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-L0wGwvQiHivFkBCMGaSSFMLnhq//EY790b/F7DqewSM=",
+    "packageRequires": {
+      "emacs": "28.1"
+    },
+    "version": "1.1.4"
+  },
+  "consult": {
+    "author": "Daniel Mendler and Consult contributors",
+    "meta": {
+      "description": "Search and navigate via completing-read",
+      "homepage": "https://github.com/minad/consult",
+      "maintainers": [
+        "Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-JuxcWsm3tNsuYwKlQzbniFfzTZd2TM3o7g0U6VYrPDw=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "29.1"
+    },
+    "version": "3.9"
+  },
+  "consult-eglot": {
+    "author": "mohsin kaleem <mohkale@kisara.moe>",
+    "meta": {
+      "description": "A consulting-read interface for eglot",
+      "maintainers": [
+        "Mohsin Kaleem"
+      ]
+    },
+    "narHash": "sha256-oONTmkhUC+11lec00s0mdwyVOXEi3eQjd02agXaBemU=",
+    "packageRequires": {
+      "consult": "0.31",
+      "eglot": "1.16",
+      "emacs": "27.1",
+      "project": "0.3.0"
+    },
+    "version": "0.5"
+  },
+  "consult-eglot-embark": {
+    "author": "mohsin kaleem <mohkale@kisara.moe>",
+    "meta": {
+      "description": "Embark integration for `consult-eglot'",
+      "maintainers": [
+        "Mohsin Kaleem"
+      ]
+    },
+    "narHash": "sha256-oONTmkhUC+11lec00s0mdwyVOXEi3eQjd02agXaBemU=",
+    "packageRequires": {
+      "consult-eglot": "0.3",
+      "emacs": "27.1",
+      "embark-consult": "1.0"
+    },
+    "version": "0.4"
+  },
+  "consult-gh": {
+    "author": "Armin Darvish",
+    "meta": {
+      "description": "Consulting GitHub Client",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Armin Darvish"
+      ]
+    },
+    "narHash": "sha256-FR9Yu3iVZF1stioipNIsbk474cHRja/zF4BGMkjRq24=",
+    "packageRequires": {
+      "consult": "2.0",
+      "emacs": "29.4",
+      "markdown-mode": "2.6",
+      "ox-gfm": "1.0",
+      "yaml": "1.2.0"
+    },
+    "version": "3.1"
+  },
+  "consult-gh-embark": {
+    "author": "Armin Darvish",
+    "meta": {
+      "description": "Embark Actions for consult-gh",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Armin Darvish"
+      ]
+    },
+    "narHash": "sha256-FR9Yu3iVZF1stioipNIsbk474cHRja/zF4BGMkjRq24=",
+    "packageRequires": {
+      "consult": "2.0",
+      "consult-gh": "3.1",
+      "emacs": "29.4",
+      "embark-consult": "1.1",
+      "which-key": "3.6.0"
+    },
+    "version": "3.1"
+  },
+  "consult-gh-forge": {
+    "author": "Armin Darvish",
+    "meta": {
+      "description": "Magit/Forge Integration for consult-gh",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Armin Darvish"
+      ]
+    },
+    "narHash": "sha256-FR9Yu3iVZF1stioipNIsbk474cHRja/zF4BGMkjRq24=",
+    "packageRequires": {
+      "consult": "2.0",
+      "consult-gh": "3.1",
+      "emacs": "29.4",
+      "forge": "0.3.3"
+    },
+    "version": "3.1"
+  },
+  "consult-gh-nerd-icons": {
+    "author": "Armin Darvish",
+    "meta": {
+      "description": "Nerd icons integration for consult-gh",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Armin Darvish"
+      ]
+    },
+    "narHash": "sha256-FR9Yu3iVZF1stioipNIsbk474cHRja/zF4BGMkjRq24=",
+    "packageRequires": {
+      "consult-gh": "3.1",
+      "emacs": "29.4",
+      "nerd-icons": "0.1.0"
+    },
+    "version": "3.1"
+  },
+  "consult-gh-with-pr-review": {
+    "author": "Armin Darvish",
+    "meta": {
+      "description": "\"pr-review\" Integration for consult-gh",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Armin Darvish"
+      ]
+    },
+    "narHash": "sha256-FR9Yu3iVZF1stioipNIsbk474cHRja/zF4BGMkjRq24=",
+    "packageRequires": {
+      "consult": "2.0",
+      "consult-gh": "3.1",
+      "emacs": "29.4",
+      "pr-review": "0.1"
+    },
+    "version": "3.1"
+  },
+  "consult-jq": {
+    "author": null,
+    "meta": {
+      "description": "Lieve preview of \"jq\" queries using consult"
+    },
+    "narHash": "sha256-MUeENPFJkddJ3tG17oW3nft5OLCknY0Sw7BWAYsr3NM=",
+    "packageRequires": {
+      "consult": "3.0"
+    },
+    "version": null
+  },
+  "consult-notes": {
+    "author": "Colin McLear <mclear@fastmail.com>",
+    "meta": {
+      "description": "Manage notes with consult",
+      "maintainers": [
+        "Colin McLear"
+      ]
+    },
+    "narHash": "sha256-BaV9wfLDwygGCHQsysySXRQYMq7l56wRpIw5kOdeJkc=",
+    "packageRequires": {
+      "consult": "1.0",
+      "emacs": "28.1"
+    },
+    "version": "0.9"
+  },
+  "consult-notmuch": {
+    "author": "Jose A Ortega Ruiz <jao@gnu.org>",
+    "meta": {
+      "description": "Notmuch search using consult",
+      "maintainers": [
+        "Jose A Ortega Ruiz"
+      ]
+    },
+    "narHash": "sha256-jBQ5HS01hXnptcFl8qn1ByxOkOoU3vaUfjEUIf8ao/s=",
+    "packageRequires": {
+      "consult": "2.7",
+      "emacs": "28.1",
+      "notmuch": "0.31"
+    },
+    "version": "1.1.0"
+  },
+  "consult-org-clock": {
+    "author": "overideal",
+    "meta": {
+      "description": "A consult-based interface to the org clock",
+      "maintainers": [
+        "overideal"
+      ]
+    },
+    "narHash": "sha256-gFkntmoXnTA/dE8MNcrNyLcIc+OscXBcWJmWFzyMTTc=",
+    "packageRequires": {
+      "consult": "0.10",
+      "emacs": "27.1",
+      "org": "9.3"
+    },
+    "version": "1.0"
+  },
+  "corfu": {
+    "author": "Daniel Mendler <mail@daniel-mendler.de>",
+    "meta": {
+      "description": "COmpletion in Region FUnction",
+      "homepage": "https://github.com/minad/corfu",
+      "maintainers": [
+        "Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-JwssB1UFF/FH0wn0GbcOWtjiWh2T4QF0GSAEyohglds=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "29.1"
+    },
+    "version": "2.16"
+  },
+  "csv-mode": {
+    "author": "\"Francis J. Wright\" <F.J.Wright@qmul.ac.uk>",
+    "meta": {
+      "description": "Major mode for editing comma/char separated values",
+      "maintainers": [
+        "emacs-devel@gnu.org"
+      ]
+    },
+    "narHash": "sha256-7ByP6Phi7CPeYmZro5Hfelfv4/Vb6HFos3WcrARxkFs=",
+    "packageRequires": {
+      "cl-lib": "0.5",
+      "emacs": "27.1"
+    },
+    "version": "1.27"
+  },
+  "dape": {
+    "author": "Daniel Pettersson",
+    "meta": {
+      "description": "Debug Adapter Protocol for Emacs",
+      "maintainers": [
+        "Daniel Pettersson <daniel@dpettersson.net>"
+      ]
+    },
+    "narHash": "sha256-GFMNa5hj04zHnK83iaEnylQzzfUHum3E4VEQt+eFhIE=",
+    "packageRequires": {
+      "emacs": "29.1",
+      "jsonrpc": "1.0.25"
+    },
+    "version": "0.27.1"
+  },
+  "dash": {
+    "author": "Magnar Sveen <magnars@gmail.com>",
+    "meta": {
+      "description": "A modern list library for Emacs",
+      "homepage": "https://github.com/magnars/dash.el",
+      "maintainers": [
+        "Basil L. Contovounesios <basil@contovou.net>"
+      ]
+    },
+    "narHash": "sha256-t1vs+EbWwHx+cCYTQnoLoE3R+qou+cP2tn4lTazCZyU=",
+    "packageRequires": {
+      "emacs": "24"
+    },
+    "version": "2.20.0"
+  },
+  "dashboard": {
+    "author": [
+      "Rakan Al-Hneiti <rakan.alhneiti@gmail.com>",
+      "Maintainer : Shen, Jen-Chieh <jcs090218@gmail.com>",
+      "Ricardo Arredondo <ricardo.richo@gmail.com>"
+    ],
+    "meta": {
+      "description": "A startup screen extracted from Spacemacs",
+      "homepage": "https://github.com/emacs-dashboard/dashboard",
+      "maintainers": [
+        "Shen, Jen-Chieh <jcs090218@gmail.com>",
+        "Ricardo Arredondo <ricardo.richo@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-BCBA9ygSauJ3yNTfJHs3abRn+T8jKRtbmzm4lGqoT3w=",
+    "packageRequires": {},
+    "version": null
+  },
+  "deflate": {
+    "author": "Carlo Sciolla <carlo.sciolla@gmail.com>",
+    "meta": {
+      "description": "The DEFLATE compression algorithm in pure Emacs LISP",
+      "maintainers": [
+        "Carlo Sciolla <carlo.sciolla@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-D7ZgW1QiQb0SK6fG+eU4K52THe1dMABUR/ibt2OBv6I=",
+    "packageRequires": {
+      "dash": "2.0.0",
+      "emacs": "25.1"
+    },
+    "version": "0.0.4"
+  },
+  "dirvish": {
+    "author": "Alex Lu <https://github.com/alexluigit>",
+    "meta": {
+      "description": "A modern file manager based on dired mode",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-1oVMZKNhPNCWfL3ksSPCF6N7KAIThxww38eGPru2W+E=",
+    "packageRequires": {
+      "compat": "30",
+      "emacs": "28.1"
+    },
+    "version": "2.3.0"
+  },
+  "djvu": {
+    "author": "Roland Winkler <winkler@gnu.org>",
+    "meta": {
+      "description": "Edit and view Djvu files via djvused"
+    },
+    "narHash": "sha256-mKtFQz5Lkl4UdQnvypN/rzE89wjaBhEInWecTQu8eGo=",
+    "packageRequires": {},
+    "version": "1.1.2"
+  },
+  "dockerfile-mode": {
+    "author": null,
+    "meta": {
+      "description": "Major mode for editing Docker's Dockerfiles",
+      "homepage": "https://github.com/spotify/dockerfile-mode"
+    },
+    "narHash": "sha256-4HpbVvq+DfINc9xZ3dY14kCA+cS8+RDoPtdHfKeysXc=",
+    "packageRequires": {
+      "emacs": "24"
+    },
+    "version": "1.9"
+  },
+  "doom-modeline": {
+    "author": "Vincent Zhang <seagle0128@gmail.com>",
+    "meta": {
+      "description": "A minimal and modern mode-line"
+    },
+    "narHash": "sha256-REPvUHMd+cwwMGXtysNKDfMw0vRt7NjUet5EDKZQnj4=",
+    "packageRequires": {
+      "compat": "30.1.0.0",
+      "emacs": "25.1",
+      "nerd-icons": "0.1.0",
+      "shrink-path": "0.3.1"
+    },
+    "version": "4.3.0"
+  },
+  "eglot-luau": {
+    "author": "Kenneth Loeffler <kenloef@gmail.com>",
+    "meta": {
+      "description": "Luau language server integration for eglot",
+      "homepage": "https://github.com/kennethloeffler/eglot-luau"
+    },
+    "narHash": "sha256-zcQUG79iDgu6huk+q0rBRRaWrJyORn20azNuSIpYjgY=",
+    "packageRequires": {
+      "eglot": "1.17",
+      "emacs": "29.1"
+    },
+    "version": "0.3.0"
+  },
+  "eglot-typescript-preset": {
+    "author": "Michael Olson <mwolson@gnu.org>",
+    "meta": {
+      "description": "Eglot preset for TypeScript",
+      "homepage": "https://github.com/mwolson/eglot-typescript-preset",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Michael Olson <mwolson@gnu.org>"
+      ]
+    },
+    "narHash": "sha256-Ouq6OqFi2V05AaohAlaR91I62SsAuts0LdUZpZ2seqM=",
+    "packageRequires": {
+      "eglot": "1.17",
+      "emacs": "30.2"
+    },
+    "version": "1.0.0"
+  },
+  "el-patch": {
+    "author": "Radian LLC <contact+el-patch@radian.codes>",
+    "meta": {
+      "description": "Future-proof your Elisp",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "MIT License",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "mit",
+        "spdxId": "MIT",
+        "url": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    "narHash": "sha256-GUqGy/RT6IHj5SCitw61mMbBs24PYgPvbcCrfevRO28=",
+    "packageRequires": {
+      "emacs": "26"
+    },
+    "version": "3.1.1"
+  },
+  "eldoc-box": {
+    "author": "Yuan Fu <casouri@gmail.com>",
+    "meta": {
+      "description": "Display documentation in childframe",
+      "homepage": "https://github.com/casouri/eldoc-box"
+    },
+    "narHash": "sha256-BOrDFLZkXur85sU1QPdK7oUYeVFxtpCa+9kM4C1MbLk=",
+    "packageRequires": {
+      "emacs": "27.1"
+    },
+    "version": "1.15.1"
+  },
+  "elfeed": {
+    "author": "Christopher Wellons <wellons@nullprogram.com>",
+    "meta": {
+      "description": "An Atom/RSS feed reader",
+      "homepage": "https://github.com/emacs-elfeed/elfeed",
+      "maintainers": [
+        "Karthik Chikmagalur <karthik.chikmagalur@gmail.com>, Ihor Radchenko <yantar92@posteo.net>, Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-v8pfGs+T1yyOwCRCNoKxspbrGBl+26sLnTz93Rele8g=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "29.1"
+    },
+    "version": "4.2.0"
+  },
+  "elfeed-goodies": {
+    "author": "Gergely Nagy",
+    "meta": {
+      "description": "Elfeed goodies",
+      "homepage": "https://github.com/algernon/elfeed-goodies"
+    },
+    "narHash": "sha256-1KzPz5aI670KIyq55vPSRZ2JqWnuvwgxGMSpKjrm95A=",
+    "packageRequires": {
+      "cl-lib": "0.5",
+      "elfeed": "2.0.0",
+      "link-hint": "0.1",
+      "popwin": "1.0.0",
+      "powerline": "2.2"
+    },
+    "version": null
+  },
+  "elfeed-org": {
+    "author": [
+      "Remy Honig <remyhonig@gmail.com>",
+      "Package-Requires : ((emacs \"28.1\") (elfeed \"1.1.1\") (org \"8.2.7\"))"
+    ],
+    "meta": {
+      "description": "Configure elfeed with one or more org-mode files",
+      "homepage": "https://github.com/remyhonig/elfeed-org"
+    },
+    "narHash": "sha256-Lw35ETQM9xFxuBSfVx4uI7Vs/rl7ve5erCCDsUT3UJE=",
+    "packageRequires": {
+      "elfeed": "1.1.1",
+      "emacs": "28.1",
+      "org": "8.2.7"
+    },
+    "version": "20250104.0"
+  },
+  "elfeed-score": {
+    "author": "Michael Herstine <sp1ff@pobox.com>",
+    "meta": {
+      "description": "Gnus-style scoring for Elfeed",
+      "homepage": "https://github.com/sp1ff/elfeed-score"
+    },
+    "narHash": "sha256-2j5LtbHEZXMswK4WO7VxmA2y+39KCxp1xQQ72FjFjxc=",
+    "packageRequires": {
+      "elfeed": "3.3.0",
+      "emacs": "26.1"
+    },
+    "version": "1.2.12"
+  },
+  "elfeed-tube": {
+    "author": "Karthik Chikmagalur <karthik.chikmagalur@gmail.com>",
+    "meta": {
+      "description": "YouTube integration for Elfeed",
+      "homepage": "https://github.com/karthink/elfeed-tube"
+    },
+    "narHash": "sha256-vrsrwvxsPktzItMGcZE0urPV3GE6+z2ZGZK0hdoglNI=",
+    "packageRequires": {
+      "aio": "1.0",
+      "elfeed": "3.4.2",
+      "emacs": "27.1"
+    },
+    "version": "0.15"
+  },
+  "elfeed-tube-mpv": {
+    "author": "Karthik Chikmagalur <karthikchikmagalur@gmail.com>",
+    "meta": {
+      "description": "Control mpv from Elfeed",
+      "homepage": "https://github.com/karthink/elfeed-tube"
+    },
+    "narHash": "sha256-vrsrwvxsPktzItMGcZE0urPV3GE6+z2ZGZK0hdoglNI=",
+    "packageRequires": {
+      "elfeed-tube": "0.10",
+      "emacs": "27.1",
+      "mpv": "0.2.0"
+    },
+    "version": "0.10"
+  },
+  "elisp-refs": {
+    "author": "Wilfred Hughes <me@wilfred.me.uk>",
+    "meta": {
+      "description": "find callers of elisp functions or macros"
+    },
+    "narHash": "sha256-VpIK1SvznrEejK9ImloArBcTVHCHTt2KVPHs3Jkx78E=",
+    "packageRequires": {
+      "dash": "2.12.0",
+      "s": "1.11.0"
+    },
+    "version": "1.6"
+  },
+  "emacs-everywhere": {
+    "author": "TEC <https://github.com/tecosaur>",
+    "meta": {
+      "description": "System-wide popup windows for quick edits",
+      "maintainers": [
+        "TEC <contact@tecosaur.net>"
+      ]
+    },
+    "narHash": "sha256-r5JyI75tWD0pJ+i+cRTCCKq/gzX0Bc6819ijo4EOqY8=",
+    "packageRequires": {
+      "emacs": "28.1"
+    },
+    "version": "0.3.0"
+  },
+  "emacsql": {
+    "author": "Christopher Wellons <wellons@nullprogram.com>",
+    "meta": {
+      "description": "High-level SQL database front-end",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "The Unlicense",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "unlicense",
+        "spdxId": "Unlicense",
+        "url": "https://spdx.org/licenses/Unlicense.html"
+      },
+      "maintainers": [
+        "Jonas Bernoulli <emacs.emacsql@jonas.bernoulli.dev>"
+      ]
+    },
+    "narHash": "sha256-EbaSUqvmkeeV734l6fF3jkrAdOAiSUYHWWYaZbey8Wo=",
+    "packageRequires": {
+      "emacs": "28.1"
+    },
+    "version": "4.4.1"
+  },
+  "embark": {
+    "author": "Omar Antolín Camarena <omar@matem.unam.mx>",
+    "meta": {
+      "description": "Conveniently act on minibuffer completions",
+      "homepage": "https://github.com/oantolin/embark",
+      "maintainers": [
+        "Omar Antolín Camarena <omar@matem.unam.mx>"
+      ]
+    },
+    "narHash": "sha256-g90Ve6+Lq9SF0FMy7viXCV/Dx/f8PBM5n7/g97yw0H0=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "29.1"
+    },
+    "version": "1.2"
+  },
+  "embark-consult": {
+    "author": "Omar Antolín Camarena <omar@matem.unam.mx>",
+    "meta": {
+      "description": "Consult integration for Embark",
+      "homepage": "https://github.com/oantolin/embark",
+      "maintainers": [
+        "Omar Antolín Camarena <omar@matem.unam.mx>"
+      ]
+    },
+    "narHash": "sha256-g90Ve6+Lq9SF0FMy7viXCV/Dx/f8PBM5n7/g97yw0H0=",
+    "packageRequires": {
+      "compat": "31",
+      "consult": "3.2",
+      "emacs": "29.1",
+      "embark": "1.1"
+    },
+    "version": "1.2"
+  },
+  "ement": {
+    "author": "Adam Porter <adam@alphapapa.net>",
+    "meta": {
+      "description": "Matrix client",
+      "homepage": "https://github.com/alphapapa/ement.el",
+      "maintainers": [
+        "Adam Porter <adam@alphapapa.net>"
+      ]
+    },
+    "narHash": "sha256-GC4hltdiCvFhzEUrmTGxfeehGPDajzQ1N4Dhq5CazH8=",
+    "packageRequires": {
+      "emacs": "27.1",
+      "map": "2.1",
+      "persist": "0.5",
+      "plz": "0.6",
+      "svg-lib": "0.2.5",
+      "taxy": "0.10",
+      "taxy-magit-section": "0.13",
+      "transient": "0.3.7"
+    },
+    "version": "0.18-pre"
+  },
+  "emms": {
+    "author": "Jorgen Schäfer <forcer@forcix.cx>, the Emms developers (see AUTHORS file)",
+    "meta": {
+      "description": "The Emacs Multimedia System",
+      "homepage": "https://www.gnu.org/software/emms/",
+      "maintainers": [
+        "Yoni Rabkin <yrk@gnu.org>"
+      ]
+    },
+    "narHash": "sha256-2kPMcz1sJkywios1Em0c52HxXSVhrhikIthWimK3VHE=",
+    "packageRequires": {
+      "cl-lib": "0.5",
+      "nadvice": "0.3",
+      "seq": null
+    },
+    "version": "26"
+  },
+  "empv": {
+    "author": "Isa Mert Gurbuz <isamertgurbuz@gmail.com>",
+    "meta": {
+      "description": "A multimedia player/manager, YouTube interface"
+    },
+    "narHash": "sha256-farD+D3jXRsnJqsgFxwLRRcsMrADlhfKCydKkT5uijE=",
+    "packageRequires": {
+      "compat": "29.1.4.4",
+      "emacs": "28.1",
+      "s": "1.13.0"
+    },
+    "version": "6.2.0"
+  },
+  "engrave-faces": {
+    "author": "TEC <https://git.tecosaur.net/>",
+    "meta": {
+      "description": "Convert font-lock faces to other formats",
+      "maintainers": [
+        "TEC <contact@tecosaur.net>"
+      ]
+    },
+    "narHash": "sha256-Lo7t0nCCuvV/vs5Rx6OKyWzHg5SeqC3PV1uqX+ciK4Y=",
+    "packageRequires": {
+      "emacs": "27.1"
+    },
+    "version": "0.3.1"
+  },
+  "envrc": {
+    "author": "Steve Purcell <steve@sanityinc.com>",
+    "meta": {
+      "description": "Support for `direnv' that operates buffer-locally"
+    },
+    "narHash": "sha256-EnUNJZ8ywm4xqSCMTadsLKCSBEf7GDvhAz4AZ2iKfDs=",
+    "packageRequires": {
+      "emacs": "28.1",
+      "inheritenv": "0.1"
+    },
+    "version": "0.14"
+  },
+  "esxml": {
+    "author": "Vanya Izaksonas-Smith <izak0002 at umn dot edu>",
+    "meta": {
+      "description": "Library for working with xml via esxml and sxml",
+      "homepage": "https://github.com/tali713/esxml",
+      "maintainers": [
+        "Vanya Izaksonas-Smith"
+      ]
+    },
+    "narHash": "sha256-qg2j7qTyNrCvmzQSETekjxG/nMafqSgkb01ksC1Fu8Y=",
+    "packageRequires": {
+      "cl-lib": "0.5",
+      "emacs": "24.1"
+    },
+    "version": "0.3.8"
+  },
+  "f": {
+    "author": "Johan Andersson <johan.rejeep@gmail.com>",
+    "meta": {
+      "description": "Modern API for working with files and directories",
+      "maintainers": [
+        "Lucien Cartier-Tilet <lucien@phundrak.com>"
+      ]
+    },
+    "narHash": "sha256-rDUl2oUlcnSjNbFZn9A/80RVk6neaTScw2kvh6FjmTE=",
+    "packageRequires": {
+      "dash": "2.2.0",
+      "emacs": "24.1",
+      "s": "1.7.0"
+    },
+    "version": "0.21.0"
+  },
+  "fabric-gpt.el": {
+    "author": "Raj Patil <rajp152k@gmail.com>",
+    "meta": {
+      "description": "convenient crowd sourced prompts",
+      "maintainers": [
+        "Raj Patil <rajp152k@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-ETM2aF6iPar4pjV4Eek6LYQgjuVUA0csu/d42Rv7vn0=",
+    "packageRequires": {
+      "emacs": "24.3"
+    },
+    "version": "1.1.0"
+  },
+  "fish-mode": {
+    "author": "Tony Wang <wwwjfy@gmail.com>",
+    "meta": {
+      "description": "Major mode for fish shell scripts"
+    },
+    "narHash": "sha256-hkBKYCP3plY4zdBPqx0Ucfu3D+cEmBtgWHSXT+ckTtg=",
+    "packageRequires": {
+      "emacs": "24"
+    },
+    "version": null
+  },
+  "flymake-easy": {
+    "author": "Steve Purcell <steve@sanityinc.com>",
+    "meta": {
+      "description": "Helpers for easily building flymake checkers",
+      "homepage": "https://github.com/purcell/flymake-easy"
+    },
+    "narHash": "sha256-wSWUxCGy6hvoi+KHsGsegU0hUYeAbhZlgssz8NuqMiI=",
+    "packageRequires": {},
+    "version": "0"
+  },
+  "flymake-haskell-multi": {
+    "author": "Steve Purcell <steve@sanityinc.com>",
+    "meta": {
+      "description": "Syntax-check haskell-mode using both ghc and hlint",
+      "homepage": "https://github.com/purcell/flymake-haskell-multi"
+    },
+    "narHash": "sha256-eexBzHg4BN0RI/ppB08NytZET/llWFkS927k3HqpPgs=",
+    "packageRequires": {
+      "flymake-easy": "0.1"
+    },
+    "version": "0"
+  },
+  "focus": {
+    "author": "Lars Tveito <larstvei@ifi.uio.no>",
+    "meta": {
+      "description": "Dim the font color of text in surrounding sections",
+      "homepage": "http://github.com/larstvei/Focus"
+    },
+    "narHash": "sha256-W7DX4FxbENCMJdaor8HVsje1MD68AI5vZX07mUbkDyY=",
+    "packageRequires": {
+      "cl-lib": "0.5",
+      "emacs": "24.3"
+    },
+    "version": "1.0.1"
+  },
+  "forge": {
+    "author": "Jonas Bernoulli <emacs.forge@jonas.bernoulli.dev>",
+    "meta": {
+      "description": "Access Git forges from Magit",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Jonas Bernoulli <emacs.forge@jonas.bernoulli.dev>"
+      ]
+    },
+    "narHash": "sha256-iRfYz3xxTvfY6Frpe5WrDHG2o+L24gXkzKyS9TAuNTg=",
+    "packageRequires": {
+      "closql": "2.4",
+      "compat": "31.0",
+      "cond-let": "1.1",
+      "emacs": "29.1",
+      "emacsql": "4.4",
+      "ghub": "5.3",
+      "llama": "1.0",
+      "magit": "4.7",
+      "markdown-mode": "2.8",
+      "transient": "0.13",
+      "yaml": "1.2"
+    },
+    "version": "0.6.9"
+  },
+  "fullframe": {
+    "author": "Tom Regner <tom@goochesa.de>",
+    "meta": {
+      "description": "Generalized automatic execution in a single frame",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Tom Regner <tom@goochesa.de>"
+      ]
+    },
+    "narHash": "sha256-S2UagqTTgAZQIuOSfpD4YZbkEiG/yu8/dKk/tcY1R+A=",
+    "packageRequires": {
+      "cl-lib": "0.5"
+    },
+    "version": "0.5.1"
+  },
+  "gcmh": {
+    "author": "Andrea Corallo <akrl@sdf.org>",
+    "meta": {
+      "description": "the Garbage Collector Magic Hack",
+      "maintainers": [
+        "akrl@sdf.org"
+      ]
+    },
+    "narHash": "sha256-RXSs1ANy04eZAoz0ZdVVguNOEPome3AzIX1seNFVAXo=",
+    "packageRequires": {
+      "emacs": "24"
+    },
+    "version": "0.2.1"
+  },
+  "ghub": {
+    "author": "Jonas Bernoulli <emacs.ghub@jonas.bernoulli.dev>",
+    "meta": {
+      "description": "Client libraries for Git forge APIs",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-uwxnP0/SxbCiKbYyl0Wi+UkmcP6pGWdUVKQA1mcEVZ8=",
+    "packageRequires": {
+      "compat": "31.0",
+      "cond-let": "1.1",
+      "emacs": "29.1",
+      "llama": "1.0",
+      "treepy": "0.1.3"
+    },
+    "version": "5.3.2"
+  },
+  "git-gutter": {
+    "author": "Syohei YOSHIDA <syohex@gmail.com>",
+    "meta": {
+      "description": "Port of Sublime Text plugin GitGutter",
+      "homepage": "https://github.com/emacsorphanage/git-gutter",
+      "maintainers": [
+        "Neil Okamoto <neil.okamoto+melpa@gmail.com>",
+        "Shen, Jen-Chieh <jcs090218@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-yRiJyQqTZkvCkjRpFftvn7EapCEjMhe6+d5500qAupY=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "0.94"
+  },
+  "go-mode": {
+    "author": null,
+    "meta": {
+      "description": "Major mode for the Go programming language"
+    },
+    "narHash": "sha256-YmjMXQRPBRLk6jQb0fAJjKNpy94nmPPiEP3hPk9Io0I=",
+    "packageRequires": {},
+    "version": null
+  },
+  "golden-ratio": {
+    "author": "Roman Gonzalez <romanandreg@gmail.com>",
+    "meta": {
+      "description": "Automatic resizing of Emacs windows to the golden ratio"
+    },
+    "narHash": "sha256-kc5KYeh9WanFpWf4JHDxfXgSIiKMw8ofZaBLA4cqwyg=",
+    "packageRequires": {},
+    "version": "1.0.1"
+  },
+  "gptel": {
+    "author": "Karthik Chikmagalur <karthik.chikmagalur@gmail.com>",
+    "meta": {
+      "description": "Interact with ChatGPT or other LLMs",
+      "homepage": "https://github.com/karthink/gptel",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-VPVhrbI35hHNKl7XQgi3aa+51Ljb59u8vOzc2qCZlr0=",
+    "packageRequires": {
+      "compat": "30.1.0.0",
+      "emacs": "27.1",
+      "transient": "0.7.8"
+    },
+    "version": "0.9.9.6"
+  },
+  "graphql-mode": {
+    "author": "David Vazquez Pua <davazp@gmail.com>",
+    "meta": {
+      "description": "Major mode for editing GraphQL schemas"
+    },
+    "narHash": "sha256-7yc2Rop+p+qTS14Dvwkj8maivIP56eZUFRHtmm0TIoI=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "1.0.0"
+  },
+  "graphviz-dot-mode": {
+    "author": null,
+    "meta": {
+      "description": "Mode for the dot-language used by graphviz (att).",
+      "maintainers": [
+        "Pieter Pareit <pieter.pareit@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-3JUrieyCTaP+jiaIzaUwal7PwG2EyLGQVauA8kIPM4s=",
+    "packageRequires": {
+      "emacs": "25.0"
+    },
+    "version": "0.5.0"
+  },
+  "haskell-mode": {
+    "author": null,
+    "meta": {
+      "description": "A Haskell editing mode",
+      "homepage": "https://github.com/haskell/haskell-mode"
+    },
+    "narHash": "sha256-JZlnXaFa0r5BOAlkclRVpR4d7T4J48PjkvgvBJIr4cY=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "17.5"
+  },
+  "helpful": {
+    "author": "Wilfred Hughes <me@wilfred.me.uk>",
+    "meta": {
+      "description": "A better *help* buffer",
+      "homepage": "https://github.com/Wilfred/helpful"
+    },
+    "narHash": "sha256-mMVRa+KASSgBn1sOHgX4fk5NcixW/j6u+pLsYE8HmOA=",
+    "packageRequires": {
+      "dash": "2.18.0",
+      "elisp-refs": "1.2",
+      "emacs": "25",
+      "f": "0.20.0",
+      "s": "1.11.0"
+    },
+    "version": "0.22"
+  },
+  "hl-todo": {
+    "author": "Jonas Bernoulli <emacs.hl-todo@jonas.bernoulli.dev>",
+    "meta": {
+      "description": "Highlight TODO and similar keywords",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-Op1DDuyN/faI1j01C6iJiiyAnUS2QgK6b2e+VMWsxX4=",
+    "packageRequires": {
+      "compat": "31.0",
+      "cond-let": "1.1",
+      "emacs": "28.1"
+    },
+    "version": "3.9.4"
+  },
+  "ht": {
+    "author": "Wilfred Hughes <me@wilfred.me.uk>",
+    "meta": {
+      "description": "The missing hash table library for Emacs"
+    },
+    "narHash": "sha256-suE9ncN4rTA/9GcfAK6B+m9vnE8pYpfGavCFrXpA0+8=",
+    "packageRequires": {
+      "dash": "2.12.0"
+    },
+    "version": "2.4"
+  },
+  "htmlize": {
+    "author": "Hrvoje Niksic <hniksic@gmail.com>",
+    "meta": {
+      "description": "Convert buffer text and decorations to HTML",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-TUJy4ZkbUjUMC/FTHY+92S4OCygh6/B38+r1u7AzFfY=",
+    "packageRequires": {
+      "emacs": "26.1"
+    },
+    "version": "1.59"
+  },
+  "hydra": {
+    "author": "Oleh Krehel <ohwoeowho@gmail.com>",
+    "meta": {
+      "description": "Make bindings that stick around.",
+      "homepage": "https://github.com/abo-abo/hydra",
+      "maintainers": [
+        "Oleh Krehel <ohwoeowho@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-OtGbTkC3j4jFlcbopvHhRoUJlDjnIsO4eeDYgngNntY=",
+    "packageRequires": {
+      "cl-lib": "0.5",
+      "lv": "0"
+    },
+    "version": "0.15.0"
+  },
+  "inheritenv": {
+    "author": "Steve Purcell <steve@sanityinc.com>",
+    "meta": {
+      "description": "Make temp buffers inherit buffer-local environment variables",
+      "homepage": "https://github.com/purcell/inheritenv"
+    },
+    "narHash": "sha256-qzM7uepVOTQyxJmngiePHVXFdeOw59wGvwiKl3xEDT4=",
+    "packageRequires": {
+      "emacs": "24.4"
+    },
+    "version": "0.2"
+  },
+  "jinx": {
+    "author": "Daniel Mendler <mail@daniel-mendler.de>",
+    "meta": {
+      "description": "Enchanted Spell Checker",
+      "homepage": "https://github.com/minad/jinx",
+      "maintainers": [
+        "Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-TKdr8PTfFwTI9yhOcYv6fS537MYJPwGgfnWFEtZa4ik=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "29.1"
+    },
+    "version": "2.10"
+  },
+  "jq-mode": {
+    "author": "Bjarte Johansen <Bjarte dot Johansen at gmail dot com>",
+    "meta": {
+      "description": "Edit jq scripts."
+    },
+    "narHash": "sha256-Hz7bYC6tCpDoAtrexF+PjIUntMlQteQYo/2tW5LhOb0=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "0.4.1"
+  },
+  "just-mode": {
+    "author": "Leon Barrett (leon@barrettnexus.com)",
+    "meta": {
+      "description": "Justfile editing mode",
+      "homepage": "https://github.com/leon-barrett/just-mode.el",
+      "maintainers": [
+        "Leon Barrett (leon@barrettnexus.com)"
+      ]
+    },
+    "narHash": "sha256-Jl2v0TvWKRH38dqULjOYmFFn8ajWjBB9y/jqyR8Fr7w=",
+    "packageRequires": {
+      "emacs": "26.1"
+    },
+    "version": "0.1.0"
+  },
+  "khalel": {
+    "author": "Hanno Perrey <http://gitlab.com/hperrey>",
+    "meta": {
+      "description": "Import, edit and create calendar events through khal",
+      "maintainers": [
+        "Hanno Perrey <hanno@hoowl.se>"
+      ]
+    },
+    "narHash": "sha256-9LtJ0peEs1MOlLZrgSCoUZ2CPsq0OMjKCXJAqXyULL0=",
+    "packageRequires": {
+      "emacs": "27.1"
+    },
+    "version": "0.1.16"
+  },
+  "kotlin-mode": {
+    "author": "Shodai Yokoyama (quantumcars@gmail.com)",
+    "meta": {
+      "description": "Major mode for kotlin",
+      "homepage": "https://github.com/Emacs-Kotlin-Mode-Maintainers/kotlin-mode"
+    },
+    "narHash": "sha256-677rfJI9BfAwr7cQau+byPa7oUI8PAgZP8lVq+Qde3E=",
+    "packageRequires": {
+      "emacs": "24.3"
+    },
+    "version": "2.0.0"
+  },
+  "link-hint": {
+    "author": "Fox Kiester <noct@posteo.net>",
+    "meta": {
+      "description": "Use avy to open, copy, etc. visible links",
+      "homepage": "https://github.com/noctuid/link-hint.el"
+    },
+    "narHash": "sha256-FrWXo7R39qdiHa+Z2CFvqm6NBuG6YWXsYE/j7wjPP+w=",
+    "packageRequires": {
+      "avy": "0.4.0",
+      "emacs": "24.4"
+    },
+    "version": "0.1"
+  },
+  "llama": {
+    "author": "Jonas Bernoulli <emacs.llama@jonas.bernoulli.dev>",
+    "meta": {
+      "description": "Compact syntax for short lambda",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-RQM4B1wi4zYk4TVDDn1fNHNrWjGSaqVEE3AFGEvqs2k=",
+    "packageRequires": {
+      "compat": "31.0",
+      "emacs": "26.1"
+    },
+    "version": "1.0.5"
+  },
+  "lua-mode": {
+    "author": [
+      "2011-2013 immerrr <immerrr+lua@gmail.com>",
+      "2010-2011 Reuben Thomas <rrt@sc3d.org>",
+      "2006 Juergen Hoetzel <juergen@hoetzel.info>",
+      "2004 various (support for Lua 5 and byte compilation)",
+      "2001 Christian Vogler <cvogler@gradient.cis.upenn.edu>",
+      "1997 Bret Mogilefsky <mogul-lua@gelatinous.com> starting from",
+      "tcl-mode by Gregor Schmid <schmid@fb3-s7.math.tu-berlin.de>",
+      "with tons of assistance from",
+      "Paul Du Bois <pld-lua@gelatinous.com> and",
+      "Aaron Smith <aaron-lua@gelatinous.com>.",
+      ";"
+    ],
+    "meta": {
+      "description": "a major-mode for editing Lua scripts",
+      "homepage": "https://immerrr.github.io/lua-mode"
+    },
+    "narHash": "sha256-ij2fVO//JRHWCw91XRL2SZNiZFAN1tc0dE33B5HwIWA=",
+    "packageRequires": {
+      "emacs": "24.3"
+    },
+    "version": "20221027"
+  },
+  "lv": {
+    "author": "Oleh Krehel",
+    "meta": {
+      "description": "Other echo area"
+    },
+    "narHash": "sha256-OtGbTkC3j4jFlcbopvHhRoUJlDjnIsO4eeDYgngNntY=",
+    "packageRequires": {},
+    "version": null
+  },
+  "magit": {
+    "author": [
+      "Marius Vollmer <marius.vollmer@gmail.com>",
+      "Jonas Bernoulli <emacs.magit@jonas.bernoulli.dev>"
+    ],
+    "meta": {
+      "description": "A Git porcelain inside Emacs",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Jonas Bernoulli <emacs.magit@jonas.bernoulli.dev>",
+        "Kyle Meyer <kyle@kyleam.com>"
+      ]
+    },
+    "narHash": "sha256-m+qF2Ms7LKSVpxpS2s8sFFoUz48Bv9GLdHx+AU3Z2Fk=",
+    "packageRequires": {
+      "compat": "31.0",
+      "cond-let": "1.1",
+      "emacs": "28.1",
+      "llama": "1.0",
+      "magit-section": "4.7",
+      "seq": "2.24",
+      "transient": "0.13",
+      "with-editor": "3.5"
+    },
+    "version": "4.7.1"
+  },
+  "magit-delta": {
+    "author": "Dan Davison <dandavison7@gmail.com>",
+    "meta": {
+      "description": "Use Delta when displaying diffs in Magit",
+      "homepage": "https://github.com/dandavison/magit-delta",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "MIT License",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "mit",
+        "spdxId": "MIT",
+        "url": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    "narHash": "sha256-PM79aVdjjuBNgHqiu215EWdjHf6/sWunezcI31Iu8M4=",
+    "packageRequires": {
+      "emacs": "25.1",
+      "magit": "20200426",
+      "xterm-color": "2.0"
+    },
+    "version": "0.1"
+  },
+  "magit-nix3": {
+    "author": "Akira Komamura <akira.komamura@gmail.com>",
+    "meta": {
+      "description": "Nix3.el integration for Magit",
+      "homepage": "https://github.com/emacs-twist/nix3.el"
+    },
+    "narHash": "sha256-3K7mjkNC7T0ZPe4vY9NRD+xXSzuFI8pPoTpNh70yR+I=",
+    "packageRequires": {
+      "emacs": "28.1",
+      "nix3": "0.1",
+      "promise": "1.1"
+    },
+    "version": "0.1"
+  },
+  "magit-section": {
+    "author": "Jonas Bernoulli <emacs.magit@jonas.bernoulli.dev>",
+    "meta": {
+      "description": "Sections for read-only buffers",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Jonas Bernoulli <emacs.magit@jonas.bernoulli.dev>"
+      ]
+    },
+    "narHash": "sha256-m+qF2Ms7LKSVpxpS2s8sFFoUz48Bv9GLdHx+AU3Z2Fk=",
+    "packageRequires": {
+      "compat": "31.0",
+      "cond-let": "1.1",
+      "emacs": "28.1",
+      "llama": "1.0",
+      "seq": "2.24"
+    },
+    "version": "4.7.1"
+  },
+  "marginalia": {
+    "author": "Omar Antolín Camarena <omar@matem.unam.mx>, Daniel Mendler <mail@daniel-mendler.de>",
+    "meta": {
+      "description": "Enrich existing commands with completion annotations",
+      "homepage": "https://github.com/minad/marginalia",
+      "maintainers": [
+        "Omar Antolín Camarena <omar@matem.unam.mx>, Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-TWjDgP8pHNqnRdMBVydvkHwqB8nDOIkCIYm7ZHeTdfA=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "29.1"
+    },
+    "version": "2.12"
+  },
+  "markdown-mode": {
+    "author": "Jason R. Blevins <jblevins@xbeta.org>",
+    "meta": {
+      "description": "Major mode for Markdown-formatted text",
+      "homepage": "https://jblevins.org/projects/markdown-mode/",
+      "maintainers": [
+        "Jason R. Blevins <jblevins@xbeta.org>"
+      ]
+    },
+    "narHash": "sha256-0+uGJXPbMhzQXdkqAVKSu9oazsdsx5NI9eylXm/kfi0=",
+    "packageRequires": {
+      "emacs": "28.1"
+    },
+    "version": "2.9-alpha"
+  },
+  "mermaid-mode": {
+    "author": "Adrien Brochard",
+    "meta": {
+      "description": "major mode for working with mermaid graphs",
+      "homepage": "https://github.com/abrochard/mermaid-mode"
+    },
+    "narHash": "sha256-afqke8EI6XADbcXqJV68HR0D0naRRw2IooeYspb6Lbg=",
+    "packageRequires": {
+      "emacs": "25.3"
+    },
+    "version": "1.0"
+  },
+  "mixed-pitch": {
+    "author": null,
+    "meta": {
+      "description": "Use a variable pitch, keeping fixed pitch where it's sensible"
+    },
+    "narHash": "sha256-1ufU0cEuplWYO1bVvJqN0fFaCMbyWI/6q/TGT+oLwvk=",
+    "packageRequires": {},
+    "version": null
+  },
+  "mpv": {
+    "author": "Johann Klähn <johann@jklaehn.de>",
+    "meta": {
+      "description": "control mpv for easy note-taking",
+      "homepage": "https://github.com/kljohann/mpv.el"
+    },
+    "narHash": "sha256-Xl34+ZbNTPwaHnuH51iBXAmXSoFS0vIE+nLV9GFNf+Q=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "0.2.0"
+  },
+  "mpvi": {
+    "author": "lorniu <lorniu@gmail.com>",
+    "meta": {
+      "description": "Watch video and take interactive video notes",
+      "homepage": "https://github.com/lorniu/mpvi",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "MIT License",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "mit",
+        "spdxId": "MIT",
+        "url": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    "narHash": "sha256-kkA09ud6w/saeAMcvtIB3lDOJJz3gWCZz12OwLJGits=",
+    "packageRequires": {
+      "emacs": "28.1",
+      "emms": "11"
+    },
+    "version": "1.3.0"
+  },
+  "nerd-icons": {
+    "author": "Hongyu Ding <rainstormstudio@yahoo.com>, Vincent Zhang <seagle0128@gmail.com>",
+    "meta": {
+      "description": "Emacs Nerd Font Icons Library",
+      "homepage": "https://github.com/rainstormstudio/nerd-icons.el"
+    },
+    "narHash": "sha256-OuB4MRI7ji7UQ//zH7KtOCV76N0Mkz++pcqYrL21PNU=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "0.1.0"
+  },
+  "nix-haskell-mode": {
+    "author": "Matthew Bauer <mjbauer95@gmail.com>",
+    "meta": {
+      "description": "haskell-mode integrations for Nix"
+    },
+    "narHash": "sha256-1jY3IfRiG1Hf4X2UAEnVid/ado/eAoTGhkywd4fUY/8=",
+    "packageRequires": {
+      "emacs": "25",
+      "haskell-mode": "16.0",
+      "nix-mode": "1.3.0"
+    },
+    "version": "0.0.3"
+  },
+  "nix-mode": {
+    "author": null,
+    "meta": {
+      "description": "Major mode for editing .nix files",
+      "maintainers": [
+        "Matthew Bauer <mjbauer95@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-nn2p22JCvKv1nC1Qqgl2Jxu+808zmho38vJFoW17zaQ=",
+    "packageRequires": {
+      "emacs": "27.1",
+      "magit-section": null,
+      "reformatter": null,
+      "transient": "0.3"
+    },
+    "version": "1.5.0"
+  },
+  "nix3": {
+    "author": "Akira Komamura <akira.komamura@gmail.com>",
+    "meta": {
+      "description": "Frontend to experimental commands of Nix",
+      "homepage": "https://github.com/emacs-twist/nix3.el"
+    },
+    "narHash": "sha256-3K7mjkNC7T0ZPe4vY9NRD+xXSzuFI8pPoTpNh70yR+I=",
+    "packageRequires": {
+      "compat": "29.1",
+      "emacs": "29.1",
+      "magit-section": "4.5",
+      "promise": "1.1",
+      "s": "1.12",
+      "transient": "0.13"
+    },
+    "version": "0.1"
+  },
+  "notmuch": {
+    "author": null,
+    "meta": {
+      "description": "run notmuch within emacs"
+    },
+    "narHash": "sha256-licaqx6DA6UT1AVfiumsDzLGuziXlVu19uspJpSpCL8=",
+    "packageRequires": {},
+    "version": null
+  },
+  "notmuch-addr": {
+    "author": "Jonas Bernoulli <emacs.notmuch-addr@jonas.bernoulli.dev>",
+    "meta": {
+      "description": "Improved address completion for Notmuch",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-5BdcSXNxf2LO/vV6GATXaVY5qMyZY+7GHnXqG5ADAxw=",
+    "packageRequires": {
+      "compat": "31.0",
+      "emacs": "29.1",
+      "notmuch": "0.39"
+    },
+    "version": "1.1.4"
+  },
+  "notmuch-bookmarks": {
+    "author": "Jörg Volbers <joerg@joergvolbers.de>",
+    "meta": {
+      "description": "Add bookmark handling for notmuch buffers",
+      "homepage": "https://github.com/publicimageltd/notmuch-bookmarks"
+    },
+    "narHash": "sha256-Yb4ZrSbva3/4ncUEK4AU7zAixneoCciYrgvBkFyqsY8=",
+    "packageRequires": {
+      "emacs": "26.1",
+      "notmuch": "0.29.3",
+      "seq": "2.20"
+    },
+    "version": "0.2"
+  },
+  "notmuch-indicator": {
+    "author": "Protesilaos <info@protesilaos.com>",
+    "meta": {
+      "description": "Display mode line indicator with notmuch-count(1) output",
+      "homepage": "https://github.com/protesilaos/notmuch-indicator",
+      "maintainers": [
+        "Protesilaos <info@protesilaos.com>"
+      ]
+    },
+    "narHash": "sha256-vVk2lQguVi4TJqeLnOGv/HwmMGy4Cio7TRziqvMUl7Y=",
+    "packageRequires": {
+      "emacs": "27.1"
+    },
+    "version": "1.3.0"
+  },
+  "nov": {
+    "author": "Vasilij Schneidermann <mail@vasilij.de>",
+    "meta": {
+      "description": "Featureful EPUB reader mode",
+      "homepage": "https://depp.brause.cc/nov.el"
+    },
+    "narHash": "sha256-Sgo1YubKxQ4KONBOa98Ls2yAjmzXmuMOW2R7Tssycb8=",
+    "packageRequires": {
+      "emacs": "25.1",
+      "esxml": "0.3.6"
+    },
+    "version": "0.5.0"
+  },
+  "ob-agent-shell": {
+    "author": "Eddie Jesinsky <eddie@jesinsky.com>",
+    "meta": {
+      "description": "Org-babel backend for agent-shell",
+      "homepage": "https://github.com/eddof13/ob-agent-shell",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-xLSXIBq66CGX/d3jIPCBdpJecJy35K5rvhSW/BCbEoY=",
+    "packageRequires": {
+      "agent-shell": "0.85.3",
+      "emacs": "29.1",
+      "org": "9.6"
+    },
+    "version": "0.3.0"
+  },
+  "ob-browser": {
+    "author": "Kris Jenkins <krisajenkins@gmail.com>",
+    "meta": {
+      "description": "Render HTML in org-mode blocks.",
+      "homepage": "https://github.com/krisajenkins/ob-browser",
+      "maintainers": [
+        "Kris Jenkins <krisajenkins@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-LAkn2QyADTGlCpWPbGstmt+D7LYJixGKsfMJOIWrSmA=",
+    "packageRequires": {
+      "org": "8"
+    },
+    "version": "0.1.0"
+  },
+  "ob-duckdb": {
+    "author": "gggion",
+    "meta": {
+      "description": "Org Babel integration for DuckDB CLI",
+      "homepage": "https://github.com/gggion/ob-duckdb",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "gggion <gggion123@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-7A711IJavzSUoCOQqaoFpSshvrUT6T7wIGkDXxGigWI=",
+    "packageRequires": {
+      "emacs": "28.1",
+      "org": "9.5"
+    },
+    "version": "2.2.0"
+  },
+  "ob-go": {
+    "author": "K. Adam Christensen",
+    "meta": {
+      "description": "org-babel functions for go evaluation"
+    },
+    "narHash": "sha256-zCcLIfnhYDzI+8hy0Xvt6Er4unmRnbV0GvUz8hFxjGA=",
+    "packageRequires": {},
+    "version": "0.02"
+  },
+  "ob-graphql": {
+    "author": "Jeremy Dormitzer <jeremy.dormitzer@gmail.com>",
+    "meta": {
+      "description": "Org-Babel execution backend for GraphQL source blocks",
+      "homepage": "https://github.com/jdormit/ob-graphql"
+    },
+    "narHash": "sha256-/J3hV19ynkcaWJiBf4mp9mcRJcNX0MifXj3LtndTXh8=",
+    "packageRequires": {
+      "emacs": "24.4",
+      "graphql-mode": "20191024.1221",
+      "request": "0.3.2"
+    },
+    "version": "1.1"
+  },
+  "ob-kotlin": {
+    "author": "ZHOU Feng <zf.pascal@gmail.com>",
+    "meta": {
+      "description": "org-babel functions for kotlin evaluation",
+      "homepage": "http://github.com/zweifisch/ob-kotlin"
+    },
+    "narHash": "sha256-j0xL3WkRR9UApZUMRbN+0EYo765ZtxmQiTqfA86NVj0=",
+    "packageRequires": {
+      "org": "8"
+    },
+    "version": "0.0.1"
+  },
+  "ob-mermaid": {
+    "author": "Alexei Nunez <alexeirnunez@gmail.com>",
+    "meta": {
+      "description": "org-babel support for mermaid evaluation",
+      "homepage": "https://github.com/arnm/ob-mermaid"
+    },
+    "narHash": "sha256-m+oGE8kjeR4TVCiAqAVukWYBpmU5nBl9km5/0oP8sCY=",
+    "packageRequires": {},
+    "version": "0"
+  },
+  "ob-nix": {
+    "author": "Wilko Meyer <w-devel@wmeyer.eu>",
+    "meta": {
+      "description": "Simple org-babel support for nix"
+    },
+    "narHash": "sha256-9qynUmMxR55HC2DSlYNyrOJowrX46vRGdnExOxHvPdU=",
+    "packageRequires": {
+      "emacs": "24.1"
+    },
+    "version": "0.01"
+  },
+  "ob-rust": {
+    "author": "Mican Zhang",
+    "meta": {
+      "description": "Org-babel functions for Rust",
+      "maintainers": [
+        "Mican Zhang"
+      ]
+    },
+    "narHash": "sha256-tvUCOINO7ZvqLCEoeNPzLvV42oLmo68j0USg7C2czGQ=",
+    "packageRequires": {},
+    "version": "0.0.1"
+  },
+  "ob-typescript": {
+    "author": "KURASHIKI Satoru",
+    "meta": {
+      "description": "org-babel functions for typescript evaluation"
+    },
+    "narHash": "sha256-zDm3zhqpKbheGgpTknC/rIuTpzy+eMo6KMn7K5Km9v0=",
+    "packageRequires": {
+      "emacs": "24",
+      "org": "8.0"
+    },
+    "version": "0.1"
+  },
+  "ol-notmuch": {
+    "author": "Matthieu Lemerre <racin@free.fr>",
+    "meta": {
+      "description": "Links to notmuch messages",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Jonas Bernoulli <emacs.ol-notmuch@jonas.bernoulli.dev>"
+      ]
+    },
+    "narHash": "sha256-U4/eOejhnPfGvsTSuMMm3ffpguMceFcIyDTRZkt2rbQ=",
+    "packageRequires": {
+      "compat": "31.0",
+      "emacs": "29.1",
+      "notmuch": "0.39",
+      "org": "9.8"
+    },
+    "version": "2.1.4"
+  },
+  "once": {
+    "author": "Fox Kiester <noctuid@pir-hana.cafe>",
+    "meta": {
+      "description": "Extra init.el deferred evaluation utilties",
+      "homepage": "https://github.com/emacs-magus/once"
+    },
+    "narHash": "sha256-UkJQSQ/P5AT0FSgCnCK6GQI9Q90YL3rw7DwOnOSK+HU=",
+    "packageRequires": {
+      "emacs": "26.1"
+    },
+    "version": "0.1.0"
+  },
+  "once-setup": {
+    "author": "Fox Kiester <noctuid@pir-hana.cafe>",
+    "meta": {
+      "description": "Once.el keyword for setup.el",
+      "homepage": "https://github.com/emacs-magus/once"
+    },
+    "narHash": "sha256-UkJQSQ/P5AT0FSgCnCK6GQI9Q90YL3rw7DwOnOSK+HU=",
+    "packageRequires": {
+      "emacs": "26.1",
+      "once": "0.1.0",
+      "setup": "1.2.0"
+    },
+    "version": "0.1.0"
+  },
+  "orderless": {
+    "author": "Omar Antolín Camarena <omar@matem.unam.mx>",
+    "meta": {
+      "description": "Completion style for matching regexps in any order",
+      "homepage": "https://github.com/oantolin/orderless",
+      "maintainers": [
+        "Omar Antolín Camarena <omar@matem.unam.mx>, Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-8OrXAIdh7WmhJQWuM+0T3qn8DSn8hN0Sj5P2Y6pT1K4=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "27.1"
+    },
+    "version": "1.7"
+  },
+  "org": {
+    "author": "Carsten Dominik <carsten.dominik@gmail.com>",
+    "meta": {
+      "description": "Outline-based notes management and organizer",
+      "homepage": "https://orgmode.org",
+      "maintainers": [
+        "Ihor Radchenko <yantar92@posteo.net>"
+      ]
+    },
+    "narHash": "sha256-1aghPu96zgkqDMIDieOsNGn8YscWpXsP3BbVnIrCrvs=",
+    "packageRequires": {
+      "emacs": "28.2"
+    },
+    "version": "9.8.12"
+  },
+  "org-appear": {
+    "author": "Alice Istleyeva <awth13@gmail.com>",
+    "meta": {
+      "description": "Auto-toggle Org elements"
+    },
+    "narHash": "sha256-zAwrxDpqvreKW4hQ9wj8SPzWfNh7JMM+47LTg5WKz80=",
+    "packageRequires": {
+      "emacs": "29.1",
+      "org": "9.3"
+    },
+    "version": "0.3.1"
+  },
+  "org-contrib": {
+    "author": "Bastien Guerry <bzg@gnu.org>",
+    "meta": {
+      "description": "Unmaintained add-ons for Org-mode",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-rPCLcS1ozTT77NeRFpo5FGdOVlBpGHnVYa8093bAbq4=",
+    "packageRequires": {
+      "emacs": "25.1",
+      "org": "9.4.6"
+    },
+    "version": "0.8"
+  },
+  "org-download": {
+    "author": "Oleh Krehel",
+    "meta": {
+      "description": "Image drag-and-drop for Org-mode.",
+      "homepage": "https://github.com/abo-abo/org-download"
+    },
+    "narHash": "sha256-J+bzxgIkbeBK+Uy8g7/J4bhd7UY+kWgIrywi7wBzJJ4=",
+    "packageRequires": {
+      "async": "1.2",
+      "emacs": "24.3"
+    },
+    "version": "0.2.0"
+  },
+  "org-emms": {
+    "author": "Jonathan Gregory <jagrg at posteo dot com>",
+    "meta": {
+      "description": "Playback multimedia files from Org documents",
+      "homepage": "https://git.sr.ht/~jagrg/org-emms"
+    },
+    "narHash": "sha256-+X0KDlB61cu8tG5ni0rMEuV7NAQsw5bhRi7a0eX5ZEs=",
+    "packageRequires": {
+      "emacs": "24.4",
+      "emms": "0.0",
+      "org": "9.3"
+    },
+    "version": "0.2"
+  },
+  "org-modern": {
+    "author": "Daniel Mendler <mail@daniel-mendler.de>",
+    "meta": {
+      "description": "Modern looks for Org",
+      "homepage": "https://github.com/minad/org-modern",
+      "maintainers": [
+        "Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-ggheWacPRFJpVHplriDWXUZeTGSmoJRUXyPHcfPiV0c=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "29.1",
+      "org": "9.6"
+    },
+    "version": "1.15"
+  },
+  "org-modern-indent": {
+    "author": "J.D. Smith",
+    "meta": {
+      "description": "Indent blocks like org-modern"
+    },
+    "narHash": "sha256-vQzYk5qejCBehpbxkMceOMsmeLyjnAstpezZw/ZR1jQ=",
+    "packageRequires": {
+      "compat": "30.0",
+      "emacs": "27.1",
+      "org": "9.6.1"
+    },
+    "version": "0.5.3"
+  },
+  "org-msg": {
+    "author": "Jérémy Compostella <jeremy.compostella@gmail.com>",
+    "meta": {
+      "description": "Org mode to send and reply to email in HTML."
+    },
+    "narHash": "sha256-SopC5G1KZdEaRqCMpmaFZ1rNqc4FHAbzsExlQg+7hMA=",
+    "packageRequires": {
+      "emacs": "24.4",
+      "htmlize": "1.54"
+    },
+    "version": "4.0"
+  },
+  "org-nix-shell": {
+    "author": null,
+    "meta": {
+      "description": "Org local nix-shell",
+      "homepage": "https://github.com/AntonHakansson/",
+      "maintainers": [
+        "Anton Hakansson <anton@hakanssn.com>"
+      ]
+    },
+    "narHash": "sha256-dSo5oFkEOooX52EJscFjh1dfM1os2TgmcXYIOTkWd/0=",
+    "packageRequires": {
+      "emacs": "27.1",
+      "org": "9.4"
+    },
+    "version": "0.3.2"
+  },
+  "org-noter": {
+    "author": [
+      "Gonçalo Santos (github.com/weirdNox) <in@bsentia>",
+      "Maintainer Dmitry M <dmitrym@gmail.com>"
+    ],
+    "meta": {
+      "description": "A synchronized, Org-mode, document annotator",
+      "maintainers": [
+        "Peter Mao <peter.mao@gmail.com>",
+        "Dmitry M <dmitrym@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-lv0IJQE7liI5HbYYGiVmO1FYnpP6lf1tEAfx4V9flCM=",
+    "packageRequires": {
+      "cl-lib": "0.6",
+      "emacs": "24.4",
+      "org": "9.4"
+    },
+    "version": "1.6.1"
+  },
+  "org-roam": {
+    "author": "Jethro Kuan <jethrokuan95@gmail.com>",
+    "meta": {
+      "description": "A database abstraction layer for Org-mode",
+      "homepage": "https://github.com/org-roam/org-roam"
+    },
+    "narHash": "sha256-X8Jlo3E/qjDgbgCATHHcM64bjU/P3oMlMBXF0YRG3f0=",
+    "packageRequires": {
+      "compat": "30.1",
+      "emacs": "27.1",
+      "emacsql": "4.3.3",
+      "magit-section": "4.4.2",
+      "org": "9.6"
+    },
+    "version": "2.3.1"
+  },
+  "org-roam-ql": {
+    "author": "Shariff AM Faleel",
+    "meta": {
+      "description": "Interface to query and view results from org-roam",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-oIdaB7aoep9/BLp6FFYXp4v++fQFIa0Co05g1GAyMjA=",
+    "packageRequires": {
+      "dash": "2.0",
+      "emacs": "28",
+      "magit-section": "3.3.0",
+      "org-roam": "2.2.0",
+      "s": "1.12.0",
+      "transient": "0.4"
+    },
+    "version": "0.3"
+  },
+  "org-roam-ui": {
+    "author": "Kirill Rogovoy, Thomas Jorna",
+    "meta": {
+      "description": "User Interface for Org-roam",
+      "homepage": "https://github.com/org-roam/org-roam-ui"
+    },
+    "narHash": "sha256-omEOMoUTX6BFIG1u5twemZSjJTWCFN2VEOp4W0nPSZI=",
+    "packageRequires": {
+      "emacs": "27.1",
+      "org-roam": "2.0.0",
+      "simple-httpd": "20191103.1446",
+      "websocket": "1.13"
+    },
+    "version": "0.1"
+  },
+  "org-super-agenda": {
+    "author": "Adam Porter <adam@alphapapa.net>",
+    "meta": {
+      "description": "Supercharge your agenda",
+      "homepage": "http://github.com/alphapapa/org-super-agenda"
+    },
+    "narHash": "sha256-AC7OqHwXJ5WCByh6fAz9WdJCqDN98fMove9/Wv1FuxM=",
+    "packageRequires": {
+      "compat": "29.1.4.1",
+      "dash": "2.13",
+      "emacs": "26.1",
+      "ht": "2.2",
+      "org": "9.0",
+      "s": "1.10.0",
+      "ts": "0.2"
+    },
+    "version": "1.4-pre"
+  },
+  "org-transclusion": {
+    "author": "Noboru Ota <me@nobiot.com>",
+    "meta": {
+      "description": "Transclude text content via links",
+      "homepage": "https://github.com/nobiot/org-transclusion"
+    },
+    "narHash": "sha256-LA/j1j5+e0jUo4DYqocROB1oLJVEPrHBsSow8/sc1lQ=",
+    "packageRequires": {
+      "emacs": "27.1",
+      "org": "9.4"
+    },
+    "version": "1.4.0"
+  },
+  "org-transclusion-http": {
+    "author": "Joseph Turner <first name at ushin.org>",
+    "meta": {
+      "description": "Transclude over HTTP",
+      "maintainers": [
+        "Joseph Turner <~ushin/ushin@lists.sr.ht>"
+      ]
+    },
+    "narHash": "sha256-ihl6GHpVyQ9xPDoc0OP0J2FUJyHHrF5v87pLjwJqerI=",
+    "packageRequires": {
+      "emacs": "28.1",
+      "org-transclusion": "1.4.0",
+      "plz": "0.7.2"
+    },
+    "version": "0.5-pre"
+  },
+  "orglink": {
+    "author": "Jonas Bernoulli <emacs.orglink@jonas.bernoulli.dev>",
+    "meta": {
+      "description": "Use Org Mode links in other modes",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-y51AMyALn2IL9ckBahR30LeRSqVXqsjkzQ3XOuUPM4g=",
+    "packageRequires": {
+      "compat": "31.1",
+      "emacs": "29.1",
+      "llama": "1.0",
+      "org": "9.8"
+    },
+    "version": "1.3.2"
+  },
+  "ox-gfm": {
+    "author": "Lars Tveito",
+    "meta": {
+      "description": "Github Flavored Markdown Back-End for Org Export Engine"
+    },
+    "narHash": "sha256-b499Esw/hWRBr0DEGG2vIkVk5zyFUSUm3NOgHgnukkE=",
+    "packageRequires": {},
+    "version": null
+  },
+  "ox-pandoc": {
+    "author": [
+      "KAWABATA, Taichi <kawabata.taichi@gmail.com>",
+      "FENTON, Alex <a-fent@github>"
+    ],
+    "meta": {
+      "description": "An Org-mode exporter using pandoc",
+      "homepage": "https://github.com/a-fent/ox-pandoc",
+      "maintainers": [
+        "FENTON, Alex <a-fent@github>"
+      ]
+    },
+    "narHash": "sha256-IfZzm7hLnZXS27tNuoJBlxZFeJE9j8Pm6B73EF+FSfI=",
+    "packageRequires": {
+      "dash": "2.8",
+      "emacs": "24.4",
+      "ht": "2.0",
+      "org": "8.2"
+    },
+    "version": "2.1"
+  },
+  "pdf-tools": {
+    "author": "Andreas Politz <mail@andreas-politz.de>",
+    "meta": {
+      "description": "Support library for PDF documents",
+      "homepage": "http://github.com/vedang/pdf-tools/",
+      "maintainers": [
+        "Vedang Manerikar <vedang.manerikar@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-XOg2f8H9PAaa66YYfmQXmf/R4zzd6UlkQBotU0jDxLI=",
+    "packageRequires": {
+      "emacs": "26.3",
+      "let-alist": "1.0.4",
+      "tablist": "1.0"
+    },
+    "version": "1.3.0"
+  },
+  "persist": {
+    "author": "Phillip Lord <phillip.lord@russet.org.uk>",
+    "meta": {
+      "description": "Persist Variables between Emacs Sessions",
+      "maintainers": [
+        "Joseph Turner <persist-el@breatheoutbreathe.in>"
+      ]
+    },
+    "narHash": "sha256-tgoWId3Ez5YOBS2dfDdXXR4KWIuFIxgC0JiFgdYiwiQ=",
+    "packageRequires": {
+      "compat": "30.0.2.0",
+      "emacs": "26.1"
+    },
+    "version": "0.8"
+  },
+  "plantuml-mode": {
+    "author": "Zhang Weize (zwz)",
+    "meta": {
+      "description": "Major mode for PlantUML",
+      "maintainers": [
+        "Carlo Sciolla (skuro)"
+      ]
+    },
+    "narHash": "sha256-wmmHCqguuvGmxbK4McibOjYgUww0+WiHbA4tDxxeEaI=",
+    "packageRequires": {
+      "dash": "2.0.0",
+      "deflate": "0.0.3",
+      "emacs": "25.1"
+    },
+    "version": "1.8.0"
+  },
+  "plz": {
+    "author": "Adam Porter <adam@alphapapa.net>",
+    "meta": {
+      "description": "HTTP library",
+      "homepage": "https://github.com/alphapapa/plz.el",
+      "maintainers": [
+        "Adam Porter <adam@alphapapa.net>"
+      ]
+    },
+    "narHash": "sha256-GRdYTm+7lslbfiMzT3xFKWiekQrYXWW8RXkuThDPL/Y=",
+    "packageRequires": {
+      "emacs": "27.1"
+    },
+    "version": "0.9.1"
+  },
+  "popup": {
+    "author": "Tomohiro Matsuyama <m2ym.pub@gmail.com>",
+    "meta": {
+      "description": "Visual Popup User Interface",
+      "homepage": "https://github.com/auto-complete/popup-el",
+      "maintainers": [
+        "Shen, Jen-Chieh <jcs090218@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-raNeRINWJn5prWErcnKicSgCJR8mayKuyBJ3xqZ1vGg=",
+    "packageRequires": {
+      "emacs": "24.3"
+    },
+    "version": "0.5.9"
+  },
+  "popwin": {
+    "author": "Tomohiro Matsuyama <m2ym.pub@gmail.com>",
+    "meta": {
+      "description": "Popup Window Manager",
+      "homepage": "https://github.com/emacsorphanage/popwin",
+      "maintainers": [
+        "Jen-Chieh Shen <jcs090218@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-o7JULFIHsgf3WL3HP83onlP1nvbJLJK2yAfOyJrTrrE=",
+    "packageRequires": {
+      "emacs": "24.3"
+    },
+    "version": "1.0.2"
+  },
+  "powerline": {
+    "author": "Donald Ephraim Curtis <dcurtis@milkbox.net>",
+    "meta": {
+      "description": "Rewrite of Powerline",
+      "homepage": "http://github.com/milkypostman/powerline/"
+    },
+    "narHash": "sha256-a6LbnwmzUy43BLTjYW4DapK0sQSI38g6nsuPjd4tNkw=",
+    "packageRequires": {
+      "cl-lib": "0.2"
+    },
+    "version": "2.5"
+  },
+  "pr-review": {
+    "author": "Yikai Zhao <yikai@z1k.dev>",
+    "meta": {
+      "description": "Review github PR",
+      "homepage": "https://github.com/blahgeek/emacs-pr-review"
+    },
+    "narHash": "sha256-YyO+HxWkbznnGV3xFoP9qz6KcoTakVWQ/C7DQDu8gWU=",
+    "packageRequires": {
+      "emacs": "27.1",
+      "ghub": "5.0",
+      "magit": "4.0",
+      "magit-section": "4.0",
+      "markdown-mode": "2.5"
+    },
+    "version": "0.1"
+  },
+  "promise": {
+    "author": "chuntaro <chuntaro@sakura-games.jp>",
+    "meta": {
+      "description": "Promises/A+",
+      "homepage": "https://github.com/chuntaro/emacs-promise"
+    },
+    "narHash": "sha256-p6HAx+uAQTWfUlPfJu0tk6x6EBxsSuRa+4n7Vd5rus8=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "1.1"
+  },
+  "rainbow-csv": {
+    "author": "Shen, Jen-Chieh <jcs090218@gmail.com>",
+    "meta": {
+      "description": "Highlight CSV and TSV files in different rainbow colors",
+      "homepage": "https://github.com/emacs-vs/rainbow-csv",
+      "maintainers": [
+        "Shen, Jen-Chieh <jcs090218@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-NcFI38TnPHWMUdwX3UBZVjiPj6uCl0+WnIMNdzQ73G8=",
+    "packageRequires": {
+      "csv-mode": "1.22",
+      "emacs": "27.1"
+    },
+    "version": "0.1.0"
+  },
+  "rainbow-delimiters": {
+    "author": [
+      "Jeremy Rayman <opensource@jeremyrayman.com>",
+      "Fanael Linithien <fanael4@gmail.com>"
+    ],
+    "meta": {
+      "description": "Highlight brackets according to their depth",
+      "maintainers": [
+        "Fanael Linithien <fanael4@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-JcNRW0+L65NtOBronwyT7SHP9QsNa3ysj4cHv88yfoI=",
+    "packageRequires": {},
+    "version": "2.1.5"
+  },
+  "reformatter": {
+    "author": "Steve Purcell <steve@sanityinc.com>",
+    "meta": {
+      "description": "Define commands which run reformatters on the current buffer"
+    },
+    "narHash": "sha256-UyjV9ODjPQ2IewC6OHfrANHU+FNvGhbZESUUmUfeSco=",
+    "packageRequires": {
+      "emacs": "24.3"
+    },
+    "version": "0.8"
+  },
+  "repl-toggle": {
+    "author": "Tom Regner <tom@goochesa.de>",
+    "meta": {
+      "description": "Switch to/from repl buffer for current major-mode",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      },
+      "maintainers": [
+        "Tom Regner <tom@goochesa.de>"
+      ]
+    },
+    "narHash": "sha256-MelfD/GTlRFyiGt3wA5lTTRfR5QZ+Qb1KhVZm//GDzw=",
+    "packageRequires": {
+      "fullframe": "0.0.5"
+    },
+    "version": "0.7.2"
+  },
+  "request": {
+    "author": "Takafumi Arakaki <aka.tkf at gmail.com>",
+    "meta": {
+      "description": "Compatible layer for URL request",
+      "homepage": "https://github.com/tkf/emacs-request"
+    },
+    "narHash": "sha256-BFxOsHTKHghIPFeUyaNXJGZbCD2mIMdRG2qby8p0TpU=",
+    "packageRequires": {
+      "emacs": "24.4"
+    },
+    "version": "0.3.3"
+  },
+  "rust-mode": {
+    "author": "Mozilla <rust-mode@noreply.github.com>",
+    "meta": {
+      "description": "A major-mode for editing Rust source code",
+      "homepage": "https://github.com/rust-lang/rust-mode"
+    },
+    "narHash": "sha256-2JOqhJWTI5Y+14OzmdjJLlquSmAj9F6PU9yw3Sn3l0U=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "1.0.6"
+  },
+  "s": {
+    "author": "Magnar Sveen <magnars@gmail.com>",
+    "meta": {
+      "description": "The long lost Emacs string manipulation library.",
+      "maintainers": [
+        "Jason Milkins <jasonm23@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-C6T1Fh0t0YvcoMbTQpa3iRIMM0MV0f5HaZDhvmi/YaA=",
+    "packageRequires": {},
+    "version": "1.13.1"
+  },
+  "setup": {
+    "author": "Philip Kaludercic <philipk@posteo.net>",
+    "meta": {
+      "description": "Helpful Configuration Macro",
+      "homepage": "https://codeberg.org/pkal/setup.el",
+      "maintainers": [
+        "Philip Kaludercic <philipk@posteo.net>"
+      ]
+    },
+    "narHash": "sha256-lLeKsLFf1+Bjk6ETq+0Nncw6DPOVxE49cAexdLAr/5U=",
+    "packageRequires": {
+      "emacs": "26.1"
+    },
+    "version": "1.5.0"
+  },
+  "shell-maker": {
+    "author": "Alvaro Ramirez https://xenodium.com",
+    "meta": {
+      "description": "Interaction mode for making comint shells",
+      "homepage": "https://github.com/xenodium/shell-maker"
+    },
+    "narHash": "sha256-xSNKAA7p2hUGlxwkcN229LBaV3UcNnz56WECgJV4ViY=",
+    "packageRequires": {
+      "emacs": "27.1"
+    },
+    "version": "0.97.5"
+  },
+  "shrink-path": {
+    "author": "Benjamin Andresen",
+    "meta": {
+      "description": "fish-style path",
+      "homepage": "https://gitlab.com/bennya/shrink-path.el"
+    },
+    "narHash": "sha256-6nDx14L9Idx2Byg+yBdygMtUiE6obz7ADzL2+4jwy/Y=",
+    "packageRequires": {
+      "dash": "1.8.0",
+      "emacs": "24",
+      "f": "0.10.0",
+      "s": "1.6.1"
+    },
+    "version": "0.3.1"
+  },
+  "simple-httpd": {
+    "author": "Christopher Wellons <wellons@nullprogram.com>",
+    "meta": {
+      "description": "Pure Elisp HTTP server",
+      "homepage": "https://github.com/skeeto/emacs-http-server",
+      "maintainers": [
+        "Philip Kaludercic <philipk@posteo.net>, Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-jEC42wJkk6YMnNuSc1R14fiXiutxeSGwit7iB+7tAOg=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "29.1"
+    },
+    "version": "1.7"
+  },
+  "smartparens": {
+    "author": "Matus Goljer <matus.goljer@gmail.com>",
+    "meta": {
+      "description": "Automatic insertion, wrapping and paredit-like navigation with user defined pairs.",
+      "homepage": "https://github.com/Fuco1/smartparens",
+      "maintainers": [
+        "Matus Goljer <matus.goljer@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-Iy6P4zES6wTRs8p+61iLrnRzT8QkkaxjeDp3m0LW0qw=",
+    "packageRequires": {
+      "dash": "2.13.0"
+    },
+    "version": "1.11.0"
+  },
+  "sql-indent": {
+    "author": "Alex Harsanyi <AlexHarsanyi@gmail.com>",
+    "meta": {
+      "description": "Support for indenting code in SQL files."
+    },
+    "narHash": "sha256-cKIWyhjSq4tM3uAWVktHtX/khegT1iCh3Z8Q2VKl128=",
+    "packageRequires": {
+      "cl-lib": "0.5"
+    },
+    "version": "1.7"
+  },
+  "stripe-buffer": {
+    "author": "Andy Stewart <lazycat.manatee@gmail.com>",
+    "meta": {
+      "description": "Use a different background for even and odd lines",
+      "homepage": "https://github.com/sabof/stripe-buffer",
+      "maintainers": [
+        "sabof <esabof@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-XX0AlUZ2WZlMJjjaAGtu4YJbXQqVrebTapw1Lg6Uqjc=",
+    "packageRequires": {
+      "cl-lib": "1.0"
+    },
+    "version": "0.2.4"
+  },
+  "svg-lib": {
+    "author": null,
+    "meta": {
+      "description": "SVG tags, progress bars & icons",
+      "homepage": "https://github.com/rougier/svg-lib",
+      "maintainers": [
+        "Nicolas P. Rougier <Nicolas.Rougier@inria.fr>"
+      ]
+    },
+    "narHash": "sha256-G3nfchjjQnVOcBD28JbZF8dnORFXLIq+zXVamAr3PFg=",
+    "packageRequires": {
+      "emacs": "27.1"
+    },
+    "version": "0.3"
+  },
+  "synosaurus": {
+    "author": "Hans-Peter Deifel <hpd@hpdeifel.de>",
+    "meta": {
+      "description": "An Emacs frontend for thesauri"
+    },
+    "narHash": "sha256-vwhZhvVesnZwaHjzSF+WElOhgMlNjridUTlHtcVYc5A=",
+    "packageRequires": {
+      "cl-lib": "0.5"
+    },
+    "version": null
+  },
+  "tablist": {
+    "author": "Andreas Politz <politza@fh-trier.de>",
+    "meta": {
+      "description": "Extended tabulated-list-mode"
+    },
+    "narHash": "sha256-a7vhhAkmAwmv56PbdspIOFUdBnUgLm7YcBMIchNvhlk=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "1.3"
+  },
+  "taxy": {
+    "author": "Adam Porter <adam@alphapapa.net>",
+    "meta": {
+      "description": "Programmable taxonomical grouping for arbitrary objects",
+      "homepage": "https://github.com/alphapapa/taxy.el",
+      "maintainers": [
+        "Adam Porter <adam@alphapapa.net>"
+      ]
+    },
+    "narHash": "sha256-f8oaBgiXEDyHb3uC5fBIYbKVpdATGRvLXLwv8v1uPGw=",
+    "packageRequires": {
+      "emacs": "26.3"
+    },
+    "version": "0.10.2"
+  },
+  "taxy-magit-section": {
+    "author": "Adam Porter <adam@alphapapa.net>",
+    "meta": {
+      "description": "View Taxy structs in a Magit Section buffer",
+      "homepage": "https://github.com/alphapapa/taxy.el",
+      "maintainers": [
+        "Adam Porter <adam@alphapapa.net>"
+      ]
+    },
+    "narHash": "sha256-j78mHTFNTKgWZJyWczIIWeb+3UtgMW/lrfZZbgTImXc=",
+    "packageRequires": {
+      "emacs": "26.3",
+      "magit-section": "3.2.1",
+      "taxy": "0.10"
+    },
+    "version": "0.14.3"
+  },
+  "tempel": {
+    "author": "Daniel Mendler <mail@daniel-mendler.de>",
+    "meta": {
+      "description": "Tempo templates/snippets with in-buffer field editing",
+      "homepage": "https://github.com/minad/tempel",
+      "maintainers": [
+        "Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-VSOpxchSuOAUySHmTGxXXksXuUE7aiJjusphxW/R9To=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "29.1"
+    },
+    "version": "1.14"
+  },
+  "tempel-collection": {
+    "author": [
+      "Vitalii Drevenchuk <cradlemann@gmail.com>,",
+      "Max Penet <mpenetr@s-exp.com>,",
+      "Daniel Mendler <mail@daniel-mendler.de>"
+    ],
+    "meta": {
+      "description": "Collection of templates for Tempel",
+      "maintainers": [
+        "Vitalii Drevenchuk <cradlemann@gmail.com>,",
+        "Max Penet <mpenetr@s-exp.com>,",
+        "Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-VhYOmKh0EYrN/N647yPYjelskjF6hcBw+lvrlYIE15o=",
+    "packageRequires": {
+      "emacs": "31.1",
+      "tempel": "0.5"
+    },
+    "version": "0.3"
+  },
+  "transient": {
+    "author": "Jonas Bernoulli <emacs.transient@jonas.bernoulli.dev>",
+    "meta": {
+      "description": "Transient commands",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-EcdcKAO+lQ9P8kzEaU9RK2+VLQPfPUabbiHJYKFrGCo=",
+    "packageRequires": {
+      "compat": "31.0",
+      "cond-let": "1.1",
+      "emacs": "28.1",
+      "llama": "1.0",
+      "seq": "2.24"
+    },
+    "version": "0.13.8"
+  },
+  "transpose-frame": {
+    "author": "S. Irie",
+    "meta": {
+      "description": "Transpose windows arrangement in a frame"
+    },
+    "narHash": "sha256-fq+pLV+dqbNMcDkluFzGUjDQeUGj84IQdzif5r/t2YA=",
+    "packageRequires": {},
+    "version": null
+  },
+  "treepy": {
+    "author": "Daniel Barreto <daniel.barreto.n@gmail.com>",
+    "meta": {
+      "description": "Generic tree traversal tools",
+      "homepage": "https://github.com/volrath/treepy.el"
+    },
+    "narHash": "sha256-rAoAGROlMSqxk9eJpATw194W5VmM3MMLLs3IITbIJxo=",
+    "packageRequires": {
+      "emacs": "27.1"
+    },
+    "version": "0.1.3"
+  },
+  "ts": {
+    "author": "Adam Porter <adam@alphapapa.net>",
+    "meta": {
+      "description": "Timestamp and date/time library",
+      "homepage": "http://github.com/alphapapa/ts.el"
+    },
+    "narHash": "sha256-2UU1cPaB+hyEtk4rjwoC54BERcAup99aCrTZn0pwkaI=",
+    "packageRequires": {
+      "dash": "2.14.1",
+      "emacs": "26.1",
+      "s": "1.12.0"
+    },
+    "version": "0.3"
+  },
+  "typescript-mode": {
+    "author": null,
+    "meta": {
+      "description": "Major mode for editing typescript",
+      "homepage": "http://github.com/ananthakumaran/typescript.el"
+    },
+    "narHash": "sha256-xyZ//xJmPZ6vqaGoKnEXhFj+EMzQyRhD8eitA7fX8X8=",
+    "packageRequires": {
+      "emacs": "24.3"
+    },
+    "version": "0.4"
+  },
+  "verb": {
+    "author": "Federico Tedin <federicotedin@gmail.com>",
+    "meta": {
+      "description": "Organize and send HTTP requests",
+      "maintainers": [
+        "Federico Tedin <federicotedin@gmail.com>"
+      ]
+    },
+    "narHash": "sha256-P3g62wRS3AfVXb79hNfHuGFSvWZOqOSVTC/8P7ZNynY=",
+    "packageRequires": {
+      "emacs": "26.3"
+    },
+    "version": "3.2.0"
+  },
+  "vertico": {
+    "author": "Daniel Mendler <mail@daniel-mendler.de>",
+    "meta": {
+      "description": "VERTical Interactive COmpletion",
+      "homepage": "https://github.com/minad/vertico",
+      "maintainers": [
+        "Daniel Mendler <mail@daniel-mendler.de>"
+      ]
+    },
+    "narHash": "sha256-Xg0yPOYWWYI5dxdY0e+aFHUNL8R+acMc1P+JwHrijGk=",
+    "packageRequires": {
+      "compat": "31",
+      "emacs": "29.1"
+    },
+    "version": "2.15"
+  },
+  "visual-fill-column": {
+    "author": "Joost Kremers <joostkremers@fastmail.fm>",
+    "meta": {
+      "description": "fill-column for visual-line-mode",
+      "homepage": "https://codeberg.org/joostkremers/visual-fill-column",
+      "maintainers": [
+        "Joost Kremers <joostkremers@fastmail.fm>"
+      ]
+    },
+    "narHash": "sha256-b2iHi5A/1CVdwnbvbSpFyi8oJgpSiezPIfZLAzYQYuQ=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "2.7.1"
+  },
+  "vterm": {
+    "author": "Lukas Fürmetz <fuermetz@mailbox.org>",
+    "meta": {
+      "description": "Fully-featured terminal emulator",
+      "homepage": "https://github.com/akermu/emacs-libvterm"
+    },
+    "narHash": "sha256-fL2UPEyov4wKjfe1F27y/uohJZZiFNpxHfQ+TCTLqtc=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "0.0.2"
+  },
+  "websocket": {
+    "author": "Andrew Hyatt <ahyatt@gmail.com>",
+    "meta": {
+      "description": "Emacs WebSocket client and server"
+    },
+    "narHash": "sha256-m4+0bhOJLZ2qnQMC9gF5XkfK1sdjU982twH+9sSqJEA=",
+    "packageRequires": {
+      "cl-lib": "0.5"
+    },
+    "version": "1.16"
+  },
+  "whisper": {
+    "author": "Raoul Comninos",
+    "meta": {
+      "description": "Speech-to-text using Whisper.cpp",
+      "homepage": "https://github.com/emacselements/whisper",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "MIT License",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "mit",
+        "spdxId": "MIT",
+        "url": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    "narHash": "sha256-xnRR0+U++Q/3egG2bkogsjD9NK06yhvmrjA38N/ZdnI=",
+    "packageRequires": {
+      "emacs": "26.1"
+    },
+    "version": "1.0.1"
+  },
+  "whisper-live": {
+    "author": null,
+    "meta": {},
+    "narHash": "sha256-KRKJeyJHvu9dtZdUHQGWc5cnak6jcKGgTp4l/kUdtXs=",
+    "packageRequires": {},
+    "version": null
+  },
+  "with-editor": {
+    "author": "Jonas Bernoulli <emacs.with-editor@jonas.bernoulli.dev>",
+    "meta": {
+      "description": "Use the Emacsclient as $EDITOR",
+      "license": {
+        "deprecated": false,
+        "free": true,
+        "fullName": "GNU General Public License v3.0 or later",
+        "licenseType": "simple",
+        "redistributable": true,
+        "shortName": "gpl3Plus",
+        "spdxId": "GPL-3.0-or-later",
+        "url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+      }
+    },
+    "narHash": "sha256-j/BA923d9SyMCcGjnzxR9jcY53VTI+oSXFfJhe2plbE=",
+    "packageRequires": {
+      "compat": "31.0",
+      "cond-let": "1.1",
+      "emacs": "28.1",
+      "llama": "1.0"
+    },
+    "version": "3.5.4"
+  },
+  "writeroom-mode": {
+    "author": "Joost Kremers <joostkremers@fastmail.fm>",
+    "meta": {
+      "description": "Minor mode for distraction-free writing",
+      "homepage": "https://github.com/joostkremers/writeroom-mode",
+      "maintainers": [
+        "Joost Kremers <joostkremers@fastmail.fm>"
+      ]
+    },
+    "narHash": "sha256-tj3jMvOyEzdND39PK2uogy/PxCndlNjfLvscxKNYMv8=",
+    "packageRequires": {
+      "emacs": "25.1",
+      "visual-fill-column": "2.2"
+    },
+    "version": "3.12"
+  },
+  "xterm-color": {
+    "author": "xristos <xristos@sdf.org>",
+    "meta": {
+      "description": "ANSI, XTERM 256 and Truecolor support",
+      "homepage": "https://github.com/atomontage/xterm-color"
+    },
+    "narHash": "sha256-XhxSZ+5K5Jmcq+yL6WqXDMWYtlJOXoC5gdTbSL65v8Y=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "2.0"
+  },
+  "yaml": {
+    "author": "Zachary Romero <zkry@posteo.org>",
+    "meta": {
+      "description": "YAML parser for Elisp"
+    },
+    "narHash": "sha256-pUmUPrMC+LOzo66ET+mu+cZQ4qBV5bebPxkg+xCFRxs=",
+    "packageRequires": {
+      "emacs": "25.1"
+    },
+    "version": "1.2.4"
+  },
+  "yequake": {
+    "author": "Adam Porter <adam@alphapapa.net>",
+    "meta": {
+      "description": "Drop-down frames, like Yakuake",
+      "homepage": "http://github.com/alphapapa/yequake"
+    },
+    "narHash": "sha256-iINjvibMhMPhl96WrFEkj6CvzIscsOkiVzAZFOTtSmE=",
+    "packageRequires": {
+      "dash": "2.14.1",
+      "emacs": "25.2"
+    },
+    "version": "0.1"
+  }
+}
