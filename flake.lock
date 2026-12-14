@@ -730,11 +730,11 @@
         "elisp-helpers": "elisp-helpers"
       },
       "locked": {
-        "lastModified": 1786136691,
-        "narHash": "sha256-EKrCGmpnXspldAzqTajheMHqjIbn2j6+hbRyiLGnbiE=",
+        "lastModified": 1797196790,
+        "narHash": "sha256-IFh+olaWKwfttBvM0XpojJhYtAF2szl66sAWowra3J0=",
         "owner": "carsonhenrich",
         "repo": "twist.nix",
-        "rev": "3788186b7bb0d7dbc96d47858d9370a69cd0d32b",
+        "rev": "33f642e32d082510702ed715c89c84d13c4f1422",
         "type": "github"
       },
       "original": {

@@ -148,6 +148,11 @@ in
           exportManifest = true;
           # configurationRevision = with builtins; "${substring 0 7 (hashFile "sha256" Readme)}";
           lockDir = ./_lock;
+          # Package metadata is read from _lock/metadata.json, so evaluating
+          # the configuration does not build one derivation per package to
+          # read its headers. `nix run .#emacsConfig_default-lock` rewrites
+          # the file.
+          persistMetadata = true;
         };
       };
 
