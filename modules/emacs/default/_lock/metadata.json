@@ -1458,20 +1458,6 @@
     },
     "version": "0.1.0"
   },
-  "khalel": {
-    "author": "Hanno Perrey <http://gitlab.com/hperrey>",
-    "meta": {
-      "description": "Import, edit and create calendar events through khal",
-      "maintainers": [
-        "Hanno Perrey <hanno@hoowl.se>"
-      ]
-    },
-    "narHash": "sha256-9LtJ0peEs1MOlLZrgSCoUZ2CPsq0OMjKCXJAqXyULL0=",
-    "packageRequires": {
-      "emacs": "27.1"
-    },
-    "version": "0.1.16"
-  },
   "kotlin-mode": {
     "author": "Shodai Yokoyama (quantumcars@gmail.com)",
     "meta": {

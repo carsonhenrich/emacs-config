@@ -110,7 +110,6 @@ in
       <features/workstation/genai/agent-shell>
       <features/workstation/genai/gptel>
       <features/workstation/genai/whisper>
-      <features/workstation/khalel>
       <features/workstation/notmuch>
       <features/workstation/org-msg>
       <features/workstation/erc>
