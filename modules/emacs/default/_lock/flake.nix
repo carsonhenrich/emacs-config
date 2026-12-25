@@ -547,12 +547,6 @@
       repo = "just-mode.el";
       type = "github";
     };
-    khalel = {
-      flake = false;
-      owner = "hperrey";
-      repo = "khalel";
-      type = "gitlab";
-    };
     kotlin-mode = {
       flake = false;
       owner = "Emacs-Kotlin-Mode-Maintainers";

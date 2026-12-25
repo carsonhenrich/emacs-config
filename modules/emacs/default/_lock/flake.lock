@@ -1459,22 +1459,6 @@
         "type": "github"
       }
     },
-    "khalel": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1783580104,
-        "narHash": "sha256-9LtJ0peEs1MOlLZrgSCoUZ2CPsq0OMjKCXJAqXyULL0=",
-        "owner": "hperrey",
-        "repo": "khalel",
-        "rev": "3691b4545eaef5a246f020f57bd0f843cc9c84ef",
-        "type": "gitlab"
-      },
-      "original": {
-        "owner": "hperrey",
-        "repo": "khalel",
-        "type": "gitlab"
-      }
-    },
     "kotlin-mode": {
       "flake": false,
       "locked": {
@@ -2706,7 +2690,6 @@
         "jinx": "jinx",
         "jq-mode": "jq-mode",
         "just-mode": "just-mode",
-        "khalel": "khalel",
         "kotlin-mode": "kotlin-mode",
         "link-hint": "link-hint",
         "llama": "llama",
